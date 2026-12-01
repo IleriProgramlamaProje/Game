@@ -280,7 +280,7 @@ public partial class SahneIskeletiTesti : Node
 		string sozcu = tema.Karakterler.Single(r => r.Anahtar == secili.Sozcu).Unvan;
 		Dogrula(diyalog.TamMetin == secili.Durum(deger).Replace("{hitap}", Hitap(ekran)) &&
 			ekran.GetNode<Label>("%KonusanAdi").Text.StartsWith(sozcu + " "), "Mekânın sözcüsü durumu anlatmalı.");
-		Dogrula(salon.Zemin?.ResourcePath == KarakterGorselleri.MekanCizimi(secili.Anahtar) && salon.Sakinler.Count >= 1 &&
+		Dogrula(salon.Zemin?.ResourcePath == KarakterGorselleri.MekanCizimi(secili.Anahtar, Mekan.Aralik(deger)) && salon.Sakinler.Count >= 1 &&
 			salon.Sakinler[0].ResourcePath == KarakterGorselleri.PortreYolu(secili.Sozcu) && salon.Hukumdar == null && salon.Ziyaretci == null,
 			"Mekânda hükümdar yok, sözcü ve sakinler durmalı.");
 		Dogrula(ekran.GetNode<Button>("%HaritayaDon").HasFocus(), "Mekân sözü bitince odak Haritaya Dön'de olmalı.");

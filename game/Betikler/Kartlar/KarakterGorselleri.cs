@@ -1,3 +1,4 @@
+using Godot;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -12,10 +13,18 @@ public static class KarakterGorselleri
     public const string KarakterKlasoru = "res://Assets/karakterler/";
     public const string MekanKlasoru = "res://Assets/mekanlar/";
     public const string HaritaYolu = "res://Assets/harita/krallik_haritasi.svg";
+    public const string HaritaMekanKlasoru = "res://Assets/harita/mekanlar/";
+
+    /// <summary>
+    /// Haritadaki mekân çizimi. Göstergeli mekânın beş hâli vardır (<see cref="Mekan.Aralik"/>: 0 çöküş … 4 taşkın);
+    /// taht salonunun tek çizimi vardır.
+    /// </summary>
+    public static string HaritaMekanYolu(string anahtar, int aralik) =>
+        anahtar == Mekan.TahtSalonuAnahtari ? HaritaMekanKlasoru + anahtar + ".svg" : $"{HaritaMekanKlasoru}{anahtar}_{aralik}.svg";
 
     /// <summary>
     /// Portre anahtarı (ör. <c>hekim_kadin</c>) ya da rol anahtarı → çizim adı. Önce portre anahtarına bakılır,
-    /// böylece "Çift" rollere kadın/erkek ayrı çizim eklenebilir. Bütün roller şimdilik tek çizimlidir.
+    /// böylece "Çift" rollerin kadını kendi çizimiyle görünür.
     /// </summary>
     public static readonly IReadOnlyDictionary<string, string> Portreler = new Dictionary<string, string>
     {
@@ -43,6 +52,16 @@ public static class KarakterGorselleri
         ["hekim"] = "bas_hekim",
         ["hazinedar"] = "defterdar",
         ["ahi_ustasi"] = "ahi_babasi",
+        // Kadın ya da erkek olabilen ("Çift") rollerin kadın çizimleri; erkek anahtarı (<rol>_erkek) role düşer.
+        ["baskatip_kadin"] = "baskatip_kadin",
+        ["elci_kadin"] = "elci_kadin",
+        ["gozcu_basi_kadin"] = "casusbasi_kadin",
+        ["ciftci_kadin"] = "ciftci_kadin",
+        ["hekim_kadin"] = "bas_hekim_kadin",
+        ["ozan_kadin"] = "ozan_kadin",
+        ["coban_kadin"] = "coban_kadin",
+        ["hanci_kadin"] = "hanci_kadin",
+        ["tuccar_kadin"] = "tuccar_kadin",
     };
 
     /// <summary>Her rolün bulunduğu mekân; mekânı gezerken orada duran karakterler buradan seçilir.</summary>
@@ -89,6 +108,16 @@ public static class KarakterGorselleri
         MekanCizimi(Mekanlar.TryGetValue(rol, out var ad) ? ad : VarsayilanMekan);
 
     public static string MekanCizimi(string mekan) => MekanKlasoru + mekan + ".svg";
+
+    /// <summary>
+    /// Mekânın içinin göstergeye göre hâli (<c>&lt;mekân&gt;_&lt;aralık&gt;.svg</c>, aralık 0 yıkık … 4 aşırı); haritadaki çizimle
+    /// aynı durumu anlatır. O hâlin çizimi yoksa temel çizim kullanılır.
+    /// </summary>
+    public static string MekanCizimi(string mekan, int aralik)
+    {
+        string yol = $"{MekanKlasoru}{mekan}_{aralik}.svg";
+        return ResourceLoader.Exists(yol) ? yol : MekanCizimi(mekan);
+    }
 
     /// <summary>Tahtta oturan hükümdar: Beyim ya da Hatunum.</summary>
     public static string HukumdarYolu(Hukumdar hukumdar) =>

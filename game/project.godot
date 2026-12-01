@@ -16,6 +16,10 @@ config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Ses="*res://Betikler/Ses/Ses.cs"
+
 [display]
 
 window/size/viewport_width=360

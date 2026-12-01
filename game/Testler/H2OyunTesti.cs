@@ -187,7 +187,7 @@ public partial class H2OyunTesti : Node
                     ekran.GetNode<Label>("%SonMetni").Text == _tema.Sonlar[anahtar].Metin, "Tema anlatımı birebir gösterilmeli.");
                 Dogrula(ekran.GetNode<Label>("%SonOzet").Text == "0 yıl hüküm sürdün, 4 karar verdin.", "Son özeti yanlış.");
                 string simge = ekran.GetNode<TextureRect>("%SonGorseli").Texture?.ResourcePath;
-                Dogrula(simge == $"res://Assets/ui/icons/icon_0{2 + Gostergeler.Siralama.ToList().IndexOf(gosterge)}.png",
+                Dogrula(simge == $"res://Assets/simgeler/{gosterge}.svg",
                     $"{anahtar}: sonda sebep olan göstergenin simgesi görünmeli.");
                 Dogrula(ekran.GetNode<NinePatchRect>("Zemin").Texture?.ResourcePath == OyunEkranlari.SonZemini, "Son ekranı bordo zeminde olmalı.");
                 await Goruntule(ekran, boyut, anahtar);

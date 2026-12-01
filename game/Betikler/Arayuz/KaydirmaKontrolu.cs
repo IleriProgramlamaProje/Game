@@ -42,7 +42,7 @@ public partial class KaydirmaKontrolu : PanelContainer
     {
         // Odak çizgisi yalnız klavyeyle oynarken görünür; fare/dokunmada süslü çerçeveyi kapatmaz.
         if (HasFocus() && _klavyeOdagi)
-            DrawRect(new Rect2(new Vector2(6, 6), Size - new Vector2(12, 12)), new Color(1, 0.88f, 0.56f), false, 2);
+            DrawRect(new Rect2(new Vector2(6, 6), Size - new Vector2(12, 12)), new Color(0.557f, 0.137f, 0.157f), false, 2);
     }
     public override void _ExitTree() => GetWindow().FocusExited -= Iptal;
 

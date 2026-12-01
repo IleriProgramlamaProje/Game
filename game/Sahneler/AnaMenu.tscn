@@ -1,15 +1,10 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://Betikler/Arayuz/AnaMenu.cs" id="1"]
 [ext_resource type="Theme" path="res://Assets/ui/krallik_tema.tres" id="2"]
-[ext_resource type="Texture2D" path="res://Assets/ui/backgrounds/bg_navy_pattern.png" id="3"]
-[ext_resource type="Texture2D" path="res://Assets/ui/icons/icon_01.png" id="4"]
-[ext_resource type="Texture2D" path="res://Assets/ui/icons/icon_13.png" id="5"]
-[ext_resource type="Texture2D" path="res://Assets/ui/icons/icon_06.png" id="6"]
-[ext_resource type="Texture2D" path="res://Assets/ui/icons/icon_10.png" id="7"]
-[ext_resource type="Texture2D" path="res://Assets/ui/icons/icon_11.png" id="8"]
-[ext_resource type="Texture2D" path="res://Assets/ui/icons/icon_12.png" id="9"]
-[ext_resource type="Texture2D" path="res://Assets/ui/widgets/widget_06.png" id="ayrac"]
+[ext_resource type="Texture2D" path="res://Assets/zeminler/sato_duvari.svg" id="3"]
+[ext_resource type="Texture2D" path="res://Assets/simgeler/arma.svg" id="4"]
+[ext_resource type="Texture2D" path="res://Assets/simgeler/ayrac.svg" id="ayrac"]
 
 [node name="AnaMenu" type="Control"]
 theme = ExtResource("2")
@@ -29,7 +24,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.015, 0.03, 0.05, 1)
+color = Color(0.85, 0.78, 0.635, 1)
 
 [node name="Zemin" type="NinePatchRect" parent="."]
 layout_mode = 1
@@ -40,11 +35,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("3")
-patch_margin_left = 42
-patch_margin_top = 42
-patch_margin_right = 42
-patch_margin_bottom = 42
-axis_stretch_horizontal = 2
+axis_stretch_horizontal = 1
 
 [node name="Kaydirma" type="ScrollContainer" parent="."]
 layout_mode = 1
@@ -83,7 +74,7 @@ stretch_mode = 5
 [node name="Isaret" type="Label" parent="Kaydirma/Merkez/Icerik"]
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
-text = "✦  BİR HÜKÜMDARLIK HİKÂYESİ  ✦"
+text = "BİR HÜKÜMDARLIK HİKÂYESİ"
 horizontal_alignment = 1
 theme_override_font_sizes/font_size = 14
 
@@ -120,40 +111,30 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 56)
 theme_type_variation = &"PrimaryButton"
 text = "YENİ OYUN"
-icon = ExtResource("5")
-expand_icon = true
 
 [node name="KayitliOyun" type="Button" parent="Kaydirma/Merkez/Icerik"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 52)
 text = "KAYITLI OYUN"
-icon = ExtResource("6")
-expand_icon = true
 
 [node name="Ayarlar" type="Button" parent="Kaydirma/Merkez/Icerik"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 52)
 text = "AYARLAR"
-icon = ExtResource("7")
-expand_icon = true
 
 [node name="Credits" type="Button" parent="Kaydirma/Merkez/Icerik"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 52)
 text = "EMEĞİ GEÇENLER"
-icon = ExtResource("8")
-expand_icon = true
 
 [node name="Cikis" type="Button" parent="Kaydirma/Merkez/Icerik"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 52)
 text = "ÇIKIŞ"
-icon = ExtResource("9")
-expand_icon = true
 
 [node name="AltBosluk" type="Control" parent="Kaydirma/Merkez/Icerik"]
 layout_mode = 2

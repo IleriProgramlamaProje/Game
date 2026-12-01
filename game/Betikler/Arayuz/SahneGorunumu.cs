@@ -45,6 +45,12 @@ public partial class SahneGorunumu : Control
 
     private Control _cizim;
     private ColorRect _ustDolgu, _altDolgu;
+    /// <summary>
+    /// Çizimin altında zeminin devamı (<c>&lt;mekân&gt;_alt.svg</c>, 400×400 birim): kart kaydırılıp çekilince
+    /// altta düz renk yerine döşeme görünür. Devam çizimi olmayan mekânda düz renk kalır.
+    /// </summary>
+    private TextureRect _altDevam;
+    public static readonly Vector2 AltDevamBoyutu = new(400, 400);
     private TextureRect _zemin, _hukumdar, _ziyaretci;
     private readonly List<TextureRect> _sakinler = new();
     private readonly List<Texture2D> _sakinDokulari = new();
@@ -62,6 +68,12 @@ public partial class SahneGorunumu : Control
         _altDolgu = new ColorRect { Name = "AltDolgu", MouseFilter = MouseFilterEnum.Ignore };
         AddChild(_ustDolgu);
         AddChild(_altDolgu);
+        _altDevam = new TextureRect
+        {
+            Name = "AltDevam", MouseFilter = MouseFilterEnum.Ignore, Visible = false,
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale
+        };
+        AddChild(_altDevam);
         _cizim = new Control { Name = "Cizim", MouseFilter = MouseFilterEnum.Ignore };
         AddChild(_cizim);
         _zemin = Resim("Zemin");
@@ -136,6 +148,11 @@ public partial class SahneGorunumu : Control
         var (ust, alt) = Kenarlar(zemin);
         _ustDolgu.Color = ust * ton;
         _altDolgu.Color = alt * ton;
+        // Duruma göre değişen çizimin (ör. kale_surlari_0.svg) zemin devamı ortaktır: kale_surlari_alt.svg.
+        string devam = zemin?.ResourcePath is { Length: > 0 } yol ? System.Text.RegularExpressions.Regex.Replace(yol, @"(_[0-4])?\.svg$", "_alt.svg") : null;
+        _altDevam.Texture = devam != null && ResourceLoader.Exists(devam) ? GD.Load<Texture2D>(devam) : null;
+        _altDevam.Visible = _altDevam.Texture != null;
+        _altDevam.SelfModulate = ton;
     }
 
     /// <summary>Çizimin üst kenarının ortası (duvar/gök) ve alt kenarının solu (zemin) dolgu rengi olur.</summary>
@@ -258,6 +275,8 @@ public partial class SahneGorunumu : Control
         float alt = _cizim.Position.Y + boyut.Y - 1;
         _altDolgu.Position = new Vector2(0, alt);
         _altDolgu.Size = new Vector2(Size.X, Mathf.Max(0, Size.Y - alt));
+        _altDevam.Position = new Vector2(_cizim.Position.X, alt);
+        _altDevam.Size = AltDevamBoyutu * _olcek;
         Karakter(_hukumdar, TahtNoktasi, HukumdarBoyu);
         Konumla(ZiyaretciKonumu);
         var yerler = SakinYerleri[Math.Clamp(_sakinDokulari.Count, 1, 3) - 1];

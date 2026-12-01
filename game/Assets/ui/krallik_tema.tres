@@ -1,41 +1,190 @@
 [gd_resource type="Theme" format=3 uid="uid://db2l0v4kl56j"]
 
-[ext_resource type="Texture2D" uid="uid://cmia88scbrf5d" path="res://Assets/ui/panels_frames/panel_frame_03.png" id="bant"]
-[ext_resource type="FontFile" uid="uid://dlyxc5c3ssvfv" path="res://Assets/ui/fonts/NotoSerif-Bold.ttf" id="baslik"]
-[ext_resource type="Texture2D" uid="uid://0kw6f26ngt03" path="res://Assets/ui/buttons/button_10.png" id="birincil"]
-[ext_resource type="Texture2D" uid="uid://c2hexowh2wbgu" path="res://Assets/ui/cards/card_frame_05.png" id="deste_bordo"]
-[ext_resource type="Texture2D" uid="uid://c2arruv2c8xds" path="res://Assets/ui/cards/card_frame_06.png" id="deste_lacivert"]
-[ext_resource type="Texture2D" uid="uid://c0oaagyf8v63h" path="res://Assets/ui/buttons/button_04.png" id="dugme"]
-[ext_resource type="FontFile" uid="uid://d081n8wwms7gk" path="res://Assets/ui/fonts/NotoSerif-Regular.ttf" id="govde"]
-[ext_resource type="Texture2D" uid="uid://bbbtmqg6a7smc" path="res://Assets/ui/cards/card_frame_07.png" id="kart"]
+[ext_resource type="FontFile" path="res://Assets/ui/fonts/AlegreyaSC-Bold.ttf" id="baslik"]
+[ext_resource type="FontFile" path="res://Assets/ui/fonts/EBGaramond.ttf" id="govde"]
 [ext_resource type="FontFile" uid="uid://dbfx0mk4l8fl5" path="res://Assets/ui/fonts/DejaVuSans.ttf" id="semboller"]
 
 [sub_resource type="FontVariation" id="Baslik"]
 fallbacks = Array[Font]([ExtResource("semboller")])
 base_font = ExtResource("baslik")
 
-[sub_resource type="StyleBoxTexture" id="Bant"]
-content_margin_left = 30.0
-content_margin_top = 20.0
-content_margin_right = 30.0
-content_margin_bottom = 20.0
-texture = ExtResource("bant")
-texture_margin_left = 24.0
-texture_margin_top = 24.0
-texture_margin_right = 24.0
-texture_margin_bottom = 24.0
+[sub_resource type="FontVariation" id="Govde"]
+fallbacks = Array[Font]([ExtResource("semboller")])
+base_font = ExtResource("govde")
 
-[sub_resource type="StyleBoxTexture" id="DugmePasif"]
-content_margin_left = 32.0
-content_margin_top = 14.0
-content_margin_right = 32.0
-content_margin_bottom = 14.0
-texture = ExtResource("dugme")
-texture_margin_left = 28.0
-texture_margin_top = 28.0
-texture_margin_right = 28.0
-texture_margin_bottom = 28.0
-modulate_color = Color(0.55, 0.58, 0.64, 1)
+[sub_resource type="StyleBoxFlat" id="SahneDugme"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 9.0
+bg_color = Color(0.557, 0.137, 0.157, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.54, 0.23, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0.24, 0.15, 0.07, 0.3)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="SahneDugmeUzerinde"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 9.0
+bg_color = Color(0.66, 0.2, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.88, 0.7, 0.35, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0.24, 0.15, 0.07, 0.3)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="SahneDugmeBasili"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 9.0
+bg_color = Color(0.43, 0.1, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.54, 0.23, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxEmpty" id="Bos"]
+
+[sub_resource type="StyleBoxFlat" id="Dugme"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 11.0
+bg_color = Color(0.957, 0.914, 0.82, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.54, 0.23, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0.24, 0.15, 0.07, 0.3)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="DugmeUzerinde"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 11.0
+bg_color = Color(0.985, 0.955, 0.89, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.557, 0.137, 0.157, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0.24, 0.15, 0.07, 0.3)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="DugmeBasili"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 11.0
+bg_color = Color(0.9, 0.84, 0.72, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.54, 0.23, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="DugmePasif"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 11.0
+bg_color = Color(0.88, 0.84, 0.76, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7, 0.64, 0.54, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="Birincil"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 11.0
+bg_color = Color(0.557, 0.137, 0.157, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.54, 0.23, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0.24, 0.15, 0.07, 0.3)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="BirincilUzerinde"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 11.0
+bg_color = Color(0.66, 0.2, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.88, 0.7, 0.35, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0.24, 0.15, 0.07, 0.3)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="BirincilBasili"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 11.0
+bg_color = Color(0.43, 0.1, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.54, 0.23, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [sub_resource type="StyleBoxFlat" id="Odak"]
 bg_color = Color(0, 0, 0, 0)
@@ -44,178 +193,157 @@ border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(1, 0.88, 0.56, 1)
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
+border_color = Color(0.557, 0.137, 0.157, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
 
-[sub_resource type="StyleBoxTexture" id="DugmeUzerinde"]
-content_margin_left = 32.0
-content_margin_top = 14.0
-content_margin_right = 32.0
-content_margin_bottom = 14.0
-texture = ExtResource("dugme")
-texture_margin_left = 28.0
-texture_margin_top = 28.0
-texture_margin_right = 28.0
-texture_margin_bottom = 28.0
-modulate_color = Color(1.25, 1.2, 1.08, 1)
+[sub_resource type="StyleBoxFlat" id="Bant"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 13.0
+bg_color = Color(0.557, 0.137, 0.157, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.54, 0.23, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0.24, 0.15, 0.07, 0.3)
+shadow_size = 4
 
-[sub_resource type="StyleBoxTexture" id="Dugme"]
-content_margin_left = 32.0
-content_margin_top = 14.0
-content_margin_right = 32.0
-content_margin_bottom = 14.0
-texture = ExtResource("dugme")
-texture_margin_left = 28.0
-texture_margin_top = 28.0
-texture_margin_right = 28.0
-texture_margin_bottom = 28.0
+[sub_resource type="StyleBoxFlat" id="Kart"]
+content_margin_left = 24.0
+content_margin_top = 22.0
+content_margin_right = 24.0
+content_margin_bottom = 22.0
+bg_color = Color(0.957, 0.914, 0.82, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.54, 0.23, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.24, 0.15, 0.07, 0.3)
+shadow_size = 5
 
-[sub_resource type="StyleBoxTexture" id="DugmeBasili"]
-content_margin_left = 32.0
-content_margin_top = 14.0
-content_margin_right = 32.0
-content_margin_bottom = 14.0
-texture = ExtResource("birincil")
-texture_margin_left = 36.0
-texture_margin_top = 16.0
-texture_margin_right = 36.0
-texture_margin_bottom = 16.0
+[sub_resource type="StyleBoxFlat" id="DesteBordo"]
+bg_color = Color(0.557, 0.137, 0.157, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.54, 0.23, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.24, 0.15, 0.07, 0.3)
+shadow_size = 3
 
-[sub_resource type="StyleBoxTexture" id="Kart"]
-content_margin_left = 44.0
-content_margin_top = 52.0
-content_margin_right = 44.0
-content_margin_bottom = 52.0
-texture = ExtResource("kart")
-texture_margin_left = 38.0
-texture_margin_top = 38.0
-texture_margin_right = 38.0
-texture_margin_bottom = 38.0
-
-[sub_resource type="StyleBoxTexture" id="DesteBordo"]
-texture = ExtResource("deste_bordo")
-texture_margin_left = 38.0
-texture_margin_top = 38.0
-texture_margin_right = 38.0
-texture_margin_bottom = 38.0
-
-[sub_resource type="StyleBoxTexture" id="DesteLacivert"]
-texture = ExtResource("deste_lacivert")
-texture_margin_left = 38.0
-texture_margin_top = 38.0
-texture_margin_right = 38.0
-texture_margin_bottom = 38.0
+[sub_resource type="StyleBoxFlat" id="DesteLacivert"]
+bg_color = Color(0.15, 0.19, 0.31, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.54, 0.23, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.24, 0.15, 0.07, 0.3)
+shadow_size = 3
 
 [sub_resource type="StyleBoxFlat" id="KaydiriciDolgu"]
+content_margin_left = 0.0
 content_margin_top = 4.0
+content_margin_right = 0.0
 content_margin_bottom = 4.0
-bg_color = Color(0.79, 0.57, 0.25, 1)
+bg_color = Color(0.557, 0.137, 0.157, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="KaydiriciDolguUzerinde"]
+content_margin_left = 0.0
 content_margin_top = 4.0
+content_margin_right = 0.0
 content_margin_bottom = 4.0
-bg_color = Color(0.95, 0.74, 0.38, 1)
+bg_color = Color(0.66, 0.2, 0.2, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="KaydiriciZemin"]
+content_margin_left = 0.0
 content_margin_top = 4.0
+content_margin_right = 0.0
 content_margin_bottom = 4.0
-bg_color = Color(0.025, 0.045, 0.07, 1)
+bg_color = Color(0.87, 0.8, 0.66, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.62, 0.43, 0.18, 1)
+border_color = Color(0.72, 0.54, 0.23, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
-
-[sub_resource type="StyleBoxTexture" id="LacivertPanel"]
-content_margin_left = 40.0
-content_margin_top = 44.0
-content_margin_right = 40.0
-content_margin_bottom = 44.0
-texture = ExtResource("deste_lacivert")
-texture_margin_left = 38.0
-texture_margin_top = 38.0
-texture_margin_right = 38.0
-texture_margin_bottom = 38.0
-
-[sub_resource type="StyleBoxFlat" id="MenuOdak"]
-bg_color = Color(0.3, 0.13, 0.08, 1)
 
 [sub_resource type="StyleBoxFlat" id="Menu"]
 content_margin_left = 12.0
 content_margin_top = 12.0
 content_margin_right = 12.0
 content_margin_bottom = 12.0
-bg_color = Color(0.025, 0.05, 0.08, 1)
+bg_color = Color(0.957, 0.914, 0.82, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.79, 0.57, 0.25, 1)
+border_color = Color(0.72, 0.54, 0.23, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0.24, 0.15, 0.07, 0.3)
+shadow_size = 4
 
-[sub_resource type="StyleBoxTexture" id="BirincilUzerinde"]
-content_margin_left = 38.0
-content_margin_top = 14.0
-content_margin_right = 38.0
-content_margin_bottom = 14.0
-texture = ExtResource("birincil")
-texture_margin_left = 36.0
-texture_margin_top = 16.0
-texture_margin_right = 36.0
-texture_margin_bottom = 16.0
-modulate_color = Color(1.23, 1.17, 1.06, 1)
-
-[sub_resource type="StyleBoxTexture" id="Birincil"]
-content_margin_left = 38.0
-content_margin_top = 14.0
-content_margin_right = 38.0
-content_margin_bottom = 14.0
-texture = ExtResource("birincil")
-texture_margin_left = 36.0
-texture_margin_top = 16.0
-texture_margin_right = 36.0
-texture_margin_bottom = 16.0
-
-[sub_resource type="StyleBoxTexture" id="BirincilBasili"]
-content_margin_left = 38.0
-content_margin_top = 14.0
-content_margin_right = 38.0
-content_margin_bottom = 14.0
-texture = ExtResource("birincil")
-texture_margin_left = 36.0
-texture_margin_top = 16.0
-texture_margin_right = 36.0
-texture_margin_bottom = 16.0
-modulate_color = Color(0.83, 0.81, 0.78, 1)
+[sub_resource type="StyleBoxFlat" id="MenuOdak"]
+bg_color = Color(0.9, 0.8, 0.7, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="CubukZemin"]
-bg_color = Color(0.025, 0.045, 0.07, 1)
+bg_color = Color(0.87, 0.8, 0.66, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.62, 0.43, 0.18, 1)
+border_color = Color(0.72, 0.54, 0.23, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="CubukDolgu"]
-bg_color = Color(0.79, 0.57, 0.25, 1)
+bg_color = Color(0.557, 0.137, 0.157, 1)
 corner_radius_top_left = 2
 corner_radius_top_right = 2
 corner_radius_bottom_right = 2
@@ -223,39 +351,36 @@ corner_radius_bottom_left = 2
 
 [sub_resource type="StyleBoxFlat" id="Kaydirma"]
 content_margin_left = 4.0
+content_margin_top = 0.0
 content_margin_right = 4.0
-bg_color = Color(0.63, 0.45, 0.23, 0.75)
+content_margin_bottom = 0.0
+bg_color = Color(0.72, 0.54, 0.23, 0.7)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxEmpty" id="Bos"]
-
-[sub_resource type="FontVariation" id="Govde"]
-fallbacks = Array[Font]([ExtResource("semboller")])
-base_font = ExtResource("govde")
-
 [resource]
 default_font = SubResource("Govde")
 default_font_size = 18
 Banner/base_type = &"Label"
-Banner/colors/font_color = Color(0.95, 0.81, 0.5, 1)
+Banner/colors/font_color = Color(0.98, 0.945, 0.86, 1)
 Banner/fonts/font = SubResource("Baslik")
 Banner/styles/normal = SubResource("Bant")
-Button/colors/font_color = Color(1, 0.94, 0.79, 1)
-Button/colors/font_disabled_color = Color(0.65, 0.65, 0.62, 1)
-Button/colors/font_focus_color = Color(1, 0.94, 0.79, 1)
-Button/colors/font_hover_color = Color(1, 0.94, 0.79, 1)
-Button/colors/font_pressed_color = Color(1, 0.94, 0.79, 1)
-Button/constants/h_separation = 12
-Button/constants/icon_max_width = 30
-Button/font_sizes/font_size = 18
+Button/colors/font_color = Color(0.2, 0.13, 0.06, 1)
+Button/colors/font_focus_color = Color(0.2, 0.13, 0.06, 1)
+Button/colors/font_hover_color = Color(0.2, 0.13, 0.06, 1)
+Button/colors/font_pressed_color = Color(0.2, 0.13, 0.06, 1)
+Button/colors/font_disabled_color = Color(0.55, 0.5, 0.42, 1)
 Button/styles/disabled = SubResource("DugmePasif")
+Button/fonts/font = SubResource("Baslik")
 Button/styles/focus = SubResource("Odak")
 Button/styles/hover = SubResource("DugmeUzerinde")
 Button/styles/normal = SubResource("Dugme")
 Button/styles/pressed = SubResource("DugmeBasili")
+Button/constants/h_separation = 12
+Button/constants/icon_max_width = 30
+Button/font_sizes/font_size = 18
 CardPanel/base_type = &"PanelContainer"
 CardPanel/styles/panel = SubResource("Kart")
 DeckBackCrimson/base_type = &"Panel"
@@ -265,41 +390,50 @@ DeckBackNavy/styles/panel = SubResource("DesteLacivert")
 HSlider/styles/grabber_area = SubResource("KaydiriciDolgu")
 HSlider/styles/grabber_area_highlight = SubResource("KaydiriciDolguUzerinde")
 HSlider/styles/slider = SubResource("KaydiriciZemin")
-Label/colors/font_color = Color(0.94, 0.89, 0.77, 1)
+IsimEtiketi/base_type = &"Label"
+IsimEtiketi/colors/font_color = Color(0.98, 0.945, 0.86, 1)
+IsimEtiketi/fonts/font = SubResource("Baslik")
+Label/colors/font_color = Color(0.2, 0.13, 0.06, 1)
 Label/constants/line_spacing = 4
 MenuTitle/base_type = &"Label"
-MenuTitle/colors/font_color = Color(0.95, 0.81, 0.5, 1)
-MenuTitle/colors/font_shadow_color = Color(0, 0, 0, 0.6)
+MenuTitle/colors/font_color = Color(0.48, 0.1, 0.12, 1)
+MenuTitle/colors/font_shadow_color = Color(1, 0.97, 0.88, 0.7)
 MenuTitle/constants/shadow_offset_x = 0
-MenuTitle/constants/shadow_offset_y = 3
-MenuTitle/constants/shadow_outline_size = 6
+MenuTitle/constants/shadow_offset_y = 2
+MenuTitle/constants/shadow_outline_size = 0
 MenuTitle/fonts/font = SubResource("Baslik")
 MutedLabel/base_type = &"Label"
-MutedLabel/colors/font_color = Color(0.78, 0.72, 0.6, 1)
+MutedLabel/colors/font_color = Color(0.42, 0.32, 0.2, 1)
 NavyPanel/base_type = &"PanelContainer"
-NavyPanel/styles/panel = SubResource("LacivertPanel")
-OptionButton/colors/font_color = Color(1, 0.94, 0.79, 1)
-OptionButton/colors/font_disabled_color = Color(0.65, 0.65, 0.62, 1)
-OptionButton/colors/font_focus_color = Color(1, 0.94, 0.79, 1)
-OptionButton/colors/font_hover_color = Color(1, 0.94, 0.79, 1)
-OptionButton/colors/font_pressed_color = Color(1, 0.94, 0.79, 1)
-OptionButton/font_sizes/font_size = 18
+NavyPanel/styles/panel = SubResource("Kart")
+OptionButton/colors/font_color = Color(0.2, 0.13, 0.06, 1)
+OptionButton/colors/font_focus_color = Color(0.2, 0.13, 0.06, 1)
+OptionButton/colors/font_hover_color = Color(0.2, 0.13, 0.06, 1)
+OptionButton/colors/font_pressed_color = Color(0.2, 0.13, 0.06, 1)
+OptionButton/colors/font_disabled_color = Color(0.55, 0.5, 0.42, 1)
 OptionButton/styles/disabled = SubResource("DugmePasif")
 OptionButton/styles/focus = SubResource("Odak")
 OptionButton/styles/hover = SubResource("DugmeUzerinde")
 OptionButton/styles/normal = SubResource("Dugme")
 OptionButton/styles/pressed = SubResource("DugmeBasili")
+OptionButton/font_sizes/font_size = 18
 ParchmentHeading/base_type = &"Label"
-ParchmentHeading/colors/font_color = Color(0.17, 0.105, 0.055, 1)
+ParchmentHeading/colors/font_color = Color(0.2, 0.13, 0.06, 1)
 ParchmentHeading/fonts/font = SubResource("Baslik")
 ParchmentLabel/base_type = &"Label"
-ParchmentLabel/colors/font_color = Color(0.17, 0.105, 0.055, 1)
-PopupMenu/colors/font_color = Color(0.94, 0.89, 0.77, 1)
-PopupMenu/colors/font_hover_color = Color(1, 0.91, 0.69, 1)
+ParchmentLabel/colors/font_color = Color(0.2, 0.13, 0.06, 1)
+PopupMenu/colors/font_color = Color(0.2, 0.13, 0.06, 1)
+PopupMenu/colors/font_hover_color = Color(0.557, 0.137, 0.157, 1)
 PopupMenu/constants/v_separation = 16
 PopupMenu/styles/hover = SubResource("MenuOdak")
 PopupMenu/styles/panel = SubResource("Menu")
 PrimaryButton/base_type = &"Button"
+PrimaryButton/colors/font_color = Color(0.98, 0.945, 0.86, 1)
+PrimaryButton/colors/font_focus_color = Color(0.98, 0.945, 0.86, 1)
+PrimaryButton/colors/font_hover_color = Color(0.98, 0.945, 0.86, 1)
+PrimaryButton/colors/font_pressed_color = Color(0.98, 0.945, 0.86, 1)
+PrimaryButton/fonts/font = SubResource("Baslik")
+PrimaryButton/styles/focus = SubResource("Odak")
 PrimaryButton/styles/hover = SubResource("BirincilUzerinde")
 PrimaryButton/styles/normal = SubResource("Birincil")
 PrimaryButton/styles/pressed = SubResource("BirincilBasili")
@@ -307,6 +441,16 @@ ProgressBar/styles/background = SubResource("CubukZemin")
 ProgressBar/styles/fill = SubResource("CubukDolgu")
 ReadingHeading/base_type = &"Label"
 ReadingHeading/fonts/font = SubResource("Baslik")
+SahneDugmesi/base_type = &"Button"
+SahneDugmesi/colors/font_color = Color(0.98, 0.945, 0.86, 1)
+SahneDugmesi/colors/font_focus_color = Color(0.98, 0.945, 0.86, 1)
+SahneDugmesi/colors/font_hover_color = Color(0.98, 0.945, 0.86, 1)
+SahneDugmesi/colors/font_pressed_color = Color(0.98, 0.945, 0.86, 1)
+SahneDugmesi/fonts/font = SubResource("Baslik")
+SahneDugmesi/styles/focus = SubResource("Odak")
+SahneDugmesi/styles/hover = SubResource("SahneDugmeUzerinde")
+SahneDugmesi/styles/normal = SubResource("SahneDugme")
+SahneDugmesi/styles/pressed = SubResource("SahneDugmeBasili")
 VScrollBar/styles/grabber = SubResource("Kaydirma")
 VScrollBar/styles/grabber_highlight = SubResource("Kaydirma")
 VScrollBar/styles/grabber_pressed = SubResource("Kaydirma")

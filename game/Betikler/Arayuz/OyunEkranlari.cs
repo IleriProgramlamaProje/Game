@@ -54,18 +54,18 @@ public partial class OyunEkranlari : Control
 	public Random BaslangicRastgele { get; set; }
 	private T Bul<T>(string ad) where T : Node => GetNode<T>("%" + ad);
 
-	/// <summary>Oyun boyunca lacivert fırçalı zemin; hükümdarlık bitince bordo kadife.</summary>
-	public const string OyunZemini = "res://Assets/ui/backgrounds/bg_navy_brushed.png";
-	public const string SonZemini = "res://Assets/ui/backgrounds/bg_crimson_cloth.png";
-	/// <summary>Tek sebepli sonda o göstergenin simgesi görünür; birden çok sebepte taç kalır.</summary>
+	/// <summary>Oyun boyunca şato duvarı; hükümdarlık bitince akşam ışığında kızıl duvar.</summary>
+	public const string OyunZemini = "res://Assets/zeminler/sato_duvari.svg";
+	public const string SonZemini = "res://Assets/zeminler/aksam_duvari.svg";
+	/// <summary>Tek sebepli sonda o göstergenin simgesi görünür; birden çok sebepte arma görünür.</summary>
 	private static readonly Dictionary<string, string> SonSimgeleri = new()
 	{
-		["yonetim"] = "res://Assets/ui/icons/icon_02.png",
-		["halk"] = "res://Assets/ui/icons/icon_03.png",
-		["para"] = "res://Assets/ui/icons/icon_04.png",
-		["ordu"] = "res://Assets/ui/icons/icon_05.png",
+		["yonetim"] = "res://Assets/simgeler/yonetim.svg",
+		["halk"] = "res://Assets/simgeler/halk.svg",
+		["para"] = "res://Assets/simgeler/para.svg",
+		["ordu"] = "res://Assets/simgeler/ordu.svg",
 	};
-	public const string GenelSonSimgesi = "res://Assets/ui/icons/icon_01.png";
+	public const string GenelSonSimgesi = "res://Assets/simgeler/arma.svg";
 	internal static string SonSimgesi(IReadOnlyList<string> sonAnahtarlari) =>
 		sonAnahtarlari.Count == 1 && SonSimgeleri.TryGetValue(sonAnahtarlari[0].Split('_')[0], out var yol) ? yol : GenelSonSimgesi;
 	/// <summary>Mekânın tonu: çöküşte soluk, olağanda doğal, taşkınlıkta sıcak.</summary>
@@ -117,7 +117,7 @@ public partial class OyunEkranlari : Control
 			EkraniGoster(Ekran.Acilis);
 		};
 		Bul<Button>("AnaMenuyeDon").Pressed += AnaMenuyeDon;
-		Bul<Button>("KaydetVeDon").Pressed += () => { if (Kaydet()) MenuyuAc(); };
+		Bul<Button>("KaydetVeDon").Pressed += () => { if (Kaydet()) { Ses.Cal("kaydet"); MenuyuAc(); } };
 		Bul<Button>("TekrarYukle").Pressed += Yukle;
 		Bul<Button>("HaritaDugmesi").Pressed += HaritayiAc;
 		Bul<Button>("HaritayaDon").Pressed += HaritayiAc;
@@ -207,7 +207,13 @@ public partial class OyunEkranlari : Control
 	private void KararVer(bool sag)
 	{
 		if (AktifEkran != Ekran.Oyun || Oyun == null) return;
-		if (Oyun.KararVer(sag, _gosterilenKart)) { Kaydet(); Guncelle(); }
+		if (Oyun.KararVer(sag, _gosterilenKart))
+		{
+			Ses.Cal("karar");
+			if (Oyun.SonKarar?.Etki.ContainsKey("para") == true) Ses.Cal("para");
+			Kaydet();
+			Guncelle();
+		}
 	}
 	public const string AnaMenuYolu = "res://Sahneler/AnaMenu.tscn";
 	/// <summary>Atanırsa sahne değiştirmek yerine çağrılır; testler için.</summary>
@@ -356,7 +362,7 @@ public partial class OyunEkranlari : Control
 		{
 			var etiket = Bul<Label>("OzetDeger_" + anahtar);
 			etiket.Text = deger.ToString();
-			etiket.AddThemeColorOverride("font_color", Krallik.Mekan.Tehlikede(deger) ? new Color(1, 0.45f, 0.4f) : new Color(1, 0.92f, 0.72f));
+			etiket.AddThemeColorOverride("font_color", Krallik.Mekan.Tehlikede(deger) ? new Color(0.75f, 0.12f, 0.12f) : Murekkep);
 		}
 		Bul<Label>("OzetYil").Text = $"Yıl {Oyun.Durum.Zaman.TamamlananYil}";
 	}
@@ -404,6 +410,7 @@ public partial class OyunEkranlari : Control
 				Bul<TextureRect>("SonGorseli").Texture = GD.Load<Texture2D>(SonSimgesi(Oyun.SonAnahtarlari));
 				Bul<Label>("SonOzet").Text = $"{Oyun.Durum.Zaman.TamamlananYil} yıl hüküm sürdün, {Oyun.Durum.KararSayisi} karar verdin.";
 				RekoruGoster();
+				Ses.Cal("son");
 				_sahne.ZiyaretciGitsin();
 				EkraniGoster(Ekran.Son);
 				break;
@@ -415,6 +422,7 @@ public partial class OyunEkranlari : Control
 	{
 		TahtSalonunuKur();
 		_sahne.ZiyaretciGelsin(Portre(kart.Konusan));
+		Ses.Cal("kart");
 		EkraniGoster(Ekran.Oyun);
 		KarariOnizle(0);
 		_diyalog.Goster(_metin.Baslik(kart.Konusan), _metin.Yerlestir(kart.Metin));
@@ -429,7 +437,8 @@ public partial class OyunEkranlari : Control
 	public void HaritayiAc()
 	{
 		if (!OyunSuruyor) return;
-		_harita.DurumuGoster(m => !m.TahtSalonu && Krallik.Mekan.Tehlikede(Oyun.Durum.Gostergeler.Degerler[m.Gosterge]));
+		_harita.DurumuGoster(m => m.TahtSalonu ? null : Oyun.Durum.Gostergeler.Degerler[m.Gosterge]);
+		Ses.Cal("harita_ac");
 		EkraniGoster(Ekran.Harita);
 		var secili = _mekanlar.FirstOrDefault(m => m.Anahtar == _sonMekan) ?? _mekanlar[0];
 		Bul<Label>("HaritaBilgisi").Text = HaritaBilgisi(secili);
@@ -450,9 +459,11 @@ public partial class OyunEkranlari : Control
 		_sonMekan = mekan.Anahtar;
 		if (mekan.TahtSalonu) { TahtaDon(); return; }
 		AktifMekan = mekan;
+		Ses.Cal("mekan");
 		int deger = Oyun.Durum.Gostergeler.Degerler[mekan.Gosterge];
 		var sakinler = KarakterGorselleri.Sakinler(mekan.Anahtar, mekan.Sozcu).Select(Portre).ToArray();
-		_sahne.Mekan(Doku(KarakterGorselleri.MekanCizimi(mekan.Anahtar)), sakinler, MekanTonlari[Krallik.Mekan.Aralik(deger)]);
+		int aralik = Krallik.Mekan.Aralik(deger);
+		_sahne.Mekan(Doku(KarakterGorselleri.MekanCizimi(mekan.Anahtar, aralik)), sakinler, MekanTonlari[aralik]);
 		Bul<Label>("EylemBilgisi").Text = $"{Gostergeler.Ad(mekan.Gosterge)}: {deger}";
 		EkraniGoster(Ekran.Mekan);
 		_diyalog.Goster(_metin.Baslik(mekan.Sozcu), _metin.Yerlestir(mekan.Durum(deger)));
@@ -464,6 +475,7 @@ public partial class OyunEkranlari : Control
 		if (!OyunSuruyor) return;
 		_sonMekan = Mekan.TahtSalonuAnahtari;
 		AktifMekan = null;
+		Ses.Cal("harita_kapat");
 		Guncelle();
 	}
 
@@ -512,6 +524,8 @@ public partial class OyunEkranlari : Control
 		// Odak klavye için hazırdır; çerçevesi yalnız klavyeyle gezinince görünür.
 		odak?.GrabFocus(true);
 		if (odak != null && ekran is Ekran.Acilis or Ekran.Son) OdagaKaydir(odak, ekran);
+		// Kart odaklanınca kaydırma alanı kartı göstermek için kayabilir; oyunda üstteki göstergeler görünür kalır.
+		else if (ekran != Ekran.Harita) Callable.From(() => { if (GodotObject.IsInstanceValid(kaydirma)) kaydirma.ScrollVertical = 0; }).CallDeferred();
 	}
 
 	private async void OdagaKaydir(Control odak, Ekran ekran)

@@ -29,7 +29,14 @@ public partial class GorselVeriTesti : Node
                 Dogrula(ResourceLoader.Exists(KarakterGorselleri.PortreYolu(rol)), $"{rol} rolünün portresi yok.");
                 Dogrula(KarakterGorselleri.Mekanlar.ContainsKey(rol) && ResourceLoader.Exists(KarakterGorselleri.MekanYolu(rol)), $"{rol} rolünün mekânı yok.");
             }
-            Dogrula(KarakterGorselleri.Portreler.Keys.All(roller.Contains), "Portre eşlemesinde temada olmayan rol var.");
+            // Kadın ya da erkek olabilen rolün kadını kendi çizimiyle görünür (adı kadınken erkek çizimi çıkmasın).
+            foreach (var rol in tema.Karakterler.Where(r => r.Cinsiyet == "Çift"))
+            {
+                string kadin = KarakterGorselleri.PortreYolu(rol.Anahtar, rol.Anahtar + "_kadin");
+                Dogrula(kadin.EndsWith("_kadin.svg") && ResourceLoader.Exists(kadin), $"{rol.Anahtar} rolünün kadın çizimi yok.");
+                Dogrula(KarakterGorselleri.PortreYolu(rol.Anahtar, rol.Anahtar + "_erkek") == KarakterGorselleri.PortreYolu(rol.Anahtar), $"{rol.Anahtar} erkeği rol çizimine düşmeli.");
+            }
+            Dogrula(KarakterGorselleri.Portreler.Keys.All(k => roller.Contains(k) || (k.EndsWith("_kadin") && roller.Contains(k[..^6]))), "Portre eşlemesinde temada olmayan rol var.");
             foreach (var h in Enum.GetValues<Hukumdar>())
                 Dogrula(ResourceLoader.Exists(KarakterGorselleri.HukumdarYolu(h)), $"{h} tahtta oturan çizimi yok.");
             Dogrula(ResourceLoader.Exists(KarakterGorselleri.HaritaYolu), "Harita çizimi yok.");
@@ -39,9 +46,17 @@ public partial class GorselVeriTesti : Node
             var yasak = System.Text.Json.Nodes.JsonNode.Parse(FileAccess.GetFileAsString("res://Veri/tema.json"))["yasak_kelimeler"]
                 .AsArray().Select(k => (string)k).ToArray();
             Dogrula(mekanlar.Length == 6 && mekanlar.Count(m => m.TahtSalonu) == 1, "Haritada altı mekân, bir taht salonu olmalı.");
+            foreach (var (olay, dosyalar) in Ses.Olaylar)
+                foreach (var dosya in dosyalar)
+                    Dogrula(ResourceLoader.Exists(Ses.Klasor + dosya), $"{olay} sesi yok: {dosya}");
             foreach (var m in mekanlar)
             {
                 Dogrula(ResourceLoader.Exists(KarakterGorselleri.MekanCizimi(m.Anahtar)), $"{m.Anahtar} çizimi yok.");
+                for (int aralik = 0; aralik < 5; aralik++)
+                {
+                    Dogrula(ResourceLoader.Exists(KarakterGorselleri.HaritaMekanYolu(m.Anahtar, aralik)), $"{m.Anahtar}: haritada {aralik}. hâlin çizimi yok.");
+                    Dogrula(m.TahtSalonu || KarakterGorselleri.MekanCizimi(m.Anahtar, aralik).EndsWith($"_{aralik}.svg"), $"{m.Anahtar}: içeride {aralik}. hâlin çizimi yok.");
+                }
                 if (m.TahtSalonu) continue;
                 Dogrula(KarakterGorselleri.Sakinler(m.Anahtar, m.Sozcu)[0] == m.Sozcu, $"{m.Anahtar}: sözcü önde durmalı.");
                 Dogrula(m.Durumlar.All(d => !yasak.Any(y => d.Contains(y, StringComparison.OrdinalIgnoreCase))),
