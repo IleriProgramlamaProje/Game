@@ -14,7 +14,7 @@
 
 İmzalı release çıktısı `exports/buyruk-0.3.0-ders-release.apk`. SHA-256 `af6a12fd5b68dfd90561010bf501f823b786b8ac4c6ac3972ce88f192ffbfe63`. İmza, 49 varlık eşlemesi ve APK içindeki iki font lisans belgesi doğrulandı. Paket mevcut proje test sertifikasıyla imzalandı.
 
-Aynı APK Android 16 emülatöründe uçak modunda, Wi-Fi kapalıyken çalıştırıldı. 1080 × 2400 boyutta eski kayıttan açılan VI. bölüm kartı kaydırıldı ve Android ana ekrandan dönüşte sonuç ekranı korundu. 720 × 1280 boyutta ana menü, hikâye menüsü ve siyasi final açıldı. Kırık Taç üzerinden epilog, karakter albümü ve son ekran oynandı. VI. bölümde ölçülen PSS yaklaşık 628 MiB. Soğuk aktivite başlangıcının tek örneği 1.664 ms. 64 sunumluk pencerede kart beklerken ortalama 60,0 FPS, kaydırma çevresinde ortalama 57,3 FPS ve en uzun kare aralığı 47,6 ms ölçüldü. Mobil kare ve bellek verisi emülatör ile host GPU’ya aittir.
+Ders release derlemeleri Android 16 emülatöründe uçak modunda, Wi-Fi kapalıyken çalıştırıldı. 1080 × 2400 boyutta eski kayıttan açılan VI. bölüm kartı kaydırıldı ve Android ana ekrandan dönüşte sonuç ekranı korundu. 720 × 1280 boyutta Kırık Taç üzerinden epilog, karakter albümü ve son ekran oynandı. VI. bölümde ölçülen PSS yaklaşık 628 MiB. İki soğuk aktivite başlangıcında 1.480 ve 1.664 ms ölçüldü. 64 sunumluk pencerede kart beklerken ortalama 60,0 FPS, kaydırma çevresinde ortalama 57,3 FPS ve en uzun kare aralığı 47,6 ms ölçüldü. Mobil kare ve bellek verisi emülatör ile host GPU’ya aittir. Son imzalı APK eski beta kaydını açarak kaydırma sonucunu güncel mühürle diske yazdı.
 
 AI ham kaynaktan yeniden üretilen 687 kartlık deste ve rol bazlı kalite raporu, repolardaki karşılıklarıyla bayt düzeyinde eşleşti. 113 AI testi geçti.
 
