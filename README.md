@@ -125,6 +125,8 @@ Hikâye testi grafik modunda da çalışır. `--resolution 360x640` ile telefon 
 
 Tam senaryonun kapsadığı kaynaklar, varlıklar ve oynanış testleri [M2 ve M3 entegrasyon notlarında](docs/m2_m3_senaryo.md) yer alır.
 
+M4 için [beta doğrulama raporu](docs/m4_beta.md), tam senaryo simülasyonunu, Android paketleme komutlarını, emülatör ölçümlerini ve fiziksel cihaz ile ilk oynayan oyuncu kabul adımlarını içerir.
+
 ## Android durumu
 
 **G0 yapıldı (7 Kasım 2026):** debug APK gerçek telefonda (POCO X5 Pro 5G, Android 14, arm64) kuruldu; altın set destesiyle üç tam oyun dokunarak, modelsiz oynandı. Bulunan sekiz sorun düzeltildi ve testlere eklendi: Android'de C# derlenmiyordu (C# 13); oyun yatay açılıyordu (artık dikey); dokunmayla ses kaydırıcısı ve sayfa kaydırma çalışmıyordu; geri tuşu uygulamayı kapatıyordu; dikeyde oyun ekranı sığmıyordu; kamera deliği sayacın üstüne denk geliyordu; geri tuşu odak çerçevesi açıyordu; telefonda klavye ipucu görünüyordu. Ayrıntı, komutlar ve kalanlar: [Android G0 notu](docs/android_g0.md). Ömer'in kayıt/rekor çalışmasıyla birleşik sürüm de 8 Kasım'da aynı telefonda denendi: iki tam oyun, geri tuşuyla kaydedip çıkma, kayıttan birebir dönüş, uygulama kapanınca kaydın korunması, rekor ve geçmiş.

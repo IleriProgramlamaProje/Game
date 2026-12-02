@@ -42,8 +42,17 @@ public sealed partial class HikayeOturumu
     private int R(string id) => _iliski[id];
     private bool Oldu(string id) => OlayGerceklesti(id);
     private void Olay(string id) => _olaylar.Add(id);
-    private static string Aralik(int deger, string dusuk, string orta, string yuksek) =>
+    internal static string Aralik(int deger, string dusuk, string orta, string yuksek) =>
         deger switch { < 45 => dusuk, < 65 => orta, _ => yuksek };
+    internal static string SelimItirafOlayi(int iliski) =>
+        iliski switch { >= 80 => "selim_erken", >= 65 => "selim_ima", _ => null };
+    internal static bool AhuErkenItiraf(int iliski) => iliski >= 80;
+    internal static string ElifKaderi(bool aktif, int timur, int elif) => !aktif ? "elif_guvende" : timur switch
+    {
+        < 35 => elif >= 65 ? "elif_olum" : "elif_cekildi",
+        < 65 => "elif_tehlikeyi_atlatti",
+        _ => "elif_korundu"
+    };
     private int Divan => R("selim") + R("kemal") + R("elif");
     private int Kilic => R("timur") + R("alper") + R("sungur");
     private Dictionary<string, int> RotaToplamlari() => new()
@@ -99,9 +108,8 @@ public sealed partial class HikayeOturumu
                 if (Oldu("selcen_aciklama_firsati")) Olay("selcen_yakinligi_biliyor");
                 break;
             case "erken_itiraf":
-                if (R("selim") >= 80) Olay("selim_erken");
-                else if (R("selim") >= 65) Olay("selim_ima");
-                if (R("ahu") >= 80) Olay("ahu_erken");
+                if (SelimItirafOlayi(R("selim")) is { } itiraf) Olay(itiraf);
+                if (AhuErkenItiraf(R("ahu"))) Olay("ahu_erken");
                 break;
             case "gizleme_aciklandi":
                 if (Oldu("selcen_gec")) _aktorBilgileri[Oyuncu].Add("darbe_mektup");
@@ -118,12 +126,7 @@ public sealed partial class HikayeOturumu
                 if (Oldu("darbe_uzlasma_firsati")) Olay("darbe_uzlasildi");
                 break;
             case "elif_tehlike":
-                Olay(!Oldu("darbe_aktif") ? "elif_guvende" : R("timur") switch
-                {
-                    < 35 => R("elif") >= 65 ? "elif_olum" : "elif_cekildi",
-                    < 65 => "elif_tehlikeyi_atlatti",
-                    _ => "elif_korundu"
-                });
+                Olay(ElifKaderi(Oldu("darbe_aktif"), R("timur"), R("elif")));
                 break;
             case "elif_sonucu":
                 if (Oldu("elif_olum")) _yasam["elif"] = "olu";

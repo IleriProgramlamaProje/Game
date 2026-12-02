@@ -11,6 +11,7 @@ public partial class HikayeTesti
     private void TamSenaryo()
     {
         var paket = HikayePaketi.GodotYukle(HikayePaketi.SenaryoDizini, yayin: true);
+        var beta = new HikayeBetaRaporu(paket);
         var krizKartlari = paket.OzelKartlar.Values.Count(c => c.Kind == "crisis");
         Kosul(paket.Chapterlar.Count == 6 && paket.OzelKartlar.Count == 134 && krizKartlari == 8,
             "Altı bölüm, 126 senaryo kartı ve sekiz kriz kartı bekleniyor.");
@@ -27,6 +28,7 @@ public partial class HikayeTesti
         Kosul(sahneKaynaklari.Count == 65 && !sahneKaynaklari.Contains(null) && paket.EpilogAlbumu.Length == 31,
             "65 kaynak sahne ve 31 karakter albümü kayıtlı olmalı.");
         RotaEsitlikleri(paket);
+        BetaEsikleri();
         foreach (var (siyasi, beklenen) in new[] { ("altin_cag_ideal", "UKUUUU"), ("altin_cag_mutevazi", "UKUUUU"),
             ("demir_taht", "UKUUUU"), ("iki_sancak", "UUUUUU"), ("kirik_tac", "KKUUUK"), ("son_han", "XKUKKX"), ("sessiz_veda", "UUUUUX") })
             Kosul(new string(Enumerable.Range(1, 6).Select(g => HikayeOturumu.KapanisUyumu(siyasi, g)).ToArray()) == beklenen,
@@ -38,13 +40,16 @@ public partial class HikayeTesti
             var normalGruplar = new HashSet<string>();
             var kaydaDeger = new HashSet<string>();
             string siyasiKilit = null;
+            HikayeBetaRaporu.FinalOncesi finalOncesi = null;
             for (int adim = 0; adim < 800 && oyun.Asama != HikayeAsama.Bitti; adim++)
             {
                 var onceki = oyun.Dugum;
                 try
                 {
+                    var finalAdayi = beta.FinalAdayi(oyun);
                     if (oyun.Asama == HikayeAsama.Kart)
                     {
+                        beta.KartAcildi(oyun);
                         var kart = oyun.Kart;
                         string ozelId = oyun.AktifOzelKartId;
                         var yon = SenaryoSecimi(oyun, seed, secim);
@@ -88,6 +93,7 @@ public partial class HikayeTesti
                     }
                     if (oyun.SiyasiSon != null)
                     {
+                        if (siyasiKilit == null) finalOncesi = finalAdayi;
                         siyasiKilit ??= oyun.SiyasiSon;
                         Kosul(siyasiKilit == oyun.SiyasiSon, "Siyasi sonuç VI.07 sonrasında değişti.");
                     }
@@ -118,6 +124,7 @@ public partial class HikayeTesti
             string elif = new[] { "elif_olum", "elif_cekildi", "elif_tehlikeyi_atlatti", "elif_korundu", "elif_guvende" }
                 .Single(oyun.OlayGerceklesti);
             elifKaderleri.Add(elif);
+            beta.OturumBitti(oyun, finalOncesi, romantik, elif);
             darbeDurumlari.Add(new[] { "darbe_onlendi", "darbe_uzlasildi", "darbe_aktif" }.Single(oyun.OlayGerceklesti));
             Kosul(oyun.KarakterEpiloglari.Select(k => k.KarakterId).Distinct().Count() == 31 &&
                 (elif != "elif_olum" || oyun.Yasam["elif"] == "olu" &&
@@ -151,6 +158,22 @@ public partial class HikayeTesti
         GD.Print($"BUYRUK ROTASI {string.Join(", ", rotalar.Order())} · SİYASİ SONLAR {string.Join(", ", sonlar.Order())}");
         GD.Print($"KİŞİSEL {string.Join(", ", kisiselSonlar.Order())} · V.06 {tutumlar.Count}/9 · ELİF {string.Join(", ", elifKaderleri.Order())} · KRİZ {string.Join(", ", krizler.Order())}");
         GD.Print($"FİNAL TOHUMLARI {string.Join(", ", sonTohumlari.OrderBy(s => s.Key).Select(s => $"{s.Key}={s.Value}"))}");
+        beta.Yaz();
+    }
+
+    private void BetaEsikleri()
+    {
+        foreach (var (puan, beklenen) in new[] { (44, "düşük"), (45, "orta"), (64, "orta"), (65, "yüksek") })
+            Kosul(HikayeOturumu.Aralik(puan, "düşük", "orta", "yüksek") == beklenen, $"IV.06 veya V.06 sınırı {puan} yanlış.");
+        foreach (var (puan, beklenen) in new[] { (64, (string)null), (65, "selim_ima"), (79, "selim_ima"), (80, "selim_erken") })
+            Kosul(HikayeOturumu.SelimItirafOlayi(puan) == beklenen, $"Selim'in IV.07 sınırı {puan} yanlış.");
+        Kosul(!HikayeOturumu.AhuErkenItiraf(79) && HikayeOturumu.AhuErkenItiraf(80), "Ahu'nun IV.07 sınırı yanlış.");
+        foreach (var (timur, elif, beklenen) in new[] { (34, 64, "elif_cekildi"), (34, 65, "elif_olum"),
+            (35, 65, "elif_tehlikeyi_atlatti"), (64, 64, "elif_tehlikeyi_atlatti"), (65, 65, "elif_korundu") })
+        {
+            Kosul(HikayeOturumu.ElifKaderi(true, timur, elif) == beklenen, $"Elif kader sınırı {timur}/{elif} yanlış.");
+            Kosul(HikayeOturumu.ElifKaderi(false, timur, elif) == "elif_guvende", "Engellenen darbe Elif'i tehlikeye atmamalı.");
+        }
     }
 
     private void RotaEsitlikleri(HikayePaketi paket)
