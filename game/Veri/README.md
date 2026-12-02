@@ -26,3 +26,7 @@ Altın set büyüdüğünde AI deposunu güncelleyip betiği yeniden çalıştı
 - Bozuk/eksik destede başlatma kapatılır ve yeniden yükleme sunulur. Dosya düzeltildikten sonra uygulamayı kapatmadan **Veriyi yeniden yükle** ile toparlanır.
 
 Oyun yalnız kendi `res://Veri/` dosyalarını okur; kardeş AI/Docs repolarına veya bir sunucuya çalışma zamanında ihtiyaç duymaz. Deste JSON'unun paketlenen oyunda bulunduğu ayrıca export üzerinde doğrulanmalıdır.
+
+## Hikâye içeriği
+
+`Hikaye/` klasörü sürümlü iki bölümlük demo içerir. `kartlar.json`, AI filtresinden geçen 687 kartı içerir. Serbest oyun desteleri önceki yollarıyla kullanılır. Paket alanları ve yeniden üretim için [hikâye rehberi](../../docs/hikaye_entegrasyonu.md).

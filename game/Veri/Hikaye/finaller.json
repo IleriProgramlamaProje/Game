@@ -1,0 +1,40 @@
+{
+  "siyasi": [
+    {
+      "id": "dayanisma",
+      "baslik": "Dayanışma",
+      "sahne_id": "dayanisma",
+      "kosul": {
+        "relationship": "togan",
+        "gte": 65
+      }
+    },
+    {
+      "id": "ayri",
+      "baslik": "Ayrı Yollar",
+      "sahne_id": "ayri"
+    }
+  ],
+  "rota_fallback": [],
+  "epilog": [
+    {
+      "id": "guven",
+      "baslik": "Bir Görüşme Daha",
+      "sahne_id": "epilog_guven",
+      "kosul": {
+        "relationship": "togan",
+        "gte": 65
+      },
+      "gerekli_durum": {
+        "togan": "canli"
+      }
+    },
+    {
+      "id": "bagimsiz",
+      "baslik": "Ertesi Gün",
+      "sahne_id": "epilog_bagimsiz"
+    }
+  ],
+  "siyasi_fallback": "ayri",
+  "epilog_fallback": "bagimsiz"
+}

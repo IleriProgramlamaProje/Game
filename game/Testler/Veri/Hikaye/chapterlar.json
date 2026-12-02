@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "baslik": "Bir Hükümdarın Doğuşu",
+    "sure_hedef_sn": 2100,
+    "giris": "c1_acilis"
+  },
+  {
+    "id": 2,
+    "baslik": "Tahtın Gölgesinde",
+    "sure_hedef_sn": 3000,
+    "giris": "c2_ifsa"
+  },
+  {
+    "id": 3,
+    "baslik": "Geçmişin Bedeli",
+    "sure_hedef_sn": 3600,
+    "giris": "c3_kartlar"
+  },
+  {
+    "id": 4,
+    "baslik": "Üç Yol",
+    "sure_hedef_sn": 3900,
+    "giris": "c4_giris"
+  },
+  {
+    "id": 5,
+    "baslik": "Parçalanan Hanedan",
+    "sure_hedef_sn": 4800,
+    "giris": "c5_giris"
+  },
+  {
+    "id": 6,
+    "baslik": "Son Buyruk",
+    "sure_hedef_sn": 3900,
+    "giris": "c6_koruma"
+  }
+]

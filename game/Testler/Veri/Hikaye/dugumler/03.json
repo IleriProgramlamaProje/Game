@@ -1,0 +1,175 @@
+[
+  {
+    "id": "c3_kartlar",
+    "tip": "card_block",
+    "chapter": 3,
+    "sonraki": "c3_rota",
+    "havuz": "tum_roller",
+    "kart_sayisi": 54,
+    "kotalar": {
+      "vezir": 8,
+      "hazinedar": 8,
+      "elci": 8,
+      "kervan_basi": 8,
+      "akinci_beyi": 8,
+      "kale_kumandani": 8
+    }
+  },
+  {
+    "id": "c3_rota",
+    "tip": "gate",
+    "chapter": 3,
+    "strateji": "argmax",
+    "rota_kaydet": true,
+    "fallback": "c3_divan",
+    "dallar": [
+      {
+        "hedef": "c3_divan",
+        "puan": {
+          "relationship_average": [
+            "selim",
+            "kemal"
+          ]
+        },
+        "esitlik_puani": {
+          "relationship_min": [
+            "selim",
+            "kemal"
+          ]
+        },
+        "oncelik": 0
+      },
+      {
+        "hedef": "c3_baris",
+        "puan": {
+          "relationship_average": [
+            "suna",
+            "savci"
+          ]
+        },
+        "esitlik_puani": {
+          "relationship_min": [
+            "suna",
+            "savci"
+          ]
+        },
+        "oncelik": 1
+      },
+      {
+        "hedef": "c3_kilic",
+        "puan": {
+          "relationship_average": [
+            "alper",
+            "sungur"
+          ]
+        },
+        "esitlik_puani": {
+          "relationship_min": [
+            "alper",
+            "sungur"
+          ]
+        },
+        "oncelik": 2
+      }
+    ]
+  },
+  {
+    "id": "c3_divan",
+    "tip": "gate",
+    "chapter": 3,
+    "strateji": "first_match",
+    "dallar": [
+      {
+        "kosul": {
+          "relationship_average": [
+            "selim",
+            "kemal"
+          ],
+          "gte": 60
+        },
+        "hedef": "c3_divan_guclu"
+      }
+    ],
+    "fallback": "c3_divan_kirilgan"
+  },
+  {
+    "id": "c3_divan_guclu",
+    "tip": "dialogue",
+    "chapter": 3,
+    "sonraki": "c4_giris",
+    "sahne_id": "c3_divan_guclu"
+  },
+  {
+    "id": "c3_divan_kirilgan",
+    "tip": "dialogue",
+    "chapter": 3,
+    "sonraki": "c4_giris",
+    "sahne_id": "c3_divan_kirilgan"
+  },
+  {
+    "id": "c3_baris",
+    "tip": "gate",
+    "chapter": 3,
+    "strateji": "first_match",
+    "dallar": [
+      {
+        "kosul": {
+          "relationship_average": [
+            "suna",
+            "savci"
+          ],
+          "gte": 60
+        },
+        "hedef": "c3_baris_guclu"
+      }
+    ],
+    "fallback": "c3_baris_kirilgan"
+  },
+  {
+    "id": "c3_baris_guclu",
+    "tip": "dialogue",
+    "chapter": 3,
+    "sonraki": "c4_giris",
+    "sahne_id": "c3_baris_guclu"
+  },
+  {
+    "id": "c3_baris_kirilgan",
+    "tip": "dialogue",
+    "chapter": 3,
+    "sonraki": "c4_giris",
+    "sahne_id": "c3_baris_kirilgan"
+  },
+  {
+    "id": "c3_kilic",
+    "tip": "gate",
+    "chapter": 3,
+    "strateji": "first_match",
+    "dallar": [
+      {
+        "kosul": {
+          "relationship_average": [
+            "alper",
+            "sungur"
+          ],
+          "gte": 60
+        },
+        "hedef": "c3_kilic_guclu"
+      }
+    ],
+    "fallback": "c3_kilic_kirilgan"
+  },
+  {
+    "id": "c3_kilic_guclu",
+    "tip": "dialogue",
+    "chapter": 3,
+    "sonraki": "c4_giris",
+    "sahne_id": "c3_kilic_guclu"
+  },
+  {
+    "id": "c3_kilic_kirilgan",
+    "tip": "dialogue",
+    "chapter": 3,
+    "sonraki": "c4_giris",
+    "sahne_id": "c3_kilic_kirilgan"
+  }
+]

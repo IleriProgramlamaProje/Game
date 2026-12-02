@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "content_version": "demo-0.1.0",
+  "baslangic": "demo_acilis",
+  "oyuncu": "aras",
+  "kriz_politikasi": "raporla",
+  "deste": "kartlar.json",
+  "dugum_dosyalari": [
+    "dugumler/01.json",
+    "dugumler/02.json"
+  ]
+}

@@ -1,0 +1,113 @@
+[
+  {
+    "id": "acilis",
+    "varlik": "demo_acilis",
+    "satirlar": [
+      {
+        "konusan_id": "aras",
+        "metin": "Hikâye altyapısı demosu. Aras Han tahta çıkıyor.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "muzik": "demo_taht_sesi"
+  },
+  {
+    "id": "diyalog",
+    "varlik": null,
+    "satirlar": [
+      {
+        "konusan_id": "selim",
+        "metin": "Bugün divanı dinleyin, {hitap}.",
+        "mekan": "taht_salonu"
+      }
+    ]
+  },
+  {
+    "id": "sadik",
+    "varlik": null,
+    "satirlar": [
+      {
+        "konusan_id": "togan",
+        "metin": "Bu kez yanında duracağım, ağabey.",
+        "mekan": "taht_salonu"
+      }
+    ]
+  },
+  {
+    "id": "muzakere",
+    "varlik": null,
+    "satirlar": [
+      {
+        "konusan_id": "togan",
+        "metin": "Konuşacaklarımız var, ağabey.",
+        "mekan": "taht_salonu"
+      }
+    ]
+  },
+  {
+    "id": "rakip",
+    "varlik": null,
+    "satirlar": [
+      {
+        "konusan_id": "togan",
+        "metin": "Kararlarımıza ayrı yollardan varacağız.",
+        "mekan": "taht_salonu"
+      }
+    ]
+  },
+  {
+    "id": "koruma",
+    "varlik": null,
+    "satirlar": [
+      {
+        "konusan_id": "aras",
+        "metin": "Kardeşimi korumak için buradayım.",
+        "mekan": "taht_salonu"
+      }
+    ]
+  },
+  {
+    "id": "dayanisma",
+    "varlik": null,
+    "satirlar": [
+      {
+        "konusan_id": null,
+        "metin": "İki kardeş divanda yan yana kaldı.",
+        "mekan": "taht_salonu"
+      }
+    ]
+  },
+  {
+    "id": "ayri",
+    "varlik": null,
+    "satirlar": [
+      {
+        "konusan_id": null,
+        "metin": "Divan kararını Aras tek başına duyurdu.",
+        "mekan": "taht_salonu"
+      }
+    ]
+  },
+  {
+    "id": "epilog_guven",
+    "varlik": null,
+    "satirlar": [
+      {
+        "konusan_id": null,
+        "metin": "Togan, Aras ile konuşmak için sarayda kaldı.",
+        "mekan": "taht_salonu"
+      }
+    ]
+  },
+  {
+    "id": "epilog_bagimsiz",
+    "varlik": null,
+    "satirlar": [
+      {
+        "konusan_id": null,
+        "metin": "Kardeşler sonraki adımlarını ayrı attı.",
+        "mekan": "taht_salonu"
+      }
+    ]
+  }
+]

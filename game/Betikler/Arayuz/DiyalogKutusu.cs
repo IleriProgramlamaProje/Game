@@ -129,6 +129,9 @@ public partial class DiyalogKutusu : KaydirmaKontrolu
         SayfayiTamamla();
     }
 
+    public void YaziyiDuraklat(bool duraklat) => SetProcess(!duraklat && !_sayfaTamam);
+    public void SuruklemeyiIptalEt() => Sifirla();
+
     public override void _Process(double delta)
     {
         if (_sayfaTamam) { SetProcess(false); return; }

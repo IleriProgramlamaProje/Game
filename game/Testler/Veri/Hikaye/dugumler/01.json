@@ -1,0 +1,20 @@
+[
+  {
+    "id": "c1_acilis",
+    "tip": "cinematic",
+    "chapter": 1,
+    "sonraki": "c1_diyalog",
+    "sahne_id": "acilis"
+  },
+  {
+    "id": "c1_diyalog",
+    "tip": "dialogue",
+    "chapter": 1,
+    "sonraki": "c2_ifsa",
+    "sahne_id": "c1_diyalog",
+    "durum_degisimleri": {
+      "ahu": "canli",
+      "demirhan_hukumdari": "canli"
+    }
+  }
+]
