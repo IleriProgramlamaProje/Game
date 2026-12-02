@@ -2,6 +2,8 @@
 
 Ana menüde **Hikâye Demosu** iki kısa bölüm açar. Aras Han sabittir. Togan ile iki özel kararda iki olumlu seçim sadakat, karışık seçim müzakere, iki olumsuz seçim rakip sahnesini açar. Sadakat ve diğer yolların siyasi kapanışları ile epilogları farklıdır. Demodaki sahne, metin ve süreler altyapı örnekleridir.
 
+M0 paket, kart ve kayıt sözleşmesi kardeş Docs deposundaki hikaye_sozlesmesi.md dosyasındadır.
+
 ## Veri dosyaları
 
 Paket kökü `game/Veri/Hikaye/`. JSON alanlarının adları büyük/küçük harfe duyarlıdır. Doğrulayıcı yinelenen alanları, bilinmeyen alanları, geçersiz referansları ve döngüleri reddeder.
@@ -37,19 +39,19 @@ Paket kökü `game/Veri/Hikaye/`. JSON alanlarının adları büyük/küçük ha
 - `yalniz_oyuncu: true` olan Günlük bilgisi açılınca oyuncu okuyabilir. Bir sonraki sahne bu bilgiyi `arasa_bildirilir` ile Aras'a aktarabilir. Bu liste yalnız oyuncunun gördüğü kayıtları aktarır. Görünürlük belirtilmezse mevcut paketlerde olduğu gibi bilgi iki tarafta da açılır.
 - Özel kart seçeneği `olaylar` listesini karar uygulanınca, düğüm ise kendi `olaylar` listesini tamamlanınca kaydeder. Bir dal, düğüm veya finalin `gerekli_gecmis` koşulu `olaylar`, `gerceklesmemis_olaylar`, `oyuncu_bilgileri`, `aras_bilgileri` ve kesinleşmiş `siyasi_sonlar` üzerinden önceki sonucu sınayabilir. Olaylar puanlarla yeniden hesaplanmaz. Eksik ya da çelişkili kimlikleri paket doğrulayıcısı reddeder.
 - `political_ending` uygun siyasi sonucu seçip sahnesini oynatır ve `sonraki` düğümden kişisel kapanışa geçer. Bu düğümden sonra siyasi sonuç sabit kalır, genel kart bloğu ve yeni bir siyasi final açılamaz. Sonraki `ending` yalnızca epilogu oynatır. Bir epilogun `siyasi_sonlar` listesi onu ilgili siyasi sonuçlarla sınırlandırır. Önceden siyasi son seçilmemişse `ending` önceki paketlerdeki gibi her iki sahneyi sırayla oynatır.
-- Yeni bilgiler ve siyasi sonuç olay geçmişinden tekrar kurulur ve kayıt noktasındaki değerlerle karşılaştırılır. Bu alanları kullanmayan paketler eski kayıt biçimiyle çalışır.
+- Yeni bilgiler ve siyasi sonuç olay geçmişinden tekrar kurulur ve kayıt noktasındaki değerlerle karşılaştırılır.
 
 ### Kayıt ve sürüm geçişi
 
 Demo tek hikâye slotunu `user://hikaye_demo.json` altında tutar. Güvenli nokta, kart açılışı, karar sonucu, sahne giriş/çıkışı veya final adımıdır. Ara sahne, altyazı ya da animasyon ortasından çıkıldığında o sahnenin giriş checkpoint'i açılır. Tekrar oynatma geçmişi ilişkileri, devlet farklarını, kaynak/gösterilen yönleri, yaşam durumunu, rota kapılarını ve kart sırasını tekrar hesaplayıp kayıtla karşılaştırır. Serbest kayıtlar kendi menüsünden açılır.
 
-İçerik güncellenirken düğüm ve karakter ID'leri korunur. Bu prototip ayrı içerik sürümünün kaydını açık mesajla reddeder. Gelecekte geçiş gerekiyorsa eski paketi saklayın ve sürümden sürüme açık ID eşlemesi, silme politikası ve tekrar oynatma testi ekleyin. Bilinmeyen ID'yi başka bir düğüme tahminen bağlamayın. `raporla` kriz politikası devletin 0/100 sınırındaki etkilerini kayıt ve sonuç ekranında gösterir, sonraki hikâye düğümüne geçişi sürdürür.
+İçerik güncellenirken düğüm ve karakter ID'leri korunur. Kaydın şeması, içerik sürümü ve içerik özeti doğrulanır. Önceki demo kaydı ait olduğu sürümle açılır. Gelecekte geçiş gerekiyorsa eski paketi saklayın ve sürümden sürüme açık ID eşlemesi, silme politikası ve tekrar oynatma testi ekleyin. Bilinmeyen ID'yi başka bir düğüme tahminen bağlamayın. `raporla` kriz politikası devletin 0/100 sınırındaki etkilerini kayıt ve sonuç ekranında gösterir, sonraki hikâye düğümüne geçişi sürdürür.
 
 ## Senaryo yazarı için uygulama
 
-1. Paketi Godot projesi altında kopyala ve yalnız içerik sürümünü artır. Paket dosyalarının kökten göreli yollarını koru.
+1. Paketi Godot projesi altında kopyala ve içerik sürümünü artır. Paket dosyalarının kökten göreli yollarını koru.
 2. Örneğin `demo_muzakere` düğümünün `sahne_id` değerini yeni bir S2 kaydına bağla. `sahneler.json` içinde yeni kimlik, konuşan ve metin tanımla. Yeni kişi ekliyorsan benzersiz ID, yaşam durumu ve portre varlığı ekle. Var olan rolün kimliğini ikinci bir kişiye verme.
-3. Game kökünden `"$GODOT" --headless --path game res://Araclar/HikayeDogrulama.tscn -- --paket=res://Veri/Hikaye --yayin` çalıştır. Yer tutucularla çalışırken `--yayin` seçeneğini kaldır. Alternatif paketi geliştirme derlemesinde `"$GODOT" --path game -- --hikaye-paket=res://Veri/YeniHikaye` ile aç. Bu komut yazar denemesine ayrı bir kayıt slotu ayırır.
+3. Paket değiştikten sonra Game kökünden `python3 araclar/hikaye_paketi_muhurle.py game/Veri/YeniHikaye` ile manifest özetini güncelle. Ardından `"$GODOT" --headless --path game res://Araclar/HikayeDogrulama.tscn -- --paket=res://Veri/Hikaye --yayin` çalıştır. Yer tutucularla çalışırken `--yayin` seçeneğini kaldır. Alternatif paketi geliştirme derlemesinde `"$GODOT" --path game -- --hikaye-paket=res://Veri/YeniHikaye` ile aç. Bu komut yazar denemesine ayrı bir kayıt slotu ayırır.
 4. `res://Testler/HikayeTesti.tscn` ile demo ve `Testler/Veri/Hikaye/` altındaki altı bölüm test paketini çalıştır. İlki üç Togan dalını, ikincisi altı siyasi ve üç kişisel sonuç için 18 veri kombinasyonunu sınar. Gerçek senaryo eklendiğinde gerçek rota oynanışlarını ve platformları ayrıca ölç.
 5. Altı bölümün hedef toplamı 355 dakikadır. Süre ve denge ölçümleri sonrasında kotaları ve eşikleri veriyle güncelle. Yayın paketinde varlıkları ve kart lisanslarını tekrar denetle.
 

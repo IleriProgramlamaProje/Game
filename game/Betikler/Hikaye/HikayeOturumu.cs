@@ -10,7 +10,8 @@ public enum HikayeYon { Sol, Sag }
 public sealed record HikayeKarar(
     int Sira, string DugumId, string KartId, HikayeYon KaynakYon, HikayeYon GosterilenYon,
     string KaynakSurum, Dictionary<string, int> DevletFarki, Dictionary<string, int> IliskiFarki,
-    string Sonuc, string[] Krizler);
+    string Sonuc, string[] Krizler, string InstanceToken, int EventSeq, string SourceOption,
+    Dictionary<string, int> IstenenDevletEtkisi, Dictionary<string, int> IstenenIliskiEtkisi);
 public sealed record HikayeKapi(string DugumId, string Hedef, Dictionary<string, int> Iliskiler);
 public sealed record HikayeGirdi(string Islem, string Kimlik);
 public sealed record HikayeKartGosterimi(
@@ -22,8 +23,7 @@ public sealed partial class HikayeOturumu
     private readonly Dictionary<string, int> _devlet = Gostergeler.Siralama.ToDictionary(k => k, _ => 50);
     private readonly Dictionary<string, int> _iliski;
     private readonly Dictionary<string, string> _yasam;
-    private readonly HashSet<string> _bilgi = new();
-    private readonly HashSet<string> _arasBilgisi = new();
+    private readonly Dictionary<string, HashSet<string>> _aktorBilgileri;
     private readonly HashSet<string> _olaylar = new();
     private readonly HashSet<string> _tamamlanan = new();
     private readonly HashSet<string> _gruplar = new();
@@ -42,26 +42,30 @@ public sealed partial class HikayeOturumu
     private HikayeFinal _siyasiSon;
 
     public ulong Seed { get; }
+    public Guid RunId { get; }
     public HikayeDugum Dugum { get; private set; }
     public HikayeAsama Asama { get; private set; }
     public string Rota { get; private set; }
-    public string Kimlik => $"{Dugum.Id}:{_girdiler.Count}";
+    public string Kimlik => $"{RunId:N}:{Dugum.Id}:{_girdiler.Count}";
     public string Oyuncu => _paket.Manifest.Oyuncu;
     public HikayeChapter Chapter => _paket.Chapterlar[Dugum.Chapter];
     public IReadOnlyDictionary<string, int> Devlet => new ReadOnlyDictionary<string, int>(_devlet);
     public IReadOnlyDictionary<string, int> Iliskiler => new ReadOnlyDictionary<string, int>(_iliski);
     public IReadOnlyDictionary<string, string> Yasam => new ReadOnlyDictionary<string, string>(_yasam);
-    public bool ArasBiliyor(string bilgi) => _arasBilgisi.Contains(bilgi);
+    private HashSet<string> OyuncuBilgisi => _aktorBilgileri["player"];
+    public bool Biliyor(string aktor, string bilgi) => _aktorBilgileri.TryGetValue(aktor, out var bilgiler) && bilgiler.Contains(bilgi);
+    public bool ArasBiliyor(string bilgi) => Biliyor(Oyuncu, bilgi);
     public bool OlayGerceklesti(string olay) => _olaylar.Contains(olay);
-    public IReadOnlyList<HikayeBilgi> Gunluk => _bilgi.Select(id => _paket.Gunluk[id])
-        .Where(b => !_bilgi.Any(id => _paket.Gunluk[id].YerineGectigi == b.Id)).OrderBy(b => b.Id).ToArray();
+    public IReadOnlyList<HikayeBilgi> Gunluk => OyuncuBilgisi.Select(id => _paket.Gunluk[id])
+        .Where(b => !OyuncuBilgisi.Any(id => _paket.Gunluk[id].YerineGectigi == b.Id)).OrderBy(b => b.Id).ToArray();
     public IReadOnlyList<HikayeKarar> Kararlar => _kararlar.AsReadOnly();
     public IReadOnlyList<HikayeKapi> Kapilar => _kapilar.AsReadOnly();
     public HikayeKarar SonKarar => _kararlar.LastOrDefault();
     public int BlokKonumu => _konum;
     public int BlokUzunlugu => _plan.Length;
     internal string AktifKartRolu => Dugum.Tip == "card_block" && _konum < _plan.Length ? _plan[_konum].Konusan : null;
-    internal string AktifKonusan => AktifKartRolu is { } rol ? _paket.Roller[rol].Id : Dugum.KonusanId;
+    internal string AktifKonusan => AktifKartRolu is { } rol ? _paket.Roller[rol].Id :
+        _paket.OzelKart(Dugum)?.Speaker ?? Dugum.KonusanId;
     public string SiyasiSon => _siyasiSon?.Id;
     public IReadOnlyList<string> FinalBasliklari =>
         (_siyasiSon == null ? _final : _final.Prepend(_siyasiSon)).Select(f => f.Baslik).ToArray();
@@ -72,14 +76,54 @@ public sealed partial class HikayeOturumu
         _ => Dugum.SahneId != null ? _paket.Sahneler[Dugum.SahneId] : null
     };
 
-    public HikayeOturumu(HikayePaketi paket, ulong seed)
+    public HikayeOturumu(HikayePaketi paket, ulong seed) : this(paket, seed, Guid.NewGuid()) { }
+
+    private HikayeOturumu(HikayePaketi paket, ulong seed, Guid runId)
     {
         _paket = paket;
         Seed = _rastgele = seed;
-        _iliski = paket.Karakterler.Values.Where(k => k.Id != Oyuncu)
+        RunId = runId;
+        _iliski = paket.Karakterler.Values.Where(k => HikayePaketi.IliskiTutulur(k.Id))
             .ToDictionary(k => k.Id, k => k.BaslangicIliskisi ?? paket.Denge.Varsayilan);
         _yasam = paket.Karakterler.Values.ToDictionary(k => k.Id, k => k.BaslangicDurumu);
+        _aktorBilgileri = paket.Karakterler.Keys.Append("player").ToDictionary(k => k, _ => new HashSet<string>());
         Gir(paket.Manifest.Baslangic);
+    }
+
+    private HikayeOturumu(HikayeOturumu kaynak)
+    {
+        _paket = kaynak._paket;
+        RunId = kaynak.RunId;
+        Seed = kaynak.Seed;
+        _devlet = new(kaynak._devlet);
+        _iliski = new(kaynak._iliski);
+        _yasam = new(kaynak._yasam);
+        _aktorBilgileri = kaynak._aktorBilgileri.ToDictionary(k => k.Key, k => new HashSet<string>(k.Value));
+        _olaylar = new(kaynak._olaylar);
+        _tamamlanan = new(kaynak._tamamlanan);
+        _gruplar = new(kaynak._gruplar);
+        _kullanilanKartlar = new(kaynak._kullanilanKartlar);
+        _blokKota = new(kaynak._blokKota);
+        _kararlar = new(kaynak._kararlar);
+        _kapilar = new(kaynak._kapilar);
+        _girdiler = new(kaynak._girdiler);
+        _plan = kaynak._plan;
+        _sonRol = kaynak._sonRol;
+        _ters = kaynak._ters;
+        _rastgele = kaynak._rastgele;
+        _konum = kaynak._konum;
+        _finalKonum = kaynak._finalKonum;
+        _final = kaynak._final;
+        _siyasiSon = kaynak._siyasiSon;
+        Dugum = kaynak.Dugum;
+        Asama = kaynak.Asama;
+        Rota = kaynak.Rota;
+    }
+
+    internal HikayeOturumu KayitAdayi(Func<HikayeOturumu, bool> islem)
+    {
+        var aday = new HikayeOturumu(this);
+        return islem(aday) ? aday : null;
     }
 
     public HikayeKartGosterimi Kart
@@ -88,7 +132,11 @@ public sealed partial class HikayeOturumu
         {
             if (Asama != HikayeAsama.Kart) return null;
             if (Dugum.Tip == "story_card")
+            {
+                if (_paket.OzelKart(Dugum) is { } ozel)
+                    return new(Kimlik, ozel.Speaker, Yerlestir(ozel.Text), ozel.Options[0].Label, ozel.Options[1].Label, null, false);
                 return new(Kimlik, Dugum.KonusanId, Yerlestir(Dugum.Metin), Dugum.Sol.Etiket, Dugum.Sag.Etiket, null, false);
+            }
             var kart = _ters ? _plan[_konum].TaraflariTersCevir() : _plan[_konum];
             return new(Kimlik, _paket.Roller[kart.Konusan].Id, Yerlestir(kart.Metin),
                 Yerlestir(kart.Sol.Etiket), Yerlestir(kart.Sag.Etiket), kart.Konusan, _ters);
@@ -110,10 +158,11 @@ public sealed partial class HikayeOturumu
         HikayeSecenek secenek;
         if (Dugum.Tip == "story_card")
         {
-            kartId = Dugum.Id;
-            konusan = Dugum.KonusanId;
+            var ozel = _paket.OzelKart(Dugum);
+            kartId = ozel?.Id ?? Dugum.Id;
+            konusan = AktifKonusan;
             tercih = Dugum.Istedigi;
-            secenek = yon == HikayeYon.Sol ? Dugum.Sol : Dugum.Sag;
+            secenek = ozel == null ? (yon == HikayeYon.Sol ? Dugum.Sol : Dugum.Sag) : ozel.Options[(int)yon].Etki;
             _paket.SecenegiDogrula(secenek, kartId);
         }
         else
@@ -149,8 +198,9 @@ public sealed partial class HikayeOturumu
         var krizler = SonKontrolu.Bul(_devlet).ToArray();
         _kararlar.Add(new(_kararlar.Count + 1, Dugum.Id, kartId, kaynakYon, yon,
             normal == null ? _paket.Manifest.ContentVersion :
-                $"{_paket.Manifest.ContentVersion}/kart-v{YedekDeste.SozlesmeSurumu}",
-            devletFarki, iliskiFarki, Yerlestir(secenek.Sonuc), krizler));
+                $"{_paket.Manifest.ContentVersion}/kart-v{_paket.Manifest.CardSchemaVersion}",
+            devletFarki, iliskiFarki, Yerlestir(secenek.Sonuc), krizler, kimlik,
+            _girdiler.Count + 1, kaynakYon == HikayeYon.Sol ? "A" : "B", new(secenek.DevletEtkisi), iliski));
         _girdiler.Add(new(yon == HikayeYon.Sol ? "sol" : "sag", kimlik));
         Asama = HikayeAsama.Sonuc;
         return true;
@@ -187,12 +237,9 @@ public sealed partial class HikayeOturumu
     {
         if (!_tamamlanan.Add(Dugum.Id)) throw new InvalidOperationException($"{Dugum.Id} zaten tamamlandı.");
         foreach (string bilgi in Dugum.BilgiAc)
-        {
-            _bilgi.Add(bilgi);
-            if (!_paket.Gunluk[bilgi].YalnizOyuncu) _arasBilgisi.Add(bilgi);
-        }
+            foreach (string aktor in _paket.Gunluk[bilgi].Alicilar) _aktorBilgileri[aktor].Add(bilgi);
         foreach (string bilgi in Dugum.ArasaBildirilir)
-            if (_bilgi.Contains(bilgi)) _arasBilgisi.Add(bilgi);
+            if (OyuncuBilgisi.Contains(bilgi)) _aktorBilgileri[Oyuncu].Add(bilgi);
         _olaylar.UnionWith(Dugum.Olaylar);
         foreach (var (id, durum) in Dugum.DurumDegisimleri) _yasam[id] = durum;
     }
@@ -202,7 +249,7 @@ public sealed partial class HikayeOturumu
         for (;;)
         {
             Dugum = _paket.Dugumler[id];
-            if (!Dugum.GerekliBilgi.All(_bilgi.Contains) || !Dugum.GerekliDugum.All(_tamamlanan.Contains) ||
+            if (!Dugum.GerekliBilgi.All(OyuncuBilgisi.Contains) || !Dugum.GerekliDugum.All(_tamamlanan.Contains) ||
                 !DurumUygun(Dugum.GerekliDurum) || !GecmisUygun(Dugum.GerekliGecmis))
                 throw new FormatException($"{id}: düğümün anlatı giriş koşulları sağlanmadı.");
             _konum = 0;
@@ -225,7 +272,7 @@ public sealed partial class HikayeOturumu
                     KartiAc();
                     return;
                 case "story_card":
-                    if (_yasam[Dugum.KonusanId] != "canli")
+                    if (_yasam[AktifKonusan] != "canli")
                         throw new FormatException($"{id}: özel kartın konuşanı erişilebilir değil.");
                     Asama = HikayeAsama.Kart;
                     return;
@@ -260,7 +307,8 @@ public sealed partial class HikayeOturumu
 
     private bool GecmisUygun(HikayeGecmisKosulu kosul) => kosul == null ||
         (kosul.Olaylar ?? []).All(OlayGerceklesti) && !(kosul.GerceklesmemisOlaylar ?? []).Any(OlayGerceklesti) &&
-        (kosul.OyuncuBilgileri ?? []).All(_bilgi.Contains) && (kosul.ArasBilgileri ?? []).All(ArasBiliyor) &&
+        (kosul.OyuncuBilgileri ?? []).All(OyuncuBilgisi.Contains) && (kosul.ArasBilgileri ?? []).All(ArasBiliyor) &&
+        (kosul.KisiBilgileri == null || kosul.KisiBilgileri.All(k => k.Value.All(bilgi => Biliyor(k.Key, bilgi)))) &&
         (kosul.SiyasiSonlar == null || kosul.SiyasiSonlar.Contains(SiyasiSon));
 
     private Dictionary<string, string> FinalYasami()

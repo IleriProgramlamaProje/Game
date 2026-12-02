@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "content_version": "fixture-0.1.0",
+  "schema_version": 2,
+  "content_version": "fixture-0.2.0",
   "baslangic": "c1_acilis",
   "oyuncu": "aras",
   "kriz_politikasi": "raporla",
@@ -12,5 +12,7 @@
     "dugumler/04.json",
     "dugumler/05.json",
     "dugumler/06.json"
-  ]
+  ],
+  "card_schema_version": 2,
+  "content_hash": "0353b2dd5a77b168aa7183d0a409febaa29a15bb6ac54b8e60930d5f7000ca02"
 }

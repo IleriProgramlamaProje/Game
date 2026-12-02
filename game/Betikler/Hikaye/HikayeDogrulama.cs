@@ -12,6 +12,11 @@ public sealed partial class HikayePaketi
         Sart(Denge.Min < Denge.Max && Denge.Varsayilan >= Denge.Min && Denge.Varsayilan <= Denge.Max &&
             Denge.Istenen > 0 && Denge.Diger < 0 && Denge.Belirsiz == 0, "İlişki dengesi geçersiz.");
         Sart(roller.SetEquals(Roller.Keys), "Karakter kataloğu mevcut rollerin her birini kapsamalı.");
+        Sart(Roller.Count == 23 && (!yayin || Karakterler.Count == 31) &&
+            Karakterler.Values.Where(k => k.Rol == null).Select(k => k.Id).ToHashSet()
+                .IsSupersetOf(new[] { "aras", "orhan", "narin", "togan", "ahu", "kutalmis", "batur", "eren" }) &&
+            !Karakterler.ContainsKey("player") &&
+            Karakterler["orhan"].BaslangicDurumu == "olu", "Hikâye kataloğunda 23 rol ve sekiz sabit kişi gerekli.");
         Sart(Manifest.Oyuncu == "aras" && Karakterler.TryGetValue(Manifest.Oyuncu, out var oyuncu) &&
             oyuncu.Rol == null && oyuncu.Isim == "Aras" && oyuncu.Cinsiyet == "Erkek" &&
             oyuncu.BaslangicDurumu == "canli", "Hikâye oyuncusu erkek Aras olmalı.");
@@ -31,7 +36,7 @@ public sealed partial class HikayePaketi
             Sart(YasamDurumlari.Contains(k.BaslangicDurumu) && !string.IsNullOrWhiteSpace(k.Isim) &&
                 k.Cinsiyet is "Erkek" or "Kadın" && k.BiyografiKayitlari != null &&
                 (k.BaslangicIliskisi == null || k.BaslangicIliskisi >= Denge.Min && k.BaslangicIliskisi <= Denge.Max) &&
-                (k.Id != Manifest.Oyuncu || k.BaslangicIliskisi == null), $"{k.Id}: karakter tanımı geçersiz.");
+                (IliskiTutulur(k.Id) || k.BaslangicIliskisi == null), $"{k.Id}: karakter tanımı geçersiz.");
             Varlik(k.Portre, k.Id);
             foreach (string bilgi in k.BiyografiKayitlari)
                 Sart(bilgi != null && Gunluk.TryGetValue(bilgi, out var b) && b.KarakterId == k.Id,
@@ -41,13 +46,16 @@ public sealed partial class HikayePaketi
             Sart(!string.IsNullOrWhiteSpace(devlet.Isim) &&
                 (devlet.HukumdarId == null || Karakterler.ContainsKey(devlet.HukumdarId)),
                 $"{devlet.Id}: devlet adı veya hükümdar referansı geçersiz.");
-        var iliskiler = Karakterler.Keys.Where(id => id != Manifest.Oyuncu).ToDictionary(id => id, _ => Denge.Varsayilan);
+        var iliskiler = Karakterler.Keys.Where(IliskiTutulur).ToDictionary(id => id, _ => Denge.Varsayilan);
         foreach (var b in Gunluk.Values)
         {
             Sart(b.KarakterId == null || Karakterler.ContainsKey(b.KarakterId), $"{b.Id}: bilinmeyen kişi.");
             Sart(b.Seviye is "soylenti" or "taniklik" or "dogrulanmis" &&
                 b.Sekme is "kimlik" or "gecmis" or "kisilik" or "baglar" &&
                 !string.IsNullOrWhiteSpace(b.Baslik) && !string.IsNullOrWhiteSpace(b.Metin) &&
+                (b.Aktorler == null || !b.YalnizOyuncu && b.Aktorler.Length > 0 &&
+                    b.Aktorler.Distinct().Count() == b.Aktorler.Length &&
+                    b.Aktorler.All(id => id != null && (id == "player" || Karakterler.ContainsKey(id)))) &&
                 b.Dugum != null && Dugumler.TryGetValue(b.Dugum, out var acan) && acan.BilgiAc.Contains(b.Id),
                 $"{b.Id}: bilgi veya açan düğüm geçersiz.");
             if (b.YerineGectigi != null)
@@ -87,11 +95,25 @@ public sealed partial class HikayePaketi
         var siyasiSonlar = Finaller.Siyasi.Concat(Finaller.RotaFallback).Select(f => f.Id).ToHashSet();
 
         var olaylar = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var kart in OzelKartlar.Values)
+        {
+            Sart(kart.Id.Length == 4 && kart.Id[0] == 'C' && kart.Id[1..].All(char.IsAsciiDigit) &&
+                int.TryParse(kart.Id[1..], out int numara) && numara is >= 1 and <= 134 &&
+                kart.Kind == (numara >= 127 ? "crisis" : "story") && !string.IsNullOrWhiteSpace(kart.SourceRef) &&
+                kart.Speaker != null && Karakterler.ContainsKey(kart.Speaker) && !string.IsNullOrWhiteSpace(kart.Text) &&
+                kart.Options is [{ Id: "A" }, { Id: "B" }] && kart.Options[0].Label != kart.Options[1].Label,
+                $"{kart.Id}: özel kart kaynağı, türü, konuşanı veya A/B seçenekleri geçersiz.");
+            foreach (var secenek in kart.Options)
+            {
+                SecenegiDogrula(secenek.Etki, kart.Id);
+                olaylar.UnionWith(secenek.Events ?? []);
+            }
+        }
         foreach (var d in Dugumler.Values)
         {
             OlaylariDogrula(d.Olaylar, d.Id);
             olaylar.UnionWith(d.Olaylar ?? []);
-            if (d.Tip != "story_card") continue;
+            if (d.Tip != "story_card" || d.KartId != null) continue;
             foreach (var secenek in new[] { d.Sol, d.Sag })
             {
                 OlaylariDogrula(secenek?.Olaylar, d.Id);
@@ -101,13 +123,17 @@ public sealed partial class HikayePaketi
 
         foreach (var d in Dugumler.Values)
         {
+            Sart(d.KartId == null || d.Tip == "story_card" && OzelKartlar.TryGetValue(d.KartId, out var ozel) &&
+                ozel.Kind == "story" && d.Sol == null && d.Sag == null && d.KonusanId == null && d.Metin == null && d.Istedigi == null,
+                $"{d.Id}: özel kart referansı geçersiz veya satır içi kartla birlikte tanımlanmış.");
             Sart(Chapterlar.ContainsKey(d.Chapter) && (d.SureHedefSn == null || d.SureHedefSn >= 0), $"{d.Id}: chapter veya süre geçersiz.");
             Sart(d.BilgiAc != null && d.BilgiAc.Distinct().Count() == d.BilgiAc.Length &&
                 d.BilgiAc.All(id => id != null && Gunluk.TryGetValue(id, out var b) && b.Dugum == d.Id),
                 $"{d.Id}: bilgi referansı geçersiz.");
             Sart(d.Olaylar != null && d.ArasaBildirilir != null &&
                 d.ArasaBildirilir.Distinct().Count() == d.ArasaBildirilir.Length &&
-                d.ArasaBildirilir.All(id => id != null && Gunluk.TryGetValue(id, out var b) && b.YalnizOyuncu),
+                d.ArasaBildirilir.All(id => id != null && Gunluk.TryGetValue(id, out var b) &&
+                    b.Alicilar.Contains("player") && !b.Alicilar.Contains(Manifest.Oyuncu)),
                 $"{d.Id}: Aras’a aktarılan bilgi yalnız oyuncuya açılmış bir kayıt olmalı.");
             GecmisiDogrula(d.GerekliGecmis, olaylar, siyasiSonlar, d.Id);
             Sart(d.GerekliBilgi != null && d.GerekliBilgi.All(id => id != null && Gunluk.ContainsKey(id)) &&
@@ -136,6 +162,7 @@ public sealed partial class HikayePaketi
                     Sart(d.BilgiAc.Length > 0 && d.Sunum is null or "mektup" or "harita", $"{d.Id}: açılacak bilgi veya sunum geçersiz.");
                     break;
                 case "story_card":
+                    if (d.KartId != null) break;
                     Sart(d.KonusanId != null && Karakterler.ContainsKey(d.KonusanId) &&
                         !string.IsNullOrWhiteSpace(d.Metin) && d.Istedigi is null or "Sol" or "Sağ" or "Belirsiz",
                         $"{d.Id}: özel kart geçersiz.");
@@ -257,11 +284,13 @@ public sealed partial class HikayePaketi
         OlaylariDogrula(yasak, sahip);
         Sart(gerekli.Concat(yasak).All(olaylar.Contains) && !gerekli.Intersect(yasak).Any() &&
             BilgilerGecerli(gecmis.OyuncuBilgileri) && BilgilerGecerli(gecmis.ArasBilgileri) &&
+            (gecmis.KisiBilgileri == null || gecmis.KisiBilgileri.All(k =>
+                Karakterler.ContainsKey(k.Key) && k.Value is { Length: > 0 } && BilgilerGecerli(k.Value))) &&
             (gecmis.SiyasiSonlar == null || gecmis.SiyasiSonlar.Length > 0 &&
                 gecmis.SiyasiSonlar.Distinct().Count() == gecmis.SiyasiSonlar.Length &&
                 gecmis.SiyasiSonlar.All(siyasiSonlar.Contains)) &&
             gerekli.Length + yasak.Length + (gecmis.OyuncuBilgileri?.Length ?? 0) +
-                (gecmis.ArasBilgileri?.Length ?? 0) + (gecmis.SiyasiSonlar?.Length ?? 0) > 0,
+                (gecmis.ArasBilgileri?.Length ?? 0) + (gecmis.SiyasiSonlar?.Length ?? 0) + (gecmis.KisiBilgileri?.Count ?? 0) > 0,
             $"{sahip}: geçmiş koşulu boş, çelişkili veya bilinmeyen bir olay/bilgi içeriyor.");
     }
 
@@ -272,14 +301,14 @@ public sealed partial class HikayePaketi
 
     private bool DurumlarGecerli(Dictionary<string, string> durumlar) =>
         durumlar != null && durumlar.All(d => Karakterler.ContainsKey(d.Key) && YasamDurumlari.Contains(d.Value) &&
-            (d.Key != Manifest.Oyuncu || d.Value == "canli"));
+            (d.Key != Manifest.Oyuncu || d.Value == "canli") && (d.Key != "orhan" || d.Value == "olu"));
 
     internal void SecenegiDogrula(HikayeSecenek s, string id)
     {
         OlaylariDogrula(s?.Olaylar, id);
         Sart(s != null && !string.IsNullOrWhiteSpace(s.Etiket) && !string.IsNullOrWhiteSpace(s.Sonuc) &&
             s.DevletEtkisi != null && s.DevletEtkisi.All(e => Gostergeler.Siralama.Contains(e.Key) && e.Value is >= -100 and <= 100) &&
-            s.IliskiEtkisi != null && s.IliskiEtkisi.All(e => e.Key != Manifest.Oyuncu && Karakterler.ContainsKey(e.Key)),
+            s.IliskiEtkisi != null && s.IliskiEtkisi.All(e => IliskiTutulur(e.Key) && Karakterler.ContainsKey(e.Key)),
             $"{id}: özel kart etkisi veya seçeneği geçersiz.");
     }
 

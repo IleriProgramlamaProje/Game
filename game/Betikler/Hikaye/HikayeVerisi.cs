@@ -1,14 +1,18 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
 
 namespace Krallik.Hikaye;
 
 public sealed record HikayeManifest(
     int SchemaVersion, string ContentVersion, string Baslangic, string Oyuncu,
-    string KrizPolitikasi, string Deste, string[] DugumDosyalari);
+    string KrizPolitikasi, string Deste, string[] DugumDosyalari, int CardSchemaVersion,
+    string ContentHash, string OzelKartlar);
 public sealed record HikayeDenge(int Min, int Max, int Varsayilan, int Istenen, int Diger, int Belirsiz);
 public sealed record HikayeKarakter(
     string Id, string Rol, string Isim, string Unvan, string Cinsiyet, string Portre,
@@ -23,13 +27,25 @@ public sealed record HikayeSatir(string KonusanId, string Metin, string Portre, 
 public sealed record HikayeDevlet(string Id, string Isim, string HukumdarId);
 public sealed record HikayeBilgi(
     string Id, string KarakterId, string Baslik, string Metin, string Seviye,
-    string Dugum, string YerineGectigi, string Sekme, bool YalnizOyuncu = false);
+    string Dugum, string YerineGectigi, string Sekme, bool YalnizOyuncu = false, string[] Aktorler = null)
+{
+    internal string[] Alicilar => Aktorler ?? (YalnizOyuncu ? ["player"] : ["player", "aras"]);
+}
 public sealed record HikayeSecenek(
     string Etiket, Dictionary<string, int> IliskiEtkisi, Dictionary<string, int> DevletEtkisi, string Sonuc,
     string[] Olaylar = null);
+public sealed record HikayeOzelSecenek(
+    string Id, string Label, string Result, Dictionary<string, int> Relation,
+    Dictionary<string, int> Gauge, string[] Events = null)
+{
+    internal HikayeSecenek Etki => new(Label, Relation, Gauge, Result, Events);
+}
+public sealed record HikayeOzelKart(
+    string Id, string SourceRef, string Speaker, string Text, string Kind, HikayeOzelSecenek[] Options);
 public sealed record HikayeGecmisKosulu(
     string[] Olaylar = null, string[] GerceklesmemisOlaylar = null,
-    string[] OyuncuBilgileri = null, string[] ArasBilgileri = null, string[] SiyasiSonlar = null)
+    string[] OyuncuBilgileri = null, string[] ArasBilgileri = null, string[] SiyasiSonlar = null,
+    Dictionary<string, string[]> KisiBilgileri = null)
 {
     internal bool BirlikteOlabilir(HikayeGecmisKosulu diger) => diger == null ||
         (!(Olaylar ?? []).Intersect(diger.GerceklesmemisOlaylar ?? []).Any() &&
@@ -63,6 +79,7 @@ public sealed record HikayeDugum
     public string Havuz { get; init; }
     public int KartSayisi { get; init; }
     public Dictionary<string, int> Kotalar { get; init; } = new();
+    public string KartId { get; init; }
     public string KonusanId { get; init; }
     public string Metin { get; init; }
     public string Istedigi { get; init; }
@@ -78,7 +95,7 @@ public sealed record HikayeFinaller(HikayeFinal[] Siyasi, HikayeFinal[] RotaFall
 
 public sealed partial class HikayePaketi
 {
-    public const int SozlesmeSurumu = 1;
+    public const int SozlesmeSurumu = 2;
     public const string Dizin = "res://Veri/Hikaye/";
     public static readonly IReadOnlySet<string> YasamDurumlari =
         new HashSet<string> { "canli", "olu", "ayrilmis", "tanisilmadi" };
@@ -89,6 +106,7 @@ public sealed partial class HikayePaketi
     };
 
     public HikayeManifest Manifest { get; private init; }
+    public string ContentHash { get; private set; }
     public HikayeDenge Denge { get; private init; }
     public Dictionary<string, HikayeKarakter> Karakterler { get; private init; }
     public Dictionary<string, HikayeKarakter> Roller { get; private init; }
@@ -101,7 +119,10 @@ public sealed partial class HikayePaketi
     public Dictionary<string, string> Varliklar { get; private init; }
     public HikayeFinaller Finaller { get; private init; }
     public Kart[] Kartlar { get; private init; }
+    public IReadOnlyDictionary<string, HikayeOzelKart> OzelKartlar { get; private init; }
     public IReadOnlyList<string> Uyarilar { get; private set; }
+    internal static bool IliskiTutulur(string kimlik) => kimlik is not ("aras" or "orhan");
+    internal HikayeOzelKart OzelKart(HikayeDugum dugum) => dugum.KartId == null ? null : OzelKartlar[dugum.KartId];
 
     public static HikayePaketi GodotYukle(string dizin = Dizin, bool yayin = false)
     {
@@ -116,13 +137,36 @@ public sealed partial class HikayePaketi
     }
 
     public static HikayePaketi Yukle(Func<string, string> oku, IReadOnlySet<string> roller,
-        Func<string, bool> varlikVar, bool yayin = false)
+        Func<string, bool> varlikVar, bool yayin = false) => Yukle(oku, roller, varlikVar, yayin, muhruDogrula: true);
+
+    internal static HikayePaketi Yukle(Func<string, string> oku, IReadOnlySet<string> roller,
+        Func<string, bool> varlikVar, bool yayin, bool muhruDogrula)
     {
-        T Dosya<T>(string ad) => Coz<T>(oku(ad), ad);
-        var manifest = Dosya<HikayeManifest>("manifest.json");
+        var dosyaOzetleri = new SortedDictionary<string, string>(StringComparer.Ordinal);
+        void OzetEkle(string ad, string metin)
+        {
+            if (!dosyaOzetleri.TryAdd(ad, Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(metin)))))
+                throw new FormatException($"Paket dosyası birden fazla kez kullanılmış: {ad}");
+        }
+        string Metin(string ad)
+        {
+            string metin = oku(ad);
+            OzetEkle(ad, metin);
+            return metin;
+        }
+        T Dosya<T>(string ad) => Coz<T>(Metin(ad), ad);
+        const string manifestAdi = "manifest.json";
+        string manifestMetni = oku(manifestAdi);
+        var manifest = Coz<HikayeManifest>(manifestMetni, manifestAdi);
         if (manifest.SchemaVersion != SozlesmeSurumu || !Kart.GecerliKimlik(manifest.ContentVersion) ||
+            manifest.CardSchemaVersion is not (1 or YedekDeste.SozlesmeSurumu) ||
             manifest.KrizPolitikasi != "raporla" || manifest.DugumDosyalari is not { Length: > 0 })
-            throw new FormatException("Hikâye manifest sürümü, kriz politikası veya düğüm dosyaları geçersiz.");
+            throw new FormatException("Hikâye manifesti, kart sürümü, kriz politikası veya düğüm dosyaları geçersiz.");
+        var hashAlani = Regex.Match(manifestMetni, @"""content_hash""\s*:\s*""([0-9a-f]{64})""");
+        if (!hashAlani.Success || hashAlani.Groups[1].Value != manifest.ContentHash)
+            throw new FormatException("Manifest content_hash alanı 64 küçük onaltılık karakter olmalı.");
+        var hashDegeri = hashAlani.Groups[1];
+        OzetEkle(manifestAdi, manifestMetni.Remove(hashDegeri.Index, hashDegeri.Length).Insert(hashDegeri.Index, new string('0', 64)));
         var katalog = Dosya<HikayeKarakter[]>("karakterler.json");
         var paket = new HikayePaketi
         {
@@ -138,9 +182,15 @@ public sealed partial class HikayePaketi
             Devletler = Indeks(Dosya<HikayeDevlet[]>("devletler.json"), d => d.Id, "devlet"),
             Varliklar = Dosya<Dictionary<string, string>>("varliklar.json"),
             Finaller = Dosya<HikayeFinaller>("finaller.json"),
-            Kartlar = YedekDeste.MetindenYukle(oku(YerelYol(manifest.Deste)), roller, surumlu: true)
+            Kartlar = YedekDeste.MetindenYukle(Metin(YerelYol(manifest.Deste)), roller, beklenenSurum: manifest.CardSchemaVersion),
+            OzelKartlar = manifest.OzelKartlar == null ? new Dictionary<string, HikayeOzelKart>() :
+                Indeks(Dosya<HikayeOzelKart[]>(YerelYol(manifest.OzelKartlar)), k => k.Id, "özel kart")
         };
         paket.Uyarilar = paket.Dogrula(roller, varlikVar, yayin);
+        string dizinOzetleri = string.Concat(dosyaOzetleri.Select(dosya => $"{dosya.Key}\t{dosya.Value.ToLowerInvariant()}\n"));
+        paket.ContentHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(dizinOzetleri))).ToLowerInvariant();
+        if (muhruDogrula && paket.ContentHash != manifest.ContentHash)
+            throw new FormatException("Hikâye paketi içerik özeti manifestteki content_hash ile uyuşmuyor.");
         return paket;
     }
 

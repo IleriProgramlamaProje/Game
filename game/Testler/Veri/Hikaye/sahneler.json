@@ -115,7 +115,7 @@
     "varlik": null,
     "satirlar": [
       {
-        "konusan_id": "demirhan_hukumdari",
+        "konusan_id": "kutalmis",
         "metin": "Test sahnesi: c4 demir gate yuksek.",
         "mekan": "taht_salonu"
       }
@@ -126,7 +126,7 @@
     "varlik": null,
     "satirlar": [
       {
-        "konusan_id": "demirhan_hukumdari",
+        "konusan_id": "kutalmis",
         "metin": "Test sahnesi: c4 demir gate orta.",
         "mekan": "taht_salonu"
       }
@@ -137,7 +137,7 @@
     "varlik": null,
     "satirlar": [
       {
-        "konusan_id": "demirhan_hukumdari",
+        "konusan_id": "kutalmis",
         "metin": "Test sahnesi: c4 demir gate dusuk.",
         "mekan": "taht_salonu"
       }
@@ -269,7 +269,7 @@
     "varlik": null,
     "satirlar": [
       {
-        "konusan_id": "demirhan_hukumdari",
+        "konusan_id": "kutalmis",
         "metin": "Test sahnesi: c5 darbe.",
         "mekan": "taht_salonu"
       }
@@ -291,7 +291,7 @@
     "varlik": null,
     "satirlar": [
       {
-        "konusan_id": "demirhan_hukumdari",
+        "konusan_id": "kutalmis",
         "metin": "Test sahnesi: c6 demir gate yuksek.",
         "mekan": "taht_salonu"
       }
@@ -302,7 +302,7 @@
     "varlik": null,
     "satirlar": [
       {
-        "konusan_id": "demirhan_hukumdari",
+        "konusan_id": "kutalmis",
         "metin": "Test sahnesi: c6 demir gate orta.",
         "mekan": "taht_salonu"
       }
@@ -313,7 +313,7 @@
     "varlik": null,
     "satirlar": [
       {
-        "konusan_id": "demirhan_hukumdari",
+        "konusan_id": "kutalmis",
         "metin": "Test sahnesi: c6 demir gate dusuk.",
         "mekan": "taht_salonu"
       }

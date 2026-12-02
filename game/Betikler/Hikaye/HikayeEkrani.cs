@@ -95,9 +95,10 @@ public partial class HikayeEkrani : Control
             }
             foreach (string uyari in _paket.Uyarilar) GD.PushWarning(uyari);
             _gorunum.TahtSalonu(Doku("taht_salonu"), Doku("hukumdar_bey"));
-            if (File.Exists(KayitYolu))
+            bool kayitVar = HikayeKayitDeposu.Var(KayitYolu);
+            if (kayitVar)
                 Dugme("Hikâyeye Devam Et", () => Baslat(yukle: true), "PrimaryButton");
-            Dugme("Yeni Hikâye", YeniHikaye, File.Exists(KayitYolu) ? "" : "PrimaryButton");
+            Dugme("Yeni Hikâye", YeniHikaye, kayitVar ? "" : "PrimaryButton");
         }
         catch (Exception hata) when (Gosterilebilir(hata))
         {
@@ -108,7 +109,7 @@ public partial class HikayeEkrani : Control
 
     private void YeniHikaye()
     {
-        if (!File.Exists(KayitYolu))
+        if (!HikayeKayitDeposu.Var(KayitYolu))
         {
             Baslat(yukle: false);
             return;
@@ -123,10 +124,11 @@ public partial class HikayeEkrani : Control
     {
         try
         {
-            _oturum = yukle ? HikayeKayitDeposu.Oku(KayitYolu, _paket) : new(_paket, GD.Randi());
+            var aday = yukle ? HikayeKayitDeposu.Oku(KayitYolu, _paket) : new(_paket, GD.Randi());
+            if (!yukle) HikayeKayitDeposu.Yaz(KayitYolu, aday);
+            _oturum = aday;
             KatmaniKapat();
             Bul<Control>("Cerceve").Show();
-            Kaydet();
             Goster();
         }
         catch (Exception hata) when (Gosterilebilir(hata)) { HataGoster(hata, Giris); }
@@ -249,14 +251,14 @@ public partial class HikayeEkrani : Control
         if (_katmanAcik || _ekranDegisti || _oturum == null) return;
         try
         {
-            if (!islem(_oturum)) return;
-            Kaydet();
+            var aday = HikayeKayitDeposu.Isle(KayitYolu, _oturum, islem);
+            if (ReferenceEquals(aday, _oturum)) return;
+            _oturum = aday;
             Goster();
         }
         catch (Exception hata) when (Gosterilebilir(hata)) { HataGoster(hata, MenuyeDon); }
     }
 
-    private void Kaydet() => HikayeKayitDeposu.Yaz(KayitYolu, _oturum);
     private static bool Gosterilebilir(Exception hata) => hata is FormatException or IOException or UnauthorizedAccessException;
     private string VarlikYolu(string id) => id != null ? _paket.Varliklar.GetValueOrDefault(id) : null;
     private Texture2D Doku(string id) => VarlikYolu(id) is { } yol && ResourceLoader.Exists(yol, "Texture2D")
@@ -278,11 +280,7 @@ public partial class HikayeEkrani : Control
         KatmanAc("Duraklatıldı", KatmaniKapat);
         Satir("Sahne ortasında çıkarsan son güvenli kayıt noktasına dönersin.");
         Dugme("Oyuna Dön", KatmaniKapat, "PrimaryButton");
-        Dugme("Kaydet ve Çık", () =>
-        {
-            try { Kaydet(); MenuyeDon(); }
-            catch (Exception hata) when (Gosterilebilir(hata)) { HataGoster(hata, KatmaniKapat); }
-        });
+        Dugme("Kaydet ve Çık", MenuyeDon);
         var hiz = new OptionButton { CustomMinimumSize = new Vector2(0, 44) };
         hiz.AddItem("Yazı hızı · Yavaş");
         hiz.AddItem("Yazı hızı · Normal");

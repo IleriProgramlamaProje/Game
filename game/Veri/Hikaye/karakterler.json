@@ -256,11 +256,12 @@
     "id": "narin",
     "rol": null,
     "isim": "Narin",
-    "unvan": "",
+    "unvan": "Hatun",
     "cinsiyet": "Kadın",
     "portre": "portre_placeholder",
     "baslangic_durumu": "tanisilmadi",
-    "biyografi_kayitlari": []
+    "biyografi_kayitlari": [],
+    "unvan_sonda": true
   },
   {
     "id": "togan",
@@ -286,9 +287,31 @@
     "biyografi_kayitlari": []
   },
   {
-    "id": "demirhan_hukumdari",
+    "id": "kutalmis",
     "rol": null,
-    "isim": "Demirhan hükümdarı",
+    "isim": "Kutalmış",
+    "unvan": "Han",
+    "cinsiyet": "Erkek",
+    "portre": "portre_placeholder",
+    "baslangic_durumu": "tanisilmadi",
+    "biyografi_kayitlari": [],
+    "unvan_sonda": true
+  },
+  {
+    "id": "batur",
+    "rol": null,
+    "isim": "Batur",
+    "unvan": "Han",
+    "cinsiyet": "Erkek",
+    "portre": "portre_placeholder",
+    "baslangic_durumu": "tanisilmadi",
+    "biyografi_kayitlari": [],
+    "unvan_sonda": true
+  },
+  {
+    "id": "eren",
+    "rol": null,
+    "isim": "Eren",
     "unvan": "",
     "cinsiyet": "Erkek",
     "portre": "portre_placeholder",

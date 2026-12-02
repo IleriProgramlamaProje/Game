@@ -1,5 +1,5 @@
 [
   {"id":"akcay","isim":"Akçay","hukumdar_id":null},
-  {"id":"karasu","isim":"Karasu","hukumdar_id":null},
-  {"id":"demirhan","isim":"Demirhan","hukumdar_id":"demirhan_hukumdari"}
+  {"id":"karasu","isim":"Karasu","hukumdar_id":"batur"},
+  {"id":"demirhan","isim":"Demirhan","hukumdar_id":"kutalmis"}
 ]

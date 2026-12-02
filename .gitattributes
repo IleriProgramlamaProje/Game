@@ -1,2 +1,5 @@
 game/Assets/**/*.png filter=lfs diff=lfs merge=lfs -text
 exports/*.apk filter=lfs diff=lfs merge=lfs -text
+game/Veri/Hikaye/**/*.json text eol=lf
+game/Testler/Veri/Hikaye/**/*.json text eol=lf
+game/Testler/Veri/kart_sozlesmesi_v2.json text eol=lf

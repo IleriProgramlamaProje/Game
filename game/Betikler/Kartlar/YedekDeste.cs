@@ -14,7 +14,7 @@ public sealed class YedekDeste : IKartKaynagi
     public int Adet => _kartlar.Length;
     public int OlayGrubuSayisi => _gruplar.Length;
     public int Konum => _sira;
-    public const int SozlesmeSurumu = 1;
+    public const int SozlesmeSurumu = 2;
     private static readonly JsonSerializerOptions Bicim = new()
     {
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow
@@ -26,7 +26,7 @@ public sealed class YedekDeste : IKartKaynagi
         _gruplar = _kartlar.GroupBy(k => k.OlayGrubu == null ? (false, k.OlayKimligi) : (true, k.OlayGrubu))
             .Select(g => g.ToArray()).ToArray();
     }
-    public static Kart[] MetindenYukle(string json, IReadOnlySet<string> roller, bool surumlu = false)
+    public static Kart[] MetindenYukle(string json, IReadOnlySet<string> roller, bool surumlu = false, int? beklenenSurum = null)
     {
         try
         {
@@ -35,12 +35,13 @@ public sealed class YedekDeste : IKartKaynagi
             TekrarlananAlanlariDogrula(kok);
             if (kok.ValueKind == JsonValueKind.Object && kok.TryGetProperty("schema_version", out var surum))
             {
-                if (surum.ValueKind != JsonValueKind.Number || !surum.TryGetInt32(out int deger) || deger != SozlesmeSurumu)
+                if (surum.ValueKind != JsonValueKind.Number || !surum.TryGetInt32(out int deger) ||
+                    deger is not (1 or SozlesmeSurumu) || beklenenSurum.HasValue && deger != beklenenSurum)
                     throw new FormatException("Kart sözleşmesi sürümü desteklenmiyor.");
                 if (kok.EnumerateObject().Any(a => a.Name is not ("schema_version" or "kartlar")))
                     throw new FormatException("Sürümlü destede bilinmeyen alan.");
             }
-            else if (surumlu) throw new FormatException("Kart sözleşmesi sürümü eksik.");
+            else if (surumlu || beklenenSurum.HasValue) throw new FormatException("Kart sözleşmesi sürümü eksik.");
             // Ömer'in H1 destesinin kartlar kapsayıcısını da koru.
             if (kok.ValueKind == JsonValueKind.Object && kok.TryGetProperty("kartlar", out var kartlar)) kok = kartlar;
             var sonuc = kok.Deserialize<Kart[]>(Bicim);

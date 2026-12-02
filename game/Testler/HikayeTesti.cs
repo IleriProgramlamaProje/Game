@@ -19,6 +19,8 @@ public partial class HikayeTesti : Node
             var tam = Paket(fixture: true);
             Sozlesme(demo);
             Kararlar(demo);
+            MuhurVeKayit(demo);
+            OzelKartVeAktorBilgisi();
             Demo(demo);
             AnlatiSurekliligi(demo);
             KapilarVeFinaller(tam);
@@ -39,7 +41,7 @@ public partial class HikayeTesti : Node
 
     private static string Oku(string yol) => Godot.FileAccess.GetFileAsString(yol);
     private static HikayePaketi Paket(bool fixture = false, Func<string, string, string> degistir = null,
-        Func<string, bool> varlik = null, bool yayin = true)
+        Func<string, bool> varlik = null, bool yayin = true, bool? muhruDogrula = null)
     {
         var roller = Tema.Oku(Oku("res://Veri/tema.json")).Karakterler.Select(k => k.Anahtar).ToHashSet();
         return HikayePaketi.Yukle(ad =>
@@ -47,7 +49,7 @@ public partial class HikayeTesti : Node
             string test = "res://Testler/Veri/Hikaye/" + ad;
             string metin = Oku(fixture && Godot.FileAccess.FileExists(test) ? test : HikayePaketi.Dizin + ad);
             return degistir?.Invoke(ad, metin) ?? metin;
-        }, roller, varlik ?? (yol => ResourceLoader.Exists(yol)), yayin);
+        }, roller, varlik ?? (yol => ResourceLoader.Exists(yol)), yayin, muhruDogrula: muhruDogrula ?? degistir == null);
     }
 
     private static string Degistir(string ad, string metin, string hedef, Action<JsonNode> yama)
@@ -77,7 +79,7 @@ public partial class HikayeTesti : Node
 
     private void Sozlesme(HikayePaketi paket)
     {
-        string ornek = Oku("res://Testler/Veri/kart_sozlesmesi_v1.json");
+        string ornek = Oku("res://Testler/Veri/kart_sozlesmesi_v2.json");
         var roller = paket.Roller.Keys.ToHashSet();
         var kartlar = YedekDeste.MetindenYukle(ornek, roller, surumlu: true);
         Kosul(kartlar.Select(k => k.Istedigi).SequenceEqual(new[] { "Sol", "Sağ", "Belirsiz", null }),
@@ -87,10 +89,14 @@ public partial class HikayeTesti : Node
         int eskiAdet = YedekDeste.MetindenYukle(Oku("res://Veri/yedek_deste.json"), roller).Length;
         Kosul(eskiAdet == 600, $"600 eski kart bekleniyor: {eskiAdet}");
         Hata(() => YedekDeste.MetindenYukle(ornek.Replace("\"Sol\"", "\"sol\""), roller), "tercih etiketi");
-        Hata(() => YedekDeste.MetindenYukle(ornek.Replace("schema_version\": 1", "schema_version\": 2"), roller), "sürümü");
-        Kosul(paket.Roller.Count == 23 && paket.Roller["saray_hatun"].Id == "selcen" &&
+        Kosul(YedekDeste.MetindenYukle(ornek.Replace("schema_version\": 2", "schema_version\": 1"), roller).Length == kartlar.Length,
+            "Sürümlü eski kart paketi okunmalı.");
+        Hata(() => YedekDeste.MetindenYukle(ornek.Replace("schema_version\": 2", "schema_version\": 3"), roller), "sürümü");
+        Kosul(paket.Roller.Count == 23 && paket.Karakterler.Count == 31 && paket.Roller["saray_hatun"].Id == "selcen" &&
             paket.Karakterler.Values.Count(k => k.Isim == "Selcen") == 1 &&
-            paket.Karakterler["aras"].Baslik == "Aras Han" && paket.Karakterler["orhan"].BaslangicDurumu == "olu",
+            paket.Karakterler["aras"].Baslik == "Aras Han" && paket.Karakterler["orhan"].BaslangicDurumu == "olu" &&
+            paket.Karakterler["kutalmis"].Baslik == "Kutalmış Han" && paket.Devletler["karasu"].HukumdarId == "batur" &&
+            paket.Karakterler["eren"].BaslangicDurumu == "tanisilmadi",
             "Kimlik kataloğu hatalı.");
         var ters = kartlar[0].TaraflariTersCevir();
         Kosul(ters.Istedigi == "Sağ" && ters.Id == kartlar[0].Id &&
@@ -120,7 +126,9 @@ public partial class HikayeTesti : Node
             if (seed % 2 == 1) yon = yon == HikayeYon.Sol ? HikayeYon.Sag : HikayeYon.Sol;
             Kosul(oturum.KararVer(kart.Kimlik, yon), "Karar kabul edilmeli.");
             Kosul(oturum.Iliskiler[kart.KonusanId] == (seed % 2 == 0 ? 52 : 48), "Standart ilişki farkı hatalı.");
-            Kosul(oturum.SonKarar.KaynakYon == (kart.Ters ? (yon == HikayeYon.Sol ? HikayeYon.Sag : HikayeYon.Sol) : yon),
+            var kaynakYon = kart.Ters ? (yon == HikayeYon.Sol ? HikayeYon.Sag : HikayeYon.Sol) : yon;
+            Kosul(oturum.SonKarar.KaynakYon == kaynakYon && oturum.SonKarar.GosterilenYon == yon &&
+                oturum.SonKarar.SourceOption == (kaynakYon == HikayeYon.Sol ? "A" : "B"),
                 "Ters gösterim kaynak yönü yanlış.");
             Kosul(!oturum.KararVer(kart.Kimlik, yon) && oturum.Kararlar.Count == 1, "Aynı karar iki defa uygulandı.");
             var yuklenen = HikayeOturumu.Kayittan(paket, oturum.KaydiAl());
@@ -172,6 +180,7 @@ public partial class HikayeTesti : Node
         secenek.Remove("olmayan");
         sinir.KararVer(sinir.Kimlik, HikayeYon.Sol);
         Kosul(sinir.Iliskiler["togan"] == 100 && sinir.SonKarar.IliskiFarki["togan"] == 1 &&
+            sinir.SonKarar.IstenenIliskiEtkisi["togan"] > 1 && sinir.SonKarar.IstenenIliskiEtkisi["ahu"] == -5 &&
             sinir.Iliskiler["ahu"] == 0 && sinir.SonKarar.IliskiFarki["ahu"] == -1 && sinir.SonKarar.DevletFarki.Count == 0,
             "Sınırdaki gerçekleşen farklar hatalı.");
         var cift = OzelKartaGit(ozel);
@@ -189,6 +198,95 @@ public partial class HikayeTesti : Node
             else oturum.DevamEt(oturum.Kimlik);
         }
         return oturum;
+    }
+
+    private void MuhurVeKayit(HikayePaketi paket)
+    {
+        static string PaketiDegistir(string ad, string metin) => ad == "denge.json" ? metin + "\n" : metin;
+        Hata(() => Paket(degistir: PaketiDegistir, muhruDogrula: true), "içerik özeti");
+        var degisen = Paket(degistir: PaketiDegistir);
+        var oturum = OzelKartaGit(paket);
+        string once = oturum.KaydiAl();
+        string token = oturum.Kimlik;
+        Hata(() => HikayeOturumu.Kayittan(degisen, once), "içeriği farklı");
+        Kosul(!OzelKartaGit(paket).KararVer(token, HikayeYon.Sol) && !oturum.Iliskiler.ContainsKey("orhan") &&
+            !oturum.Iliskiler.ContainsKey("aras"), "Başka oturumun token'ı veya ilişkisiz kişi kabul edildi.");
+        string klasor = Path.Combine(Path.GetTempPath(), $"buyruk-m0-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(klasor);
+        string yol = Path.Combine(klasor, "hikaye.json");
+        try
+        {
+            HikayeKayitDeposu.Yaz(yol, oturum);
+            Directory.CreateDirectory(yol + ".bak");
+            bool hataAlindi = false;
+            try { HikayeKayitDeposu.Isle(yol, oturum, a => a.KararVer(token, HikayeYon.Sol)); }
+            catch (Exception hata) when (hata is IOException or UnauthorizedAccessException) { hataAlindi = true; }
+            Kosul(hataAlindi && oturum.KaydiAl() == once && File.ReadAllText(yol) == once,
+                "Kayıt başarısızken puan veya aktif checkpoint değişti.");
+            Directory.Delete(yol + ".bak");
+            var sonuc = HikayeKayitDeposu.Isle(yol, oturum, a => a.KararVer(token, HikayeYon.Sol));
+            Kosul(sonuc.Asama == HikayeAsama.Sonuc && oturum.Asama == HikayeAsama.Kart &&
+                sonuc.Kararlar.Count == oturum.Kararlar.Count + 1 && sonuc.SonKarar.InstanceToken == token &&
+                sonuc.SonKarar.EventSeq > 0 && sonuc.SonKarar.SourceOption == "A" &&
+                sonuc.SonKarar.IstenenIliskiEtkisi["togan"] == sonuc.SonKarar.IliskiFarki["togan"],
+                "Karar bir kez ve kaynak seçeneğiyle kayda geçmeli.");
+            Kosul(ReferenceEquals(sonuc, HikayeKayitDeposu.Isle(yol, sonuc, a => a.KararVer(token, HikayeYon.Sol))),
+                "Çift karar sonucu değiştirdi.");
+            hataAlindi = false;
+            try { HikayeKayitDeposu.Isle(yol, oturum, a => a.KararVer(token, HikayeYon.Sag)); }
+            catch (IOException) { hataAlindi = true; }
+            Kosul(hataAlindi && HikayeKayitDeposu.Oku(yol, paket).KaydiAl() == sonuc.KaydiAl(),
+                "Eski oturum durumu yeni sonucu ezdi.");
+
+            File.WriteAllText(yol, sonuc.KaydiAl().Replace(paket.Manifest.ContentVersion, "baska-icerik"));
+            Hata(() => HikayeKayitDeposu.Oku(yol, paket), "içeriği farklı");
+            var bozuk = JsonNode.Parse(sonuc.KaydiAl()).AsObject();
+            bozuk.Remove("content_hash");
+            File.WriteAllText(yol, bozuk.ToJsonString());
+            var kurtarilan = HikayeKayitDeposu.Oku(yol, paket);
+            Kosul(kurtarilan.KaydiAl() == once, "Geçerli yedekten kart girişine dönülemedi.");
+            var tekrar = HikayeKayitDeposu.Isle(yol, kurtarilan, a => a.KararVer(token, HikayeYon.Sol));
+            Kosul(tekrar.KaydiAl() == sonuc.KaydiAl() && File.ReadAllText(yol) == sonuc.KaydiAl(),
+                "Yedekten aynı kararı sürdürmek aynı kayıt ve sonucu üretmeli.");
+        }
+        finally { Directory.Delete(klasor, recursive: true); }
+    }
+
+    private void OzelKartVeAktorBilgisi()
+    {
+        const string kartDosyasi = "ozel_kartlar.json";
+        string VeriyiDegistir(string ad, string metin) => ad switch
+        {
+            kartDosyasi => """
+                [{"id":"C002","source_ref":"I.04","speaker":"umay","text":"Yaralıların bir kısmı kışlaya sığmadı.",
+                  "kind":"story","options":[
+                    {"id":"A","label":"Odaları aç","result":"Sedyeler içeri taşındı.","relation":{},"gauge":{"halk":10,"yonetim":-5}},
+                    {"id":"B","label":"Kışlayı genişlet","result":"Umay ek çadır istedi.","relation":{},"gauge":{"ordu":5,"para":-5}}]}]
+                """,
+            "manifest.json" => Degistir(ad, metin, ad, j => j["ozel_kartlar"] = kartDosyasi),
+            "gunluk.json" => Degistir(ad, metin, ad, j => j[0]["aktorler"] =
+                new JsonArray(JsonValue.Create("player"), JsonValue.Create("selcen"))),
+            "dugumler/01.json" => Degistir(ad, metin, ad, j =>
+            {
+                var dugum = j.AsArray().Single(d => d["id"].GetValue<string>() == "demo_togan_1").AsObject();
+                foreach (string alan in new[] { "konusan_id", "metin", "sol", "sag", "istedigi" }) dugum.Remove(alan);
+                dugum["kart_id"] = "C002";
+                dugum["gerekli_gecmis"] = JsonNode.Parse("""{"kisi_bilgileri":{"selcen":["togan_soylenti"]}}""");
+            }),
+            _ => metin
+        };
+        var paket = Paket(degistir: VeriyiDegistir);
+        var oyun = OzelKartaGit(paket);
+        Kosul(oyun.Biliyor("player", "togan_soylenti") && oyun.Biliyor("selcen", "togan_soylenti") &&
+            !oyun.ArasBiliyor("togan_soylenti") && !oyun.Biliyor("umay", "togan_soylenti") &&
+            oyun.Kart.KonusanId == "umay" && oyun.Kart.Sag == "Kışlayı genişlet", "Kart veya bakış açısı çözümlenemedi.");
+        oyun.KararVer(oyun.Kimlik, HikayeYon.Sag);
+        Kosul(oyun.SonKarar.KartId == "C002" && oyun.SonKarar.SourceOption == "B" &&
+            oyun.SonKarar.IstenenDevletEtkisi["ordu"] == 5 && oyun.SonKarar.IliskiFarki.Count == 0 &&
+            HikayeOturumu.Kayittan(paket, oyun.KaydiAl()).Biliyor("selcen", "togan_soylenti"),
+            "A/B veya kişi bilgisi kayıttan yeniden kurulamadı.");
+        Hata(() => Paket(degistir: (ad, metin) => ad == kartDosyasi
+            ? VeriyiDegistir(ad, metin).Replace("\"B\"", "\"A\"") : VeriyiDegistir(ad, metin)), "A/B");
     }
 
     private void Demo(HikayePaketi paket)
@@ -216,14 +314,18 @@ public partial class HikayeTesti : Node
             var son = HikayeOturumu.Kayittan(paket, oturum.KaydiAl());
             Kosul(son.Asama == HikayeAsama.Bitti && son.FinalBasliklari[0] == (dal == "demo_sadik" ? "Dayanışma" : "Ayrı Yollar"),
                 "Final/epilog kaydı hatalı.");
-            Hata(() => HikayeOturumu.Kayittan(paket, oturum.KaydiAl().Replace("demo-0.1.0", "demo-99")), "içeriği farklı");
+            Hata(() => HikayeOturumu.Kayittan(paket, oturum.KaydiAl().Replace("demo-0.2.0", "demo-99")), "içeriği farklı");
             string yol = Path.Combine(Path.GetTempPath(), $"buyruk-{Guid.NewGuid():N}.json");
             try
             {
                 HikayeKayitDeposu.Yaz(yol, oturum);
                 Kosul(HikayeKayitDeposu.Oku(yol, paket).KaydiAl() == oturum.KaydiAl(), "Atomik dosya turu hatalı.");
             }
-            finally { File.Delete(yol); }
+            finally
+            {
+                File.Delete(yol);
+                File.Delete(yol + ".lock");
+            }
         }
     }
 
@@ -334,8 +436,8 @@ public partial class HikayeTesti : Node
     {
         var p = paket.Karakterler.Keys.Where(k => k != "aras").ToDictionary(k => k, _ => 50);
         var yasam = p.Keys.ToDictionary(k => k, _ => "canli");
-        foreach (var (ad, kisi) in new[] { ("c4_demir_gate", "demirhan_hukumdari"), ("c5_togan_gate", "togan"),
-            ("c5_ahu_gate", "ahu"), ("c5_selcen_gate", "selcen"), ("c6_demir_gate", "demirhan_hukumdari") })
+        foreach (var (ad, kisi) in new[] { ("c4_demir_gate", "kutalmis"), ("c5_togan_gate", "togan"),
+            ("c5_ahu_gate", "ahu"), ("c5_selcen_gate", "selcen"), ("c6_demir_gate", "kutalmis") })
         {
             var kapı = paket.Dugumler[ad];
             int alt = ad == "c6_demir_gate" ? 40 : 45;
@@ -363,9 +465,9 @@ public partial class HikayeTesti : Node
             ("son_han", [("togan",40),("selim",40),("kemal",40),("alper",40),("sungur",40),("suna",40),("savci",40)]),
             ("kirik_tac", [("togan",44)]),
             ("sessiz_veda", [("togan",65)]),
-            ("altin_cag", [("togan",65),("selim",70),("kemal",70),("demirhan_hukumdari",65)]),
-            ("iki_sancak", [("suna",65),("savci",65),("demirhan_hukumdari",55)]),
-            ("demir_taht", [("alper",65),("sungur",65),("demirhan_hukumdari",39)])
+            ("altin_cag", [("togan",65),("selim",70),("kemal",70),("kutalmis",65)]),
+            ("iki_sancak", [("suna",65),("savci",65),("kutalmis",55)]),
+            ("demir_taht", [("alper",65),("sungur",65),("kutalmis",39)])
         })
         {
             foreach (string epilog in new[] { "selcen", "ahu", "yalnizlik" })
@@ -448,11 +550,11 @@ public partial class HikayeTesti : Node
             Kosul(oturum.Asama == HikayeAsama.Bitti, "İlişki ucu oynanışı tamamlanmadı.");
             foreach (var (dugum, kisi, olumlu, olumsuz) in new[]
             {
-                ("c4_demir_gate", "demirhan_hukumdari", 65, 35),
+                ("c4_demir_gate", "kutalmis", 65, 35),
                 ("c5_selcen_gate", "selcen", 65, 35),
                 ("c5_togan_gate", "togan", 65, 35),
                 ("c5_ahu_gate", "ahu", 65, 35),
-                ("c6_demir_gate", "demirhan_hukumdari", 70, 30)
+                ("c6_demir_gate", "kutalmis", 70, 30)
             })
             {
                 var karar = oturum.Kapilar.Single(k => k.DugumId == dugum);
@@ -531,7 +633,7 @@ public partial class HikayeTesti : Node
             }),
             _ => metin
         };
-        var yeni = Paket(degistir: PaketDuzenle);
+        var yeni = Paket(degistir: PaketDuzenle, yayin: false);
         var oturum = OzelKartaGit(yeni);
         oturum.KararVer(oturum.Kimlik, HikayeYon.Sol);
         oturum.DevamEt(oturum.Kimlik);
@@ -633,6 +735,8 @@ public partial class HikayeTesti : Node
         {
             ekran.QueueFree();
             File.Delete(yol);
+            File.Delete(yol + ".bak");
+            File.Delete(yol + ".lock");
         }
     }
 

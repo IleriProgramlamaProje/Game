@@ -17,12 +17,12 @@
     "tip": "story_card",
     "chapter": 6,
     "sonraki": "c6_demir_gate",
-    "konusan_id": "demirhan_hukumdari",
+    "konusan_id": "kutalmis",
     "metin": "Demo kararı: Bugün beraber görüşelim mi?",
     "sol": {
       "etiket": "Birlikte vakit geçir",
       "iliski_etkisi": {
-        "demirhan_hukumdari": 5
+        "kutalmis": 5
       },
       "devlet_etkisi": {},
       "sonuc": "Görüşme gerçekleşti."
@@ -30,7 +30,7 @@
     "sag": {
       "etiket": "Görüşmeyi sonra yap",
       "iliski_etkisi": {
-        "demirhan_hukumdari": -5
+        "kutalmis": -5
       },
       "devlet_etkisi": {},
       "sonuc": "Görüşme ertelendi."
@@ -45,7 +45,7 @@
     "dallar": [
       {
         "kosul": {
-          "relationship": "demirhan_hukumdari",
+          "relationship": "kutalmis",
           "gte": 70
         },
         "hedef": "c6_demir_gate_yuksek"
@@ -54,11 +54,11 @@
         "kosul": {
           "all": [
             {
-              "relationship": "demirhan_hukumdari",
+              "relationship": "kutalmis",
               "gte": 40
             },
             {
-              "relationship": "demirhan_hukumdari",
+              "relationship": "kutalmis",
               "lt": 70
             }
           ]
