@@ -127,7 +127,7 @@ expand_icon = true
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 52)
-text = "HİKÂYE DEMOSU"
+text = "HİKÂYE"
 icon = ExtResource("5")
 expand_icon = true
 

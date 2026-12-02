@@ -31,6 +31,7 @@ public sealed partial class HikayePaketi
             }
         }
 
+        bool ortakKarakterler = Manifest.OrtakDosyalar?.Contains("karakterler.json") == true;
         foreach (var k in Karakterler.Values)
         {
             Sart(YasamDurumlari.Contains(k.BaslangicDurumu) && !string.IsNullOrWhiteSpace(k.Isim) &&
@@ -39,7 +40,8 @@ public sealed partial class HikayePaketi
                 (IliskiTutulur(k.Id) || k.BaslangicIliskisi == null), $"{k.Id}: karakter tanımı geçersiz.");
             Varlik(k.Portre, k.Id);
             foreach (string bilgi in k.BiyografiKayitlari)
-                Sart(bilgi != null && Gunluk.TryGetValue(bilgi, out var b) && b.KarakterId == k.Id,
+                Sart(Kart.GecerliKimlik(bilgi) &&
+                    (Gunluk.TryGetValue(bilgi, out var b) ? b.KarakterId == k.Id : ortakKarakterler),
                     $"{k.Id}: biyografi referansı geçersiz: {bilgi}");
         }
         foreach (var devlet in Devletler.Values)
@@ -111,6 +113,7 @@ public sealed partial class HikayePaketi
         }
         foreach (var d in Dugumler.Values)
         {
+            Sart(d.SourceRef == null || Kart.GecerliKimlik(d.SourceRef), $"{d.Id}: kaynak referansı geçersiz.");
             OlaylariDogrula(d.Olaylar, d.Id);
             olaylar.UnionWith(d.Olaylar ?? []);
             if (d.Tip != "story_card" || d.KartId != null) continue;
@@ -209,14 +212,18 @@ public sealed partial class HikayePaketi
                     }
                     break;
                 case "political_ending":
-                    Sart(d.SahneId == null, $"{d.Id}: siyasi sonun sahnesi final tanımından gelmeli.");
+                    Sart(!Manifest.Kesit && d.SahneId == null, $"{d.Id}: siyasi sonun sahnesi final tanımından gelmeli.");
                     break;
                 case "ending":
-                    Sart(d.Sonraki == null, $"{d.Id}: finalden sonra düğüm olamaz.");
+                    Sart(!Manifest.Kesit && d.Sonraki == null, $"{d.Id}: finalden sonra düğüm olamaz.");
+                    break;
+                case "slice_end":
+                    Sart(Manifest.Kesit && d.Sonraki == null && d.SahneId == null,
+                        $"{d.Id}: kesit bitişi yalnızca kesit paketinde terminal olabilir.");
                     break;
                 default: throw new FormatException($"{d.Id}: bilinmeyen düğüm türü {d.Tip}");
             }
-            if (d.Tip is not ("ending" or "gate")) Sart(d.Sonraki != null, $"{d.Id}: sonraki düğüm eksik.");
+            if (d.Tip is not ("ending" or "slice_end" or "gate")) Sart(d.Sonraki != null, $"{d.Id}: sonraki düğüm eksik.");
         }
 
         var tamamlanan = new HashSet<string>();
@@ -258,7 +265,7 @@ public sealed partial class HikayePaketi
                 f.SiyasiSonlar.All(siyasiSonlar.Contains)), $"{f.Id}: epilog siyasi sonuç kısıtı geçersiz.");
             if (!HikayeKosulu.Bos(f.Kosul)) HikayeKosulu.Eslesir(f.Kosul, iliskiler);
         }
-        Sart(Finaller.SiyasiFallback != null && Finaller.EpilogFallback != null &&
+        Sart(Manifest.Kesit || Finaller.SiyasiFallback != null && Finaller.EpilogFallback != null &&
             Finaller.Siyasi.Any(f => f.Id == Finaller.SiyasiFallback && VarsayilanFinal(f)) &&
             Finaller.Epilog.Any(f => f.Id == Finaller.EpilogFallback && VarsayilanFinal(f)),
             "Siyasi ve kişisel koşulsuz fallback gerekli.");
@@ -313,7 +320,7 @@ public sealed partial class HikayePaketi
     }
 
     private static IEnumerable<string> Hedefler(HikayeDugum d) =>
-        d.Tip == "ending" ? [] : d.Tip == "gate" ?
+        d.Tip is "ending" or "slice_end" ? [] : d.Tip == "gate" ?
             (d.Dallar ?? []).Select(a => a?.Hedef).Append(d.Fallback) : [d.Sonraki];
 
     internal static void Sart(bool kosul, string mesaj)

@@ -12,6 +12,7 @@ public partial class HikayeEkrani : Control
     private const string Jenerik = "res://Sahneler/Credits.tscn";
     private const string PaketArgumani = "--hikaye-paket=";
     internal string KayitYolu { get; set; } = Globalize("user://hikaye_demo.json");
+    internal string KesitKayitYolu { get; set; } = Globalize("user://hikaye_ilk_buyruk.json");
     private static string Globalize(string yol) => ProjectSettings.GlobalizePath(yol);
 
     private DiyalogKutusu _diyalog;
@@ -27,9 +28,11 @@ public partial class HikayeEkrani : Control
     private bool _dugmeyleIlerle;
     private bool _katmanAcik;
     private bool _ekranDegisti;
+    private bool _ilkBuyruk;
     private Action _katmanGeri;
     private string _gosterilenKimlik;
     private Control _eskiOdak;
+    private string AktifKayitYolu => _ilkBuyruk ? KesitKayitYolu : KayitYolu;
 
     public override void _Ready()
     {
@@ -79,37 +82,49 @@ public partial class HikayeEkrani : Control
     private void Giris()
     {
         Bul<Control>("Cerceve").Hide();
-        KatmanAc("Hikâye Demosu", MenuyeDon);
-        Satir("Aras Han · İki bölüm");
+        KatmanAc(_ilkBuyruk ? "İlk buyruk" : "Hikâye", _ilkBuyruk ? () => KesitiSec(false) : MenuyeDon);
         try
         {
             var paketParametresi = OS.IsDebugBuild()
                 ? OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith(PaketArgumani + "res://", StringComparison.Ordinal))
                 : null;
-            string dizin = paketParametresi == null ? HikayePaketi.Dizin : paketParametresi[PaketArgumani.Length..].TrimEnd('/') + "/";
+            string dizin = _ilkBuyruk ? HikayePaketi.IlkBuyrukDizini : paketParametresi == null
+                ? HikayePaketi.Dizin : paketParametresi[PaketArgumani.Length..].TrimEnd('/') + "/";
             _paket = HikayePaketi.GodotYukle(dizin, yayin: !OS.IsDebugBuild());
-            if (paketParametresi != null)
+            if (!_ilkBuyruk && paketParametresi != null)
             {
                 string id = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(dizin)))[..12];
                 KayitYolu = Globalize($"user://hikaye_yazar_{id}.json");
             }
             foreach (string uyari in _paket.Uyarilar) GD.PushWarning(uyari);
             _gorunum.TahtSalonu(Doku("taht_salonu"), Doku("hukumdar_bey"));
-            bool kayitVar = HikayeKayitDeposu.Var(KayitYolu);
+            if (!_ilkBuyruk && paketParametresi == null)
+            {
+                Dugme("İlk buyruk", () => KesitiSec(true), "PrimaryButton");
+                Satir("Hikâye demosu · İki bölüm");
+            }
+            bool kayitVar = HikayeKayitDeposu.Var(AktifKayitYolu);
             if (kayitVar)
-                Dugme("Hikâyeye Devam Et", () => Baslat(yukle: true), "PrimaryButton");
-            Dugme("Yeni Hikâye", YeniHikaye, kayitVar ? "" : "PrimaryButton");
+                Dugme("Hikâyeye Devam Et", () => Baslat(yukle: true), _ilkBuyruk ? "PrimaryButton" : "");
+            Dugme("Yeni Hikâye", YeniHikaye, _ilkBuyruk && !kayitVar ? "PrimaryButton" : "");
         }
         catch (Exception hata) when (Gosterilebilir(hata))
         {
             Satir(hata.Message);
         }
-        Dugme("Ana Menü", MenuyeDon);
+        if (_ilkBuyruk) Dugme("Hikâyelere Dön", () => KesitiSec(false));
+        else Dugme("Ana Menü", MenuyeDon);
+    }
+
+    private void KesitiSec(bool ilkBuyruk)
+    {
+        _ilkBuyruk = ilkBuyruk;
+        Giris();
     }
 
     private void YeniHikaye()
     {
-        if (!HikayeKayitDeposu.Var(KayitYolu))
+        if (!HikayeKayitDeposu.Var(AktifKayitYolu))
         {
             Baslat(yukle: false);
             return;
@@ -124,8 +139,8 @@ public partial class HikayeEkrani : Control
     {
         try
         {
-            var aday = yukle ? HikayeKayitDeposu.Oku(KayitYolu, _paket) : new(_paket, GD.Randi());
-            if (!yukle) HikayeKayitDeposu.Yaz(KayitYolu, aday);
+            var aday = yukle ? HikayeKayitDeposu.Oku(AktifKayitYolu, _paket) : new(_paket, GD.Randi());
+            if (!yukle) HikayeKayitDeposu.Yaz(AktifKayitYolu, aday);
             _oturum = aday;
             KatmaniKapat();
             Bul<Control>("Cerceve").Show();
@@ -167,6 +182,12 @@ public partial class HikayeEkrani : Control
                 _diyalog.Goster("Kararın Sonucu", _oturum.SonKarar.Sonuc);
                 break;
             case HikayeAsama.Bitti:
+                if (_paket.Manifest.Kesit)
+                {
+                    KatmanAc("Kesit tamamlandı", MenuyeDon);
+                    Dugme("Ana Menü", MenuyeDon, "PrimaryButton");
+                    break;
+                }
                 KatmanAc("Hikâyenin Sonu", MenuyeDon);
                 foreach (string baslik in _oturum.FinalBasliklari) Satir(baslik);
                 Dugme("Emeği Geçenler", () => GetTree().ChangeSceneToFile(Jenerik), "PrimaryButton");
@@ -251,7 +272,7 @@ public partial class HikayeEkrani : Control
         if (_katmanAcik || _ekranDegisti || _oturum == null) return;
         try
         {
-            var aday = HikayeKayitDeposu.Isle(KayitYolu, _oturum, islem);
+            var aday = HikayeKayitDeposu.Isle(AktifKayitYolu, _oturum, islem);
             if (ReferenceEquals(aday, _oturum)) return;
             _oturum = aday;
             Goster();

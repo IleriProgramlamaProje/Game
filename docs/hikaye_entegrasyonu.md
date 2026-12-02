@@ -1,8 +1,18 @@
 # BUYRUK hikâye entegrasyonu
 
-Ana menüde **Hikâye Demosu** iki kısa bölüm açar. Aras Han sabittir. Togan ile iki özel kararda iki olumlu seçim sadakat, karışık seçim müzakere, iki olumsuz seçim rakip sahnesini açar. Sadakat ve diğer yolların siyasi kapanışları ile epilogları farklıdır. Demodaki sahne, metin ve süreler altyapı örnekleridir.
+Ana menüde **Hikâye**, İlk buyruk kesitini ve iki bölümlük demoyu açar. Demoda Aras Han sabittir. Togan ile iki özel kararda iki olumlu seçim sadakat, karışık seçim müzakere, iki olumsuz seçim rakip sahnesini açar. Sadakat ve diğer yolların siyasi kapanışları ile epilogları farklıdır. Demodaki sahne, metin ve süreler altyapı örnekleridir.
 
 M0 paket, kart ve kayıt sözleşmesi kardeş Docs deposundaki hikaye_sozlesmesi.md dosyasındadır.
+
+## M1 İlk buyruk kesiti
+
+Ana menüde **Hikâye → İlk buyruk** ile açılır ve ayrı bir kayıt kullanır. Kesit, güncel senaryonun 8–10. sayfalarındaki I.04 Divan diyaloğunu, sırayla C002–C006 kararlarını ve kapanışı içerir. Hekim Umay, Timur, Kemal, Elif ve Selim mevcut rol portrelerini kullanır. Togan kapanışta anlatı metninde anılır.
+
+C006 sonrasında kesite özgü bir test kapısı, Selim’in 50 başlangıç ilişkisinden ulaştığı 55 veya 45 değerini ayrı checkpoint’lerde doğrular. İki dal aynı kaynak kapanışını oynatır ve siyasi/kişisel final seçmeden kesiti tamamlar. Bu ilişki ölçütü tam senaryoda yeni bir rota kuralı oluşturmaz.
+
+`game/Veri/Hikaye/IlkBuyruk/manifest.json` paylaşılan katalog, denge, deste, havuz, devlet ve varlık dosyalarını `ortak_dosyalar` alanında belirtir. Bunlar ana hikâye dizininden okunur ve kesitin içerik özetine dahildir. Günlük kayıtları her paketin kendi düğümlerine bağlıdır. `kesit: true` paketinde `slice_end` bir terminal düğümüdür. Düğümdeki `source_ref` özgün sahne numarasını, `kart_id` ise ayrı `ozel_kartlar.json` dosyasındaki C kimliğini taşır.
+
+Kesiti değiştirince içerik sürümünü artır ve Game kökünden `python3 araclar/hikaye_paketi_muhurle.py game/Veri/Hikaye/IlkBuyruk --ortak game/Veri/Hikaye` ile manifest özetini güncelle. Aynı komuta `--check` ekleyerek doğrula. Hikâye testi 32 A/B birleşimini, iki kapı sonucunu, kart/sonuç/kapı sonrası yeniden açmayı ve ana menüye dönüş seçeneğini sınar.
 
 ## Veri dosyaları
 

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "ilk_buyruk_divan",
+    "satirlar": [
+      {
+        "metin": "Kapılar açılır. Aras, babasının tahtını ilk kez boş görür. Tahtın basamaklarından birinde çocukken çizdiği küçük bir çizik vardır. Selim önde, Elif elinde defterle sağında; Kemal ve Timur karşılıklı durur. İdris dua yerine kısa bir adalet öğüdü verir. Togan, kardeşinin arkasında yer alır; kimi beyler gözlerini ona çevirir. Aras otururken yüzük parmağında dönmektedir, henüz tam oturmamıştır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "konusan_id": "idris",
+        "metin": "Hükümdarlık hakkı kadar halkın hakkı da bugün önümüzdedir. Emaneti gözetmeni dilerim.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "konusan_id": "timur",
+        "metin": "Ordu yeni hanın buyruğunu bekler. Sınırdaki kaybımız, başıboş bırakılacak bir mesele değil.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "konusan_id": "kemal",
+        "metin": "Orduya ödeme yapılacak, cenaze masrafı kapanacak, kış erzağı sayılacak. Bunların hepsi aynı sandıktan çıkar.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "konusan_id": "cemal",
+        "metin": "Sandığın kendisi de bir gün huzura çıkıp maaş isterse şaşırmam.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Elif gülmemeye çalışır. Aras, istemsizce nefes verir. Selim yüzüğü düzeltir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "konusan_id": "selim",
+        "metin": "Önce ülkeni dinle. Baban da ilk gün bunu yapmakta zorlanmıştı.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "konusan_id": "aras",
+        "metin": "Öyleyse başlayalım. Ama birer birer. Elif, söylediğimiz her şeyi yazma. Yaptığımız her şeyi yaz.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "konusan_id": "elif",
+        "metin": "Yazının hesabı eyleme sorulacaksa, Han'ım, yarın bu defteri birlikte açarız.",
+        "mekan": "taht_salonu"
+      }
+    ]
+  },
+  {
+    "id": "ilk_buyruk_kapanis",
+    "satirlar": [
+      {
+        "metin": "Togan, kapıya doğru yönelen Timur'a selam verir. Timur, Togan'a bakarken babasını hatırlamış gibi kısa bir gülümseme gösterir. Aras bunu fark eder, bir şey demez.",
+        "mekan": "taht_salonu"
+      }
+    ]
+  }
+]

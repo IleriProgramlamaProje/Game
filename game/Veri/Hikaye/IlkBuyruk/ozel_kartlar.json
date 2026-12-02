@@ -1,0 +1,163 @@
+[
+  {
+    "id": "C002",
+    "source_ref": "I.04",
+    "speaker": "umay",
+    "text": "Sınırdan dönen yaralıların bir kısmı kışlaya sığmadı. Sarayın boş odalarını açarsak daha çok kişiyi tedavi ederiz; muhafızlar kendi yerlerini kaybeder.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Odaları aç",
+        "result": "Umay, sedyelerin içeri taşındığını haber verir.",
+        "relation": {},
+        "gauge": {
+          "halk": 10,
+          "yonetim": -5
+        }
+      },
+      {
+        "id": "B",
+        "label": "Kışlayı genişlet",
+        "result": "Muhafızlar yerinde kalır; Umay ek çadır ister.",
+        "relation": {},
+        "gauge": {
+          "ordu": 5,
+          "para": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "C003",
+    "source_ref": "I.04",
+    "speaker": "timur",
+    "text": "Yeni hanın askere ilk sözü gecikmemeli. Yaralı bölüklerin ücretini peşin ödeyelim; hazineyi zorlarız ama nöbetler çözülmez.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ücreti peşin öde",
+        "result": "Timur emri kendi eliyle birliklere taşır.",
+        "relation": {
+          "timur": 10
+        },
+        "gauge": {
+          "ordu": 10,
+          "para": -10
+        }
+      },
+      {
+        "id": "B",
+        "label": "Ödemeyi sıraya koy",
+        "result": "Timur hesabı kabul eder ama erlerin önünde mahcup kalır.",
+        "relation": {
+          "timur": -10
+        },
+        "gauge": {
+          "para": 5,
+          "ordu": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "C004",
+    "source_ref": "I.04",
+    "speaker": "kemal",
+    "text": "Cenaze masrafı beklediğimizden yüksek. Beylerin hediyelerini hazineye yazalım; karşılığında ayrıcalık istemelerine şimdiden razı olmayalım.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Hesaba geçir",
+        "result": "Kemal her hediyeyi kayda alır.",
+        "relation": {
+          "kemal": 5
+        },
+        "gauge": {
+          "para": 5,
+          "yonetim": -5
+        }
+      },
+      {
+        "id": "B",
+        "label": "Hazine dışında tut",
+        "result": "Tören hediyeleri aileye kalır; Kemal hesabı kapatmakta zorlanır.",
+        "relation": {
+          "kemal": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "para": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "C005",
+    "source_ref": "I.04",
+    "speaker": "elif",
+    "text": "Önceki hanın defterlerinde bazı başvurular cevapsız. Onları da yeni deftere geçirirsem bugünkü işleri geciktireceğim.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Eski başvuruları kaydet",
+        "result": "Elif boş bir sayfayı ayırır.",
+        "relation": {
+          "elif": 10
+        },
+        "gauge": {
+          "yonetim": 5,
+          "para": -5
+        }
+      },
+      {
+        "id": "B",
+        "label": "Yeni işlerden başla",
+        "result": "Elif eski dosyaları kaldırır, fakat yok etmez.",
+        "relation": {
+          "elif": -5
+        },
+        "gauge": {
+          "para": 5,
+          "halk": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "C006",
+    "source_ref": "I.04",
+    "speaker": "selim",
+    "text": "Beyler ilk gün kesin bir söz duymak istiyor. Babanızın düzenini koruyacağınızı ilan etmek huzur verir; yeni tedbirler için elimiz daralır.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Düzeni şimdilik koru",
+        "result": "Selim beyleri yatıştırır.",
+        "relation": {
+          "selim": 5
+        },
+        "gauge": {
+          "yonetim": 10,
+          "halk": -5
+        }
+      },
+      {
+        "id": "B",
+        "label": "Değişime açık ol",
+        "result": "Selim ilanı yumuşatır; bazı beyler ayrılırken kaygılıdır.",
+        "relation": {
+          "selim": -5
+        },
+        "gauge": {
+          "halk": 5,
+          "yonetim": -5
+        }
+      }
+    ]
+  }
+]

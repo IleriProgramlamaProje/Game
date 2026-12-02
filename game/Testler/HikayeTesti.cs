@@ -21,6 +21,7 @@ public partial class HikayeTesti : Node
             Kararlar(demo);
             MuhurVeKayit(demo);
             OzelKartVeAktorBilgisi();
+            IlkBuyruk();
             Demo(demo);
             AnlatiSurekliligi(demo);
             KapilarVeFinaller(tam);
@@ -29,6 +30,7 @@ public partial class HikayeTesti : Node
             Grafik();
             YazarDali();
             await Arayuz();
+            await IlkBuyrukArayuzu();
             GD.Print($"HİKÂYE TESTLERİ BAŞARILI ({_kontrol} kontrol)");
             GetTree().Quit();
         }
@@ -40,6 +42,66 @@ public partial class HikayeTesti : Node
     }
 
     private static string Oku(string yol) => Godot.FileAccess.GetFileAsString(yol);
+
+    private void IlkBuyruk()
+    {
+        var paket = HikayePaketi.GodotYukle(HikayePaketi.IlkBuyrukDizini, yayin: true);
+        var konusanlar = new[] { "umay", "timur", "kemal", "elif", "selim" };
+        var kartIds = new[] { "C002", "C003", "C004", "C005", "C006" };
+        var devletA = new (string, int)[][] {
+            [("halk", 10), ("yonetim", -5)], [("ordu", 10), ("para", -10)], [("para", 5), ("yonetim", -5)],
+            [("yonetim", 5), ("para", -5)], [("yonetim", 10), ("halk", -5)]
+        };
+        var devletB = new (string, int)[][] {
+            [("ordu", 5), ("para", -5)], [("para", 5), ("ordu", -5)], [("yonetim", 5), ("para", -5)],
+            [("para", 5), ("halk", -5)], [("halk", 5), ("yonetim", -5)]
+        };
+        int[] iliskiA = [0, 10, 5, 10, 5], iliskiB = [0, -10, -5, -5, -5];
+        Kosul(paket.Dugumler["ch01_s04"].SourceRef == "I.04" &&
+            paket.Sahneler["ilk_buyruk_divan"].Satirlar.Length == 9 &&
+            paket.OzelKartlar.Keys.ToHashSet().SetEquals(kartIds), "I.04 sahne ve kaynak kart envanteri hatalı.");
+
+        for (int secimler = 0; secimler < 32; secimler++)
+        {
+            var oyun = new HikayeOturumu(paket, 19);
+            Kosul(oyun.Asama == HikayeAsama.Sahne && oyun.Kart == null &&
+                !oyun.KararVer(oyun.Kimlik, HikayeYon.Sol), "Divan diyaloğu karta geçmeden bitmeli.");
+            oyun.DevamEt(oyun.Kimlik);
+            var beklenenDevlet = oyun.Devlet.ToDictionary();
+            for (int i = 0; i < kartIds.Length; i++)
+            {
+                bool b = (secimler & (1 << i)) != 0;
+                var yon = b ? HikayeYon.Sag : HikayeYon.Sol;
+                var kart = oyun.Kart;
+                var ozel = paket.OzelKartlar[kartIds[i]];
+                var secenek = ozel.Options[(int)yon];
+                Kosul(oyun.Dugum.KartId == kartIds[i] && kart is { Ters: false } && kart.KonusanId == konusanlar[i] &&
+                    kart.Sol == ozel.Options[0].Label && kart.Sag == ozel.Options[1].Label, "Sıralı I.04 kartı veya sabit A/B gösterimi hatalı.");
+                Kosul(oyun.KararVer(kart.Kimlik, yon) && !oyun.KararVer(kart.Kimlik, yon), "I.04 kararı tek kez alınmalı.");
+                var fark = b ? devletB[i] : devletA[i];
+                foreach (var (key, delta) in fark) beklenenDevlet[key] += delta;
+                int iliski = b ? iliskiB[i] : iliskiA[i];
+                var sonuc = oyun.SonKarar;
+                Kosul(sonuc.KartId == kartIds[i] && sonuc.SourceOption == (b ? "B" : "A") &&
+                    sonuc.Sonuc == secenek.Result && sonuc.DevletFarki.Count == fark.Length &&
+                    fark.All(e => sonuc.DevletFarki.GetValueOrDefault(e.Item1) == e.Item2) &&
+                    sonuc.IliskiFarki.Count == (iliski == 0 ? 0 : 1) &&
+                    oyun.Iliskiler[konusanlar[i]] == 50 + iliski && oyun.Devlet.All(e => beklenenDevlet[e.Key] == e.Value),
+                    $"{kartIds[i]} anlatı sonucu veya etkisi hatalı.");
+                oyun.DevamEt(oyun.Kimlik);
+            }
+            bool degisim = (secimler & 16) != 0;
+            string hedef = degisim ? "ch01_s04_kapanis_degisim" : "ch01_s04_kapanis_duzen";
+            Kosul(oyun.Kapilar is [{ DugumId: "ch01_s04_kapi" }] && oyun.Kapilar[0].Hedef == hedef &&
+                oyun.Kapilar[0].Iliskiler["selim"] == (degisim ? 45 : 55) &&
+                oyun.Sahne.Id == "ilk_buyruk_kapanis", "Selim'in ilişki anlığı doğru kapanış checkpoint'ini seçmedi.");
+            string kayit = oyun.KaydiAl();
+            oyun = HikayeOturumu.Kayittan(paket, kayit);
+            Kosul(oyun.KaydiAl() == kayit && oyun.Dugum.Id == hedef && oyun.DevamEt(oyun.Kimlik) &&
+                oyun.Asama == HikayeAsama.Bitti && oyun.SiyasiSon == null && oyun.FinalBasliklari.Count == 0,
+                "Kesit kaydı, kapanış veya terminal durum hatalı.");
+        }
+    }
     private static HikayePaketi Paket(bool fixture = false, Func<string, string, string> degistir = null,
         Func<string, bool> varlik = null, bool yayin = true, bool? muhruDogrula = null)
     {
@@ -737,6 +799,121 @@ public partial class HikayeTesti : Node
             File.Delete(yol);
             File.Delete(yol + ".bak");
             File.Delete(yol + ".lock");
+        }
+    }
+
+    private async System.Threading.Tasks.Task IlkBuyrukArayuzu()
+    {
+        string klasor = Path.Combine(Path.GetTempPath(), $"buyruk-i04-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(klasor);
+        string demoYolu = Path.Combine(klasor, "demo.json");
+        string kesitYolu = Path.Combine(klasor, "ilk-buyruk.json");
+        var sahne = GD.Load<PackedScene>("res://Sahneler/Hikaye.tscn");
+        var paket = HikayePaketi.GodotYukle(HikayePaketi.IlkBuyrukDizini);
+        HikayeEkrani ekran = null;
+
+        HikayeEkrani EkranAc()
+        {
+            var yeni = sahne.Instantiate<HikayeEkrani>();
+            yeni.KayitYolu = demoYolu;
+            yeni.KesitKayitYolu = kesitYolu;
+            AddChild(yeni);
+            return yeni;
+        }
+        Button Dugme(string metin) => ekran.FindChildren("*", "Button", true, false).OfType<Button>()
+            .Single(b => b.IsVisibleInTree() && b.Text == metin);
+        void Tikla(string metin) => Dugme(metin).EmitSignal(BaseButton.SignalName.Pressed);
+        DiyalogKutusu Kutu() => ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu");
+        string Diyalog() => Kutu().TamMetin;
+        HikayeOturumu Kayit() => HikayeKayitDeposu.Oku(kesitYolu, paket);
+        async System.Threading.Tasks.Task Kare()
+        {
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        }
+        async System.Threading.Tasks.Task DiyaloguGec()
+        {
+            Kutu().Tamamla();
+            if (Dugme("Devam Et").Disabled) throw new InvalidOperationException("I.04 satırı ilerlemiyor.");
+            Tikla("Devam Et");
+            await Kare();
+        }
+        async System.Threading.Tasks.Task YenidenAc()
+        {
+            ekran?.QueueFree();
+            await Kare();
+            ekran = EkranAc();
+            await Kare();
+            Tikla("İlk buyruk");
+            Tikla("Hikâyeye Devam Et");
+            await Kare();
+            Kutu().Aninda = true;
+        }
+
+        try
+        {
+            ekran = EkranAc();
+            await Kare();
+            Tikla("İlk buyruk");
+            Tikla("Yeni Hikâye");
+            await Kare();
+            Kutu().Aninda = true;
+            Kosul(Kayit().Dugum.Id == "ch01_s04" && Diyalog().StartsWith("Kapılar açılır.") &&
+                !Kutu().Kaydirilabilir && !File.Exists(demoYolu), "Menü yanlış sahneye veya kayıt yuvasına geçti.");
+            var cerceve = Kutu().GetGlobalRect();
+            var gorunen = GetViewport().GetVisibleRect();
+            Kosul(cerceve.Position.X >= 0 && cerceve.End.X <= gorunen.Size.X && cerceve.End.Y <= gorunen.Size.Y,
+                "I.04 açılış diyaloğu ekrandan taşıyor.");
+            int satirSayisi = paket.Sahneler["ilk_buyruk_divan"].Satirlar.Length;
+            for (int i = 0; i < satirSayisi; i++) await DiyaloguGec();
+            Kosul(Kayit().Dugum.KartId == "C002" && Kutu().Kaydirilabilir, "S2 sonunda Umay'ın kartı açılmadı.");
+            await YenidenAc();
+            Kosul(Kayit().Dugum.KartId == "C002" && Diyalog().StartsWith("Sınırdan dönen yaralıların"), "Kart girişinde devam bozuldu.");
+            for (int i = 0; i < 5; i++)
+            {
+                Kutu().Tamamla();
+                if (i == 0)
+                {
+                    var baslangic = Kutu().GetGlobalRect().GetCenter();
+                    var bitis = baslangic - new Vector2(155, 0);
+                    var goruntuleme = GetViewport();
+                    goruntuleme.PushInput(new InputEventScreenTouch { Index = 0, Pressed = true, Position = baslangic }, true);
+                    goruntuleme.PushInput(new InputEventScreenDrag { Index = 0, Position = bitis }, true);
+                    goruntuleme.PushInput(new InputEventScreenTouch { Index = 0, Pressed = false, Position = bitis }, true);
+                    await ToSignal(GetTree().CreateTimer(0.4), SceneTreeTimer.SignalName.Timeout);
+                }
+                else
+                {
+                    Kutu().KlavyeyleYonel(i == 4 ? KartTarafi.Sag : KartTarafi.Sol);
+                    Kutu().KlavyeyleOnayla();
+                }
+                await Kare();
+                var sonuc = Kayit();
+                Kosul(sonuc.Asama == HikayeAsama.Sonuc && sonuc.Kararlar.Count == i + 1 && !Kutu().Kaydirilabilir,
+                    "Karar sonucu ekrandan bir kez kayda yazılmalı.");
+                if (i == 0)
+                {
+                    string portre = ekran.GetNode<SahneGorunumu>("%Gorunum").Ziyaretci.ResourcePath;
+                    string beklenen = sonuc.KaydiAl();
+                    await YenidenAc();
+                    Kosul(Kayit().KaydiAl() == beklenen && Diyalog().StartsWith("Umay, sedyelerin") &&
+                        portre.EndsWith("/bas_hekim.svg") &&
+                        ekran.GetNode<SahneGorunumu>("%Gorunum").Ziyaretci.ResourcePath == portre,
+                        "Karar sonucu, metni veya hazır portresiyle yeniden açılmadı.");
+                }
+                await DiyaloguGec();
+            }
+            Kosul(Kayit().Kapilar.Single().Hedef == "ch01_s04_kapanis_degisim" &&
+                Diyalog().StartsWith("Togan, kapıya"), "Kapı sonrası kaynak kapanış sahnesi eksik.");
+            await YenidenAc();
+            Kosul(Kayit().Dugum.Id == "ch01_s04_kapanis_degisim", "Kapı sonrası kayıt başka dala döndü.");
+            await DiyaloguGec();
+            Kosul(Kayit().Asama == HikayeAsama.Bitti && Dugme("Ana Menü") != null, "Kesit bitişi menüye çıkış sunmalı.");
+        }
+        finally
+        {
+            ekran?.QueueFree();
+            Directory.Delete(klasor, recursive: true);
         }
     }
 

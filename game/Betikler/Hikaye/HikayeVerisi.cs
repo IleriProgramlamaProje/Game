@@ -12,7 +12,7 @@ namespace Krallik.Hikaye;
 public sealed record HikayeManifest(
     int SchemaVersion, string ContentVersion, string Baslangic, string Oyuncu,
     string KrizPolitikasi, string Deste, string[] DugumDosyalari, int CardSchemaVersion,
-    string ContentHash, string OzelKartlar);
+    string ContentHash, string OzelKartlar, bool Kesit = false, string[] OrtakDosyalar = null);
 public sealed record HikayeDenge(int Min, int Max, int Varsayilan, int Istenen, int Diger, int Belirsiz);
 public sealed record HikayeKarakter(
     string Id, string Rol, string Isim, string Unvan, string Cinsiyet, string Portre,
@@ -59,6 +59,7 @@ public sealed record HikayeDugum
 {
     public string Id { get; init; }
     public string Tip { get; init; }
+    public string SourceRef { get; init; }
     public int Chapter { get; init; }
     public int? SureHedefSn { get; init; }
     public string SahneId { get; init; }
@@ -97,6 +98,11 @@ public sealed partial class HikayePaketi
 {
     public const int SozlesmeSurumu = 2;
     public const string Dizin = "res://Veri/Hikaye/";
+    public const string IlkBuyrukDizini = Dizin + "IlkBuyruk/";
+    private static readonly IReadOnlySet<string> PaylasilabilirDosyalar = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "karakterler.json", "denge.json", "kart_havuzlari.json", "devletler.json", "varliklar.json", "kartlar.json"
+    };
     public static readonly IReadOnlySet<string> YasamDurumlari =
         new HashSet<string> { "canli", "olu", "ayrilmis", "tanisilmadi" };
     internal static readonly JsonSerializerOptions Json = new()
@@ -126,15 +132,21 @@ public sealed partial class HikayePaketi
 
     public static HikayePaketi GodotYukle(string dizin = Dizin, bool yayin = false)
     {
+        string manifest = GodotMetni(dizin + "manifest.json");
+        var ortak = Coz<HikayeManifest>(manifest, "manifest.json").OrtakDosyalar ?? [];
+        Sart(ortak.Distinct(StringComparer.Ordinal).Count() == ortak.Length &&
+            ortak.All(PaylasilabilirDosyalar.Contains), "Manifest ortak dosya listesi geçersiz.");
         string Oku(string ad)
         {
-            string yol = dizin + ad;
-            if (!Godot.FileAccess.FileExists(yol)) throw new FormatException($"Hikâye dosyası bulunamadı: {yol}");
-            return Godot.FileAccess.GetFileAsString(yol);
+            if (ad == "manifest.json") return manifest;
+            return GodotMetni((ortak.Contains(ad, StringComparer.Ordinal) ? Dizin : dizin) + ad);
         }
         var tema = Tema.Oku(Godot.FileAccess.GetFileAsString("res://Veri/tema.json"));
         return Yukle(Oku, tema.Karakterler.Select(r => r.Anahtar).ToHashSet(), yol => Godot.ResourceLoader.Exists(yol), yayin);
     }
+
+    private static string GodotMetni(string yol) => Godot.FileAccess.FileExists(yol)
+        ? Godot.FileAccess.GetFileAsString(yol) : throw new FormatException($"Hikâye dosyası bulunamadı: {yol}");
 
     public static HikayePaketi Yukle(Func<string, string> oku, IReadOnlySet<string> roller,
         Func<string, bool> varlikVar, bool yayin = false) => Yukle(oku, roller, varlikVar, yayin, muhruDogrula: true);
@@ -181,7 +193,7 @@ public sealed partial class HikayePaketi
             Havuzlar = Indeks(Dosya<HikayeHavuz[]>("kart_havuzlari.json"), h => h.Id, "havuz"),
             Devletler = Indeks(Dosya<HikayeDevlet[]>("devletler.json"), d => d.Id, "devlet"),
             Varliklar = Dosya<Dictionary<string, string>>("varliklar.json"),
-            Finaller = Dosya<HikayeFinaller>("finaller.json"),
+            Finaller = manifest.Kesit ? new([], [], [], null, null) : Dosya<HikayeFinaller>("finaller.json"),
             Kartlar = YedekDeste.MetindenYukle(Metin(YerelYol(manifest.Deste)), roller, beklenenSurum: manifest.CardSchemaVersion),
             OzelKartlar = manifest.OzelKartlar == null ? new Dictionary<string, HikayeOzelKart>() :
                 Indeks(Dosya<HikayeOzelKart[]>(YerelYol(manifest.OzelKartlar)), k => k.Id, "özel kart")

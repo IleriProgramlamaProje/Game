@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "content_version": "ilk-buyruk-0.1.0",
+  "baslangic": "ch01_s04",
+  "oyuncu": "aras",
+  "kriz_politikasi": "raporla",
+  "deste": "kartlar.json",
+  "dugum_dosyalari": [
+    "dugumler/ch01.json"
+  ],
+  "card_schema_version": 2,
+  "content_hash": "4919eab42d594567b8a10e14fcc09b1803b0506677cd2d70482827c64f380304",
+  "ozel_kartlar": "ozel_kartlar.json",
+  "kesit": true,
+  "ortak_dosyalar": [
+    "karakterler.json",
+    "denge.json",
+    "kart_havuzlari.json",
+    "devletler.json",
+    "varliklar.json",
+    "kartlar.json"
+  ]
+}

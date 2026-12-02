@@ -15,7 +15,7 @@ public partial class HikayeDogrulama : Node
             var paket = HikayePaketi.GodotYukle(dizin == null ? HikayePaketi.Dizin : dizin.TrimEnd('/') + "/", yayin);
             foreach (string uyari in paket.Uyarilar) GD.Print($"UYARI · {uyari}");
             GD.Print($"Hikâye geçerli · {paket.Manifest.ContentVersion} · {paket.Chapterlar.Count} bölüm · " +
-                $"{paket.Dugumler.Count} düğüm · {paket.Kartlar.Length} kart");
+                $"{paket.Dugumler.Count} düğüm · {paket.Kartlar.Length} normal kart · {paket.OzelKartlar.Count} özel kart");
             GetTree().Quit();
         }
         catch (FormatException hata)

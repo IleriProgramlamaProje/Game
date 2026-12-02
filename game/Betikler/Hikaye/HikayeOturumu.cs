@@ -281,6 +281,10 @@ public sealed partial class HikayeOturumu
                     _siyasiSon = SiyasiSonuSec(_paket.Finaller, FinalUygunluk(FinalYasami()));
                     Asama = HikayeAsama.SiyasiSon;
                     return;
+                case "slice_end":
+                    EtkileriUygula();
+                    Asama = HikayeAsama.Bitti;
+                    return;
                 case "ending":
                     var uygun = FinalUygunluk(FinalYasami());
                     var siyasi = _siyasiSon ?? SiyasiSonuSec(_paket.Finaller, uygun);

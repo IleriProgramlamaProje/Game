@@ -1,0 +1,89 @@
+[
+  {
+    "id": "ch01_s04",
+    "tip": "dialogue",
+    "chapter": 1,
+    "source_ref": "I.04",
+    "sahne_id": "ilk_buyruk_divan",
+    "sonraki": "ch01_s04_c002"
+  },
+  {
+    "id": "ch01_s04_c002",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.04",
+    "kart_id": "C002",
+    "sonraki": "ch01_s04_c003"
+  },
+  {
+    "id": "ch01_s04_c003",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.04",
+    "kart_id": "C003",
+    "sonraki": "ch01_s04_c004"
+  },
+  {
+    "id": "ch01_s04_c004",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.04",
+    "kart_id": "C004",
+    "sonraki": "ch01_s04_c005"
+  },
+  {
+    "id": "ch01_s04_c005",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.04",
+    "kart_id": "C005",
+    "sonraki": "ch01_s04_c006"
+  },
+  {
+    "id": "ch01_s04_c006",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.04",
+    "kart_id": "C006",
+    "sonraki": "ch01_s04_kapi"
+  },
+  {
+    "id": "ch01_s04_kapi",
+    "tip": "gate",
+    "chapter": 1,
+    "source_ref": "I.04",
+    "strateji": "first_match",
+    "dallar": [
+      {
+        "kosul": {
+          "relationship": "selim",
+          "gte": 55
+        },
+        "hedef": "ch01_s04_kapanis_duzen"
+      }
+    ],
+    "fallback": "ch01_s04_kapanis_degisim"
+  },
+  {
+    "id": "ch01_s04_kapanis_duzen",
+    "tip": "dialogue",
+    "chapter": 1,
+    "source_ref": "I.04",
+    "sahne_id": "ilk_buyruk_kapanis",
+    "sonraki": "ch01_s04_bitis"
+  },
+  {
+    "id": "ch01_s04_kapanis_degisim",
+    "tip": "dialogue",
+    "chapter": 1,
+    "source_ref": "I.04",
+    "sahne_id": "ilk_buyruk_kapanis",
+    "sonraki": "ch01_s04_bitis"
+  },
+  {
+    "id": "ch01_s04_bitis",
+    "tip": "slice_end",
+    "chapter": 1,
+    "source_ref": "I.04"
+  }
+]

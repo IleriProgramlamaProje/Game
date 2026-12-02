@@ -105,9 +105,9 @@ for t in game/Testler/*.tscn; do ../.tools/Godot_v4.7.2-stable_mono_linux_x86_64
 
 `.godot/`, derleme çıktıları, APK/AAB ve imzalama anahtarları Git dışında tutulur. `.cs.uid`, `.tscn`, `.csproj` ve kaynak `.import` tanımları kaynaklarla birlikte saklanır.
 
-## Hikâye demosu
+## Hikâye
 
-Godot .NET ve .NET SDK kurulumundan sonra ana menüden **Hikâye Demosu** → **Yeni Hikâye** seç. Bir hikâye kaydı oluştuğunda aynı ekrandan **Hikâyeye Devam Et** ile yüklenir. **Yeni Oyun** ve **Kayıtlı Oyun**, serbest oyun akışını açar.
+Ana menüden **Hikâye** → **İlk buyruk** → **Yeni Hikâye** ile senaryonun I.04 kesitini aç. Aynı ekrandaki **Hikâyeye Devam Et**, kesitin kendi kaydını yükler. İki bölümlük hikâye demosu Hikâye ekranından ayrıca açılır. Ana menüdeki **Yeni Oyun** ve **Kayıtlı Oyun** serbest oyun içindir.
 
 Game repo kökünden çalıştır. `GODOT` değişkenine Godot .NET çalıştırılabilir dosyasının yolunu ver.
 
@@ -115,6 +115,7 @@ Game repo kökünden çalıştır. `GODOT` değişkenine Godot .NET çalıştır
 dotnet build game/Game.csproj
 "$GODOT" --headless --editor --path game --import
 "$GODOT" --headless --path game res://Araclar/HikayeDogrulama.tscn -- --yayin
+"$GODOT" --headless --path game res://Araclar/HikayeDogrulama.tscn -- --yayin --paket=res://Veri/Hikaye/IlkBuyruk
 "$GODOT" --headless --path game res://Testler/HikayeTesti.tscn
 "$GODOT" --path game
 ```
