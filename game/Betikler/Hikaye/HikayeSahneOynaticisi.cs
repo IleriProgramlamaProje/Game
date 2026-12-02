@@ -46,6 +46,7 @@ public sealed class HikayeSahneOynaticisi
         if (yol != null && ResourceLoader.Exists(yol, "PackedScene"))
         {
             _varlik = GD.Load<PackedScene>(yol).Instantiate();
+            if (_varlik is HikayeS1Giris giris) giris.Kur(sahne.SourceRef);
             _yuva.AddChild(_varlik);
             _animasyon = _varlik as AnimationPlayer ??
                 _varlik.FindChildren("*", "AnimationPlayer", recursive: true, owned: false).OfType<AnimationPlayer>().FirstOrDefault();

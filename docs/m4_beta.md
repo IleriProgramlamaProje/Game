@@ -1,6 +1,6 @@
 # BUYRUK M4 beta
 
-2 Aralık 2026. Otomatik doğrulama ve Android emülatör testi tamamlandı. M4 kabulü için gerçek cihaz profili ve ilk kez oynayan oyunculardan tam oyun ölçümleri bekleniyor. [Geliştirici dokümanı](senaryo/Buyruk-Gelistirici-Dokumani.pdf), s. 23–26.
+2 Aralık 2026 tarihli ilk beta ölçümü. Ders teslimi için mobil kabul emülatörde yapıldı. Güncel imzalı APK ve son ölçümler [M5 ders sürümü raporunda](m5_yayin.md) yer alır. [Geliştirici dokümanı](senaryo/Buyruk-Gelistirici-Dokumani.pdf), s. 23–26.
 
 ## Doğrulama
 
@@ -65,7 +65,7 @@ python3 araclar/hikaye_beta.py --godot "$GODOT" --apk /tmp/buyruk-beta.apk \
 
 `python3 araclar/hikaye_android.py --kamu` kaynakları, `--kamu --apk APK` hazır çıktıyı denetler. Güncel paket 600 klasik kart, 10 H1 yedek kartı ve 687 ortak hikâye kartında `sadece_ders` içerdiği için iki denetim de kamu yayınına kapalı. Ders içi beta debug APK ile yürütülür.
 
-## Açık M4 kabulü
+## İsteğe bağlı gerçek cihaz ve oyuncu ölçümü
 
 - Düşük ve orta sınıf fiziksel Android telefonlarda soğuk açılışı, I. ve VI. bölümde PSS’yi, uzun oturumda sıcaklığı, kaydırma tepkisini ve sahne geçişini ölçün. Aktif geçişlerde kare sürelerini en az 30 FPS hedefiyle karşılaştırın. Emülatör ölçümleri bu cihaz kabulüne dahil edilmedi.
 - Senaryoyu ilk kez gören en az üç kişinin altı bölümü bitirdiği oturumları ve ekip tekrarlarını kaydedin. Anonim kodla her bölümde sahne okuma, kart kararı ve sonuç okuma sürelerini, toplam karar sayısını ve engelleri kaydedin. Duraklamaları oynanış süresinden ayrı tutun. Toplam aktif sürenin medyan ve aralığını 5–7 saat hedefiyle karşılaştırın. Bu çalışmada ilk oyuncu süresi ölçülmedi.

@@ -13,7 +13,7 @@ public sealed record HikayeManifest(
     int SchemaVersion, string ContentVersion, string Baslangic, string Oyuncu,
     string KrizPolitikasi, string Deste, string[] DugumDosyalari, int CardSchemaVersion,
     string ContentHash, string OzelKartlar, bool Kesit = false, string[] OrtakDosyalar = null, string EpilogAlbumu = null,
-    string VarlikEnvanteri = null);
+    string VarlikEnvanteri = null, string OncekiGorselHash = null);
 public sealed record HikayeDenge(int Min, int Max, int Varsayilan, int Istenen, int Diger, int Belirsiz,
     HikayeSiyasiDenge Siyasi = null);
 public sealed record HikayeSiyasiDenge(int IcToplam, int AskeriToplam, int AsgariYonetim, int AsgariOrdu,
@@ -192,6 +192,9 @@ public sealed partial class HikayePaketi
             manifest.CardSchemaVersion is not (1 or YedekDeste.SozlesmeSurumu) ||
             manifest.KrizPolitikasi is not ("raporla" or "kuyrukla") || manifest.DugumDosyalari is not { Length: > 0 })
             throw new FormatException("Hikâye manifesti, kart sürümü, kriz politikası veya düğüm dosyaları geçersiz.");
+        if (manifest.OncekiGorselHash != null && (!Regex.IsMatch(manifest.OncekiGorselHash, @"\A[0-9a-f]{64}\z") ||
+            manifest.OncekiGorselHash == manifest.ContentHash))
+            throw new FormatException("Önceki görsel paket özeti geçersiz.");
         var hashAlani = Regex.Match(manifestMetni, @"""content_hash""\s*:\s*""([0-9a-f]{64})""");
         if (!hashAlani.Success || hashAlani.Groups[1].Value != manifest.ContentHash)
             throw new FormatException("Manifest content_hash alanı 64 küçük onaltılık karakter olmalı.");

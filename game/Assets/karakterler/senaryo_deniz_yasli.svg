@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112">
+  <title>Deniz · yaşlı</title>
+  <g transform="translate(0 4.28) scale(0.96)">
+    <g fill="#3B2A24"><ellipse cx="-12" cy="104" rx="8" ry="3"/><ellipse cx="12" cy="104" rx="8" ry="3"/></g>
+    <g fill="#1F6F78"><path d="M-26 94-21 53Q0 43 21 53L26 94 19 102H-19Z"/></g>
+    <g fill="#B3392F"><path d="M-24 87H24L25 91H-25Z"/></g>
+    <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#1F6F78"/>
+    <g fill="#E0B088"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
+
+    <circle cy="38" r="15" fill="#E0B088"/>
+    <path d="M-12 41q12 5 24 0Q10 60 0 62q-10-2-12-21Z" fill="#D5CEC0"/>
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+    <path d="M-16 29Q-4 7 16 29Z" fill="#B3392F"/><path d="M10 20q12-6 14 3" fill="none" stroke="#B3392F" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-8 79 20 46" stroke="#5A3A1E" stroke-width="3"/><ellipse cx="-13" cy="85" rx="10" ry="13" fill="#A0652F" stroke="#5A3A1E" stroke-width="1.5"/><circle cx="-13" cy="84" r="2.5" fill="#3B2A18"/>
+  </g>
+</svg>

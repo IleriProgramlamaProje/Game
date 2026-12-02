@@ -72,6 +72,7 @@ def main():
     varlik_envanteri = oku("varlik_envanteri.json")
     gerekli(set(varliklar) == {e["id"] for e in varlik_envanteri}, "Varlık envanterinde yol eksik.")
     for varlik in varlik_envanteri:
+        gerekli(varlik["kaynak"] == varliklar[varlik["id"]], f"{varlik['id']} varlık yolu farklı.")
         yol = KOK / "game" / varliklar[varlik["id"]].removeprefix("res://")
         gerekli(hashlib.sha256(yol.read_bytes()).hexdigest() == varlik["sha256"],
                  f"{varlik['id']} varlık özeti farklı.")

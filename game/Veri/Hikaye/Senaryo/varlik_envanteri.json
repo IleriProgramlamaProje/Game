@@ -288,15 +288,6 @@
     "export_zorunlu": true
   },
   {
-    "id": "portre_placeholder",
-    "tip": "portre",
-    "kaynak": "res://icon.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "6c80384360a5b269d1054bfb27241258154e2cc8167c522016fdc1820e84e0f8",
-    "yer_tutucu": true,
-    "export_zorunlu": true
-  },
-  {
     "id": "demo_taht_sesi",
     "tip": "ses",
     "kaynak": "res://Assets/hikaye/taht_acilis.wav",
@@ -308,90 +299,145 @@
   {
     "id": "senaryo_s1",
     "tip": "sahne",
-    "kaynak": "res://Sahneler/HikayeAcilis.tscn",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "94ef851e73dbb7c2652a9a3b8af8fd08c2f59d22619717f2f4bf746a5332cc31",
-    "yer_tutucu": true,
+    "kaynak": "res://Sahneler/HikayeS1Giris.tscn",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "394309bf3e4624b4184bf6e3778df3891906161c373a4964fadaacd8e60ccf95",
+    "yer_tutucu": false,
     "export_zorunlu": true
   },
   {
     "id": "aras_cocuk",
     "tip": "portre",
-    "kaynak": "res://Assets/karakterler/hukumdar_bey.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "dab34b1d199e264647a28fbf7d4d7e607c52547aca30ac8faad6ed5023098e04",
-    "yer_tutucu": true,
-    "export_zorunlu": true,
-    "fallback": "portre_placeholder"
+    "kaynak": "res://Assets/karakterler/senaryo_aras_cocuk.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "943eecf8b35c70c1ae52cd6474a229495b0868e24315ce957356a9460e26b6d8",
+    "yer_tutucu": false,
+    "export_zorunlu": true
   },
   {
     "id": "aras_genc",
     "tip": "portre",
-    "kaynak": "res://Assets/karakterler/hukumdar_bey.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "dab34b1d199e264647a28fbf7d4d7e607c52547aca30ac8faad6ed5023098e04",
-    "yer_tutucu": true,
-    "export_zorunlu": true,
-    "fallback": "portre_placeholder"
+    "kaynak": "res://Assets/karakterler/senaryo_aras_genc.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "922dcb5d5ebe5f56447baafcf8c4d03614156a8e19436c3c990eb4db5108162c",
+    "yer_tutucu": false,
+    "export_zorunlu": true
   },
   {
     "id": "ahu_cocuk",
     "tip": "portre",
-    "kaynak": "res://icon.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "6c80384360a5b269d1054bfb27241258154e2cc8167c522016fdc1820e84e0f8",
-    "yer_tutucu": true,
-    "export_zorunlu": true,
-    "fallback": "portre_placeholder"
+    "kaynak": "res://Assets/karakterler/senaryo_ahu_cocuk.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "b4e477a6f6d7a3248bbf02a17deed22f926c3cab235eb0ff6c598ffe05195c76",
+    "yer_tutucu": false,
+    "export_zorunlu": true
   },
   {
     "id": "ahu_genc",
     "tip": "portre",
-    "kaynak": "res://icon.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "6c80384360a5b269d1054bfb27241258154e2cc8167c522016fdc1820e84e0f8",
-    "yer_tutucu": true,
-    "export_zorunlu": true,
-    "fallback": "portre_placeholder"
+    "kaynak": "res://Assets/karakterler/senaryo_ahu_genc.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "12522d29c61919c463c6653264b342357b22a6a076f0c482d0c11c025561882a",
+    "yer_tutucu": false,
+    "export_zorunlu": true
   },
   {
     "id": "togan_cocuk",
     "tip": "portre",
-    "kaynak": "res://icon.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "6c80384360a5b269d1054bfb27241258154e2cc8167c522016fdc1820e84e0f8",
-    "yer_tutucu": true,
-    "export_zorunlu": true,
-    "fallback": "portre_placeholder"
+    "kaynak": "res://Assets/karakterler/senaryo_togan_cocuk.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "f7cfd1c050c177b86c1d3b9aa0bb1551217eea69c41c5f07a751b6113a2c170e",
+    "yer_tutucu": false,
+    "export_zorunlu": true
   },
   {
     "id": "togan_genc",
     "tip": "portre",
-    "kaynak": "res://icon.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "6c80384360a5b269d1054bfb27241258154e2cc8167c522016fdc1820e84e0f8",
-    "yer_tutucu": true,
-    "export_zorunlu": true,
-    "fallback": "portre_placeholder"
+    "kaynak": "res://Assets/karakterler/senaryo_togan_genc.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "109d6187668489e9c6e87bd150d3faabbe943d5d455c9123556d42871e6a1c33",
+    "yer_tutucu": false,
+    "export_zorunlu": true
   },
   {
     "id": "selcen_genc",
     "tip": "portre",
-    "kaynak": "res://Assets/karakterler/valide_hatun.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "2dd8e8ff925b6d6d45dcef9ddbb43e0e88f36b3de6d15aac1ee28cfdd801bad6",
-    "yer_tutucu": true,
-    "export_zorunlu": true,
-    "fallback": "portre_placeholder"
+    "kaynak": "res://Assets/karakterler/senaryo_selcen_genc.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "39ca03a15aeba93745d7f2aabe02a9ccab092f96763ca0951e05c0f4ce284fbb",
+    "yer_tutucu": false,
+    "export_zorunlu": true
   },
   {
     "id": "deniz_yasli",
     "tip": "portre",
-    "kaynak": "res://Assets/karakterler/ozan.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "577d3ce7f34d7e95f9db787c88e680b8820d95df633f1b0856a0347d42b131aa",
-    "yer_tutucu": true,
-    "export_zorunlu": true,
-    "fallback": "portre_placeholder"
+    "kaynak": "res://Assets/karakterler/senaryo_deniz_yasli.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "568fdf8a63f1036461019e57e2347938624ab28843ad2414ee18ea86d8267d7b",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "ahu",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/senaryo_ahu.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "334ded3a20dd111a2cb13a1d1b9474b07c2a94be1e0603f9030cff57be6b4a84",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "batur",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/senaryo_batur.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "3545e4c342699d3433471b4e313906f7bd2f78039c625e1df578c9fcf8304a76",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "eren",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/senaryo_eren.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "2d351f65dd90bddf9d21effb1b84f116e73fd8b7d637c54c470b782901982bdb",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "kutalmis",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/senaryo_kutalmis.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "06262752c524779f7ea6eba7db19c865aa8080b95292fd7780800127d67d9bc8",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "narin",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/senaryo_narin.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "55b8dcb13c168996309e194609b9799a454eb2e1680b2e2911fde02eed6bb6dc",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "orhan",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/senaryo_orhan.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "0836b78e26b4ed5867ddd95adbf8e217f8ac8b98e2eefc83ee71a0d1694c2920",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "togan",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/senaryo_togan.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "458cc437b8d240319d10fabac47d66336dfe0305ba6e6e2b5219b884445ee733",
+    "yer_tutucu": false,
+    "export_zorunlu": true
   }
 ]

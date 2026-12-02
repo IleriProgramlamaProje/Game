@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112">
+  <title>Aras · çocuk</title>
+  <g transform="translate(0 33.17) scale(0.69)">
+    <g fill="#3B2A24"><ellipse cx="-12" cy="104" rx="8" ry="3"/><ellipse cx="12" cy="104" rx="8" ry="3"/></g>
+    <g fill="#963B43"><path d="M-26 94-21 53Q0 43 21 53L26 94 19 102H-19Z"/></g>
+    <g fill="#D7AB44"><path d="M-24 87H24L25 91H-25Z"/></g>
+    <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#963B43"/>
+    <g fill="#E8B98C"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
+
+    <circle cy="38" r="15" fill="#E8B98C"/>
+
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+    <path d="M-17 31Q-14 14 0 16q14-2 17 15Z" fill="#963B43"/><path d="M-17 30H17v3H-17Z" fill="#D7AB44"/><circle cy="19" r="2" fill="#D7AB44"/>
+    <path d="M-9 52 0 59l9-7" fill="none" stroke="#D7AB44" stroke-width="1.6"/><circle cy="61" r="2" fill="#D7AB44"/>
+  </g>
+</svg>

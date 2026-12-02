@@ -4,6 +4,7 @@
 **/obj/
 .vs/
 .idea/
+__pycache__/
 
 # Local exports and signing credentials
 builds/

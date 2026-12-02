@@ -76,6 +76,8 @@ public partial class HikayeEkrani : Control
 
     private T Bul<T>(string id) where T : Node => GetNode<T>("%" + id);
 
+    public override void _ExitTree() => _oynatici?.Temizle();
+
     private void GuvenliYerlesim()
     {
         var cerceve = Bul<Control>("Cerceve");

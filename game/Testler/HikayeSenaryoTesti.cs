@@ -23,10 +23,16 @@ public partial class HikayeTesti
         var krizler = new HashSet<string>();
         var darbeDurumlari = new HashSet<string>();
         var aciklikSonuclari = new HashSet<string>();
+        var dalTohumlari = new SortedDictionary<string, ulong>(StringComparer.Ordinal);
         var sonTohumlari = new Dictionary<string, ulong>();
         var sahneKaynaklari = paket.Sahneler.Values.Select(s => s.SourceRef).ToHashSet();
         Kosul(sahneKaynaklari.Count == 65 && !sahneKaynaklari.Contains(null) && paket.EpilogAlbumu.Length == 31,
             "65 kaynak sahne ve 31 karakter albümü kayıtlı olmalı.");
+        Kosul(paket.VarlikEnvanteri.All(v => !v.YerTutucu) &&
+            paket.Karakterler.Values.Select(k => k.Portre).Distinct().Count() == 31 &&
+            paket.VarlikEnvanteri.Where(v => v.Tip == "portre")
+                .All(v => ResourceLoader.Exists(paket.Varliklar[v.Id], "Texture2D")),
+            "Tam senaryo her karakter için ayrı bir portre ve geçerli yaş varyantları gerektirir.");
         RotaEsitlikleri(paket);
         BetaEsikleri();
         foreach (var (siyasi, beklenen) in new[] { ("altin_cag_ideal", "UKUUUU"), ("altin_cag_mutevazi", "UKUUUU"),
@@ -53,6 +59,15 @@ public partial class HikayeTesti
                         var kart = oyun.Kart;
                         string ozelId = oyun.AktifOzelKartId;
                         var yon = SenaryoSecimi(oyun, seed, secim);
+                        if (ozelId != null && dalTohumlari.TryAdd(ozelId, seed))
+                        {
+                            foreach (var (taraf, secenek) in new[] { (HikayeYon.Sol, "A"), (HikayeYon.Sag, "B") })
+                            {
+                                var dal = oyun.KayitAdayi(kopya => kopya.KararVer(kart.Kimlik, taraf));
+                                Kosul(dal?.SonKarar?.SourceOption == secenek && dal.SonKarar.KartId == ozelId &&
+                                    dal.DevamEt(dal.Kimlik), $"{ozelId}/{secenek}: ulaşılmış durumdan kart dalı ilerlemedi.");
+                            }
+                        }
                         if (oyun.SiyasiSon != null)
                             Kosul(oyun.AktifOzelKartId is "C125" or "C126", "Siyasi finalden sonra genel veya kriz kartı açıldı.");
                         if (oyun.AktifNormalKart is { } normal)
@@ -93,7 +108,11 @@ public partial class HikayeTesti
                     }
                     if (oyun.SiyasiSon != null)
                     {
-                        if (siyasiKilit == null) finalOncesi = finalAdayi;
+                        if (siyasiKilit == null)
+                        {
+                            finalOncesi = finalAdayi;
+                            beta.SiyasiSonAcildi(oyun);
+                        }
                         siyasiKilit ??= oyun.SiyasiSon;
                         Kosul(siyasiKilit == oyun.SiyasiSon, "Siyasi sonuç VI.07 sonrasında değişti.");
                     }
@@ -111,6 +130,15 @@ public partial class HikayeTesti
                 _ => false
             }, $"Seed {seed}: IV. bölüm rota kartları karıştı.");
             string kayit = oyun.KaydiAl();
+            if (seed == 0)
+            {
+                string eski = kayit.Replace(paket.ContentHash, paket.Manifest.OncekiGorselHash, StringComparison.Ordinal);
+                Kosul(eski != kayit && HikayeOturumu.Kayittan(paket, eski).KaydiAl() == kayit,
+                    "Beta oturumu yeni portre ve sahne paketiyle birebir açılmalı.");
+                Hata(() => HikayeOturumu.Kayittan(paket,
+                    eski.Replace("\"node_id\":\"" + oyun.Dugum.Id + "\"", "\"node_id\":\"olmayan\"", StringComparison.Ordinal)),
+                    "checkpoint");
+            }
             if (sonlar.Count < 7 && !sonlar.Contains(oyun.SiyasiSon) || seed < 3)
                 Kosul(HikayeOturumu.Kayittan(paket, kayit).KaydiAl() == kayit, $"Seed {seed}: tam senaryo kaydı tekrarlanamadı.");
             rotalar.Add(oyun.Rota);
@@ -149,6 +177,7 @@ public partial class HikayeTesti
                 $"BUYRUK seed={seed}, rota={oyun.Rota}, son={oyun.SiyasiSon}, kişisel={romantik}, karar={oyun.Kararlar.Count}");
         }
         Kosul(rotalar.Count == 3, "Simülasyonda üç rota açılmalı.");
+        Kosul(dalTohumlari.Count == 134, $"134 özel kartın iki dalı da denetlenmeli. Açılan kart: {dalTohumlari.Count}.");
         Kosul(aciklikSonuclari.Count == 4,
             $"C091 ve C096 için iki bilgi durumu da denenmeli. Açılanlar: {string.Join(", ", aciklikSonuclari.Order())}");
         Kosul(sonlar.Count == 7 && kisiselSonlar.Count == 6 && tutumlar.Count == 9 && elifKaderleri.Count == 5 &&
@@ -158,7 +187,7 @@ public partial class HikayeTesti
         GD.Print($"BUYRUK ROTASI {string.Join(", ", rotalar.Order())} · SİYASİ SONLAR {string.Join(", ", sonlar.Order())}");
         GD.Print($"KİŞİSEL {string.Join(", ", kisiselSonlar.Order())} · V.06 {tutumlar.Count}/9 · ELİF {string.Join(", ", elifKaderleri.Order())} · KRİZ {string.Join(", ", krizler.Order())}");
         GD.Print($"FİNAL TOHUMLARI {string.Join(", ", sonTohumlari.OrderBy(s => s.Key).Select(s => $"{s.Key}={s.Value}"))}");
-        beta.Yaz();
+        beta.Yaz(dalTohumlari);
     }
 
     private void BetaEsikleri()
@@ -285,10 +314,20 @@ public partial class HikayeTesti
             var giris = HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket);
             Kosul(giris.Dugum.Id == "ch01_s01" && giris.Sahne.SourceRef == "I.01" &&
                 !File.Exists(ekran.KayitYolu), "Hikâye menüsü tam senaryoyu ayrı kayıt yuvasında açmalı.");
+            var s1 = ekran.GetNode<Control>("%Sinematik").GetChildren().OfType<HikayeS1Giris>().Single();
+            s1.GetNode<AnimationPlayer>("AnimationPlayer").Advance(.8);
+            Kosul(s1.Zaman is > 0 and < 1, "Tam senaryo kendi S1 animasyonunda ilerlemeli.");
+            Tikla("Duraklat");
+            Kosul(s1.GetNode<AnimationPlayer>("AnimationPlayer").SpeedScale == 0, "S1 duraklatılabilmeli.");
+            Tikla("Oyuna Dön");
+            File.WriteAllText(ekran.SenaryoKayitYolu, giris.KaydiAl().Replace(paket.ContentHash,
+                paket.Manifest.OncekiGorselHash, StringComparison.Ordinal));
             Tikla("Sahneyi Atla");
             await Bekle();
             var atlandi = HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket);
-            Kosul(atlandi.Dugum.Id == "ch01_s02" && atlandi.Kararlar.Count == 0, "S1 atlaması sonraki sahneye geçmeli.");
+            Kosul(atlandi.Dugum.Id == "ch01_s02" && atlandi.Kararlar.Count == 0 &&
+                File.ReadAllText(ekran.SenaryoKayitYolu).Contains(paket.ContentHash, StringComparison.Ordinal),
+                "S1 atlaması sonraki sahneye geçmeli ve güncel özeti yazmalı.");
 
             // Profil oturumdan ayrıdır. Açılan tek siyasi son, tekrar kayıt çağrısında çoğalmaz.
             HikayeKayitDeposu.KesifKaydet(ekran.ProfilYolu, "iki_sancak");
@@ -300,6 +339,7 @@ public partial class HikayeTesti
         finally
         {
             ekran.QueueFree();
+            await ToSignal(GetTree().CreateTimer(.15), SceneTreeTimer.SignalName.Timeout);
             Directory.Delete(klasor, recursive: true);
         }
     }

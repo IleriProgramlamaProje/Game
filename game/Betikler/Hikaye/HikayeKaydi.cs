@@ -62,7 +62,8 @@ public sealed partial class HikayeOturumu
             !kayit.ContentHash.All(c => c is >= '0' and <= '9' or >= 'a' and <= 'f') ||
             kayit.Checkpoint == null || kayit.Girdiler == null || kayit.RunId == Guid.Empty || kayit.EventSeq != kayit.Girdiler.Length)
             throw new FormatException("Hikâye kaydının içerik kimliği, checkpoint veya olay geçmişi geçersiz.");
-        if (kayit.ContentVersion != paket.Manifest.ContentVersion || kayit.ContentHash != paket.ContentHash)
+        if (kayit.ContentVersion != paket.Manifest.ContentVersion ||
+            (kayit.ContentHash != paket.ContentHash && kayit.ContentHash != paket.Manifest.OncekiGorselHash))
             throw new HikayeKayitUyumsuz($"Hikâye içeriği farklı ({kayit.ContentVersion}). Kayıt kendi içerik sürümü ve özetiyle açılmalı.");
         var oturum = new HikayeOturumu(paket, kayit.Seed, kayit.RunId);
         foreach (var girdi in kayit.Girdiler)

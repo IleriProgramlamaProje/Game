@@ -1,0 +1,318 @@
+[
+  {
+    "id": "selim",
+    "rol": "vezir",
+    "isim": "Selim",
+    "unvan": "Vezir",
+    "cinsiyet": "Erkek",
+    "portre": "vezir",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "idris",
+    "rol": "kadi",
+    "isim": "İdris",
+    "unvan": "Kadı",
+    "cinsiyet": "Erkek",
+    "portre": "kadi",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "elif",
+    "rol": "baskatip",
+    "isim": "Elif",
+    "unvan": "Başkâtip",
+    "cinsiyet": "Kadın",
+    "portre": "baskatip",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "selcen",
+    "rol": "saray_hatun",
+    "isim": "Selcen",
+    "unvan": "Hatun",
+    "cinsiyet": "Kadın",
+    "portre": "valide_hatun",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": [],
+    "unvan_sonda": true
+  },
+  {
+    "id": "suna",
+    "rol": "elci",
+    "isim": "Suna",
+    "unvan": "Elçi",
+    "cinsiyet": "Kadın",
+    "portre": "elci",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "timur",
+    "rol": "beylerbeyi",
+    "isim": "Timur",
+    "unvan": "Beylerbeyi",
+    "cinsiyet": "Erkek",
+    "portre": "beylerbeyi",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "cemal",
+    "rol": "soytari",
+    "isim": "Cemal",
+    "unvan": "Soytarı",
+    "cinsiyet": "Erkek",
+    "portre": "soytari",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "alper",
+    "rol": "akinci_beyi",
+    "isim": "Alper",
+    "unvan": "Akıncı Beyi",
+    "cinsiyet": "Erkek",
+    "portre": "akinci_beyi",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "sungur",
+    "rol": "kale_kumandani",
+    "isim": "Sungur",
+    "unvan": "Kale Kumandanı",
+    "cinsiyet": "Erkek",
+    "portre": "kale_kumandani",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "aylin",
+    "rol": "gozcu_basi",
+    "isim": "Aylin",
+    "unvan": "Gözcü Başı",
+    "cinsiyet": "Kadın",
+    "portre": "casusbasi",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "turgut",
+    "rol": "sinir_beyi",
+    "isim": "Turgut",
+    "unvan": "Sınır Beyi",
+    "cinsiyet": "Erkek",
+    "portre": "sinir_beyi",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "korkut",
+    "rol": "koy_kethudasi",
+    "isim": "Korkut",
+    "unvan": "Köy Kethüdası",
+    "cinsiyet": "Erkek",
+    "portre": "koy_yaslisi",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "yunus",
+    "rol": "dervis",
+    "isim": "Yunus",
+    "unvan": "Derviş",
+    "cinsiyet": "Erkek",
+    "portre": "kam_ata",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "gokce",
+    "rol": "ciftci",
+    "isim": "Gökçe",
+    "unvan": "Çiftçi",
+    "cinsiyet": "Kadın",
+    "portre": "ciftci",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "umay",
+    "rol": "hekim",
+    "isim": "Umay",
+    "unvan": "Hekim",
+    "cinsiyet": "Kadın",
+    "portre": "bas_hekim",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "deniz",
+    "rol": "ozan",
+    "isim": "Deniz",
+    "unvan": "Ozan",
+    "cinsiyet": "Erkek",
+    "portre": "ozan",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "kaya",
+    "rol": "coban",
+    "isim": "Kaya",
+    "unvan": "Çoban",
+    "cinsiyet": "Erkek",
+    "portre": "coban",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "kemal",
+    "rol": "hazinedar",
+    "isim": "Kemal",
+    "unvan": "Hazinedar",
+    "cinsiyet": "Erkek",
+    "portre": "defterdar",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "mahmud",
+    "rol": "ahi_ustasi",
+    "isim": "Mahmud",
+    "unvan": "Ahi Ustası",
+    "cinsiyet": "Erkek",
+    "portre": "ahi_babasi",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "savci",
+    "rol": "kervan_basi",
+    "isim": "Savcı",
+    "unvan": "Kervan Başı",
+    "cinsiyet": "Erkek",
+    "portre": "kervan_basi",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "demir",
+    "rol": "demirci_usta",
+    "isim": "Demir",
+    "unvan": "Demirci Usta",
+    "cinsiyet": "Erkek",
+    "portre": "demirci_usta",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "cicek",
+    "rol": "hanci",
+    "isim": "Çiçek",
+    "unvan": "Hancı",
+    "cinsiyet": "Kadın",
+    "portre": "hanci",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "leyla",
+    "rol": "tuccar",
+    "isim": "Leyla",
+    "unvan": "Tüccar",
+    "cinsiyet": "Kadın",
+    "portre": "tuccar",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "aras",
+    "rol": null,
+    "isim": "Aras",
+    "unvan": "Han",
+    "cinsiyet": "Erkek",
+    "portre": "hukumdar_bey",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": [],
+    "unvan_sonda": true
+  },
+  {
+    "id": "orhan",
+    "rol": null,
+    "isim": "Orhan",
+    "unvan": "Han",
+    "cinsiyet": "Erkek",
+    "portre": "orhan",
+    "baslangic_durumu": "olu",
+    "biyografi_kayitlari": [],
+    "unvan_sonda": true
+  },
+  {
+    "id": "narin",
+    "rol": null,
+    "isim": "Narin",
+    "unvan": "Hatun",
+    "cinsiyet": "Kadın",
+    "portre": "narin",
+    "baslangic_durumu": "tanisilmadi",
+    "biyografi_kayitlari": [],
+    "unvan_sonda": true
+  },
+  {
+    "id": "togan",
+    "rol": null,
+    "isim": "Togan",
+    "unvan": "",
+    "cinsiyet": "Erkek",
+    "portre": "togan",
+    "baslangic_durumu": "canli",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "ahu",
+    "rol": null,
+    "isim": "Ahu",
+    "unvan": "",
+    "cinsiyet": "Kadın",
+    "portre": "ahu",
+    "baslangic_durumu": "tanisilmadi",
+    "biyografi_kayitlari": []
+  },
+  {
+    "id": "kutalmis",
+    "rol": null,
+    "isim": "Kutalmış",
+    "unvan": "Han",
+    "cinsiyet": "Erkek",
+    "portre": "kutalmis",
+    "baslangic_durumu": "tanisilmadi",
+    "biyografi_kayitlari": [],
+    "unvan_sonda": true
+  },
+  {
+    "id": "batur",
+    "rol": null,
+    "isim": "Batur",
+    "unvan": "Han",
+    "cinsiyet": "Erkek",
+    "portre": "batur",
+    "baslangic_durumu": "tanisilmadi",
+    "biyografi_kayitlari": [],
+    "unvan_sonda": true
+  },
+  {
+    "id": "eren",
+    "rol": null,
+    "isim": "Eren",
+    "unvan": "",
+    "cinsiyet": "Erkek",
+    "portre": "eren",
+    "baslangic_durumu": "tanisilmadi",
+    "biyografi_kayitlari": []
+  }
+]

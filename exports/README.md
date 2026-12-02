@@ -6,10 +6,10 @@ PNG kaynakları gibi APK de **Git LFS** ile saklanır. GitHub dosya sayfasındak
 
 SHA-256: `4df0b77bb9188fefc6db4c744ae40fa63d8f6c746828d2abc2571f625c7e217b`
 
-Yeni debug sürümü Game deposu kökünden Godot .NET ile üretilir:
+Yeni ders içi debug sürümü Game deposu kökünden doğrulama aracı ile üretilir:
 
 ```sh
-<godot-net> --headless --path game --export-debug "Android" ../exports/buyruk.apk
+python3 araclar/hikaye_android.py --godot "$GODOT" --cikti /tmp/buyruk-0.3.0-ders.apk
 ```
 
-APK yenilendiğinde bu tarih ve SHA-256 da güncellenir. İmzalama anahtarları, yerel export kimlik bilgileri, `.idsig` yan dosyaları ve eski `kaydir-karar-ver-h1.apk` Git dışında tutulur.
+APK yenilendiğinde bu tarih ve SHA-256 da güncellenir. İmzalama anahtarları, yerel export kimlik bilgileri, `.idsig` yan dosyaları ve eski `kaydir-karar-ver-h1.apk` Git dışında tutulur. Kamu paketi için [M5 yayın hazırlığı](../docs/m5_yayin.md).

@@ -16,6 +16,15 @@ def calistir(*komut, cwd=KOK, env=None):
     subprocess.run(komut, cwd=cwd, env=env, check=True)
 
 
+def icerigi_dogrula():
+    calistir(sys.executable, str(ARACLAR / "hikaye_kaynagini_dogrula.py"))
+    muhur = str(ARACLAR / "hikaye_paketi_muhurle.py")
+    ortak = "game/Veri/Hikaye"
+    calistir(sys.executable, muhur, ortak, "--check")
+    for paket in (f"{ortak}/IlkBuyruk", f"{ortak}/Senaryo", "game/Testler/Veri/Hikaye"):
+        calistir(sys.executable, muhur, paket, "--ortak", ortak, "--check")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", required=True, type=Path)
@@ -33,12 +42,7 @@ def main():
         if (KOK / "game" / fixture).read_bytes() != (ai / "ai/testler/veri/kart_sozlesmesi_v2.json").read_bytes():
             raise SystemExit("Game ve AI ortak kart örnekleri farklı.")
         calistir(str(ai_python), "-m", "pytest", "ai/testler", "-q", cwd=ai)
-    calistir(sys.executable, str(ARACLAR / "hikaye_kaynagini_dogrula.py"))
-    for paket, ortak in (("game/Veri/Hikaye", []),
-                         ("game/Veri/Hikaye/IlkBuyruk", ["--ortak", "game/Veri/Hikaye"]),
-                         ("game/Veri/Hikaye/Senaryo", ["--ortak", "game/Veri/Hikaye"]),
-                         ("game/Testler/Veri/Hikaye", ["--ortak", "game/Veri/Hikaye"])):
-        calistir(sys.executable, str(ARACLAR / "hikaye_paketi_muhurle.py"), paket, *ortak, "--check")
+    icerigi_dogrula()
     if args.apk:
         calistir(sys.executable, str(ARACLAR / "hikaye_android.py"), "--apk", str(args.apk.resolve()))
     calistir("dotnet", "build", "game/Game.csproj")
