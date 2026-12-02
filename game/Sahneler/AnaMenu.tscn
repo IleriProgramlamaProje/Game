@@ -123,6 +123,14 @@ text = "YENİ OYUN"
 icon = ExtResource("5")
 expand_icon = true
 
+[node name="Hikaye" type="Button" parent="Kaydirma/Merkez/Icerik"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+text = "HİKÂYE DEMOSU"
+icon = ExtResource("5")
+expand_icon = true
+
 [node name="KayitliOyun" type="Button" parent="Kaydirma/Merkez/Icerik"]
 unique_name_in_owner = true
 layout_mode = 2

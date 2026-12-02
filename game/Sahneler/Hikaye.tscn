@@ -1,0 +1,231 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Betikler/Hikaye/HikayeEkrani.cs" id="ekran"]
+[ext_resource type="Script" path="res://Betikler/Arayuz/SahneGorunumu.cs" id="gorunum"]
+[ext_resource type="Script" path="res://Betikler/Arayuz/DiyalogKutusu.cs" id="diyalog"]
+[ext_resource type="Theme" path="res://Assets/ui/krallik_tema.tres" id="tema"]
+[ext_resource type="Texture2D" path="res://Assets/ui/icons/icon_18.png" id="ikon_devam"]
+
+[sub_resource type="StyleBoxFlat" id="DiyalogZemini"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0.94, 0.88, 0.74, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.76, 0.56, 0.2, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="IsimPlakasi"]
+content_margin_left = 12.0
+content_margin_top = 3.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.08, 0.12, 0.22, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.66, 0.24, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Hikaye" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("tema")
+script = ExtResource("ekran")
+
+[node name="Gorunum" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("gorunum")
+
+[node name="Sinematik" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Cerceve" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+mouse_filter = 2
+
+[node name="Icerik" type="VBoxContainer" parent="Cerceve"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="BaslikPaneli" type="PanelContainer" parent="Cerceve/Icerik"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("IsimPlakasi")
+
+[node name="BaslikDuzeni" type="VBoxContainer" parent="Cerceve/Icerik/BaslikPaneli"]
+layout_mode = 2
+
+[node name="Chapter" type="Label" parent="Cerceve/Icerik/BaslikPaneli/BaslikDuzeni"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 21
+
+[node name="Durum" type="Label" parent="Cerceve/Icerik/BaslikPaneli/BaslikDuzeni"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="SahneBosluk" type="Control" parent="Cerceve/Icerik"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="KartYuvasi" type="Control" parent="Cerceve/Icerik"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="DiyalogKutusu" type="PanelContainer" parent="Cerceve/Icerik/KartYuvasi"]
+unique_name_in_owner = true
+layout_mode = 0
+focus_mode = 2
+theme_override_styles/panel = SubResource("DiyalogZemini")
+script = ExtResource("diyalog")
+
+[node name="Duzen" type="VBoxContainer" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Ust" type="HBoxContainer" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="IsimPlakasi" type="PanelContainer" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen/Ust"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("IsimPlakasi")
+
+[node name="KonusanAdi" type="Label" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen/Ust/IsimPlakasi"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.62, 1)
+theme_override_font_sizes/font_size = 18
+text = ""
+
+[node name="Bosluk" type="Control" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen/Ust"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="DevamIsareti" type="Label" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen/Ust"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ParchmentHeading"
+theme_override_font_sizes/font_size = 16
+text = "▼"
+
+[node name="DiyalogMetni" type="Label" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ParchmentLabel"
+theme_override_font_sizes/font_size = 17
+text = ""
+autowrap_mode = 3
+
+[node name="Eylemler" type="VBoxContainer" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="KararOnizleme" type="Label" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen/Eylemler"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_type_variation = &"ParchmentHeading"
+theme_override_font_sizes/font_size = 15
+text = "← Sola veya sağa kaydır →"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="EylemBilgisi" type="Label" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen/Eylemler"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ParchmentHeading"
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 3
+text = ""
+
+[node name="Devam" type="Button" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen/Eylemler"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Devam Et"
+autowrap_mode = 3
+icon = ExtResource("ikon_devam")
+expand_icon = true
+
+[node name="Gezinti" type="HBoxContainer" parent="Cerceve/Icerik"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Gunluk" type="Button" parent="Cerceve/Icerik/Gezinti"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 44)
+text = "Günlük"
+
+[node name="Duraklat" type="Button" parent="Cerceve/Icerik/Gezinti"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 44)
+text = "Duraklat"
+
+[node name="Atla" type="Button" parent="Cerceve/Icerik/Gezinti"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 44)
+text = "Sahneyi Atla"

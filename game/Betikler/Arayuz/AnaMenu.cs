@@ -12,6 +12,7 @@ public partial class AnaMenu : MenuSahnesi
     protected override void BaglantilariKur()
     {
         SahneGecisiBagla("YeniOyun", YeniOyunSahnesi);
+        SahneGecisiBagla("Hikaye", "res://Sahneler/Hikaye.tscn");
         SahneGecisiBagla("KayitliOyun", KayitliOyunlarSahnesi);
         SahneGecisiBagla("Ayarlar", AyarlarSahnesi);
         SahneGecisiBagla("Credits", CreditsSahnesi);

@@ -1,0 +1,87 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace Krallik.Hikaye;
+
+public sealed record HikayeCheckpoint(
+    int ChapterId, string NodeId, int Konum, int FinalKonum, HikayeAsama Asama, ulong HavuzKonumu,
+    Dictionary<string, int> Devlet, Dictionary<string, int> Iliskiler, Dictionary<string, string> Yasam,
+    Dictionary<string, string> Bilgiler, string[] Tamamlanan, string Rota, HikayeKapi[] Kapilar,
+    string[] KullanilanKartlar, string[] OlayGruplari, Dictionary<string, int> BlokKota,
+    string[] KartSirasi, bool Ters, string SonRol, HikayeKarar[] Kararlar, string[] Finaller,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string[] Olaylar = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string[] YalnizOyuncuBilgileri = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string SiyasiSon = null);
+public sealed record HikayeKayit(
+    int SchemaVersion, string ContentVersion, string Mod, ulong Seed, HikayeGirdi[] Girdiler, HikayeCheckpoint Checkpoint);
+
+public sealed partial class HikayeOturumu
+{
+    public const int KayitSurumu = 1;
+
+    public string KaydiAl() => JsonSerializer.Serialize(new HikayeKayit(
+        KayitSurumu, _paket.Manifest.ContentVersion, "hikaye", Seed, _girdiler.ToArray(), Checkpoint()), HikayePaketi.Json);
+
+    private HikayeCheckpoint Checkpoint() => new(
+        Chapter.Id, Dugum.Id, _konum, _finalKonum, Asama, _rastgele,
+        _devlet, _iliski, _yasam, _bilgi.Order(StringComparer.Ordinal).ToDictionary(id => id, id => _paket.Gunluk[id].Seviye),
+        _tamamlanan.Order(StringComparer.Ordinal).ToArray(), Rota, _kapilar.ToArray(),
+        _kullanilanKartlar.Order(StringComparer.Ordinal).ToArray(), _gruplar.Order(StringComparer.Ordinal).ToArray(),
+        _blokKota, _plan.Select(k => k.OlayKimligi).ToArray(), _ters, _sonRol, _kararlar.ToArray(), _final.Select(f => f.Id).ToArray(),
+        _olaylar.Count == 0 ? null : _olaylar.Order(StringComparer.Ordinal).ToArray(),
+        _bilgi.SetEquals(_arasBilgisi) ? null : _bilgi.Except(_arasBilgisi).Order(StringComparer.Ordinal).ToArray(), SiyasiSon);
+
+    public static HikayeOturumu Kayittan(HikayePaketi paket, string json)
+    {
+        var kayit = HikayePaketi.Coz<HikayeKayit>(json, "hikâye kaydı");
+        if (kayit.SchemaVersion != KayitSurumu || kayit.Mod != "hikaye")
+            throw new FormatException("Bu dosya desteklenen bir hikâye kaydı değil.");
+        if (kayit.ContentVersion != paket.Manifest.ContentVersion)
+            throw new FormatException($"Hikâye içeriği farklı ({kayit.ContentVersion}). Kayıt kendi içerik sürümüyle açılmalı.");
+        if (kayit.Checkpoint == null || kayit.Girdiler == null)
+            throw new FormatException("Hikâye kaydının checkpoint veya olay geçmişi eksik.");
+        var oturum = new HikayeOturumu(paket, kayit.Seed);
+        foreach (var girdi in kayit.Girdiler)
+        {
+            bool gecerli = girdi?.Islem switch
+            {
+                "sol" => oturum.KararVer(girdi.Kimlik, HikayeYon.Sol),
+                "sag" => oturum.KararVer(girdi.Kimlik, HikayeYon.Sag),
+                "devam" => oturum.DevamEt(girdi.Kimlik),
+                _ => false
+            };
+            if (!gecerli) throw new FormatException("Hikâye olay geçmişi geçersiz.");
+        }
+        var beklenen = JsonSerializer.SerializeToElement(oturum.Checkpoint(), HikayePaketi.Json);
+        var kaydedilen = JsonSerializer.SerializeToElement(kayit.Checkpoint, HikayePaketi.Json);
+        if (!JsonElement.DeepEquals(beklenen, kaydedilen))
+            throw new FormatException("Hikâye checkpoint’i olay geçmişiyle uyuşmuyor.");
+        return oturum;
+    }
+}
+
+public static class HikayeKayitDeposu
+{
+    public static void Yaz(string yol, HikayeOturumu oturum)
+    {
+        string tamYol = Path.GetFullPath(yol);
+        string gecici = $"{tamYol}.{Guid.NewGuid():N}.tmp";
+        try
+        {
+            using (var akim = new FileStream(gecici, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                akim.Write(System.Text.Encoding.UTF8.GetBytes(oturum.KaydiAl()));
+                akim.Flush(flushToDisk: true);
+            }
+            File.Move(gecici, tamYol, overwrite: true);
+        }
+        finally { File.Delete(gecici); }
+    }
+
+    public static HikayeOturumu Oku(string yol, HikayePaketi paket) =>
+        HikayeOturumu.Kayittan(paket, File.ReadAllText(yol));
+}

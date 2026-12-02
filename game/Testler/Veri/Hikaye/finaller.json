@@ -1,0 +1,254 @@
+{
+  "siyasi": [
+    {
+      "id": "son_han",
+      "baslik": "Son Han",
+      "sahne_id": "son_han",
+      "kosul": {
+        "all": [
+          {
+            "relationship": "togan",
+            "lt": 45
+          },
+          {
+            "relationship_average": [
+              "selim",
+              "kemal"
+            ],
+            "lt": 45
+          },
+          {
+            "relationship_average": [
+              "suna",
+              "savci"
+            ],
+            "lt": 45
+          },
+          {
+            "relationship_average": [
+              "alper",
+              "sungur"
+            ],
+            "lt": 45
+          }
+        ]
+      }
+    },
+    {
+      "id": "kirik_tac",
+      "baslik": "Kırık Taç",
+      "sahne_id": "kirik_tac",
+      "kosul": {
+        "all": [
+          {
+            "relationship": "togan",
+            "lt": 45
+          },
+          {
+            "relationship_average": [
+              "selim",
+              "kemal"
+            ],
+            "lt": 55
+          }
+        ]
+      }
+    },
+    {
+      "id": "sessiz_veda",
+      "baslik": "Sessiz Veda",
+      "sahne_id": "sessiz_veda",
+      "kosul": {
+        "all": [
+          {
+            "relationship": "togan",
+            "gte": 65
+          },
+          {
+            "relationship_average": [
+              "selim",
+              "kemal"
+            ],
+            "lt": 60
+          },
+          {
+            "relationship_average": [
+              "suna",
+              "savci"
+            ],
+            "lt": 60
+          },
+          {
+            "relationship_average": [
+              "alper",
+              "sungur"
+            ],
+            "lt": 60
+          },
+          {
+            "any": [
+              {
+                "relationship": "selcen",
+                "gte": 65
+              },
+              {
+                "relationship": "ahu",
+                "gte": 65
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "altin_cag",
+      "baslik": "Altın Çağ",
+      "sahne_id": "altin_cag",
+      "kosul": {
+        "all": [
+          {
+            "relationship_average": [
+              "selim",
+              "kemal",
+              "togan",
+              "demirhan_hukumdari"
+            ],
+            "gte": 65
+          },
+          {
+            "relationship": "togan",
+            "gte": 60
+          }
+        ]
+      }
+    },
+    {
+      "id": "iki_sancak",
+      "baslik": "İki Sancak",
+      "sahne_id": "iki_sancak",
+      "kosul": {
+        "all": [
+          {
+            "relationship_average": [
+              "suna",
+              "savci"
+            ],
+            "gte": 65
+          },
+          {
+            "relationship": "demirhan_hukumdari",
+            "gte": 55
+          }
+        ]
+      }
+    },
+    {
+      "id": "demir_taht",
+      "baslik": "Demir Taht",
+      "sahne_id": "demir_taht",
+      "kosul": {
+        "all": [
+          {
+            "relationship_average": [
+              "alper",
+              "sungur"
+            ],
+            "gte": 65
+          },
+          {
+            "relationship": "demirhan_hukumdari",
+            "lt": 40
+          }
+        ]
+      }
+    },
+    {
+      "id": "kirilgan",
+      "baslik": "Kırılgan Taht",
+      "sahne_id": "kirilgan"
+    }
+  ],
+  "rota_fallback": [
+    {
+      "id": "kirilgan_divan",
+      "baslik": "Kırılgan Divan",
+      "sahne_id": "kirilgan_divan",
+      "rota": "c3_divan"
+    },
+    {
+      "id": "kirilgan_baris",
+      "baslik": "Kırılgan Baris",
+      "sahne_id": "kirilgan_baris",
+      "rota": "c3_baris"
+    },
+    {
+      "id": "kirilgan_kilic",
+      "baslik": "Kırılgan Kilic",
+      "sahne_id": "kirilgan_kilic",
+      "rota": "c3_kilic"
+    }
+  ],
+  "epilog": [
+    {
+      "id": "selcen",
+      "baslik": "Selcen",
+      "sahne_id": "epilog_selcen",
+      "kosul": {
+        "all": [
+          {
+            "relationship": "selcen",
+            "gte": 65
+          },
+          {
+            "subtract": [
+              {
+                "relationship": "selcen"
+              },
+              {
+                "relationship": "ahu"
+              }
+            ],
+            "gte": 10
+          }
+        ]
+      },
+      "gerekli_durum": {
+        "selcen": "canli"
+      }
+    },
+    {
+      "id": "ahu",
+      "baslik": "Ahu",
+      "sahne_id": "epilog_ahu",
+      "kosul": {
+        "all": [
+          {
+            "relationship": "ahu",
+            "gte": 65
+          },
+          {
+            "subtract": [
+              {
+                "relationship": "ahu"
+              },
+              {
+                "relationship": "selcen"
+              }
+            ],
+            "gte": 10
+          }
+        ]
+      },
+      "gerekli_durum": {
+        "ahu": "canli"
+      }
+    },
+    {
+      "id": "yalnizlik",
+      "baslik": "Yalnızlık",
+      "sahne_id": "yalnizlik"
+    }
+  ],
+  "siyasi_fallback": "kirilgan",
+  "epilog_fallback": "yalnizlik"
+}

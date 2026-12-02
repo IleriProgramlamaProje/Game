@@ -1,0 +1,395 @@
+[
+  {
+    "id": "c5_giris",
+    "tip": "dialogue",
+    "chapter": 5,
+    "sonraki": "c5_selcen_1",
+    "sahne_id": "c5_giris"
+  },
+  {
+    "id": "c5_selcen_1",
+    "tip": "story_card",
+    "chapter": 5,
+    "sonraki": "c5_selcen_2",
+    "konusan_id": "selcen",
+    "metin": "Demo kararı: Bugün beraber görüşelim mi?",
+    "sol": {
+      "etiket": "Birlikte vakit geçir",
+      "iliski_etkisi": {
+        "selcen": 5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme gerçekleşti."
+    },
+    "sag": {
+      "etiket": "Görüşmeyi sonra yap",
+      "iliski_etkisi": {
+        "selcen": -5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme ertelendi."
+    }
+  },
+  {
+    "id": "c5_selcen_2",
+    "tip": "story_card",
+    "chapter": 5,
+    "sonraki": "c5_selcen_3",
+    "konusan_id": "selcen",
+    "metin": "Demo kararı: Bugün beraber görüşelim mi?",
+    "sol": {
+      "etiket": "Birlikte vakit geçir",
+      "iliski_etkisi": {
+        "selcen": 5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme gerçekleşti."
+    },
+    "sag": {
+      "etiket": "Görüşmeyi sonra yap",
+      "iliski_etkisi": {
+        "selcen": -5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme ertelendi."
+    }
+  },
+  {
+    "id": "c5_selcen_3",
+    "tip": "story_card",
+    "chapter": 5,
+    "sonraki": "c5_selcen_gate",
+    "konusan_id": "selcen",
+    "metin": "Demo kararı: Bugün beraber görüşelim mi?",
+    "sol": {
+      "etiket": "Birlikte vakit geçir",
+      "iliski_etkisi": {
+        "selcen": 5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme gerçekleşti."
+    },
+    "sag": {
+      "etiket": "Görüşmeyi sonra yap",
+      "iliski_etkisi": {
+        "selcen": -5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme ertelendi."
+    }
+  },
+  {
+    "id": "c5_selcen_gate",
+    "tip": "gate",
+    "chapter": 5,
+    "strateji": "first_match",
+    "fallback": "c5_selcen_gate_dusuk",
+    "dallar": [
+      {
+        "kosul": {
+          "relationship": "selcen",
+          "gte": 65
+        },
+        "hedef": "c5_selcen_gate_yuksek"
+      },
+      {
+        "kosul": {
+          "all": [
+            {
+              "relationship": "selcen",
+              "gte": 45
+            },
+            {
+              "relationship": "selcen",
+              "lt": 65
+            }
+          ]
+        },
+        "hedef": "c5_selcen_gate_orta"
+      }
+    ]
+  },
+  {
+    "id": "c5_selcen_gate_yuksek",
+    "tip": "dialogue",
+    "chapter": 5,
+    "sonraki": "c5_togan_1",
+    "sahne_id": "c5_selcen_gate_yuksek"
+  },
+  {
+    "id": "c5_selcen_gate_orta",
+    "tip": "dialogue",
+    "chapter": 5,
+    "sonraki": "c5_togan_1",
+    "sahne_id": "c5_selcen_gate_orta"
+  },
+  {
+    "id": "c5_selcen_gate_dusuk",
+    "tip": "dialogue",
+    "chapter": 5,
+    "sonraki": "c5_togan_1",
+    "sahne_id": "c5_selcen_gate_dusuk"
+  },
+  {
+    "id": "c5_togan_1",
+    "tip": "story_card",
+    "chapter": 5,
+    "sonraki": "c5_togan_2",
+    "konusan_id": "togan",
+    "metin": "Demo kararı: Bugün beraber görüşelim mi?",
+    "sol": {
+      "etiket": "Birlikte vakit geçir",
+      "iliski_etkisi": {
+        "togan": 5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme gerçekleşti."
+    },
+    "sag": {
+      "etiket": "Görüşmeyi sonra yap",
+      "iliski_etkisi": {
+        "togan": -5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme ertelendi."
+    }
+  },
+  {
+    "id": "c5_togan_2",
+    "tip": "story_card",
+    "chapter": 5,
+    "sonraki": "c5_togan_3",
+    "konusan_id": "togan",
+    "metin": "Demo kararı: Bugün beraber görüşelim mi?",
+    "sol": {
+      "etiket": "Birlikte vakit geçir",
+      "iliski_etkisi": {
+        "togan": 5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme gerçekleşti."
+    },
+    "sag": {
+      "etiket": "Görüşmeyi sonra yap",
+      "iliski_etkisi": {
+        "togan": -5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme ertelendi."
+    }
+  },
+  {
+    "id": "c5_togan_3",
+    "tip": "story_card",
+    "chapter": 5,
+    "sonraki": "c5_togan_gate",
+    "konusan_id": "togan",
+    "metin": "Demo kararı: Bugün beraber görüşelim mi?",
+    "sol": {
+      "etiket": "Birlikte vakit geçir",
+      "iliski_etkisi": {
+        "togan": 5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme gerçekleşti."
+    },
+    "sag": {
+      "etiket": "Görüşmeyi sonra yap",
+      "iliski_etkisi": {
+        "togan": -5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme ertelendi."
+    }
+  },
+  {
+    "id": "c5_togan_gate",
+    "tip": "gate",
+    "chapter": 5,
+    "strateji": "first_match",
+    "fallback": "c5_togan_gate_dusuk",
+    "dallar": [
+      {
+        "kosul": {
+          "relationship": "togan",
+          "gte": 65
+        },
+        "hedef": "c5_togan_gate_yuksek"
+      },
+      {
+        "kosul": {
+          "all": [
+            {
+              "relationship": "togan",
+              "gte": 45
+            },
+            {
+              "relationship": "togan",
+              "lt": 65
+            }
+          ]
+        },
+        "hedef": "c5_togan_gate_orta"
+      }
+    ]
+  },
+  {
+    "id": "c5_togan_gate_yuksek",
+    "tip": "dialogue",
+    "chapter": 5,
+    "sonraki": "c5_ahu_ifsa",
+    "sahne_id": "c5_togan_gate_yuksek"
+  },
+  {
+    "id": "c5_togan_gate_orta",
+    "tip": "dialogue",
+    "chapter": 5,
+    "sonraki": "c5_ahu_ifsa",
+    "sahne_id": "c5_togan_gate_orta"
+  },
+  {
+    "id": "c5_togan_gate_dusuk",
+    "tip": "dialogue",
+    "chapter": 5,
+    "sonraki": "c5_ahu_ifsa",
+    "sahne_id": "c5_togan_gate_dusuk"
+  },
+  {
+    "id": "c5_ahu_ifsa",
+    "tip": "dialogue",
+    "chapter": 5,
+    "sonraki": "c5_ahu_1",
+    "sahne_id": "c5_ahu_ifsa"
+  },
+  {
+    "id": "c5_ahu_1",
+    "tip": "story_card",
+    "chapter": 5,
+    "sonraki": "c5_ahu_2",
+    "konusan_id": "ahu",
+    "metin": "Demo kararı: Bugün beraber görüşelim mi?",
+    "sol": {
+      "etiket": "Birlikte vakit geçir",
+      "iliski_etkisi": {
+        "ahu": 5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme gerçekleşti."
+    },
+    "sag": {
+      "etiket": "Görüşmeyi sonra yap",
+      "iliski_etkisi": {
+        "ahu": -5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme ertelendi."
+    }
+  },
+  {
+    "id": "c5_ahu_2",
+    "tip": "story_card",
+    "chapter": 5,
+    "sonraki": "c5_ahu_3",
+    "konusan_id": "ahu",
+    "metin": "Demo kararı: Bugün beraber görüşelim mi?",
+    "sol": {
+      "etiket": "Birlikte vakit geçir",
+      "iliski_etkisi": {
+        "ahu": 5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme gerçekleşti."
+    },
+    "sag": {
+      "etiket": "Görüşmeyi sonra yap",
+      "iliski_etkisi": {
+        "ahu": -5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme ertelendi."
+    }
+  },
+  {
+    "id": "c5_ahu_3",
+    "tip": "story_card",
+    "chapter": 5,
+    "sonraki": "c5_ahu_gate",
+    "konusan_id": "ahu",
+    "metin": "Demo kararı: Bugün beraber görüşelim mi?",
+    "sol": {
+      "etiket": "Birlikte vakit geçir",
+      "iliski_etkisi": {
+        "ahu": 5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme gerçekleşti."
+    },
+    "sag": {
+      "etiket": "Görüşmeyi sonra yap",
+      "iliski_etkisi": {
+        "ahu": -5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme ertelendi."
+    }
+  },
+  {
+    "id": "c5_ahu_gate",
+    "tip": "gate",
+    "chapter": 5,
+    "strateji": "first_match",
+    "fallback": "c5_ahu_gate_dusuk",
+    "dallar": [
+      {
+        "kosul": {
+          "relationship": "ahu",
+          "gte": 65
+        },
+        "hedef": "c5_ahu_gate_yuksek"
+      },
+      {
+        "kosul": {
+          "all": [
+            {
+              "relationship": "ahu",
+              "gte": 45
+            },
+            {
+              "relationship": "ahu",
+              "lt": 65
+            }
+          ]
+        },
+        "hedef": "c5_ahu_gate_orta"
+      }
+    ]
+  },
+  {
+    "id": "c5_ahu_gate_yuksek",
+    "tip": "dialogue",
+    "chapter": 5,
+    "sonraki": "c5_darbe",
+    "sahne_id": "c5_ahu_gate_yuksek"
+  },
+  {
+    "id": "c5_ahu_gate_orta",
+    "tip": "dialogue",
+    "chapter": 5,
+    "sonraki": "c5_darbe",
+    "sahne_id": "c5_ahu_gate_orta"
+  },
+  {
+    "id": "c5_ahu_gate_dusuk",
+    "tip": "dialogue",
+    "chapter": 5,
+    "sonraki": "c5_darbe",
+    "sahne_id": "c5_ahu_gate_dusuk"
+  },
+  {
+    "id": "c5_darbe",
+    "tip": "dialogue",
+    "chapter": 5,
+    "sonraki": "c6_koruma",
+    "sahne_id": "c5_darbe"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "content_version": "fixture-0.1.0",
+  "baslangic": "c1_acilis",
+  "oyuncu": "aras",
+  "kriz_politikasi": "raporla",
+  "deste": "kartlar.json",
+  "dugum_dosyalari": [
+    "dugumler/01.json",
+    "dugumler/02.json",
+    "dugumler/03.json",
+    "dugumler/04.json",
+    "dugumler/05.json",
+    "dugumler/06.json"
+  ]
+}

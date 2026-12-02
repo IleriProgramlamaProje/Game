@@ -1,0 +1,21 @@
+[
+  {
+    "id": "togan_soylenti",
+    "karakter_id": "togan",
+    "baslik": "Bir görüşme isteği",
+    "metin": "Togan’ın Aras ile görüşmek istediği söyleniyor.",
+    "seviye": "soylenti",
+    "dugum": "demo_soylenti",
+    "sekme": "baglar"
+  },
+  {
+    "id": "togan_taniklik",
+    "karakter_id": "togan",
+    "baslik": "Aras’ın kararı",
+    "metin": "Aras, kardeşini koruma kararını açıkladı.",
+    "seviye": "taniklik",
+    "dugum": "demo_koruma",
+    "sekme": "baglar",
+    "yerine_gectigi": "togan_soylenti"
+  }
+]

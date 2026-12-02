@@ -22,6 +22,18 @@ public sealed record Kart
     [JsonPropertyName("olay_grubu")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string OlayGrubu { get; init; }
+    [JsonPropertyName("istedigi")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string Istedigi { get; init; }
+    [JsonIgnore] public bool BelirliTercih => Istedigi is "Sol" or "Sağ";
+
+    public Kart TaraflariTersCevir() => this with
+    {
+        Sol = Sag with { Etki = new(Sag.Etki) },
+        Sag = Sol with { Etki = new(Sol.Etki) },
+        Istedigi = Istedigi switch { "Sol" => "Sağ", "Sağ" => "Sol", _ => Istedigi }
+    };
+
     [JsonPropertyName("konusan")] public string Konusan { get; init; }
     [JsonPropertyName("konu")] public string Konu { get; init; }
     [JsonPropertyName("metin")] public string Metin { get; init; }
@@ -52,6 +64,8 @@ public sealed record Kart
 
     public void Dogrula(IReadOnlySet<string> roller)
     {
+        if (Istedigi is not (null or "Sol" or "Sağ" or "Belirsiz"))
+            throw new FormatException("Kart tercih etiketi Sol, Sağ, Belirsiz veya null olmalı.");
         if (Id != null && !GecerliKimlik(Id)) throw new FormatException("Kart kimliği geçersiz.");
         if (OlayGrubu != null && !GecerliKimlik(OlayGrubu)) throw new FormatException("Olay grubu geçersiz.");
         if (string.IsNullOrWhiteSpace(Konusan) || !roller.Contains(Konusan) ||

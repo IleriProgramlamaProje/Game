@@ -105,6 +105,22 @@ for t in game/Testler/*.tscn; do ../.tools/Godot_v4.7.2-stable_mono_linux_x86_64
 
 `.godot/`, derleme çıktıları, APK/AAB ve imzalama anahtarları Git dışında tutulur. `.cs.uid`, `.tscn`, `.csproj` ve kaynak `.import` tanımları kaynaklarla birlikte saklanır.
 
+## Hikâye demosu
+
+Godot .NET ve .NET SDK kurulumundan sonra ana menüden **Hikâye Demosu** → **Yeni Hikâye** seç. Bir hikâye kaydı oluştuğunda aynı ekrandan **Hikâyeye Devam Et** ile yüklenir. **Yeni Oyun** ve **Kayıtlı Oyun**, serbest oyun akışını açar.
+
+Game repo kökünden çalıştır. `GODOT` değişkenine Godot .NET çalıştırılabilir dosyasının yolunu ver.
+
+```sh
+dotnet build game/Game.csproj
+"$GODOT" --headless --editor --path game --import
+"$GODOT" --headless --path game res://Araclar/HikayeDogrulama.tscn -- --yayin
+"$GODOT" --headless --path game res://Testler/HikayeTesti.tscn
+"$GODOT" --path game
+```
+
+Hikâye testi grafik modunda da çalışır. `--resolution 360x640` ile telefon boyutunu, `--resolution 1000x760` ile masaüstü boyutunu denetler ve `game/.godot/testler/hikaye/` altında görüntü kaydeder. Kart verisi üretimi, JSON alanları ve senaryo devri için [hikâye entegrasyonu rehberi](docs/hikaye_entegrasyonu.md).
+
 ## Android durumu
 
 **G0 yapıldı (7 Kasım 2026):** debug APK gerçek telefonda (POCO X5 Pro 5G, Android 14, arm64) kuruldu; altın set destesiyle üç tam oyun dokunarak, modelsiz oynandı. Bulunan sekiz sorun düzeltildi ve testlere eklendi: Android'de C# derlenmiyordu (C# 13); oyun yatay açılıyordu (artık dikey); dokunmayla ses kaydırıcısı ve sayfa kaydırma çalışmıyordu; geri tuşu uygulamayı kapatıyordu; dikeyde oyun ekranı sığmıyordu; kamera deliği sayacın üstüne denk geliyordu; geri tuşu odak çerçevesi açıyordu; telefonda klavye ipucu görünüyordu. Ayrıntı, komutlar ve kalanlar: [Android G0 notu](docs/android_g0.md). Ömer'in kayıt/rekor çalışmasıyla birleşik sürüm de 8 Kasım'da aynı telefonda denendi: iki tam oyun, geri tuşuyla kaydedip çıkma, kayıttan birebir dönüş, uygulama kapanınca kaydın korunması, rekor ve geçmiş.

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "demo_acilis",
+    "tip": "cinematic",
+    "chapter": 1,
+    "sonraki": "demo_diyalog",
+    "sahne_id": "acilis"
+  },
+  {
+    "id": "demo_diyalog",
+    "tip": "dialogue",
+    "chapter": 1,
+    "sonraki": "demo_kartlar",
+    "sahne_id": "diyalog"
+  },
+  {
+    "id": "demo_kartlar",
+    "tip": "card_block",
+    "chapter": 1,
+    "sonraki": "demo_soylenti",
+    "havuz": "tum_roller",
+    "kart_sayisi": 3,
+    "kotalar": {
+      "vezir": 1,
+      "kale_kumandani": 1
+    }
+  },
+  {
+    "id": "demo_soylenti",
+    "tip": "reveal",
+    "chapter": 1,
+    "sonraki": "demo_togan_1",
+    "bilgi_ac": [
+      "togan_soylenti"
+    ],
+    "sunum": "mektup"
+  },
+  {
+    "id": "demo_togan_1",
+    "tip": "story_card",
+    "chapter": 1,
+    "sonraki": "demo_togan_2",
+    "konusan_id": "togan",
+    "metin": "Demo kararı: Bugün beraber görüşelim mi?",
+    "sol": {
+      "etiket": "Birlikte vakit geçir",
+      "iliski_etkisi": {
+        "togan": 10
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme gerçekleşti."
+    },
+    "sag": {
+      "etiket": "Görüşmeyi sonra yap",
+      "iliski_etkisi": {
+        "togan": -10
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme ertelendi."
+    }
+  },
+  {
+    "id": "demo_togan_2",
+    "tip": "story_card",
+    "chapter": 1,
+    "sonraki": "demo_kapi",
+    "konusan_id": "togan",
+    "metin": "Demo kararı: Bugün beraber görüşelim mi?",
+    "sol": {
+      "etiket": "Birlikte vakit geçir",
+      "iliski_etkisi": {
+        "togan": 5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme gerçekleşti."
+    },
+    "sag": {
+      "etiket": "Görüşmeyi sonra yap",
+      "iliski_etkisi": {
+        "togan": -5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme ertelendi."
+    }
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "demo_kapi",
+    "tip": "gate",
+    "chapter": 2,
+    "strateji": "first_match",
+    "fallback": "demo_rakip",
+    "dallar": [
+      {
+        "kosul": {
+          "relationship": "togan",
+          "gte": 65
+        },
+        "hedef": "demo_sadik"
+      },
+      {
+        "kosul": {
+          "all": [
+            {
+              "relationship": "togan",
+              "gte": 45
+            },
+            {
+              "relationship": "togan",
+              "lt": 65
+            }
+          ]
+        },
+        "hedef": "demo_muzakere"
+      }
+    ]
+  },
+  {
+    "id": "demo_sadik",
+    "tip": "dialogue",
+    "chapter": 2,
+    "sonraki": "demo_koruma",
+    "sahne_id": "sadik"
+  },
+  {
+    "id": "demo_muzakere",
+    "tip": "dialogue",
+    "chapter": 2,
+    "sonraki": "demo_koruma",
+    "sahne_id": "muzakere"
+  },
+  {
+    "id": "demo_rakip",
+    "tip": "dialogue",
+    "chapter": 2,
+    "sonraki": "demo_koruma",
+    "sahne_id": "rakip"
+  },
+  {
+    "id": "demo_koruma",
+    "tip": "dialogue",
+    "chapter": 2,
+    "sonraki": "demo_final",
+    "sahne_id": "koruma",
+    "bilgi_ac": [
+      "togan_taniklik"
+    ],
+    "gerekli_bilgi": [
+      "togan_soylenti"
+    ]
+  },
+  {
+    "id": "demo_final",
+    "tip": "ending",
+    "chapter": 2
+  }
+]

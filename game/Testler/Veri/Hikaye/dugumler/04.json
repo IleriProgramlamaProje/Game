@@ -1,0 +1,133 @@
+[
+  {
+    "id": "c4_giris",
+    "tip": "dialogue",
+    "chapter": 4,
+    "sonraki": "c4_demir_1",
+    "sahne_id": "c4_giris"
+  },
+  {
+    "id": "c4_demir_1",
+    "tip": "story_card",
+    "chapter": 4,
+    "sonraki": "c4_demir_2",
+    "konusan_id": "demirhan_hukumdari",
+    "metin": "Demo kararı: Bugün beraber görüşelim mi?",
+    "sol": {
+      "etiket": "Birlikte vakit geçir",
+      "iliski_etkisi": {
+        "demirhan_hukumdari": 5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme gerçekleşti."
+    },
+    "sag": {
+      "etiket": "Görüşmeyi sonra yap",
+      "iliski_etkisi": {
+        "demirhan_hukumdari": -5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme ertelendi."
+    }
+  },
+  {
+    "id": "c4_demir_2",
+    "tip": "story_card",
+    "chapter": 4,
+    "sonraki": "c4_demir_3",
+    "konusan_id": "demirhan_hukumdari",
+    "metin": "Demo kararı: Bugün beraber görüşelim mi?",
+    "sol": {
+      "etiket": "Birlikte vakit geçir",
+      "iliski_etkisi": {
+        "demirhan_hukumdari": 5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme gerçekleşti."
+    },
+    "sag": {
+      "etiket": "Görüşmeyi sonra yap",
+      "iliski_etkisi": {
+        "demirhan_hukumdari": -5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme ertelendi."
+    }
+  },
+  {
+    "id": "c4_demir_3",
+    "tip": "story_card",
+    "chapter": 4,
+    "sonraki": "c4_demir_gate",
+    "konusan_id": "demirhan_hukumdari",
+    "metin": "Demo kararı: Bugün beraber görüşelim mi?",
+    "sol": {
+      "etiket": "Birlikte vakit geçir",
+      "iliski_etkisi": {
+        "demirhan_hukumdari": 5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme gerçekleşti."
+    },
+    "sag": {
+      "etiket": "Görüşmeyi sonra yap",
+      "iliski_etkisi": {
+        "demirhan_hukumdari": -5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme ertelendi."
+    }
+  },
+  {
+    "id": "c4_demir_gate",
+    "tip": "gate",
+    "chapter": 4,
+    "strateji": "first_match",
+    "fallback": "c4_demir_gate_dusuk",
+    "dallar": [
+      {
+        "kosul": {
+          "relationship": "demirhan_hukumdari",
+          "gte": 65
+        },
+        "hedef": "c4_demir_gate_yuksek"
+      },
+      {
+        "kosul": {
+          "all": [
+            {
+              "relationship": "demirhan_hukumdari",
+              "gte": 45
+            },
+            {
+              "relationship": "demirhan_hukumdari",
+              "lt": 65
+            }
+          ]
+        },
+        "hedef": "c4_demir_gate_orta"
+      }
+    ]
+  },
+  {
+    "id": "c4_demir_gate_yuksek",
+    "tip": "dialogue",
+    "chapter": 4,
+    "sonraki": "c5_giris",
+    "sahne_id": "c4_demir_gate_yuksek"
+  },
+  {
+    "id": "c4_demir_gate_orta",
+    "tip": "dialogue",
+    "chapter": 4,
+    "sonraki": "c5_giris",
+    "sahne_id": "c4_demir_gate_orta"
+  },
+  {
+    "id": "c4_demir_gate_dusuk",
+    "tip": "dialogue",
+    "chapter": 4,
+    "sonraki": "c5_giris",
+    "sahne_id": "c4_demir_gate_dusuk"
+  }
+]

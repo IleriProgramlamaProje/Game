@@ -1,0 +1,194 @@
+[
+  {
+    "id": "c6_koruma",
+    "tip": "dialogue",
+    "chapter": 6,
+    "sonraki": "c6_demir_1",
+    "sahne_id": "c6_koruma",
+    "bilgi_ac": [
+      "togan_taniklik"
+    ],
+    "gerekli_bilgi": [
+      "togan_soylenti"
+    ]
+  },
+  {
+    "id": "c6_demir_1",
+    "tip": "story_card",
+    "chapter": 6,
+    "sonraki": "c6_demir_gate",
+    "konusan_id": "demirhan_hukumdari",
+    "metin": "Demo kararı: Bugün beraber görüşelim mi?",
+    "sol": {
+      "etiket": "Birlikte vakit geçir",
+      "iliski_etkisi": {
+        "demirhan_hukumdari": 5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme gerçekleşti."
+    },
+    "sag": {
+      "etiket": "Görüşmeyi sonra yap",
+      "iliski_etkisi": {
+        "demirhan_hukumdari": -5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme ertelendi."
+    }
+  },
+  {
+    "id": "c6_demir_gate",
+    "tip": "gate",
+    "chapter": 6,
+    "strateji": "first_match",
+    "fallback": "c6_demir_gate_dusuk",
+    "dallar": [
+      {
+        "kosul": {
+          "relationship": "demirhan_hukumdari",
+          "gte": 70
+        },
+        "hedef": "c6_demir_gate_yuksek"
+      },
+      {
+        "kosul": {
+          "all": [
+            {
+              "relationship": "demirhan_hukumdari",
+              "gte": 40
+            },
+            {
+              "relationship": "demirhan_hukumdari",
+              "lt": 70
+            }
+          ]
+        },
+        "hedef": "c6_demir_gate_orta"
+      }
+    ]
+  },
+  {
+    "id": "c6_demir_gate_yuksek",
+    "tip": "dialogue",
+    "chapter": 6,
+    "sonraki": "c6_yakinlik",
+    "sahne_id": "c6_demir_gate_yuksek"
+  },
+  {
+    "id": "c6_demir_gate_orta",
+    "tip": "dialogue",
+    "chapter": 6,
+    "sonraki": "c6_yakinlik",
+    "sahne_id": "c6_demir_gate_orta"
+  },
+  {
+    "id": "c6_demir_gate_dusuk",
+    "tip": "dialogue",
+    "chapter": 6,
+    "sonraki": "c6_yakinlik",
+    "sahne_id": "c6_demir_gate_dusuk"
+  },
+  {
+    "id": "c6_yakinlik",
+    "tip": "gate",
+    "chapter": 6,
+    "strateji": "first_match",
+    "fallback": "c6_final",
+    "dallar": [
+      {
+        "kosul": {
+          "all": [
+            {
+              "any": [
+                {
+                  "relationship": "selcen",
+                  "gte": 65
+                },
+                {
+                  "relationship": "ahu",
+                  "gte": 65
+                }
+              ]
+            },
+            {
+              "subtract": [
+                {
+                  "relationship": "selcen"
+                },
+                {
+                  "relationship": "ahu"
+                }
+              ],
+              "lt": 10
+            },
+            {
+              "subtract": [
+                {
+                  "relationship": "ahu"
+                },
+                {
+                  "relationship": "selcen"
+                }
+              ],
+              "lt": 10
+            }
+          ]
+        },
+        "hedef": "c6_ek_selcen"
+      }
+    ]
+  },
+  {
+    "id": "c6_ek_selcen",
+    "tip": "story_card",
+    "chapter": 6,
+    "sonraki": "c6_ek_ahu",
+    "konusan_id": "selcen",
+    "metin": "Demo kararı: Bugün beraber görüşelim mi?",
+    "sol": {
+      "etiket": "Birlikte vakit geçir",
+      "iliski_etkisi": {
+        "selcen": 5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme gerçekleşti."
+    },
+    "sag": {
+      "etiket": "Görüşmeyi sonra yap",
+      "iliski_etkisi": {
+        "selcen": -5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme ertelendi."
+    }
+  },
+  {
+    "id": "c6_ek_ahu",
+    "tip": "story_card",
+    "chapter": 6,
+    "sonraki": "c6_final",
+    "konusan_id": "ahu",
+    "metin": "Demo kararı: Bugün beraber görüşelim mi?",
+    "sol": {
+      "etiket": "Birlikte vakit geçir",
+      "iliski_etkisi": {
+        "ahu": 5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme gerçekleşti."
+    },
+    "sag": {
+      "etiket": "Görüşmeyi sonra yap",
+      "iliski_etkisi": {
+        "ahu": -5
+      },
+      "devlet_etkisi": {},
+      "sonuc": "Görüşme ertelendi."
+    }
+  },
+  {
+    "id": "c6_final",
+    "tip": "ending",
+    "chapter": 6
+  }
+]
