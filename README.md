@@ -107,7 +107,7 @@ for t in game/Testler/*.tscn; do ../.tools/Godot_v4.7.2-stable_mono_linux_x86_64
 
 ## Hikâye
 
-Ana menüden **Hikâye** → **İlk buyruk** → **Yeni Hikâye** ile senaryonun I.04 kesitini aç. Aynı ekrandaki **Hikâyeye Devam Et**, kesitin kendi kaydını yükler. İki bölümlük hikâye demosu Hikâye ekranından ayrıca açılır. Ana menüdeki **Yeni Oyun** ve **Kayıtlı Oyun** serbest oyun içindir.
+Ana menüden **Hikâye → Hikâyeyi Oyna → Yeni Hikâye** ile altı bölümlük BUYRUK senaryosunu aç. Aynı ekrandaki **Hikâyeye Devam Et** senaryo kaydını yükler. **Keşifler** oynayarak ulaştığın siyasi sonları gösterir. **İlk buyruk** kesiti ve iki bölümlük demo Hikâye ekranından ayrıca açılır. Ana menüdeki **Yeni Oyun** ve **Kayıtlı Oyun** serbest oyun içindir.
 
 Game repo kökünden çalıştır. `GODOT` değişkenine Godot .NET çalıştırılabilir dosyasının yolunu ver.
 
@@ -116,11 +116,14 @@ dotnet build game/Game.csproj
 "$GODOT" --headless --editor --path game --import
 "$GODOT" --headless --path game res://Araclar/HikayeDogrulama.tscn -- --yayin
 "$GODOT" --headless --path game res://Araclar/HikayeDogrulama.tscn -- --yayin --paket=res://Veri/Hikaye/IlkBuyruk
+"$GODOT" --headless --path game res://Araclar/HikayeDogrulama.tscn -- --yayin --paket=res://Veri/Hikaye/Senaryo
 "$GODOT" --headless --path game res://Testler/HikayeTesti.tscn
 "$GODOT" --path game
 ```
 
 Hikâye testi grafik modunda da çalışır. `--resolution 360x640` ile telefon boyutunu, `--resolution 1000x760` ile masaüstü boyutunu denetler ve `game/.godot/testler/hikaye/` altında görüntü kaydeder. Kart verisi üretimi, JSON alanları ve senaryo devri için [hikâye entegrasyonu rehberi](docs/hikaye_entegrasyonu.md).
+
+Tam senaryonun kapsadığı kaynaklar, varlıklar ve oynanış testleri [M2 ve M3 entegrasyon notlarında](docs/m2_m3_senaryo.md) yer alır.
 
 ## Android durumu
 

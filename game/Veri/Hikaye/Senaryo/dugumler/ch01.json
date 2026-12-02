@@ -1,0 +1,257 @@
+[
+  {
+    "id": "ch01_s01",
+    "tip": "cinematic",
+    "chapter": 1,
+    "source_ref": "I.01",
+    "sonraki": "ch01_s02",
+    "sahne_id": "ch01_s01"
+  },
+  {
+    "id": "ch01_s02",
+    "tip": "cinematic",
+    "chapter": 1,
+    "source_ref": "I.02",
+    "sonraki": "ch01_s03",
+    "sahne_id": "ch01_s02",
+    "bilgi_ac": [
+      "orhan_olumu"
+    ],
+    "durum_degisimleri": {
+      "narin": "canli"
+    }
+  },
+  {
+    "id": "ch01_s03",
+    "tip": "cinematic",
+    "chapter": 1,
+    "source_ref": "I.03",
+    "sonraki": "ch01_s03_02",
+    "sahne_id": "ch01_s03"
+  },
+  {
+    "id": "ch01_s03_02",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.03",
+    "sonraki": "ch01_s03_03",
+    "kart_id": "C001"
+  },
+  {
+    "id": "ch01_s03_03",
+    "tip": "dialogue",
+    "chapter": 1,
+    "source_ref": "I.03",
+    "sonraki": "ch01_s04",
+    "sahne_id": "ch01_s03_03"
+  },
+  {
+    "id": "ch01_s04",
+    "tip": "dialogue",
+    "chapter": 1,
+    "source_ref": "I.04",
+    "sonraki": "ch01_s04_02",
+    "sahne_id": "ch01_s04"
+  },
+  {
+    "id": "ch01_s04_02",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.04",
+    "sonraki": "ch01_s04_03",
+    "kart_id": "C002"
+  },
+  {
+    "id": "ch01_s04_03",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.04",
+    "sonraki": "ch01_s04_04",
+    "kart_id": "C003"
+  },
+  {
+    "id": "ch01_s04_04",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.04",
+    "sonraki": "ch01_s04_05",
+    "kart_id": "C004"
+  },
+  {
+    "id": "ch01_s04_05",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.04",
+    "sonraki": "ch01_s04_06",
+    "kart_id": "C005"
+  },
+  {
+    "id": "ch01_s04_06",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.04",
+    "sonraki": "ch01_s04_07",
+    "kart_id": "C006"
+  },
+  {
+    "id": "ch01_s04_07",
+    "tip": "dialogue",
+    "chapter": 1,
+    "source_ref": "I.04",
+    "sonraki": "ch01_s05",
+    "sahne_id": "ch01_s04_07"
+  },
+  {
+    "id": "ch01_s05",
+    "tip": "dialogue",
+    "chapter": 1,
+    "source_ref": "I.05",
+    "sonraki": "ch01_s05_02",
+    "sahne_id": "ch01_s05"
+  },
+  {
+    "id": "ch01_s05_02",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.05",
+    "sonraki": "ch01_s05_03",
+    "kart_id": "C007"
+  },
+  {
+    "id": "ch01_s05_03",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.05",
+    "sonraki": "ch01_s06",
+    "kart_id": "C008"
+  },
+  {
+    "id": "ch01_s06",
+    "tip": "dialogue",
+    "chapter": 1,
+    "source_ref": "I.06",
+    "sonraki": "ch01_s06_02",
+    "sahne_id": "ch01_s06"
+  },
+  {
+    "id": "ch01_s06_02",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.06",
+    "sonraki": "ch01_s07",
+    "kart_id": "C009"
+  },
+  {
+    "id": "ch01_s07",
+    "tip": "dialogue",
+    "chapter": 1,
+    "source_ref": "I.07",
+    "sonraki": "ch01_s07_02",
+    "sahne_id": "ch01_s07"
+  },
+  {
+    "id": "ch01_s07_02",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.07",
+    "sonraki": "ch01_s07_03",
+    "kart_id": "C010"
+  },
+  {
+    "id": "ch01_s07_03",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.07",
+    "sonraki": "ch01_s07_04",
+    "kart_id": "C011"
+  },
+  {
+    "id": "ch01_s07_04",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.07",
+    "sonraki": "ch01_s07_05",
+    "kart_id": "C012"
+  },
+  {
+    "id": "ch01_s07_05",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.07",
+    "sonraki": "ch01_s07_06",
+    "kart_id": "C013"
+  },
+  {
+    "id": "ch01_s07_06",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.07",
+    "sonraki": "ch01_s07_07",
+    "kart_id": "C014"
+  },
+  {
+    "id": "ch01_s07_07",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.07",
+    "sonraki": "ch01_s07_08",
+    "kart_id": "C015"
+  },
+  {
+    "id": "ch01_s07_08",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.07",
+    "sonraki": "ch01_s07_09",
+    "kart_id": "C016"
+  },
+  {
+    "id": "ch01_s07_09",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.07",
+    "sonraki": "ch01_s08",
+    "kart_id": "C017"
+  },
+  {
+    "id": "ch01_s08",
+    "tip": "dialogue",
+    "chapter": 1,
+    "source_ref": "I.08",
+    "sonraki": "ch01_s08_02",
+    "sahne_id": "ch01_s08",
+    "durum_degisimleri": {
+      "eren": "canli"
+    }
+  },
+  {
+    "id": "ch01_s08_02",
+    "tip": "story_card",
+    "chapter": 1,
+    "source_ref": "I.08",
+    "sonraki": "ch01_s08_03",
+    "kart_id": "C018"
+  },
+  {
+    "id": "ch01_s08_03",
+    "tip": "dialogue",
+    "chapter": 1,
+    "source_ref": "I.08",
+    "sonraki": "ch01_s09",
+    "sahne_id": "ch01_s08_03",
+    "olaylar": [
+      "eren_kurtarildi"
+    ]
+  },
+  {
+    "id": "ch01_s09",
+    "tip": "dialogue",
+    "chapter": 1,
+    "source_ref": "I.09",
+    "sonraki": "ch02_s01",
+    "sahne_id": "ch01_s09",
+    "bilgi_ac": [
+      "gecit_soylenti"
+    ]
+  }
+]

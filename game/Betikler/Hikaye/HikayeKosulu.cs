@@ -66,12 +66,13 @@ public static class HikayeKosulu
             if (ifadeler.Length != 2) throw new FormatException("subtract iki ifade almalı.");
             return Puan(ifadeler[0], iliskiler) - Puan(ifadeler[1], iliskiler);
         }
-        if (alan.Name is not ("relationship_average" or "relationship_min"))
+        if (alan.Name is not ("relationship_average" or "relationship_min" or "relationship_sum"))
             throw new FormatException($"Bilinmeyen ilişki ifadesi: {alan.Name}");
         var sayilar = Dizi(alan.Value).Select(Iliski).ToArray();
         return alan.Name == "relationship_min"
             ? new(sayilar.Min(), 1)
-            : new(sayilar.Aggregate(BigInteger.Zero, (toplam, n) => toplam + n), sayilar.Length);
+            : new(sayilar.Aggregate(BigInteger.Zero, (toplam, n) => toplam + n),
+                alan.Name == "relationship_sum" ? 1 : sayilar.Length);
     }
 
     private static JsonProperty[] Nesne(JsonElement deger) =>
@@ -87,6 +88,7 @@ public static class HikayeKosulu
     internal static Kesisim KesisimiBul(JsonElement a, JsonElement b,
         IReadOnlyDictionary<string, int> iliskiler, HikayeDenge denge)
     {
+        if (KarsilastirmalarCelisiyor(a, b)) return Kesisim.Ayrik;
         if ((Bos(a) || Eslesir(a, iliskiler)) && (Bos(b) || Eslesir(b, iliskiler))) return Kesisim.Ortak;
         var araliklar = new Dictionary<string, (int Alt, int Ust)>(StringComparer.Ordinal);
 
@@ -123,6 +125,39 @@ public static class HikayeKosulu
         }
 
         return Tara();
+    }
+
+    private static bool KarsilastirmalarCelisiyor(JsonElement a, JsonElement b)
+    {
+        var kurallar = new Dictionary<(string Sol, string Sag), int>();
+        IEnumerable<JsonElement> Karsilastirmalar(JsonElement ifade)
+        {
+            if (Bos(ifade)) yield break;
+            if (ifade.TryGetProperty("all", out var tumu))
+            {
+                foreach (var alt in tumu.EnumerateArray().SelectMany(Karsilastirmalar))
+                    yield return alt;
+            }
+            else if (ifade.EnumerateObject().Count() == 2) yield return ifade;
+        }
+
+        foreach (var kural in Karsilastirmalar(a).Concat(Karsilastirmalar(b)))
+        {
+            var op = kural.EnumerateObject().Single(p => Islemler.Contains(p.Name));
+            var alan = kural.EnumerateObject().Single(p => !Islemler.Contains(p.Name));
+            string sol = JsonSerializer.Serialize(new Dictionary<string, JsonElement> { [alan.Name] = alan.Value });
+            string sag = JsonSerializer.Serialize(op.Value);
+            int isaret = op.Name switch { "lt" => 1, "lte" => 3, "eq" => 2, "gte" => 6, _ => 4 };
+            if (string.CompareOrdinal(sol, sag) > 0)
+            {
+                (sol, sag) = (sag, sol);
+                isaret = (isaret & 2) | ((isaret & 1) << 2) | ((isaret & 4) >> 2);
+            }
+            int ortak = kurallar.GetValueOrDefault((sol, sag), 7) & isaret;
+            if (ortak == 0) return true;
+            kurallar[(sol, sag)] = ortak;
+        }
+        return false;
     }
 
     private static bool? AraliktaEslesir(JsonElement kosul,
@@ -180,8 +215,9 @@ public static class HikayeKosulu
         }
         var grup = Dizi(alan.Value).Select(k => araliklar[k.GetString()]).ToArray();
         if (alan.Name == "relationship_min") return (new(grup.Min(k => k.Alt), 1), new(grup.Min(k => k.Ust), 1));
-        return (new(grup.Aggregate(BigInteger.Zero, (toplam, k) => toplam + k.Alt), grup.Length),
-            new(grup.Aggregate(BigInteger.Zero, (toplam, k) => toplam + k.Ust), grup.Length));
+        int payda = alan.Name == "relationship_sum" ? 1 : grup.Length;
+        return (new(grup.Aggregate(BigInteger.Zero, (toplam, k) => toplam + k.Alt), payda),
+            new(grup.Aggregate(BigInteger.Zero, (toplam, k) => toplam + k.Ust), payda));
     }
 
     public static string Hedef(HikayeDugum dugum, IReadOnlyDictionary<string, int> iliskiler,

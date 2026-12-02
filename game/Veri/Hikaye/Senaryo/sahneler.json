@@ -1,0 +1,5028 @@
+[
+  {
+    "id": "ch01_s01",
+    "satirlar": [
+      {
+        "metin": "Karanlıkta üç ayrı nefes. Önce rüzgâr, sonra uzaktan atların nalları. Bir kılıcın toprağa bırakılan ucu görülür. Kamera yükselir: yaşlı bir çınarın altında, uzun bir savaştan çıkmış üç kardeş durur. Omuzlarındaki kumaşlar farklı renktedir; yüzleri yorgun, elleri aynı kılıcın kabzasında. Arkalarında savaşın dumanı değil, yeni ekilmiş tarlalar vardır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bu toprakların tek bir adı olduğu zamanlar varmış. O adı şimdi kimse tam hatırlamaz. Üç kardeş, boyun eğdikleri hükümdara karşı omuz omuza durmuş. Savaş bitince en zor işin başladığını anlamışlar: Birlikte kazandıklarını paylaşmak.",
+        "mekan": "taht_salonu",
+        "konusan_id": "deniz"
+      },
+      {
+        "metin": "Bu suyun ötesinde benim çadırlarım olacak.",
+        "mekan": "taht_salonu",
+        "konusan_basligi": "Birinci kardeş"
+      },
+      {
+        "metin": "Dağın ardında benimkiler.",
+        "mekan": "taht_salonu",
+        "konusan_basligi": "İkinci kardeş"
+      },
+      {
+        "metin": "Çocuklarımızın çocukları bir gün burada buluşsun. Birbirine kılıç çekmek için değil.",
+        "mekan": "taht_salonu",
+        "konusan_basligi": "Üçüncü kardeş"
+      },
+      {
+        "metin": "Kılıç üç parçaya ayrılır. Üç parça ayrı kumaşlara sarılır. Bir el, çınarın gövdesine üç çizgi çizer. Rüzgâr sancakları aynı yöne savurur. Görüntü kesilir; çizgilerin etrafında kabuk büyümüştür. Üç sancak artık ayrı kalelerde dalgalanır. Bir kervan kızıl renkli kayaların arasından geçer. Bir köylü çeşmeden su çeker; bir demirci körüğünü çalıştırır. Bütün bu görüntüler, giderek geceye döner.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Akçay, Karasu, Demirhan. Üç ayrı yurt. Aynı ağacın üç dalı. Bu, onların nasıl ayrıldığının değil, bir daha birbirlerine nasıl baktıklarının hikâyesidir.",
+        "mekan": "taht_salonu",
+        "konusan_id": "deniz"
+      },
+      {
+        "metin": "Akçay sarayının kapısı önünde yağmur. Bir at kişner. Müzik kesilir.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "varlik": "senaryo_s1",
+    "source_ref": "I.01",
+    "muzik": "demo_taht_sesi"
+  },
+  {
+    "id": "ch01_s02",
+    "satirlar": [
+      {
+        "metin": "Aras, masada bir dilekçeyi yarım bırakmış uyuklamaktadır. Selcen yanında, elindeki işlemeyi toplamaktadır. Kapıya vurulur. Üç kez. Koridorda ayak sesleri. Aras pencereden avluya bakar: Orhan'ın al atı, eyerinde kimse olmadan durur. Togan'ın kolu sargılıdır; yağmur omzundaki tozu çamura çevirmiştir. Aras aşağı inerken kaftanını iliklemeyi unutur.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Babam nerede?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Togan cevap vermez. Dizginleri seyise uzatır, fakat eli açılmaz. Aras kardeşinin elini tutup dizgini çözer.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Onu getiremedik.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "Yaralı mı? Hekim yola çıksın. Ben de geliyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Aras.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "Kardeşinin kendisine unvanıyla değil adıyla seslenmesi Aras'ı durdurur. Togan, Orhan'ın yüzüğünü uzatır. Aras yüzüğe bakar, almaz. Selcen yaklaşır; Togan'ın sargısına su sızdığını görür, Umay'a haber verilmesini ister.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Son sözleri?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Yanında değildim. Sesini en son... Birliği geri çağırırken duydum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "Aras, yüzüğü sonunda avucuna alır. Eyerin boş kalan üzengisine bakar. Kamera yüzünden ayrılmaz; seyirci ne ölüm anını ne de bir suikast görür. Sadece dönmüş olanların taşıdığı kayıp.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Çocuklarım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "narin"
+      },
+      {
+        "metin": "Narin aşağı indiğinde iki oğluna da sarılır; Togan'ın sargısı yüzünden sarılışı yarıda kalır. Üçü bir süre öylece durur. Aras'ın elindeki yüzüğün taşına yağmur vurur.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "varlik": "senaryo_s1",
+    "source_ref": "I.02"
+  },
+  {
+    "id": "ch01_s03",
+    "satirlar": [
+      {
+        "metin": "Orhan'ın tabutu, koyu renk bir örtünün altında taşınır. Askerler sancakları indirir. Deniz kopuzunun tellerini susturur. Halk arasında yas tutanlar da, yüzünde hiçbir ifade olmayanlar da vardır. Narin tören boyunca dimdik durur; yalnız kalınca Orhan'ın eski kaftanını katlayamaz. Bir kolunu ötekinin üzerine koyar, sonra yeniden açar.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Şunu bir daha giyecekmiş gibi bıraktım dün. Biliyor musun, bütün kış omuzlarından yakındı. Yenisini yaptırayım dedim, kabul etmedi.",
+        "mekan": "taht_salonu",
+        "konusan_id": "narin"
+      },
+      {
+        "metin": "O kadar şeyin içinden bunu mu hatırlıyorsun?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Başka ne hatırlayayım? Bir hanın kaç savaşa çıktığını herkes bilir. Ben onun üşüdüğünü bilirim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "narin"
+      },
+      {
+        "metin": "Aras kaftanı tutar. İç astarı yıpranmıştır. Narin bir köşedeki söküğü parmağıyla gösterir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bana kızgın mıydı son günlerinde?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Baban kızgınlıkla korkuyu birbirinden ayırmayı pek bilmezdi. Senin de aynı olmanı istemem.",
+        "mekan": "taht_salonu",
+        "konusan_id": "narin"
+      },
+      {
+        "metin": "Togan içeri girer. Narin iki kardeşi oturtmak ister. Togan oturmaz; nöbet listesinin değişmesini, yaralıların ziyaret edilmesini gerektirdiğini söyler.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bir gün de asker olmayın, han olmayın. Bir gün oğullarım olun.",
+        "mekan": "taht_salonu",
+        "konusan_id": "narin"
+      },
+      {
+        "metin": "Ana, dışarıda bizi bekliyorlar.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "Beklesinler.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Kısa sessizlik. Aras kardeşine yer açar.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "varlik": "senaryo_s1",
+    "source_ref": "I.03"
+  },
+  {
+    "id": "ch01_s03_03",
+    "satirlar": [
+      {
+        "metin": "Narin'in odasından çıkıldığında kapının önünde Selim durmaktadır. Elinde babanın yüzüğüne uygun bir kutu vardır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Evladım... Han'ım. Sizinle Divan'a gitmem gerek.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim"
+      },
+      {
+        "metin": "Birincisini söyle. Şimdilik.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Evladım. Hazır olmadığını biliyorum. Onlar da biliyor. Yine de bugün seni bekleyecekler.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim"
+      },
+      {
+        "metin": "Selcen, Divan'ın kapısına kadar Aras'a eşlik eder. Aras koridordaki cilalı bakır aynada kendisini görür. Babasının yüzüğü, kendi elinde yabancı durmaktadır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Babam bir gün bu kapıdan kendi isteğimle gireceğimi düşünürdü. Ben de o güne daha çok zaman var sanıyordum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Bugün hazırmış gibi görünmek zorunda değilsin. İçeri girip insanları dinlemen yeter.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Ya beni istemezlerse?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Bütün insanların seni istemesini sağlayamam. Ama seni yalnızca bu yüzükle tanımadığımı biliyorsun.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Aras bakır aynadan döner. Selcen kaftanın yakasını düzeltir; kapı açılır.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "I.03"
+  },
+  {
+    "id": "ch01_s04",
+    "satirlar": [
+      {
+        "metin": "Kapılar açılır. Aras, babasının tahtını ilk kez boş görür. Tahtın basamaklarından birinde çocukken çizdiği küçük bir çizik vardır. Selim önde, Elif elinde defterle sağında; Kemal ve Timur karşılıklı durur. İdris dua yerine kısa bir adalet öğüdü verir. Togan, kardeşinin arkasında yer alır; kimi beyler gözlerini ona çevirir. Aras otururken yüzük parmağında dönmektedir, henüz tam oturmamıştır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Hükümdarlık hakkı kadar halkın hakkı da bugün önümüzdedir. Emaneti gözetmeni dilerim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "idris"
+      },
+      {
+        "metin": "Ordu yeni hanın buyruğunu bekler. Sınırdaki kaybımız, başıboş bırakılacak bir mesele değil.",
+        "mekan": "taht_salonu",
+        "konusan_id": "timur"
+      },
+      {
+        "metin": "Orduya ödeme yapılacak, cenaze masrafı kapanacak, kış erzağı sayılacak. Bunların hepsi aynı sandıktan çıkar.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kemal"
+      },
+      {
+        "metin": "Sandığın kendisi de bir gün huzura çıkıp maaş isterse şaşırmam.",
+        "mekan": "taht_salonu",
+        "konusan_id": "cemal"
+      },
+      {
+        "metin": "Elif gülmemeye çalışır. Aras, istemsizce nefes verir. Selim yüzüğü düzeltir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Önce ülkeni dinle. Baban da ilk gün bunu yapmakta zorlanmıştı.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim"
+      },
+      {
+        "metin": "Öyleyse başlayalım. Ama birer birer. Elif, söylediğimiz her şeyi yazma. Yaptığımız her şeyi yaz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Yazının hesabı eyleme sorulacaksa, Han'ım, yarın bu defteri birlikte açarız.",
+        "mekan": "taht_salonu",
+        "konusan_id": "elif"
+      }
+    ],
+    "source_ref": "I.04"
+  },
+  {
+    "id": "ch01_s04_07",
+    "satirlar": [
+      {
+        "metin": "Togan, kapıya doğru yönelen Timur'a selam verir. Timur, Togan'a bakarken babasını hatırlamış gibi kısa bir gülümseme gösterir. Aras bunu fark eder, bir şey demez.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "I.04"
+  },
+  {
+    "id": "ch01_s05",
+    "satirlar": [
+      {
+        "metin": "Selcen sofraya iki kase koyar. Aras'ın önünde divan belgeleri birikmiştir. Selcen, bir kâğıdı çekip kasesine yer açar.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Babanın ölümünden beri üçüncü kez aynı yemeği ısıttırıyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Üçüncü mü? Bugün ikinci kez yiyorum sanıyordum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Birincisinde yemedin. İkincisinde yemeği mühürlemeye çalıştın.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Aras yüzüğe bakıp güler. Selcen gülümser, ardından sesi ciddileşir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Üç yıl önce bu odaya geldiğimde her şey başkasına aitti. Eşyalar, perdeler, senin alışkanlıkların. Bir gün burada gerçekten bize ait bir hayat olsun istiyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Nasıl bir hayat?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Sabahları kimin önce uyandığına kavga ettiğimiz. Belki bir gün çocukların bahçede birbirinin saçını çektiği. Ve senin bütün gün başkalarının dertlerini dinleyip akşam bana hiç söylemediğin bir şeyi anlattığın.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Bir oğlan olsa babam gibi olmasın isterdim. Ben de babam gibi olmayayım isterdim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Daha doğmamış çocuğa bu kadar görev verme. Önce kendi yemeğini ye.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      }
+    ],
+    "source_ref": "I.05"
+  },
+  {
+    "id": "ch01_s06",
+    "satirlar": [
+      {
+        "metin": "Demirhan'dan gelen mühürlü bir taziye mektubu, Selim tarafından Aras'a okunur. Kutalmış Han henüz saraya gelmemiştir. Mektupta, kırk beş yıl önceki yardım ve iki hanedanın aile bağı hatırlatılır; yeni hükümdara her ihtiyaçta destek sözü verilir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Kutalmış Han sözünü hafife almaz. Akçay'ın en zor gününde eli uzanmış bir hanedanın başıdır.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim"
+      },
+      {
+        "metin": "O yardım ben doğmadan önceydi.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Borcun yaşı olmaz, evladım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim"
+      },
+      {
+        "metin": "Selcen, mektubu Aras'ın elinden almadan önce babasının mührüne bakar.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Babam beni görmeye gelmek isteyecek. Senden de bir şey isterse şaşırma. Onun iyilikleriyle arzuları çoğu kez aynı zarfın içindedir.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Bunu söylemek sana zor geliyor mu?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Babamı seviyorum. Onu tanımam, sevmeme engel değil.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      }
+    ],
+    "source_ref": "I.06"
+  },
+  {
+    "id": "ch01_s07",
+    "satirlar": [
+      {
+        "metin": "Gündelik yönetim boyunca sarayın penceresi dışındaki ışık değişir. Cemal, başvuru sırasındaki insanların adlarını yanlış söyleyen bir muhafıza takılır. Aras halkın yalnızca bir gösterge olmadığını görür: Gökçe ekini, Kaya sürüsü, Demir çekiç sesini, Çiçek hanındaki insanların hikâyelerini taşır.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "I.07"
+  },
+  {
+    "id": "ch01_s08",
+    "satirlar": [
+      {
+        "metin": "Muhafızların arasında üstü başı tozlu, yaklaşık yirmi yaşında bir genç durur. Elinde yarım bir ekmek vardır. Bir esnaftan ekmek çaldığı iddiasıyla getirilmiştir. Umay çocuğun bileğindeki morluğu görür. Aras'ın bakışı, gencin çıplak ayağındaki yaraya takılır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Adını Eren diye verdi. Bir kervana tutunmuş, şehirde kalmış. Esnaf ekmeğini geri istiyor, muhafız ise örnek bir ceza.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aylin"
+      },
+      {
+        "metin": "Geri verebilirim. Yarısı kaldı.",
+        "mekan": "taht_salonu",
+        "konusan_id": "eren"
+      },
+      {
+        "metin": "Cemal'in yüzündeki gülümseme söner. Aras, esnafın ücretini ödetir. Gencin linç edilmesini önler.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Çalmak sana kalmış bir yol olmamalı. Ama aç olmak da bir suç değil.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Ben çalışırım. Kimseye borçlu kalmak istemem.",
+        "mekan": "taht_salonu",
+        "konusan_id": "eren"
+      }
+    ],
+    "source_ref": "I.08"
+  },
+  {
+    "id": "ch01_s08_03",
+    "satirlar": [
+      {
+        "metin": "Bir gün benim de ödeyebileceğim bir şey olursa söyleyin.",
+        "mekan": "taht_salonu",
+        "konusan_id": "eren",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "c018_a"
+          ]
+        }
+      },
+      {
+        "metin": "Bugün hayattayım. Bunun için sağ olun.",
+        "mekan": "taht_salonu",
+        "konusan_id": "eren",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "c018_b"
+          ]
+        }
+      },
+      {
+        "metin": "Aras gencin arkasından bakar. Selim, onun ailesini tanıdığına ilişkin hiçbir işaret vermez.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "I.08"
+  },
+  {
+    "id": "ch01_s09",
+    "satirlar": [
+      {
+        "metin": "Elif tek kandille Orhan'ın son günlerinin defterlerini inceler. Bir dosyadan mühürlenmemiş ince bir kâğıt düşer. Kenarı aceleyle katlanmış, imza yeri boş bırakılmıştır. Elif Aras'ı çağırır; Kemal'in kilitli sandığının yanındaki kayıt sehpasında kâğıdı düzeltir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bu, Karasu'ya gönderilecekmiş. Ama gönderi defterinde yok. Mührü de basılmamış.",
+        "mekan": "taht_salonu",
+        "konusan_id": "elif"
+      },
+      {
+        "metin": "Babam bir mektubu yarıda bırakamazdı.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Son cümleye bakın.",
+        "mekan": "taht_salonu",
+        "konusan_id": "elif"
+      },
+      {
+        "metin": "Aras yüksek sesle okumaz. Kamera kâğıda yaklaşır. “Evvelce üstlendiğimiz sözün vakti dolmadan...” cümlesi okunur. Sonraki kısım çizilmiştir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Hangi söz?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Bilmiyorum. Gönderilmemiş olması, sözün verilmediği anlamına da gelmez.",
+        "mekan": "taht_salonu",
+        "konusan_id": "elif"
+      },
+      {
+        "metin": "Bunu başka kim gördü?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Şimdi ikimiz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "elif"
+      },
+      {
+        "metin": "Aras kâğıdı geri verir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Sakla. Bulduğumuz şeyden önce onu anlamamız gerek.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Elif kâğıdı defterin arasına koyar. Kapıdan dışarıdaki nöbetçilerin ayak sesleri gelir. Aras, yüzüğünü masaya koyar; metalin tahtaya vuruşu ekrana gelen bölüm adının ilk sesidir.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "I.09"
+  },
+  {
+    "id": "ch02_s01",
+    "satirlar": [
+      {
+        "metin": "Baharın ilk günleri. Aras ve Togan sarayın uzağında at sürmektedir. Aras'ın bordo kaftanı yerine sade bir üstlük vardır. Togan önce öne geçer, sonra atını yavaşlatır.",
+        "mekan": "koy_tarla"
+      },
+      {
+        "metin": "Bir daha yarışa başlarken hazır mısın diye sormayacağım.",
+        "mekan": "koy_tarla",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "Hazır olmadığımda kazanıyorsun zaten.",
+        "mekan": "koy_tarla",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Hazır olduğunda da kazanıyorum.",
+        "mekan": "koy_tarla",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "Aras güler. İkisi bir tepenin yamacında durur. Aşağıda su yolu, köyler, tarlalar. Togan eliyle uzak bir sırtı gösterir.",
+        "mekan": "koy_tarla"
+      },
+      {
+        "metin": "Şurada bir nöbet yeri istedim. Sungur, atlıyı gördükten sonra haber göndermenin faydası yok diyor. Haklı. Ama Timur bütün bölükleri doğuya çekmek istiyor.",
+        "mekan": "koy_tarla",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "At gezisinde de mi beni divana getirdin?",
+        "mekan": "koy_tarla",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Sen getirdin. Ben burada yalnızca asker olacaktım.",
+        "mekan": "koy_tarla",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "Aras, kardeşinin atının yelesinden bir otu çıkarır. Kardeşler bir süre sessizce ovaya bakar.",
+        "mekan": "koy_tarla"
+      },
+      {
+        "metin": "Babanın atına binmiyor musun?",
+        "mekan": "koy_tarla",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "Hayır.",
+        "mekan": "koy_tarla",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Ben de binemedim.",
+        "mekan": "koy_tarla",
+        "konusan_id": "togan"
+      }
+    ],
+    "source_ref": "II.01"
+  },
+  {
+    "id": "ch02_s01_04",
+    "satirlar": [
+      {
+        "metin": "Togan aşağıya doğru hızlanır. Aras onu izler. Togan'ın yıllar önceki bir kurtarma hareketini andıran biçimde dizginine vurduğu görülür; anlamı III. bölümde açılacaktır.",
+        "mekan": "koy_tarla"
+      }
+    ],
+    "source_ref": "II.01"
+  },
+  {
+    "id": "ch02_s02",
+    "satirlar": [
+      {
+        "metin": "Pazar yerinde bakır tabaklar güneş ışığını yansıtır. Deniz yeni bir ezgi çalışırken Cemal onun kopuzundan rahatsız olmuş gibi davranır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Senin şu türkünün sonunu öğrenene kadar iki han daha değişecek.",
+        "mekan": "taht_salonu",
+        "konusan_id": "cemal"
+      },
+      {
+        "metin": "Türkünün sonunu beğenmezsen ne yapacaksın?",
+        "mekan": "taht_salonu",
+        "konusan_id": "deniz"
+      },
+      {
+        "metin": "Başını beğenmediğimi söyleyeceğim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "cemal"
+      },
+      {
+        "metin": "Aras, divan işlerine yürürken durur. Cemal hemen diz çökecekmiş gibi yapıp düzleşir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Affedin Han'ım, hükümdarlara eğilmek için sağlıklı dizler gerekir. Hazinedar ayırdığı parayla yenisini alamadık.",
+        "mekan": "taht_salonu",
+        "konusan_id": "cemal"
+      },
+      {
+        "metin": "Kemal'e söyleme bunu.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Söyledim. Dizlerimden vergi alıyor artık.",
+        "mekan": "taht_salonu",
+        "konusan_id": "cemal"
+      },
+      {
+        "metin": "Deniz güler. Aras da güler; muhafızlardan birinin yüzü yumuşar.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Gerçekten, Aras... bir şey söyleyeceğim. Dün meydana çıkmıştım. İnsanlar seni henüz babandan ayrı düşünemiyor. Biri sana kızdığında Orhan'a kızmış oluyor; biri seni övdüğünde de Orhan'ı övüyor.",
+        "mekan": "taht_salonu",
+        "konusan_id": "cemal"
+      },
+      {
+        "metin": "Peki ben ne yapayım?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Yaşa. Bir süre sonra seni tarif edecek kendilerine ait bir sözleri olur.",
+        "mekan": "taht_salonu",
+        "konusan_id": "cemal"
+      }
+    ],
+    "source_ref": "II.02"
+  },
+  {
+    "id": "ch02_s02_07",
+    "satirlar": [
+      {
+        "metin": "Deniz kopuzunu kılıfına koymadan önce Aras'a eski ozandan kalan dört dizeyi okur. Bir zamanlar üç kardeş toprakları paylaşmış, fakat zaferden beş yıl sonra ganimet ve sınır yüzünden anlaşmazlığa düşmüştür. Şiir bundan yıllar sonra, yaklaşık yüz yirmi yıl önce yazılmıştır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "“Üç dal göğe uzanır, kök bir suyu içer. / Demir üç elde durur, söz bir ağızdan geçer. / Taç gölgeyi büyütür, kök gölgeden habersiz. / Bir gün yol açılır da üç yolcu nasıl geçer?”",
+        "mekan": "taht_salonu",
+        "konusan_id": "deniz"
+      },
+      {
+        "metin": "Ben son dizeyi hep yanlış anladım. Üç yolcu gelince üç kişilik sofra açarım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "cemal"
+      },
+      {
+        "metin": "Belki doğru anlıyorsundur. Eski ozan bunun cevabını yazmamış.",
+        "mekan": "taht_salonu",
+        "konusan_id": "deniz"
+      },
+      {
+        "metin": "Çocukken üç kardeşin yeniden buluşmasını hayal ederdim. Şimdi onların buluşmasını sağlamak benim işim olmuş gibi.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Hayal etmekle emretmek aynı iş değil, Han'ım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "deniz"
+      }
+    ],
+    "source_ref": "II.02"
+  },
+  {
+    "id": "ch02_s03",
+    "satirlar": [
+      {
+        "metin": "Karasu sancağı avlunun kapısından geçer. Elçi Suna heyeti karşılar. Aras ve Selcen yan yana durmaktadır. Ahu, elçilik heyetinden ayrılıp öne gelir. Aras onu ilk anda tanımaz; Ahu, onun kaşındaki izi görüp durur.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Düşerken de aynı yüzü yapardın.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "Aras'ın yüzündeki resmiyet dağılır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Ahu?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Geç kaldım sanırım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "Selcen, Aras'ın şaşkınlığını gözlemler. Ahu hemen ona döner, usulüne uygun biçimde selam verir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Selcen Hatun. Adınızı Karasu'da çok duydum. Sizi görmek nasip olmamıştı.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "Bugün oldu. Hoş geldiniz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Çok güzel bir sarayınız var.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "Bir kısmını siz benden daha iyi biliyor olabilirsiniz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Ahu bir an durur, sonra doğal bir gülümsemeyle başını eğer. Aras misafirlerin yerlerini gösterir; üçlü ilk kez aynı çerçevede görünür. Bu karşılaşma kaba bir kıskançlık sahnesi değildir; iki kadın birbirlerinin varlığını ve Aras'ın hayatındaki yerini anlamaya çalışır.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "II.03"
+  },
+  {
+    "id": "ch02_s04",
+    "satirlar": [
+      {
+        "metin": "Günümüzde Ahu bahçenin taş duvarında küçük bir girintiyi bulur. Parmağıyla toprağı temizler. İçinden bir şey çıkmaz. Aras gülümser. Rüzgârın taşıdığı yaprak, görüntüyü on altı yıl öncesine bağlar. Aras dokuz, Ahu yedi yaşındadır. Togan altı yaşındadır; tahtadan bir atın peşinden koşar. Bahçenin yaşlı ağacına tırmanmak isterler. Ahu önce çıkar, Aras aşağıdan onu yakalamaya çalışır. Küçük bir deri keseye bir taş koyup bağlarlar.",
+        "mekan": "koy_tarla"
+      },
+      {
+        "metin": "Bu benim ülkem olsun. Şu çizginin ötesi senin. Togan'ınki de orası.",
+        "mekan": "koy_tarla",
+        "konusan_id": "ahu",
+        "konusan_basligi": "Çocuk Ahu",
+        "ani": true,
+        "portre": "ahu_cocuk"
+      },
+      {
+        "metin": "Orası çamur.",
+        "mekan": "koy_tarla",
+        "konusan_id": "aras",
+        "konusan_basligi": "Çocuk Aras",
+        "ani": true,
+        "portre": "aras_cocuk"
+      },
+      {
+        "metin": "Benim atlarım çamuru sever.",
+        "mekan": "koy_tarla",
+        "konusan_id": "togan",
+        "konusan_basligi": "Çocuk Togan",
+        "ani": true,
+        "portre": "togan_cocuk"
+      },
+      {
+        "metin": "Çocuklar taşı üç çizginin birleştiği yere bırakır. Bahçe değişir, yıllar atlar. Aras on beş, Ahu on üç yaşındadır. Karasu'ya dönmesi gereken Ahu, babasının adamlarıyla birlikte avludan ayrılmaya hazırlanır. Aras, ilk çocukluk oyunundan kalan pürüzsüz taşı ince bir deri ipte ona verir. Taşın üzerinde üç küçük çentik vardır.",
+        "mekan": "koy_tarla"
+      },
+      {
+        "metin": "Bunu sakla. Bir dahaki gelişinde yerimize koyarız.",
+        "mekan": "koy_tarla",
+        "konusan_id": "aras",
+        "konusan_basligi": "Genç Aras",
+        "ani": true,
+        "portre": "aras_genc"
+      },
+      {
+        "metin": "Ya bir daha gelemezsem?",
+        "mekan": "koy_tarla",
+        "konusan_id": "ahu",
+        "konusan_basligi": "Genç Ahu",
+        "ani": true,
+        "portre": "ahu_genc"
+      },
+      {
+        "metin": "Gelirsin.",
+        "mekan": "koy_tarla",
+        "konusan_id": "aras",
+        "konusan_basligi": "Genç Aras",
+        "ani": true,
+        "portre": "aras_genc"
+      },
+      {
+        "metin": "Sen de her şeye emir verebileceğini sanıyorsun.",
+        "mekan": "koy_tarla",
+        "konusan_id": "ahu",
+        "konusan_basligi": "Genç Ahu",
+        "ani": true,
+        "portre": "ahu_genc"
+      },
+      {
+        "metin": "O zaman... birbirimizi buluruz. Söz.",
+        "mekan": "koy_tarla",
+        "konusan_id": "aras",
+        "konusan_basligi": "Genç Aras",
+        "ani": true,
+        "portre": "aras_genc"
+      },
+      {
+        "metin": "Ahu taşı avucunda saklar. Aras elini uzatır, Ahu sıkar. İkisi uzun bir vedayı tamamlayacak kelimeleri bulamaz. Atlı heyet uzaklaşır. Aras, saray kapısında Togan'ın yanına gelir; Togan abisinin sessizliğine karşılık ona bir armut uzatır. Aras armudu alır, gülmez. Ekrandaki sıcak çocukluk ışığı, günümüz bahçesinin akşam tonuna dönüşür.",
+        "mekan": "koy_tarla"
+      },
+      {
+        "metin": "Bak. İpi iki kere değişti.",
+        "mekan": "koy_tarla",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "Ahu taşı gösterir. Aras dokunmak ister ama elini yarıda tutar. Ahu ipi kendisi avucuna bırakır.",
+        "mekan": "koy_tarla"
+      },
+      {
+        "metin": "Çamuru hatırlıyor musun?",
+        "mekan": "koy_tarla",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Togan hiç unutmamış olabilir.",
+        "mekan": "koy_tarla",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "İkisi güler. Aras yüzüğüne bakınca bugüne döneriz. Bu geçmiş sahnesi her rotada aynıdır; bir aşk anlaşması değil, çocukluğun yeniden buluşma sözü verilmiştir.",
+        "mekan": "koy_tarla"
+      }
+    ],
+    "varlik": "senaryo_s1",
+    "source_ref": "II.04"
+  },
+  {
+    "id": "ch02_s05",
+    "satirlar": [
+      {
+        "metin": "Selcen kendi annesinden kalan kolyeyi çıkarıp kutusuna koyar. Aras odaya girer. Selcen onu buyur eder; gülümsemesi zorlanmış değildir fakat dikkatli bakar.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Onu burada görmeyi beklemiyordun.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Hayır. Çocukken ayrıldığı kapıdan yetişkin biri girdi. Bir an ne söyleyeceğimi bilemedim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Beni de öyle görmüştün, düğünümüzde. Bir mektubun sonunda duran bir isimdim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Kısa geçmişe dönüş. Aras yirmi iki, Selcen yirmi birdir. Düğün ziyafetinde Orhan ve Kutalmış yan yana oturur. Selcen'in ağır kolyesi boynunu rahatsız eder. Aras dansı değil, kolyenin kopçasını düzeltir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Herkes bize bakıyor.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen",
+        "konusan_basligi": "Genç Selcen",
+        "ani": true,
+        "portre": "selcen_genc"
+      },
+      {
+        "metin": "Bırak baksınlar. Rahat değilse çıkar.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras",
+        "konusan_basligi": "Genç Aras",
+        "ani": true,
+        "portre": "aras_genc"
+      },
+      {
+        "metin": "Annemindi.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen",
+        "konusan_basligi": "Genç Selcen",
+        "ani": true,
+        "portre": "selcen_genc"
+      },
+      {
+        "metin": "O zaman tut. Ama seni incitmesin.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras",
+        "konusan_basligi": "Genç Aras",
+        "ani": true,
+        "portre": "aras_genc"
+      },
+      {
+        "metin": "Geçmiş birkaç kısa görüntüyle ilerler: kış sofrası, Selcen'in Aras'ın hasta olduğu gece su vermesi, ikisinin karşılıklı kahkahası, Selcen'in ona kendi ülkesini anlatması. Şimdi Selcen kolyeyi tekrar takar.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Evlenirken birbirimizi sevmemiz gerekmiyordu. Sonradan sevdik. O kısmı kimse bizim yerimize kararlaştırmadı.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      }
+    ],
+    "source_ref": "II.05"
+  },
+  {
+    "id": "ch02_s05_04",
+    "satirlar": [
+      {
+        "metin": "Selcen, Aras'ın defterinin arasına kurutulmuş bir bahar çiçeği koyar; geçmişteki düğün avlusunda da aynı çiçekler vardır. ARAS: Bunu nereden buldun? — SELCEN: Bugünkü bahçeden. Her güzel şeyin geçmişte kalması gerekmiyor. — Aras çiçeği defterinin arasına yerleştirir. Kısa bir görüşmede Selim, Aras'ın çocukken eski haritalardan üç devletin sınırlarını silip tek bir ülke çizdiğini hatırlar. SELİM: O gün seni düzeltmek yerine haritayı sakladım. — ARAS: Hâlâ bir yerlerde mi? — SELİM: Bazı kâğıtları atmaya kıyamadım.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "II.05"
+  },
+  {
+    "id": "ch02_s06",
+    "satirlar": [
+      {
+        "metin": "Kutalmış Han, Demirhan'dan gelmiştir. Selcen babasını görünce unvanını unutup ona sarılır. Kutalmış, kızının boynundaki kolyeyi görür; bir an durup onu annesini hatırladığını söyler.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Evinden uzak olduğunu düşünmüyorum artık. Ama bir sıkıntın olursa bana haber verirsin.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      },
+      {
+        "metin": "Evim burada. Sıkıntım olursa önce burada çözmeye çalışırım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Kutalmış kızına gülümser; cevabın sınırını not eder. Akşam Aras ile satranç masasında karşı karşıyadır. Taşlardan birini hareket ettirir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Kemal'in yeni tartı meselesinde epey başı ağrımış, duydum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      },
+      {
+        "metin": "Burada konuşulanlar Demirhan'a bizden önce gidiyor herhâlde.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Tüccarın dili atından hızlıdır.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      },
+      {
+        "metin": "Aras tahtayı inceler. Kutalmış, vezirini korumak yerine bir eri ileri sürer.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Vezirinizi kaybedersiniz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Erim son sıraya ulaşırsa yeni bir vezirim olur. Bazen birini kaybetmek, bütün düzenin çökeceği anlamına gelmez.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      },
+      {
+        "metin": "O taşlar insan olsaydı bunu yine yapar mıydınız?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Hükümdarlar bunu her gün yapar. Fark, sonunda kaç kişinin eve dönebildiğidir.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      },
+      {
+        "metin": "Aras kendi hamlesini yapar. Kutalmış tahtaya, sonra Aras'ın yüzüne bakar.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "İyi. Orhan bu hamleyi görmezdi. Hep kendi önündeki taşa bakardı.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      },
+      {
+        "metin": "Aras ilk kez kendisiyle babasını karşılaştıran bir sözün lehine söylendiğini duyar. Selim kapıdan içeri girer; Kutalmış'a aşina bir biçimde selam verir.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "II.06"
+  },
+  {
+    "id": "ch02_s07",
+    "satirlar": [
+      {
+        "metin": "Suna iki ayrı ülkenin belgelerini, aynı masada farklı renkteki örtülere yerleştirir. Karasu hükümdarı Batur Han'ın resmî mesajını okur. Ahu babasının heyetindeki temsilci olarak masadadır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Karasu, geçitten geçen kervanlarının bekletilmemesini istiyor. Önce bunun çözülmesi, daha büyük meselelerin konuşulabilmesini sağlayacak.",
+        "mekan": "taht_salonu",
+        "konusan_id": "suna"
+      },
+      {
+        "metin": "Geçit kapısını açınca asker de tüccar da geçer.",
+        "mekan": "taht_salonu",
+        "konusan_id": "alper"
+      },
+      {
+        "metin": "Kapıyı kapatınca tuzu da unu da durdurursun, beyim. İkisini birbirinden ayırabiliriz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "savci"
+      },
+      {
+        "metin": "Nöbet düzeni olursa ayırırız. Yoksa geçidin sahibi kimse o karar verir.",
+        "mekan": "taht_salonu",
+        "konusan_id": "sungur"
+      },
+      {
+        "metin": "Babam sizi savaşa çağırmıyor. Ama verdiğiniz sözü ciddiye almanızı istiyor.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "Aras, Elif'e bakar. Elif kâğıdındaki mühürlenmemiş mektubun varlığını yalnız kendilerinin bildiğini hatırlatan kısa bir bakış verir.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "II.07"
+  },
+  {
+    "id": "ch02_s08",
+    "satirlar": [
+      {
+        "metin": "Suna, Karasu heyetinden iki mühürlü suret teslim alır. Birini Elif'e, diğerini Aras'a verir. Ahu kapının eşiğinde durur.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Batur Han, geçen yıl görüşülen sınır düzeninin artık yürürlüğe girmesini istiyor. Karasu'ya verilen sözün vadesinin geldiğini söylüyor.",
+        "mekan": "taht_salonu",
+        "konusan_id": "suna"
+      },
+      {
+        "metin": "Bize verilmiş bir anlaşma yok.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Bize var.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "Suna, iki devletin kayıtlarında bulunan tarihin aynı olduğunu gösterir. Belgenin tamamı henüz açılmamıştır; Karasu talebinin niteliği III'te doğrulanacaktır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Ne istiyorsunuz?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Kızıl Geçit'i.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "Selcen'in eli masanın kenarında kalır. Elif, ilk bölümde bulduğu mektubu hatırlayarak Aras'a bakar. Aras'ın yüzüğünün gölgesi, haritadaki geçidin üzerine düşer. Uzakta kapı sürgüsünün sesi duyulur.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "II.08"
+  },
+  {
+    "id": "ch03_s01",
+    "satirlar": [
+      {
+        "metin": "Elif, Orhan'ın gönderilmemiş mektubunu ve Suna'nın Karasu'dan aldığı sureti yan yana serer. Mühürleri karşılaştırmak için mührün basıldığı asıl defteri açar. Sayfaların birinde bir kayıt numarası, diğerinde bir ödeme tarihi vardır. Kâğıtları tek tek Aras'a uzatır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bu, babanızın mühürlü asıl anlaşmasının kaydı. Karasu'daki suretiyle aynı. Tarih de aynı. Şu sayfada ise askerî yardımın teslim edildiği yazıyor.",
+        "mekan": "taht_salonu",
+        "konusan_id": "elif"
+      },
+      {
+        "metin": "Burada niçin bir teslim emri yok?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Çünkü Divan'a hiç sunulmamış.",
+        "mekan": "taht_salonu",
+        "konusan_id": "elif"
+      },
+      {
+        "metin": "Suna, Batur Han'ın elçisinin hazır olduğunu bildirir. Selim içeri girer. Masadaki açık belgeleri görünce yüzünde belirsiz bir değişiklik olur. Selim'in bildiği kadarını kabul etmesi, gerçek ihanetini henüz ortaya çıkarmaz.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "O yıl kuzeydeki birlikler dağılmak üzereydi. Karasu'nun askerleri gelmeseydi iki kaleyi kaybederdik. Orhan, bunun bedelini ödemek için geçidin yönetimini vermeyi kabul etti.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim"
+      },
+      {
+        "metin": "Sen biliyor muydun?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Anlaşmadan haberim vardı. Baban bunu meclise sunmamı istemedi.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim"
+      },
+      {
+        "metin": "Sonra ne oldu?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Yardım geldi. Sözün vakti geldiğinde beyler tepki gösterdi. Baban bir emir daha yazdı. Bir bölüğe geçidi boşaltmasını, diğerine korumasını söyledi. İkisi birbirinden habersiz kaldı.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim"
+      },
+      {
+        "metin": "Elif yarım kalan mektubun tarihini gösterir. Aras o günün babasının ölümünden kısa süre önce olduğunu görür.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "III.01"
+  },
+  {
+    "id": "ch03_s02",
+    "satirlar": [
+      {
+        "metin": "Kızıl kayalıkların arasında eski bir taş kapı. Kamera bir yandan arabaların geçtiği dar yolu, öte yandan taş duvarların ardındaki ekinleri gösterir. Kervanlarla gelen çocuklar, aynı çeşmenin iki yanında su doldurur. Savcı, Aras'a geçitteki insanların iki ayrı vergi kaydı taşıdığını anlatır. Sungur surların üstünde bekler; Turgut köylülerden gelen şikâyetleri dinler.",
+        "mekan": "kale_surlari"
+      },
+      {
+        "metin": "Buradaki insanlar evlenirken hangi sancak altında doğduklarını sormaz, Han'ım. Vergi günü gelince soruyorlar.",
+        "mekan": "kale_surlari",
+        "konusan_id": "turgut"
+      },
+      {
+        "metin": "Kapı kapalı kalırsa iki tarafta da ekmek pahalanır. Bize geçidin adı değil, geçilip geçilmediği mühim.",
+        "mekan": "kale_surlari",
+        "konusan_id": "savci"
+      },
+      {
+        "metin": "Kapıyı koruyamazsak kervanı da koruyamayız.",
+        "mekan": "kale_surlari",
+        "konusan_id": "sungur"
+      },
+      {
+        "metin": "Suna'nın aracılığıyla Batur Han'ın kabulü sınırdaki ortak konuk odasında yapılır. Batur Han Ahu'nun babasıdır; kızı masanın Karasu tarafında oturur. Batur, Orhan'ın mührünü taşıyan sureti Aras'ın önüne bırakır.",
+        "mekan": "kale_surlari"
+      },
+      {
+        "metin": "Biz askerlerimizi söz verdiğimiz gün gönderdik. Bazıları geri dönmedi. Şimdi senin beylerinin bu sözü duymamış olmasını onların ailelerine nasıl açıklayayım?",
+        "mekan": "kale_surlari",
+        "konusan_id": "batur"
+      },
+      {
+        "metin": "Benim halkımın toprağını vermiş. Halkımın haberi yokmuş.",
+        "mekan": "kale_surlari",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Hükümdarların verdiği sözlere güvenemezsek çocuklarımızı her bahar yeniden silahlandırırız.",
+        "mekan": "kale_surlari",
+        "konusan_id": "batur"
+      },
+      {
+        "metin": "Bu geçidin iki yakasındaki insanların da söz hakkı olmalı.",
+        "mekan": "kale_surlari",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "Batur kızına bakar; karşı çıkmaz. Togan dışarıdaki kaleyi gösterir.",
+        "mekan": "kale_surlari"
+      },
+      {
+        "metin": "Babam son seferde, iki farklı emir alan askerleri geri çekmeye çalıştı. Karasu devriyeleri de geçit teslim ediliyor sanmış. Kimin ilk kılıcı çektiğini bilmiyorum. Bildiğim, haberin iki birliğe birden yetişmediği.",
+        "mekan": "kale_surlari",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "Aras bir an gözlerini kapatır. Orhan'ın ölümü artık yalnız acı değil, yönetim hatalarının bedeli olarak da anlaşılır. Sahne hiçbir suikast görüntüsü, gizli fail veya kesin ilk saldırgan iddiası sunmaz. Togan'ın tanıklığı, belgelerdeki çelişkili emirlerle desteklenir.",
+        "mekan": "kale_surlari"
+      }
+    ],
+    "varlik": "senaryo_s1",
+    "source_ref": "III.02"
+  },
+  {
+    "id": "ch03_s03",
+    "satirlar": [
+      {
+        "metin": "Elif'in önünde eski bir toprak defteri açıktır. Kâğıdın üzerindeki aile adlarının bir kısmı kazınmıştır. Kemal gelir, deftere bakıp iç çeker.",
+        "mekan": "koy_tarla"
+      },
+      {
+        "metin": "O yılları bilmezsiniz. Orduya ödeme yapılamıyordu. Vergiyi artırmak yerine güçlü ailelerle sözleşme yapıldı. Onlar üretim getirdi.",
+        "mekan": "koy_tarla",
+        "konusan_id": "kemal"
+      },
+      {
+        "metin": "Bazı ailelerin toprağı alındı. Aynı sözleşmelerde onların adı yok.",
+        "mekan": "koy_tarla",
+        "konusan_id": "elif"
+      },
+      {
+        "metin": "İkisi de doğru. Bir defterin doğru olması diğerinin yanlış olduğu anlamına gelmez.",
+        "mekan": "koy_tarla",
+        "konusan_id": "kemal"
+      },
+      {
+        "metin": "Aras eski listede, Orhan'ın henüz yirmi iki yaşında tahta çıktığı yılı görür. Babasının iktidarı için bazı beylerin sürüldüğü ve arazilerinin dağıtıldığı, dört yıl sonra güçlü ailelere vergi ayrıcalığı tanındığı kayıtlarda açıktır. Bu gerçekler, Orhan'ın ülkesini kurduğu veya koruduğu yıllardaki başarılarını yok etmez.",
+        "mekan": "koy_tarla"
+      },
+      {
+        "metin": "Bir hanın yaptığı her şeyi doğru sayarsak, yeni han neyi düzeltecek?",
+        "mekan": "koy_tarla",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Her şeyi yanlış sayarsanız da size kim borç verecek? Ben bir defter tutuyorum, Han'ım. İnsanların yemeğini o defterden alıyoruz.",
+        "mekan": "koy_tarla",
+        "konusan_id": "kemal"
+      },
+      {
+        "metin": "Elif bir dilekçe getirir. Gökçe'nin köyünden gelen su yolu başvurusudur. I. bölümde yardım verildiyse yanına ilk hasat demeti bırakılmıştır; verilmediyse dilekçenin altında boş kalan tarlanın işareti vardır.",
+        "mekan": "koy_tarla"
+      },
+      {
+        "metin": "Keresteyi getirdiklerinde çocuklar suyu ilk kez tarlaya saldı. Büyük oğlum bütün gün ayaklarını sudan çıkarmadı.",
+        "mekan": "koy_tarla",
+        "konusan_id": "gokce",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "c010_a"
+          ]
+        }
+      },
+      {
+        "metin": "Bir tarlayı ekemedik. Bu yıl küçük oğlanı şehre çırak vermem gerekecek. Sizden yeniden su yolu için haber istiyoruz.",
+        "mekan": "koy_tarla",
+        "konusan_id": "gokce",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "c010_b"
+          ]
+        }
+      },
+      {
+        "metin": "Defterde bu da olsun, Elif.",
+        "mekan": "koy_tarla",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "O da var, Han'ım. Sadece rakamların yanında kişinin adı olmayınca gözden kaçıyor.",
+        "mekan": "koy_tarla",
+        "konusan_id": "elif"
+      }
+    ],
+    "source_ref": "III.03"
+  },
+  {
+    "id": "ch03_s04",
+    "satirlar": [
+      {
+        "metin": "Elif, mülk davası için gelen tanıklardan birini içeri alır. Eren'dir. İki elini dizlerine koyar; ilk bölümdeki mahcup gençten daha dik durur. İş verilmişse Çiçek'in hanında çalıştığını söyler; ayrıldıysa Savcı'nın kervanında şehre yeniden döndüğünü açıklar. Elif, eski kayıtlardaki bir aile adını gösterir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Babam öldüğünde toprağımız yoktu. Annem bu defteri görmedi hiç. Hep bir gün adımız geri yazılır derdi.",
+        "mekan": "taht_salonu",
+        "konusan_id": "eren"
+      },
+      {
+        "metin": "Babanın adı burada. Orhan'ın buyruğuyla alınmış.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Orhan demek kolay mı sizin için?",
+        "mekan": "taht_salonu",
+        "konusan_id": "eren"
+      },
+      {
+        "metin": "Benim babam.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Benim de babam vardı.",
+        "mekan": "taht_salonu",
+        "konusan_id": "eren"
+      },
+      {
+        "metin": "Aras susar. Bu, kurtardığı gencin kendisinden minnet beklemediğini ilk kez anladığı andır. Eren'in öfkesi, Aras'ın babasının suçuyla özdeşleşmek zorunda kalmasından doğar; genç birdenbire kötü bir insana dönüşmez.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "III.04"
+  },
+  {
+    "id": "ch03_s05",
+    "satirlar": [
+      {
+        "metin": "Aras, Orhan'ın portresinin önünde durur. Narin, masadaki eski bir askıdan Togan'ın çocukluk kılıcını alır. Togan'ın çocukken çizdiği işaret hâlâ sapındadır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Baban onun askerî eğitimini kendisi izlerdi. Senin derslerini Selim'e bırakırdı. Birini sevdi, ötekini sevmedi diye söylemiyorum. Sevdiğini gösterme biçimini bilmezdi.",
+        "mekan": "taht_salonu",
+        "konusan_id": "narin"
+      },
+      {
+        "metin": "Bana hep Togan gibi cesur olmamı söyledi. Togan'a da benim gibi düşünmesini mi söyledi?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Sana ne dediğini gördüm. Togan'a ne söylediğini, Togan anlatmalı.",
+        "mekan": "taht_salonu",
+        "konusan_id": "narin"
+      },
+      {
+        "metin": "Görüntü Orhan'ın portresindeki atlı siluetten beş yıl önceki yamaca geçer. Aras yirmi, Togan on yedi yaşındadır. Atı kaygan taşta sendeleyince Aras eğim boyunca kayar. Togan kendi atından iner, kardeşinin bileğine yetişir. Aras'ın eli çamurludur; Togan çekmekten avucunu sıyırır. İkisi düzlüğe ulaştığında Aras gülmeye çalışır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bir daha sana yarış teklif etmeyeceğim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras",
+        "konusan_basligi": "Genç Aras",
+        "ani": true,
+        "portre": "aras_genc"
+      },
+      {
+        "metin": "Bir daha önce bana yetiş.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan",
+        "konusan_basligi": "Genç Togan",
+        "ani": true,
+        "portre": "togan_genc"
+      },
+      {
+        "metin": "Orhan sonradan gelir. İki oğlunu da kontrol eder, Togan'ın elini inceler. Aras onun kendisine dönmesini bekler.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "İyi hareket ettin, Togan. Bir komutan böyle düşünür.",
+        "mekan": "taht_salonu",
+        "konusan_id": "orhan",
+        "ani": true
+      },
+      {
+        "metin": "Orhan Aras'ın omzuna dokunur, kısa bir süre tutar, sonra askerlerine döner. Aras o dokunuşu beklediği övgü olarak kabul etmeye çalışır. Togan ise yarayı kendi kaftanıyla sarar. Günümüze dönülür. Narin kılıcı yeniden yerine koyar.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Babanın övgüsünü iki kişiye de yetirememesi sizin suçunuz değildi.",
+        "mekan": "taht_salonu",
+        "konusan_id": "narin"
+      },
+      {
+        "metin": "O hâlâ bana bir şey söyleyecekmiş gibi geliyor.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Belki de senin söylemen gereken şey vardır.",
+        "mekan": "taht_salonu",
+        "konusan_id": "narin"
+      }
+    ],
+    "varlik": "senaryo_s1",
+    "source_ref": "III.05"
+  },
+  {
+    "id": "ch03_s05_03",
+    "satirlar": [
+      {
+        "metin": "Kutalmış ile kısa bir karşılaşma. Aras'ın eski defterleri inceleyişini görür.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bir hükümdar kendi babasının kararına itiraz edebiliyorsa korkusuzdur. Babanın yapamadığı bir şeyi yaptın.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      },
+      {
+        "metin": "Beni övmek zorunda değilsiniz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Seni ikna etmek isteseydim, öveceğim şeyi daha kolay seçerdim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      },
+      {
+        "metin": "Aras bu sözden memnun olur ama onun siyasi amacı seyirciye açıklanmaz. Orhan'ın Togan'ı daha uygun gördüğü güçlü biçimde hissedilir; gizli vasiyet veya kesin bir taht emri yoktur.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "III.05"
+  },
+  {
+    "id": "ch03_s06",
+    "satirlar": [
+      {
+        "metin": "Selcen, Aras'ı dinlenmeye çağırır. Masadaki iki kâğıt, bir çocuk yatağı siparişinin eskizi ve Demirhan'dan gelen aile mektubudur. Henüz bir çocuk beklediklerine dair kesin bilgi yoktur; yatağın çizimi bir gelecek hayalidir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bir gün bu odaya gerçekten bir beşik koyarsak divanın bütün sandalyelerini buradan çıkaracağım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Peki ya küçük hanımız divan isterse?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Önce yürümeyi öğrensin. Sonra memleketi kurtarır.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      }
+    ],
+    "source_ref": "III.06"
+  },
+  {
+    "id": "ch03_s06_03",
+    "satirlar": [
+      {
+        "metin": "Selcen kaftanın yakasını düzeltir, Aras kolyesini avucuna alır. ARAS: Burada seninle konuşurken daha az rol yapıyorum. SELCEN: O zaman kal.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "selcen",
+          "gte": 65
+        }
+      },
+      {
+        "metin": "İkisi birlikte pencereyi açar.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "selcen",
+          "gte": 65
+        }
+      },
+      {
+        "metin": "Selcen'e güven yüksekse Aras, II. bölümde aldığı kurutulmuş çiçeği küçük bir deri kap içinde ona gösterir. ARAS: Senin verdiğin şeyi saklamıştım. — SELCEN: Ben de senin bana gerçekten döndüğün akşamları saklamak isterim. — İkisi gülümser. Mesafe dalında çiçek hâlâ defterdedir ancak Aras onu göstermez; armağanın unutulması bir suçlama sahnesine dönüştürülmez. Gecenin ilerleyen saatinde Ahu, eski taşın durduğu bahçede bekler. Aras gelir. Ahu'nun elinde Karasu'ya gönderilmeyi bekleyen bir elçilik notu vardır; kâğıdı kapatır. Aras bunu görür, içeriğini görmez.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Çocukken burası dünyanın tamamıydı. Sonra gittim. Döndüğümde aynı yerin iki yabancısı olduk.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "Karasu'nun arşivini niçin merak ettin?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Babam eski yazışmaları önemser. Buradaki her şeyi kendi gözümle görmek istedim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "Beni de mi?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Evet. Seni de.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "Senden bütün cevapları istemiyorum. Yalnız hangi soruyla uğraştığını bileyim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen",
+        "kosul": {
+          "all": [
+            {
+              "relationship": "selcen",
+              "gte": 45
+            },
+            {
+              "relationship": "selcen",
+              "lte": 64
+            }
+          ]
+        }
+      },
+      {
+        "metin": "Selcen masayı toplar.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "selcen",
+          "lte": 44
+        }
+      },
+      {
+        "metin": "Sana yetişemediğim her akşam kendime bir şeyler yapmayı öğreneceğim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen",
+        "kosul": {
+          "relationship": "selcen",
+          "lte": 44
+        }
+      }
+    ],
+    "source_ref": "III.06"
+  },
+  {
+    "id": "ch03_s06_06",
+    "satirlar": [
+      {
+        "metin": "Keşke seni başka bir zamanda tanısaydım. ARAS: Tanıdın. Sonra hayatlarımız değişti. AHU: Şimdiki hayatın içinde kimseye yalan söylemeni istemiyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "ahu_karsilikli"
+          ]
+        }
+      },
+      {
+        "metin": "Ahu elini uzatır, Aras tutar; ikisi ayrılır.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "ahu_karsilikli"
+          ]
+        }
+      },
+      {
+        "metin": "Karasu'nun taleplerini Suna aracılığıyla ileteceğim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu",
+        "kosul": {
+          "relationship": "ahu",
+          "lte": 44
+        }
+      },
+      {
+        "metin": "Kişisel mesafe.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "ahu",
+          "lte": 44
+        }
+      },
+      {
+        "metin": "Bir gün çocukken yaptığımız gibi üçümüz bir daha at yarışına çıkalım. ARAS: Togan yine kazanır.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu",
+        "kosul": {
+          "relationship": "ahu",
+          "gte": 65
+        },
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "ahu_karsilikli"
+          ]
+        }
+      },
+      {
+        "metin": "Ahu nazikçe ayrılır.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "all": [
+            {
+              "relationship": "ahu",
+              "gte": 45
+            },
+            {
+              "relationship": "ahu",
+              "lte": 64
+            }
+          ]
+        }
+      }
+    ],
+    "source_ref": "III.06"
+  },
+  {
+    "id": "ch03_s07",
+    "satirlar": [
+      {
+        "metin": "Bir yanda Selim, Kemal ve Elif'in hazırladığı dosyalar. Bir yanda Timur, Alper ve Sungur'un haritası. Öte yanda Suna, Savcı ve Batur'un yazışmaları. Aras, ülkenin aynı anda üç farklı talebini görür. Her grup bir sorunu değil, ülkenin bütün sorunlarına farklı bir çözümü savunmaktadır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Evimizde kimin neye hakkı olduğunu bilmeden sınırlarımızı koruyamayız.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim"
+      },
+      {
+        "metin": "Sınırlarımızı koruyamazsak evimizde neye hakkımız olduğunun da bir önemi kalmaz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "timur"
+      },
+      {
+        "metin": "İki doğru cümlenin arasından bir savaş çıkarabiliriz. Ya da önce birbirini dinlemelerini sağlayabiliriz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "suna"
+      }
+    ],
+    "source_ref": "III.07"
+  },
+  {
+    "id": "ch03_s07_05",
+    "satirlar": [
+      {
+        "metin": "Aras yüzüğünü masaya vurmaz; elindeki mührü yavaşça seçilen dosyanın yanına koyar. Oda kararır.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "III.07"
+  },
+  {
+    "id": "rota_divan",
+    "satirlar": [
+      {
+        "metin": "Elif üç defteri tek dosyada toplar.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Sabah herkesin önünde bu masayı açacağız.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim"
+      }
+    ],
+    "source_ref": "III.07"
+  },
+  {
+    "id": "rota_kilic",
+    "satirlar": [
+      {
+        "metin": "Sungur haritayı döndürür.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Yarın gün doğmadan komutanlar kalede olacak.",
+        "mekan": "taht_salonu",
+        "konusan_id": "timur"
+      }
+    ],
+    "source_ref": "III.07"
+  },
+  {
+    "id": "rota_baris",
+    "satirlar": [
+      {
+        "metin": "Suna iki mührü aynı kâğıdın iki ucuna yerleştirir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Önce kimin ne istediğini aynı odada duyacağız.",
+        "mekan": "taht_salonu",
+        "konusan_id": "suna"
+      }
+    ],
+    "source_ref": "III.07"
+  },
+  {
+    "id": "ch04_s01d",
+    "satirlar": [
+      {
+        "metin": "Sonbahar yaklaşırken Divan'ın kapıları gündüz vakti ilk kez yalnız beyler için değil, halkın temsilcileri için de açık tutulur. Elif, üç ayrı dosyayı masaya koyar: mülk itirazları, ayrıcalıklar ve sınır giderleri. Kemal aralarına boş bir hesap defteri bırakır. Selim toplantıyı yönetir, ancak karar Aras'a aittir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bu defterin bir yüzünde kimin neye hakkı olduğu, öbüründe devletin neyi ödeyebileceği yazacak.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim"
+      },
+      {
+        "metin": "İnsanların hakkını, hazine boş diye yok sayamayız.",
+        "mekan": "taht_salonu",
+        "konusan_id": "elif"
+      },
+      {
+        "metin": "Hazine boşsa haklarını yerine getiremeyiz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kemal"
+      },
+      {
+        "metin": "O hâlde ikisini de yazın. Birini diğerinin arkasına saklamayın.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "İdris sürgündeki ailelerin başvurularından birini okur. Mahmud duruşma düzeninin halkın ulaşabileceği biçimde yapılmasını ister. Leyla, büyük ailelerin vergi avantajlarının kendisini ticarette ezdiğini söyler. Aras'ın eski kararları burada hatırlanır: III'te açık kayıt yapılmışsa halka belgeler gösterilir; aksi durumda Elif önce doğrulanmış kısa bir özet okur.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "IV.01D"
+  },
+  {
+    "id": "ch04_s01d_07",
+    "satirlar": [
+      {
+        "metin": "Kemal, Aras'ın itiraz eden beylere hesapları kendisinin göstereceğini söyler.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "kemal",
+          "gte": 65
+        }
+      },
+      {
+        "metin": "Yalnız sınırlı reformu savunur ve ödeme planı ister.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "all": [
+            {
+              "relationship": "kemal",
+              "gte": 45
+            },
+            {
+              "relationship": "kemal",
+              "lte": 64
+            }
+          ]
+        }
+      },
+      {
+        "metin": "Beylerin tepkisini gerekçe göstererek uygulamayı yavaşlatır.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "kemal",
+          "lte": 44
+        }
+      }
+    ],
+    "source_ref": "IV.01D"
+  },
+  {
+    "id": "ch04_s02d",
+    "satirlar": [
+      {
+        "metin": "Kısa sinematik: eskiden bir kapıda bekleyen ailelerin deftere isim yazdırması, ayrıcalıklı bir mülk sahibinin toplantıyı terk etmesi, Kemal’in ambar hesabı ve toprağın yeniden ölçülmesi. Reform durmuşsa aynı mekânlarda açık kalan başvurular ve geciken ödemeler görülür. Bir mülkün sınır taşları yeniden ölçülür. Elif kâğıdı katlamadan Eren'e uzatır. Eren sonucu okumak için acele eder; Aras onun yüzünü izler.",
+        "mekan": "koy_tarla"
+      },
+      {
+        "metin": "Burada babamın adı var. Kazınmamış.",
+        "mekan": "koy_tarla",
+        "konusan_id": "eren",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "iade_basladi"
+          ]
+        }
+      },
+      {
+        "metin": "Aras: Bu, toprağın hepsini bugün alacağın anlamına gelmiyor. Ama artık bir hak sahibi olarak konuşacaksın. Eren kâğıdı göğsüne bastırmaz, dikkatlice düz tutar; yıllardır beklediği şeyin bir lütuf gibi katlanmasını istemez.",
+        "mekan": "koy_tarla",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "iade_basladi"
+          ]
+        }
+      },
+      {
+        "metin": "Yine beklememiz yazıyor.",
+        "mekan": "koy_tarla",
+        "konusan_id": "eren",
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "iade_basladi"
+          ]
+        }
+      },
+      {
+        "metin": "Kararı inceleyecek bir meclis kuruldu. EREN: Babam da bir meclis beklerken öldü. Bu seferki meclisin bir adı var mı?",
+        "mekan": "koy_tarla",
+        "konusan_id": "aras",
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "iade_basladi"
+          ]
+        }
+      },
+      {
+        "metin": "Elif, duruşma gününü ve sorumlusunu açıkça yazar.",
+        "mekan": "koy_tarla",
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "iade_basladi"
+          ]
+        }
+      },
+      {
+        "metin": "Selim sınırdaki askerî talebi getirir. Sungur iki devletin birliklerinin birbirini yanlış anlamasından korkmaktadır. Selim, kale masrafları yüzünden reform ödemelerinin ertelenmesini istemez.",
+        "mekan": "koy_tarla"
+      },
+      {
+        "metin": "Şimdi bütün askeri kaleye yığarsak burada açtığımız defterleri tekrar kapatırız.",
+        "mekan": "koy_tarla",
+        "konusan_id": "selim"
+      },
+      {
+        "metin": "Bir tedbir almanın yalnız masrafı mı var?",
+        "mekan": "koy_tarla",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Bazen tedbirin kendisi savaş ilanı gibi okunur.",
+        "mekan": "koy_tarla",
+        "konusan_id": "selim"
+      }
+    ],
+    "varlik": "senaryo_s1",
+    "source_ref": "IV.02D"
+  },
+  {
+    "id": "ch04_s01k",
+    "satirlar": [
+      {
+        "metin": "Timur büyük haritayı masanın ortasına serer. Alper hızlı bir hareket önerirken Sungur koruma ve ikmal konusunda ısrar eder. Togan, iki komutanın konuşmasını sonuna kadar dinler. Pencerenin dışında ordunun hazırlık sesleri vardır.",
+        "mekan": "kale_surlari"
+      },
+      {
+        "metin": "Biz karar verene kadar geçitteki adamlar yer değiştirecek.",
+        "mekan": "kale_surlari",
+        "konusan_id": "alper"
+      },
+      {
+        "metin": "Sen karar verdikten sonra benim görevim o adamları geri getirmek.",
+        "mekan": "kale_surlari",
+        "konusan_id": "sungur"
+      },
+      {
+        "metin": "Bize iki komutan da lazım. Aras Han, Akçay'ın kimse tarafından zorla yönetilemeyeceğini göstermemiz gerek.",
+        "mekan": "kale_surlari",
+        "konusan_id": "timur"
+      },
+      {
+        "metin": "Gösterirken geçitte yaşayanlara ne yapacağımızı da söyleyin.",
+        "mekan": "kale_surlari",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Çatışmayı önleyecek en iyi emir, herkesin okuyabildiği emirdir. Babamızın hatası burada tekrar edilmesin.",
+        "mekan": "kale_surlari",
+        "konusan_id": "togan"
+      }
+    ],
+    "source_ref": "IV.01K"
+  },
+  {
+    "id": "ch04_s02k",
+    "satirlar": [
+      {
+        "metin": "Rüzgâr, askerî sancakların kumaşını gerer. Zırhlar hazırlanır, kale kapıları kapanır ve kervan durur. Çatışmadan sonra yol kenarında kırılmış tekerlekler kalır.",
+        "mekan": "kale_surlari",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "sinir_catisma"
+          ]
+        }
+      },
+      {
+        "metin": "Sınırda iki tarafın birlikleri karşı karşıya gelir. Suna’nın getirdiği güvence okununca iki taraf da geri çekilir.",
+        "mekan": "kale_surlari",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "sinir_ateskes"
+          ]
+        }
+      },
+      {
+        "metin": "Alper omzunda kopmuş bir sancak parçasıyla gelir. Sungur, yaralıları sayan Umay'ın yanındadır. Togan bir köyün taş duvarına oturmuş, botlarındaki çamuru temizler.",
+        "mekan": "kale_surlari",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "sinir_catisma"
+          ]
+        }
+      },
+      {
+        "metin": "Geçidi aldık demek kolay. Yolun iki ucundaki insanlar hâlâ eve dönemediyse ben neyi aldığımızı bilmiyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "alper"
+      },
+      {
+        "metin": "Bugünkü emirler en azından aynı defterdeydi.",
+        "mekan": "taht_salonu",
+        "konusan_id": "sungur"
+      },
+      {
+        "metin": "Yaralı listesinde Karasu'dan olanlar da var. İzin verirseniz isimlerinin yanına sancak çizmeyeceğim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "umay"
+      }
+    ],
+    "varlik": "senaryo_s1",
+    "source_ref": "IV.02K"
+  },
+  {
+    "id": "ch04_s02k_05",
+    "satirlar": [
+      {
+        "metin": "Togan bir Karasu çocuğuna su uzatır. Çocuğun babası uzaktan bakar. Aras askerî zaferin bu sahneyi değiştirmediğini, zaferden sonra da yapılacak işler olduğunu görür.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "IV.02K"
+  },
+  {
+    "id": "ch04_s01b",
+    "satirlar": [
+      {
+        "metin": "Suna iki hükümdarın masasına aynı biçimde kesilmiş kâğıtlar yerleştirir. Savcı üç küçük torba getirir: un, tuz ve geçit yolundan alınan kırmızı toprak. Batur Han, Aras'ın kendi beylerinin yanında nasıl konuşacağını gözlemlemektedir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bir anlaşma, yalnızca iki mührün birbirine bakması değil; iki tarafta da uygulanabilmesidir.",
+        "mekan": "taht_salonu",
+        "konusan_id": "suna"
+      },
+      {
+        "metin": "Şu unu taşıyan adamın Karasulu mu Akçaylı mı olduğunu bilmiyorum. Ama iki tarafta da ekmek yapıyorlar.",
+        "mekan": "taht_salonu",
+        "konusan_id": "savci"
+      },
+      {
+        "metin": "Geçidi paylaşmayı konuşabiliriz. Önce verdiğiniz sözün geçerli olduğunu açıkça tanıyın.",
+        "mekan": "taht_salonu",
+        "konusan_id": "batur"
+      },
+      {
+        "metin": "Sözün varlığını tanıyorum. Halkın bilmediği bir sözün nasıl uygulanacağını yeniden konuşmak istiyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "O zaman sözümüzü inkâr etmeden başka bir söz kuracağız.",
+        "mekan": "taht_salonu",
+        "konusan_id": "batur"
+      }
+    ],
+    "source_ref": "IV.01B"
+  },
+  {
+    "id": "ch04_s02b",
+    "satirlar": [
+      {
+        "metin": "Kısa sinematik: ilk deneme kervanı kapıya gelir. Sungur ve Karasu'nun nöbetçileri karşılıklı yazılı izinleri kontrol eder. Çocuklar yolun iki yanından birbirlerine seslenir. Eğer anlaşma taslağı zayıfsa kervan geri çevrilir, fakat insanlar ve tüccarlar sözleşme masasına dönmek için gerekçelerini taşır. Kuvvetli güven ve gerçekten kabul edilen şartlar varsa kapı, geçici müşterek usulle açılır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Şu sesi duyuyor musunuz? Tekerlek. Bir süredir daha güzel bir ses duymadım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "savci",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "gecit_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Yükü bir kere daha boşaltacağız. Ama bu yolu kapatanların yüzüne bakıp nedenini soracağım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "savci",
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "gecit_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Benim için bundan daha kolay bir yol vardı. Ordumu gönderirdim. Bu yolu seçmek için kendi beylerime de bir şey göstermeliyim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "batur"
+      },
+      {
+        "metin": "Onlara kervanın döndüğünü gösterin. Eğer dönmediyse birlikte neyi yanlış yaptığımızı açıklayalım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      }
+    ],
+    "varlik": "senaryo_s1",
+    "source_ref": "IV.02B"
+  },
+  {
+    "id": "ch04_s02b_04",
+    "satirlar": [
+      {
+        "metin": "Aras, sınır taşında eski üç sancak işaretine rastlar. Batur işareti parmağıyla temizler. İkisi bir an aynı yerin farklı mirasçıları olduklarını fark eder.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "IV.02B"
+  },
+  {
+    "id": "ch04_s03",
+    "satirlar": [
+      {
+        "metin": "Aras sade bir üstlük ve başlıkla Cemal'in yanında çarşıya çıkar. Cemal kendisini tüccar yardımcısı olarak tanıtır; Aras'ın da hesap tutmayı yeni öğrenen bir akrabası olduğunu söyler. Aras, geçmişteki kararlarının sonuçlarıyla unvansız yüzleşir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Misafirin varsa önce sıcak bir şey ver. Hesap sonra. Savcı'nın bütün kervanları beklese bile şu ocağı söndürmeyeceğim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "cicek"
+      },
+      {
+        "metin": "Hazineye bunu öğretsek var ya...",
+        "mekan": "taht_salonu",
+        "konusan_id": "cemal"
+      },
+      {
+        "metin": "Hazineye öğreten çok. Han'a bir tas çorba içiren az.",
+        "mekan": "taht_salonu",
+        "konusan_id": "cicek"
+      },
+      {
+        "metin": "Aras kasesine bakıp güler. Çiçek kardeşi Savcı'nın yolculuklarından, kızının çıraklığa başlamasından söz eder. Demir, yeni kapı menteşesini gösterir. Gökçe, yardım almışsa ekininin durumunu; alamamışsa boş kalan tarlasını anlatır. Kaya, kardeşleriyle birlikte şehre getirdiği peynir için yer aramaktadır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Mahmud bir mülk davasının ardından yeni ölçüleri anlatır. Bazıları reformu över, bazıları geçim sıkıntısını söyler.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "rota_divan"
+          ]
+        }
+      },
+      {
+        "metin": "Bir asker ailesine dönmüştür; bir diğerinin eşyaları evine ulaşmıştır. Zafer varsa bile pazardaki konuşma tek sesli değildir.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "rota_kilic"
+          ]
+        }
+      },
+      {
+        "metin": "Çiçek kervanlardan gelen yeni misafirleri karşılar; geçiş tıkanmışsa boş masaları gösterir.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "rota_baris"
+          ]
+        }
+      }
+    ],
+    "source_ref": "IV.03"
+  },
+  {
+    "id": "ch04_s03_04",
+    "satirlar": [
+      {
+        "metin": "Ne düşünüyorsun, hesap tutmayı yeni öğrenen akrabam?",
+        "mekan": "taht_salonu",
+        "konusan_id": "cemal"
+      },
+      {
+        "metin": "Bazen beni tanımamaları daha iyi.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Bazen seni tanımaları da iyi. Yalnız ikisinin de aynı kişi olduğuna inanmalılar.",
+        "mekan": "taht_salonu",
+        "konusan_id": "cemal"
+      },
+      {
+        "metin": "Meydanda hasat şenliğinin hazırlıkları başlar. Mahmud'un çırağı ilk yaptığı bakır kâseyi Demir'e gösterir. Gökçe, önceki yardımın sonucuna uygun olarak ürününü veya aldığı gündelik işi anlatır. Deniz eski dizelerin ardından neşeli bir ezgi çalar. Bir çocuk yanlış sancak rengindeki kurdeleyi arkadaşının saçına bağlar; iki çocuk bunu yeni bir oyun sayar. Aras birkaç dakika siyaset duymadan bu hayatı izler.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "IV.03"
+  },
+  {
+    "id": "ch04_s04",
+    "satirlar": [
+      {
+        "metin": "Kutalmış Han ve Aras eski çınarın altında buluşur. İkisinin muhafızları uzakta bekler. Kutalmış, Demirhan'a ait kılıç parçasının sarayda nasıl korunduğunu anlatır. Aras'ın gözleri çınarın gövdesindeki eski çizgilerdedir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Kırk beş yıl önce bu topraklar bizim askerlerimiz olmasa başkasının olurdu. Babam o gün savaştan dönerken birlikten söz ederdi. Şimdi üç ayrı meclis, üç ayrı ordu, üç ayrı vergi... Her biri ötekinin korkusundan besleniyor.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      },
+      {
+        "metin": "Üç kardeşin üç ülke kurmasının bir nedeni de birbirlerine emir vermemek istemeleri olabilir.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Onların kavgası beş yıl sonra başladı. Sana yemini anlatanlar bunu da anlatıyor mu?",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      },
+      {
+        "metin": "Anlatıyor. O yüzden yemini yeniden etmeyi düşünmek yetmez. Nasıl yaşayacağımızı da konuşmak gerek.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Kutalmış toprağa eğilip kuru bir dalı alır. Kırmaya çalışır, kırılmaz. İki ucunu yavaşça bırakır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Selcen'in savaş görmediği bir dünyayı istiyorum. Senin çocuklarının da görmediği bir dünyayı. Bunu sağlayabilecek tek düzeni biliyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      },
+      {
+        "metin": "Sizin düzeninizi.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Başka birini gösterebilirsen dinlerim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      }
+    ],
+    "source_ref": "IV.04"
+  },
+  {
+    "id": "ch04_s05",
+    "satirlar": [
+      {
+        "metin": "Selcen, Ahu'yu kendi odasında karşılar. Ahu kapıdan girerken annesinin kolyesini takan Selcen'e bakar. Masada bir fincan daha vardır; davet önceden hazırlanmıştır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "İkimiz de buraya başka bir ülkeden geldik. Ama sen bu evi benden önce tanıyorsun.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Benim tanıdığım evde üç çocuk vardı. Senin tanıdığın evde bir hükümdar var. Aynı evi tanıdığımızı sanmıyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "Aras sana ne anlatıyor?",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Geçmişten fazlasını. Bunun seni incitebileceğini biliyorum. SELCEN: Beni inciten, neyin bana söylenip neyin benden saklandığına başkasının karar vermesi.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selcen_yakinligi_biliyor"
+          ]
+        }
+      },
+      {
+        "metin": "Çocukken yaşadıklarımızı, bazen ülkesini. Bir gün ikimizin de kendi hayatı hakkında konuşabilmesini isterim. SELCEN: O gün geldiğinde birbirimizi dinleyebiliriz. Bugün de deneyebiliriz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu",
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "selcen_yakinligi_biliyor"
+          ]
+        }
+      },
+      {
+        "metin": "Burada olmak senin kararın mıydı?",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "Evlenmek ilk başta değildi. Kalmak, onu sevmek, bu evi kendime ait kılmak... Bunlar benim kararımdı.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Ahu fincanı eline alır. Bir an kendi göreviyle ilgili konuşmak ister; durur. Selcen ona bir siyasi düşman gibi davranmaz. Ahu da Selcen'in yerine geçmeyi doğal bir hak olarak görmez. Kapıdan Narin gelir. İkisine de aile ziyafeti için hazırlık yaptığını söyler; Ahu kalkıp izin ister. Narin Selcen'e dönünce Selcen babasının son mektubunu henüz açmadığını fark eder.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "IV.05"
+  },
+  {
+    "id": "ch04_s06",
+    "satirlar": [
+      {
+        "metin": "Selcen babasının mühürlü mektubunu açar. İçinde kendisinin güvenliği için hazırlık yapıldığı, bazı Akçay beylerinin “düzenin yeniden kurulmasını” istedikleri, Togan'ı destekleyecek bir teklifin hazırlandığı yazmaktadır. Ayrı kâğıtta babasının kendisine, bir krizde Demirhan heyetiyle saraydan ayrılması için çağrı yaptığı görülür. Selcen mektubu ikinci kez okur, babasının el yazısını tanır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bunu bana ne zaman söyleyecektin, baba?",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Selcen gece Aras'ı bulur. SELCEN: Bu benim ailemin mührü. Kâğıdı okumadan önce şunu bilmeni istiyorum: Bunu bugün öğrendim.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selcen_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Beni neden şimdi uyandırdın?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selcen_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Çünkü sabah olduğunda belki seninle konuşabilecek durumda olmayacağız.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selcen_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Aras mektubu alır; ikisi Elif ve İdris'e güvenilir suret hazırlatmak için karar verir. Uyarı zamanında gerçekleşir.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selcen_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Selcen babasına bir cevap hazırlamaya başlar. SELCEN (MEKTUP): “Beni korumak için evimi yıkamazsın. Bunu durdur.”",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selcen_gec"
+          ]
+        }
+      },
+      {
+        "metin": "Gönderdiği uyarıya cevabı bekler. V'in başlarında mektubu Aras'a gösterir; gecikmenin gerekçesini anlatır.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selcen_gec"
+          ]
+        }
+      },
+      {
+        "metin": "Selcen kâğıdı kaldırır, babasının adamlarıyla ayrılmayı reddettiğini yazılı bildirir. Aras'a o gece gitmez; evliliğinde güven kalmadığı için sözünün nasıl karşılanacağından korkmaktadır. V'te dış belgeler planı doğrulayınca mektubun varlığı ortaya çıkar. Selcen planın tarafı değildir.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selcen_dis_delil"
+          ]
+        }
+      }
+    ],
+    "source_ref": "IV.06"
+  },
+  {
+    "id": "ch04_s07",
+    "satirlar": [
+      {
+        "metin": "Elif, saraya giren ve çıkan mektupların kayıtlarını karşılaştırmaktadır. Bazı nüshaların mühürleri ve tarihlerinin çakışması, Selim'in özel yazışmalarını araştırmaya yöneltir. Elif önemli belgelerin suretlerini ayrı bir yerde korumaya alır.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "IV.07"
+  },
+  {
+    "id": "ch04_s07_04",
+    "satirlar": [
+      {
+        "metin": "Gece Selim, Aras'ın odasına tek başına gelir. Yanında kendi el yazısı ve Demirhan mühürlü cevapların suretleri vardır. SELİM: Babanın sürgünleri başladığında bu devletin yanlış bir yola girdiğini düşündüm. Kutalmış'a yıllar önce bilgi vermeye başladım. ARAS: Sen mi? SELİM: Ben. Önce huzuru koruduğumu sandım. Sonra her mektup bir öncekini saklamak için yazıldı. Şimdi senden değil, kendi yaptıklarımdan korkuyorum.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selim_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Aras mektupları alır; V'te bu gerçek yeniden ifşa edilmez, telafi ve hesaplaşma oynanır.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selim_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Selim açık itiraf etmez; ARAS'a “Sarayın dışında verdiğimiz her söz bizim sözümüz olmayabilir. Geç gelen uyarılara kulak ver.” der.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selim_ima"
+          ]
+        }
+      },
+      {
+        "metin": "Görüşme resmî biter; Selim kendi dosyasını yanında götürür. V'te Elif'in kanıtları zorunludur.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "selim_erken",
+            "selim_ima"
+          ]
+        }
+      },
+      {
+        "metin": "Ahu Aras'ı bulur, Karasu'dan aldığı görevi ve gönderdiği raporları anlatır. AHU: Buraya geldiğimde eski anlaşmanın aslına ulaşmamı, seni Karasu lehine ikna etmemi ve burada olanları bildirmemi istediler. İlk mektupları yazdım. Bunu başka birinden duymanı istemiyorum. ARAS: Peki bahçedeki taş? AHU: Onu babam vermedi.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "ahu_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Aras'ın karşılığı önceki yakınlığa bağlıdır; siyasi sır doğrulanır.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "ahu_erken"
+          ]
+        }
+      },
+      {
+        "metin": "İtiraflardan hiçbiri yaşanmadıysa Elif'in elindeki kayıt, kapının dışından gelen bir tartışmayla sahneyi kapatır. İtiraf olmuşsa Aras'ın masasında bir veya iki açık mektup vardır; henüz planın tamamı bilinmemektedir. Dışarıda gece boyunca nöbet değişir.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "IV.07"
+  },
+  {
+    "id": "ch05_s01",
+    "satirlar": [
+      {
+        "metin": "Elif, Karasu elçiliği ile yapılan resmî yazışmaların içine kaydedilmiş bir rapor suretini Aras'a gösterir. Raporda Akçay'daki askerî hazırlıklar, divanın görüş ayrılıkları ve Aras'ın Karasu taleplerine yaklaşımı anlatılmaktadır. Bir bölümünde Ahu'nun eski anlaşmaya ulaşmak için saray arşivine başvurduğu yazılıdır. İmza ve elçilik mührü belirgindir.",
+        "mekan": "koy_tarla"
+      },
+      {
+        "metin": "Bu kâğıt birinin ne hissettiğini söylemez. Ne bildirdiğini söylüyor. İkisini karıştırmayalım.",
+        "mekan": "koy_tarla",
+        "konusan_id": "elif"
+      },
+      {
+        "metin": "Onunla konuşacağım.",
+        "mekan": "koy_tarla",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Ahu, bahçede bir taş bankın yanında durur. Elinde çocukluktan kalan hatıra yoktur; taş odasındadır. Aras elindeki belgeyi masaya bırakır.",
+        "mekan": "koy_tarla"
+      },
+      {
+        "metin": "Bana anlattıklarının kaydı bulundu. Bir şey eksik mi? AHU: Eksik bırakmak istediğim şeyler var. Ama yok. Bütün mektuplar bunlar.",
+        "mekan": "koy_tarla",
+        "konusan_id": "aras",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "ahu_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Ahu raporların tarihlerini işaretler. Aras'ın tepkisi yeni bir sürpriz değildir; güvenin yeniden kurulması veya uzaklaşma meselesidir.",
+        "mekan": "koy_tarla",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "ahu_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Sana anlatmaya geldim. Bunu bekletmem kendi hatam. Babamın istediği, anlaşmayı bulmam, seni ikna etmem ve sarayda olanları bildirmemdi. İlk mektuplarda seni anlamak değil, ne düşündüğünü öğrenmek istedim. Sonra... seni yeniden tanıdım.",
+        "mekan": "koy_tarla",
+        "konusan_id": "ahu",
+        "kosul": {
+          "relationship": "ahu",
+          "gte": 65
+        },
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "ahu_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Hangisinde bana yalan söyledin?",
+        "mekan": "koy_tarla",
+        "konusan_id": "aras",
+        "kosul": {
+          "relationship": "ahu",
+          "gte": 65
+        },
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "ahu_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Görevimi sakladığım her gün. Hislerimi anlattığımda değil.",
+        "mekan": "koy_tarla",
+        "konusan_id": "ahu",
+        "kosul": {
+          "relationship": "ahu",
+          "gte": 65
+        },
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "ahu_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Babamın elçisi olarak geldim. Bizim askerlerimiz Orhan'ın sözü için öldü. Senin beylerin sözün verildiğini bile bilmiyordu. Bunu öğrenmek için burada olmam gerekti.",
+        "mekan": "koy_tarla",
+        "konusan_id": "ahu",
+        "kosul": {
+          "all": [
+            {
+              "relationship": "ahu",
+              "gte": 45
+            },
+            {
+              "relationship": "ahu",
+              "lte": 64
+            }
+          ]
+        },
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "ahu_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Benim çocukluğumu mu elçilik görevi yaptın?",
+        "mekan": "koy_tarla",
+        "konusan_id": "aras",
+        "kosul": {
+          "all": [
+            {
+              "relationship": "ahu",
+              "gte": 45
+            },
+            {
+              "relationship": "ahu",
+              "lte": 64
+            }
+          ]
+        },
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "ahu_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Hayır. O bana aitti. Ama burada onun da bana yardım etmesine izin verdim.",
+        "mekan": "koy_tarla",
+        "konusan_id": "ahu",
+        "kosul": {
+          "all": [
+            {
+              "relationship": "ahu",
+              "gte": 45
+            },
+            {
+              "relationship": "ahu",
+              "lte": 64
+            }
+          ]
+        },
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "ahu_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Aras raporları açar. AHU: Bunları inkâr etmeyeceğim. Karasu'nun bir daha aynı sözle oyalanmamasını istedim. Senin bana güvenmeyeceğini biliyordum; şimdi sebebini de biliyorsun.",
+        "mekan": "koy_tarla",
+        "kosul": {
+          "relationship": "ahu",
+          "lte": 44
+        },
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "ahu_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Aras: O hâlde bir daha siyasi görüşmelerde ne istediğini doğrudan söyle.",
+        "mekan": "koy_tarla",
+        "kosul": {
+          "relationship": "ahu",
+          "lte": 44
+        },
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "ahu_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Ahu, elçilik görevine çekilir; özel ilişkiyi sürdürmeye çalışmaz.",
+        "mekan": "koy_tarla",
+        "kosul": {
+          "relationship": "ahu",
+          "lte": 44
+        },
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "ahu_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Bana taşın ipini değiştirdiğini söylemiştin. Onu bana göstermek de görev miydi?",
+        "mekan": "koy_tarla",
+        "konusan_id": "aras",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "ahu_karsilikli"
+          ]
+        }
+      },
+      {
+        "metin": "Ahu ilk kez sözünü tamamlamakta zorlanır. AHU: O taşı on yıl taşıdım. Babam onun varlığını bile bilmez.",
+        "mekan": "koy_tarla",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "ahu_karsilikli"
+          ]
+        }
+      },
+      {
+        "metin": "Aras: Bir şeyi gerçekten hissetmen, yaptığın öteki şeyi silmiyor.",
+        "mekan": "koy_tarla",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "ahu_karsilikli"
+          ]
+        }
+      },
+      {
+        "metin": "Ahu: Biliyorum.",
+        "mekan": "koy_tarla",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "ahu_karsilikli"
+          ]
+        }
+      },
+      {
+        "metin": "Çocukken söylediğimiz sözün bugünkü kararlarını belirlemesini istemiyorum. Aras, dostluğunu kaybetmek istemediğini söyleyebilir; aşkı kendiliğinden ilan etmez.",
+        "mekan": "koy_tarla",
+        "konusan_id": "ahu",
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "ahu_karsilikli"
+          ]
+        }
+      }
+    ],
+    "source_ref": "V.01"
+  },
+  {
+    "id": "ch05_s02",
+    "satirlar": [
+      {
+        "metin": "Aras odasına döner. Selcen masanın üstünde babasının mektubunu açık bırakmıştır veya daha önce teslim etmişse onun suretini gösterir. Eğer III'te Ahu ile yakınlaşma yaşanmış ve Selcen bunu henüz bilmiyorsa Aras'ın kendisi açıklama fırsatı bulur; eşler arasındaki sonuç başkasının ağzından yeni bir sürpriz olarak değil açık konuşmayla ortaya çıkar.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "V.02"
+  },
+  {
+    "id": "ch05_s02_03",
+    "satirlar": [
+      {
+        "metin": "Babamın yapacağı şeyi durdurmak için elimden geleni yapacağım. Ama beni yalnızca babamın kızı olarak görmeni istemiyorum. ARAS: Senin onunla aynı şeyleri istemediğini biliyorum. SELCEN: Bunu bildiğin için değil, bunu duymaya hazır olduğun için yanındayım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen",
+        "kosul": {
+          "relationship": "selcen",
+          "gte": 65
+        }
+      },
+      {
+        "metin": "Babama yazdım. Cevap bekledim. Belki de önce sana gelmeliydim. ARAS: Ne düşündün? SELCEN: Bir tarafı seçersem ötekini bir daha göremeyeceğimi.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen",
+        "kosul": {
+          "all": [
+            {
+              "relationship": "selcen",
+              "gte": 45
+            },
+            {
+              "relationship": "selcen",
+              "lte": 64
+            }
+          ]
+        }
+      },
+      {
+        "metin": "Evliliğin onarılması hâlâ mümkündür.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "all": [
+            {
+              "relationship": "selcen",
+              "gte": 45
+            },
+            {
+              "relationship": "selcen",
+              "lte": 64
+            }
+          ]
+        }
+      },
+      {
+        "metin": "Babamın çağrısına gitmeyeceğim. Buradaki hayatımın ne olacağına da onun karar vermesine izin vermeyeceğim. ARAS: Bunu benden niçin sakladın? SELCEN: Sana söylediğim şeylerin önce babamın hesabı gibi okunmasından yoruldum. Bu, sana karşı yaptığım bir plan değildi.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen",
+        "kosul": {
+          "relationship": "selcen",
+          "lte": 44
+        }
+      },
+      {
+        "metin": "Selcen kolyesini çıkarıp masaya koyar, sonra geri takar. Eylem babasına olan sevgiyi reddetmek değil, ailesiyle kendi hayatının arasındaki sınırı bulmaktır.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "V.02"
+  },
+  {
+    "id": "ch05_s03",
+    "satirlar": [
+      {
+        "metin": "Elif'in ve İdris'in önünde asıl mektup dizisi, kayıt defteri ve ayrı suretler bulunur. Selim'in yıllardır Demirhan'a bilgi verdiği, bazı askerî ve siyasi kararların hangi tarihlerde bildirildiği yazılardan doğrulanır. Son mektuplar, Kutalmış'ın Akçay içindeki muhalefeti destekleyerek taht değişikliği hazırladığını gösterir. İdris kendi mührünü suretlerin üzerine basar. Bu kanıtlar Elif'in sonraki kaderinden bağımsız olarak erişilebilir kalır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Mektupların asıllarını, suretlerini ve tanık kayıtlarını ayırdık. Bu belgeler tek kişinin sözü olmaktan çıktı.",
+        "mekan": "taht_salonu",
+        "konusan_id": "idris"
+      },
+      {
+        "metin": "Vezirimi çağırın.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Selim gelir. Elif ona oturması için yer gösterir; Selim ayakta kalır. Aras, çocukken Selim'in kendisine yazı öğrettiği elin yazısını gösterir. Kısa bir hatıra: küçük Aras kalemi yanlış tutar, Selim onun bileğini düzeltir. Yıllar sonra aynı elin yazdıkları masada durmaktadır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Sen bunları bana söyledin. Şimdi başkalarının da görebileceği kayıtlar var. Bildirdiğin her şeyin hesabı nasıl verilecek? SELİM: Ne zaman ne yazdığımı ben anlatacağım. Sözümün artık tek başına yetmediğini biliyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selim_erken"
+          ]
+        }
+      },
+      {
+        "metin": "Sana önceki gün bir uyarıda bulundum. Söylemem gerekenin ancak yarısını söyledim. Evet, bu mektupları ben yazdım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selim_ima"
+          ]
+        }
+      },
+      {
+        "metin": "Beni mi koruyordun, kendini mi?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selim_ima"
+          ]
+        }
+      },
+      {
+        "metin": "İkisini ayırmak için artık çok geç kaldım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selim_ima"
+          ]
+        }
+      },
+      {
+        "metin": "Mektuplar benim. Orhan'ın ilk yıllarında sürgün edilen aileleri gördüm. Devletin kendi kendisini yıkmasından korktum. Demirhan'da bir düzen olabileceğine inandım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim",
+        "kosul": {
+          "relationship": "selim",
+          "gte": 45
+        },
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "selim_erken",
+            "selim_ima"
+          ]
+        }
+      },
+      {
+        "metin": "Babanın hatalarından kaçarken bana kimin buyruğunu taşıdın?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras",
+        "kosul": {
+          "relationship": "selim",
+          "gte": 45
+        },
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "selim_erken",
+            "selim_ima"
+          ]
+        }
+      },
+      {
+        "metin": "Kutalmış'ın.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim",
+        "kosul": {
+          "relationship": "selim",
+          "gte": 45
+        },
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "selim_erken",
+            "selim_ima"
+          ]
+        }
+      },
+      {
+        "metin": "Bunlar resmî yazışmaların parçaları olabilir.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim",
+        "kosul": {
+          "relationship": "selim",
+          "lte": 44
+        },
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "selim_erken",
+            "selim_ima"
+          ]
+        }
+      },
+      {
+        "metin": "Elif imzalı mektubu, İdris teyit kaydını gösterir. SELİM: Öyleyse inkâr etmiyorum. O yıllarda bu devletin başka bir yönetime ihtiyacı olduğuna inandım. Bugün de bazı beylerin aynı şeyi düşündüğünü biliyorsunuz.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "selim",
+          "lte": 44
+        },
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "selim_erken",
+            "selim_ima"
+          ]
+        }
+      },
+      {
+        "metin": "Selim tutumundan kolayca vazgeçmez.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "selim",
+          "lte": 44
+        },
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "selim_erken",
+            "selim_ima"
+          ]
+        }
+      },
+      {
+        "metin": "Çocukken bana bir mühür gösterip onun güven demek olduğunu söylemiştin.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Ben de bir gün o güveni yeniden hak edeceğimi düşünmüştüm.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim"
+      },
+      {
+        "metin": "İyi olduğun günler, yaptıklarını değiştirmiyor. Yaptıkların da o günleri yok etmiyor. Ben hangisine bakacağımı bilmiyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "İkisine de bak. Bana bundan daha ağır bir hüküm veremezsin.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim"
+      }
+    ],
+    "source_ref": "V.03"
+  },
+  {
+    "id": "ch05_s03_04",
+    "satirlar": [
+      {
+        "metin": "Elif, Aras'ın masasında çocukluk derslerinden kalan bir kalemi fark eder. Kalemi kaldırmaz. Aras'a bir kâse su bırakır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Yarın neyi yazacağımızı bugün yaşadık. Yarın da okuyabilmek için bunları koruyacağız.",
+        "mekan": "taht_salonu",
+        "konusan_id": "elif"
+      }
+    ],
+    "source_ref": "V.03"
+  },
+  {
+    "id": "ch05_s04",
+    "satirlar": [
+      {
+        "metin": "Selcen babasının karşısına tek başına çıkar. Kutalmış odada iki kişinin oturabileceği kadar yakın yerleştirilmiş minderleri işaret eder. Selcen oturmaz.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Beni buradan çıkarmayı planlarken evimin kime ait olduğunu düşündün mü?",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Evini korumaya çalışıyorum. Aras'ın etrafındaki beyleri gördün. Orhan'ın bıraktığı sorunları gördün. Togan ordunun güvenini taşıyor. Yönetim değişirse Akçay'ın bütün halkı savaşmak zorunda kalmaz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      },
+      {
+        "metin": "Benim kocamın tahttan indirilmesi mi benim güvenliğim?",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "O tahta oturduğundan beri onun için korkuyorsun. Bunu görüyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      },
+      {
+        "metin": "Korkuyorum diye hayatıma sen karar veremezsin.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Kutalmış kızının annesinden kalan kolyeye bakar. Elini uzatır, Selcen geri çekilmez ama dokunmasına izin vermez.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Annen yaşasaydı... seni savaşın ortasında bırakmamı istemezdi.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      },
+      {
+        "metin": "Annemin ne isteyeceğini söyleme. Ben burada duruyorum ve ben sana ne istediğimi söylüyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Aras kapıdan içeri girer. Kutalmış ona oturmasını işaret eder. Aras Selcen'in yanında ayakta durur. Selim'in mektupları ve Selcen'in bildirdiği ya da sonradan doğrulanan çağrı masadadır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Beni oğlun gibi gördüğünü söyledin.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Gördüm. Görmediğim gün de olmadı.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      },
+      {
+        "metin": "O zaman benim tahtımı kardeşime vermeyi ne zaman düşündün?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Senden daha büyük bir işi düşündüğüm gün. Üç devletin her kuşakta birbirini öldürmesine son vermek istedim. Sözler, evlilikler, görüşmeler... Babanın döneminde hepsini denedik. Her biri bir hükümdarın ömrü kadar sürdü.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      },
+      {
+        "metin": "Bize tek bir hükümdar bırakmak istedin. Onun kim olacağına da sen karar verdin.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Togan'ın senden daha iyi han olacağını kesin olarak bilmiyorum. Ama ordunun onu takip edeceğini biliyorum. Bunun bir savaş değil, bir geçiş olmasını istiyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      },
+      {
+        "metin": "Geçişin kimin hayatından geçtiğini sormadın.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Kutalmış, Aras'ın daha önce önerdiği eşit meclisi hatırlar. KUTALMIŞ: Eğer üç ayrı yönetim gerçekten güvenli bir düzen kurabiliyorsa, benim de geri çekilebileceğim bir yer vardır.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "kutalmis",
+          "gte": 65
+        }
+      },
+      {
+        "metin": "Bu söz darbenin otomatik durması değildir; son uzlaşma fırsatını açar.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "kutalmis",
+          "gte": 65
+        }
+      },
+      {
+        "metin": "Bütün hükümdarlar bir gün yerini bir başkasına bırakır. Seni o gün geldiğinde koruyacak bir teklif sunuyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis",
+        "kosul": {
+          "relationship": "kutalmis",
+          "lte": 64
+        }
+      },
+      {
+        "metin": "Aras kabul etmek zorunda değildir; Demirhan baskısını sürdürür.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "kutalmis",
+          "lte": 64
+        }
+      }
+    ],
+    "varlik": "senaryo_s1",
+    "source_ref": "V.04"
+  },
+  {
+    "id": "ch05_s05",
+    "satirlar": [
+      {
+        "metin": "Togan, eski at sürme yoluna bakan duvarın önünde durmaktadır. Timur ve Demirhan temsilcilerinin kendisine ulaştırdığı teklif elindedir. Aras gelir. Kardeşinin üzerinde babasının eski komutanlık kemeri vardır; bunu kendi makamının bir parçası olarak taşımaktadır, gizli vasiyetin işareti değildir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bütün hayatım boyunca senin ardından yürüdüm. Bazen öne geçtim, senin adına dövüştüm. Şimdi herkes bana senin yerinde ne yapacağımı soruyor.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "Ne diyorsun onlara?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Babamız olsaydı ne derdi diye düşünüyorum. Sonra bunu düşündüğüm için kendime kızıyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "Hep senin gibi olmamı istediğini düşünürdüm.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Ben de hiçbir zaman kendi başıma bir şey yapıp yapmadığımı bilemedim. Her yaptığımda beni sana karşı tarttı.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "Narin gelir. İkisine bakar, aynı anda ikisini de kucaklamaya çalışmaz; önce konuşmalarına izin verir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Babanızın size bıraktığı şey bir yarış olmak zorunda değil.",
+        "mekan": "taht_salonu",
+        "konusan_id": "narin"
+      },
+      {
+        "metin": "Ana, bu artık yalnız bizim meselemiz değil.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "Biliyorum. Ama başka insanların meselesi oldu diye sizin meseleniz olmaktan çıkmadı.",
+        "mekan": "taht_salonu",
+        "konusan_id": "narin"
+      }
+    ],
+    "source_ref": "V.05"
+  },
+  {
+    "id": "ch05_s06",
+    "satirlar": [
+      {
+        "metin": "Masada Kutalmış'ın teklifi vardır. Togan ve Timur birbirlerine bakar, Aras karşılarında durur. Elif kanıtların önemli kısmını İdris'e teslim etmiştir; kriz sırasında belgelerin kaybolması hikâyeyi engellemez. Bu sahnede Togan ile Timur'un mevcut tutumları ayrı ayrı sabitlenir. Birinin puanı ötekinin cevabını doğrudan değiştirmez.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Benim için hazırlanmış bir tahtı kabul etmek istemedim. Ama bugün bu ülkeyi senin gibi yönetmeyeceğimi de saklamayacağım. Meclis beni isterse o tahta talibim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "togan_talip"
+          ]
+        }
+      },
+      {
+        "metin": "Tahta oturmak için onların teklifine ihtiyacım yok. Ama bu yönetimin nasıl devam edeceğini konuşmadan da yanında duramam. Bir meclis ve güvence istiyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "togan_muzakere"
+          ]
+        }
+      },
+      {
+        "metin": "Bana bir taht teklif ettiler. Benim ağabeyimin tahtı. Benden önce sana sormadıkları bir şeyi kabul etmeyeceğim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "togan_ret"
+          ]
+        }
+      },
+      {
+        "metin": "Teklifin kâğıdını Aras'a verir.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "togan_ret"
+          ]
+        }
+      },
+      {
+        "metin": "Sana karşı çıktığım günler oldu. Bugün yanında durmam, o günleri inkâr ettiğim anlamına gelmez.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "togan_ret"
+          ]
+        }
+      },
+      {
+        "metin": "Askerler, sözünü tutabilecek bir yönetim istiyor. Togan'ın devletin başına geçmesini desteklerim. Aras Han, bunu bir kardeş meselesi olarak görmeyin.",
+        "mekan": "taht_salonu",
+        "konusan_id": "timur",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "timur_togan"
+          ]
+        }
+      },
+      {
+        "metin": "Togan reddetmişse Timur'un desteği sonuç vermez; muhalif subaylar ayrı hareket edebilir.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "timur_togan"
+          ]
+        }
+      },
+      {
+        "metin": "Askeri iki kardeşin arasına sürmeyeceğim. Meclis bir karar alana kadar birliklerimi tarafsız tutacağım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "timur",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "timur_tarafsiz"
+          ]
+        }
+      },
+      {
+        "metin": "Ben Aras Han'ın buyruğundayım. Togan'ın sözlerini de mecliste dinleyeceğim, fakat ordunun iki ayrı başı olmayacak.",
+        "mekan": "taht_salonu",
+        "konusan_id": "timur",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "timur_aras"
+          ]
+        }
+      },
+      {
+        "metin": "Togan'ın getirdiği teklif ve İdris'in suretleri mecliste açıkça okunur. Timur ya Aras'ın yanında durur ya da birliklerini tarafsız tutarak dış planın yürürlüğe girmesini engeller. Kutalmış'ın gönderdiği adamlar saraydan ayrılır. Elif hayattadır.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "darbe_onlendi"
+          ]
+        }
+      },
+      {
+        "metin": "Meclis yazılı karşılıklı güvenceyi kabul eder. Kutalmış, taht değişikliği şartından vazgeçer; Timur ve Togan bunu kayda geçirir.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "darbe_uzlasma_firsati"
+          ]
+        }
+      },
+      {
+        "metin": "Saray avlusundaki sancaklar arasında tartışma yükselir. Muhafızların bir kısmı farklı buyruklar aldığını bildirir. Aras, kimin emir verebildiğini değil, kimin emrinin insanların güvenliğini sağlayacağını çözmek zorundadır.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "darbe_aktif"
+          ]
+        }
+      }
+    ],
+    "source_ref": "V.06"
+  },
+  {
+    "id": "ch05_s07",
+    "satirlar": [
+      {
+        "metin": "Elif, İdris'e teslim edilen suretlerin numarasını kendi defterine işler.",
+        "mekan": "hazine_odasi",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "elif_guvende"
+          ]
+        }
+      },
+      {
+        "metin": "Bu gece ilk kez bir kâğıdı saklamak yerine herkesin okuyabileceği yere koyduk.",
+        "mekan": "hazine_odasi",
+        "konusan_id": "elif",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "elif_guvende"
+          ]
+        }
+      },
+      {
+        "metin": "Rüzgâr kapılara vurur. Elif bir dosyayı arşiv masasına koyar, İdris'in suretlerinin saraydan ayrı yerde olduğunu doğrulayan mühürlü teslim kaydına bakar. Saray görevlileri güvenli odalara yönelir.",
+        "mekan": "hazine_odasi",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "darbe_aktif"
+          ]
+        }
+      },
+      {
+        "metin": "Elif bir görevlinin yarım bıraktığı isim listesini tamamlamak için arşivde kalır. Dışarıdan yaklaşan kargaşada darbeci bir muhafız, kayıtların tutulduğu odaya girer. Elif görevlileri çıkarmış, kapıda kalmıştır. Kamera saldırıyı göstermeden düşen kandili, yere dağılan kâğıtları ve koridordaki koşuşmayı gösterir. Umay çağrılır. Aras odaya geldiğinde Elif yere oturmuş, yarasına basmaktadır. Umay onun yanında diz çöker; Elif konuşmak için çaba gösterir.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "elif_olum"
+          ]
+        }
+      },
+      {
+        "metin": "Suretler... İdris'te. Buradakilerin peşine düşmeyin.",
+        "mekan": "taht_salonu",
+        "konusan_id": "elif",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "elif_olum"
+          ]
+        }
+      },
+      {
+        "metin": "Konuşma. Umay burada.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "elif_olum"
+          ]
+        }
+      },
+      {
+        "metin": "Han'ım. İlk gün ne yaptığımızı yazmamı istemiştiniz. Bugün de... yazsınlar.",
+        "mekan": "taht_salonu",
+        "konusan_id": "elif",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "elif_olum"
+          ]
+        }
+      },
+      {
+        "metin": "Aras elini tutar. Umay bir an Aras'ın gözlerine bakar; bir şey söylemez. Elif'in eli gevşer. Müzik başlamaz. Kâğıtların hışırtısı ve dışarıdaki ayak sesleri kalır. Aras yere düşen kalemi kaldırır. Timur saldırıyı doğrudan emretmiş olarak gösterilmez; koruma açığı ve darbeci muhafızın eylemi ölümün nedenidir.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "elif_olum"
+          ]
+        }
+      },
+      {
+        "metin": "Elif, görevini tamamladıktan sonra İdris'in güvenli odasına geçer. ELİF: Asılların tamamı burada kalabilir. İnsanları çıkarın, suretler bizde.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "elif_cekildi"
+          ]
+        }
+      },
+      {
+        "metin": "Bir muhafız arşivdeki kandili söndürür; Elif kalabalıkla birlikte ayrılır. Hayattadır, geçici süre saray dışında çalışır.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "elif_cekildi"
+          ]
+        }
+      },
+      {
+        "metin": "Arşivin önünde emir karmaşası yaşanır. Sungur'un sağladığı sınırlı koruma Elif'i güvenli odaya ulaştırır. ELİF: Bir emir daha gecikseydi burada kalacaktık.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "elif_tehlikeyi_atlatti"
+          ]
+        }
+      },
+      {
+        "metin": "Timur, kendisine bağlı muhafızların arşivi ve görevlileri korumasını sağlamıştır. Elif belgelerle avluya çıkar. TİMUR: Kayıtları taşıyan insanlara bir şey olmaması için adam ayırdım.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "elif_korundu"
+          ]
+        }
+      },
+      {
+        "metin": "Bugün yazılanlar yarın da okunacak.",
+        "mekan": "taht_salonu",
+        "konusan_id": "elif",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "elif_korundu"
+          ]
+        }
+      }
+    ],
+    "source_ref": "V.07"
+  },
+  {
+    "id": "ch05_s08",
+    "satirlar": [
+      {
+        "metin": "Selcen ve Ahu, sarayda güvenli yere alınması gereken insanları ve diplomatik çıkış yolunu konuşur.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Babamın adamları bu kapıdan geçebilir. Karasu heyetine güvenli çıkış gerektiğini söyle.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen",
+        "kosul": {
+          "all": [
+            {
+              "relationship": "selcen",
+              "gte": 65
+            },
+            {
+              "relationship": "ahu",
+              "gte": 65
+            }
+          ]
+        }
+      },
+      {
+        "metin": "Babama yazdığım bir mektup bu gece işe yarayacaksa ilk kez doğru yere gidiyor olabilir.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu",
+        "kosul": {
+          "all": [
+            {
+              "relationship": "selcen",
+              "gte": 65
+            },
+            {
+              "relationship": "ahu",
+              "gte": 65
+            }
+          ]
+        }
+      },
+      {
+        "metin": "Onu bana da okut.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen",
+        "kosul": {
+          "all": [
+            {
+              "relationship": "selcen",
+              "gte": 65
+            },
+            {
+              "relationship": "ahu",
+              "gte": 65
+            }
+          ]
+        }
+      },
+      {
+        "metin": "Ahu mektubu Selcen'e verir. Birbirlerine yakınlık duymak zorunda değildirler; ortak insanları korurlar.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "all": [
+            {
+              "relationship": "selcen",
+              "gte": 65
+            },
+            {
+              "relationship": "ahu",
+              "gte": 65
+            }
+          ]
+        }
+      },
+      {
+        "metin": "Selcen saray hizmetlilerinin ve Narin'in güvenliğini düzenler. Ahu elçilik sorumluluğu kapsamında ayrı davranır.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "all": [
+            {
+              "relationship": "selcen",
+              "gte": 65
+            },
+            {
+              "relationship": "ahu",
+              "lt": 65
+            }
+          ]
+        }
+      },
+      {
+        "metin": "Ahu Karasu'dan arabuluculuk ve güvenli geçiş ister; Selcen kendi ailesiyle yüzleşmesini sürdürür.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "all": [
+            {
+              "relationship": "ahu",
+              "gte": 65
+            },
+            {
+              "relationship": "selcen",
+              "lt": 65
+            }
+          ]
+        }
+      },
+      {
+        "metin": "İki kadın kendi sorumluluklarını yerine getirir, Aras'ın özel hayatını çözmeye çalışmazlar.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "all": [
+            {
+              "relationship": "ahu",
+              "lt": 65
+            },
+            {
+              "relationship": "selcen",
+              "lt": 65
+            }
+          ]
+        }
+      }
+    ],
+    "source_ref": "V.08"
+  },
+  {
+    "id": "ch05_s09",
+    "satirlar": [
+      {
+        "metin": "Aras tek başına odadadır. Masasında eski portre, babasının yüzüğü, yeni belgeler durur. İhanetlerin ve krizin yükü altında bir an ellerini yüzüne kapatır. Cemal kapıyı çalar.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Elif'in kalemi masadadır.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "elif_olum"
+          ]
+        }
+      },
+      {
+        "metin": "Elif'in gönderdiği son kayıt masada durur.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "elif_olum"
+          ]
+        }
+      },
+      {
+        "metin": "İhtiyacınız olursa burada olacağım, Han'ım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "cemal",
+        "kosul": {
+          "relationship": "cemal",
+          "lt": 60
+        }
+      },
+      {
+        "metin": "Han'ım... Bugün bir şakam yok. Sadece burada olduğumu bilin.",
+        "mekan": "taht_salonu",
+        "konusan_id": "cemal",
+        "kosul": {
+          "relationship": "cemal",
+          "gte": 60
+        }
+      },
+      {
+        "metin": "Aras başını kaldırır. Kapıyı açar.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "cemal",
+          "gte": 60
+        }
+      },
+      {
+        "metin": "Bütün gün kaç kişi bana ne yapmam gerektiğini söyledi. Bir kişi de yanımda kalsın.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras",
+        "kosul": {
+          "relationship": "cemal",
+          "gte": 60
+        }
+      },
+      {
+        "metin": "Biraz durabilirim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "cemal",
+        "kosul": {
+          "relationship": "cemal",
+          "gte": 60
+        }
+      },
+      {
+        "metin": "Cemal içeri girip uzak sandalyeye oturur. Aras pencereye yürür. Sabah ışığına rağmen şehirde kargaşanın izleri vardır. Darbe önlendiyse kentte gözcülerin düzenli dönüşü görülür; aktif kriz bastırılmışsa yaralıların götürüldüğü sakinleşen avlu; çatışma sürüyorsa iki tarafın birbirinden ayrılmış görevlileri görülür.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "cemal",
+          "gte": 60
+        }
+      }
+    ],
+    "source_ref": "V.09"
+  },
+  {
+    "id": "ch05_s09_03",
+    "satirlar": [
+      {
+        "metin": "Aras yüzüğünü bu kez kendi isteğiyle parmağına takar. Kamera babasının portresine değil, pencerenin önündeki Aras'a bakar. Güneş doğar.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "V.09"
+  },
+  {
+    "id": "ch06_s01",
+    "satirlar": [
+      {
+        "metin": "Kış bitmek üzeredir. Şehirde aynı pazar yeniden kurulmaktadır. Gökçe oğluna bir tas yiyecek uzatır. Demir çekiç sesine yeniden başlar. Suna dışarıdaki haberlere ayrı mühürler koyar.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "İnsanlar bir gece boyunca niçin nöbet tutulduğunu tartışır.",
+        "mekan": "carsi",
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "darbe_aktif"
+          ]
+        }
+      },
+      {
+        "metin": "Pazarda yaralılar ve hasarlı kapılar görülür.",
+        "mekan": "carsi",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "v08_savunma"
+          ]
+        }
+      },
+      {
+        "metin": "Kavga sürdükçe boş kalan tezgâhlar artar.",
+        "mekan": "carsi",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "darbe_aktif"
+          ],
+          "gerceklesmemis_olaylar": [
+            "v08_savunma"
+          ]
+        }
+      },
+      {
+        "metin": "Aras arşive gelir. Elif eline yeni bir defter almış, önceki defterin kayıt numaralarını yeniden yazmaktadır. ARAS: Bunca şeyden sonra hâlâ aynı masadasın. ELİF: Masa eskisi değil. Üzerindekiler de değil. Ama birinin burada olması gerekiyor.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "elif_olum"
+          ]
+        }
+      },
+      {
+        "metin": "Aras, Elif'in kalemini düşürdüğünü görüp yerden alır, ona uzatır.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "elif_olum"
+          ]
+        }
+      },
+      {
+        "metin": "Arşivde bir sandalye boş kalmıştır. İdris, Elif'in daha önce teslim ettiği suretleri Aras'a getirir. Boş sandalye önünde kimse konuşmaz. ARAS: Bu defterin ilk sayfasına adını yazın. İDRİS: Yalnız onun adını mı? ARAS: Hayır. O geceyi yaşayanların hepsini. Elif'i onlardan ayırarak değil, onları unutmadan hatırlayalım.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "elif_olum"
+          ]
+        }
+      },
+      {
+        "metin": "İdris ilk sayfaya Elif'in görevini ve kanıtları koruduğunu yazar.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "elif_olum"
+          ]
+        }
+      },
+      {
+        "metin": "Cemal ve Deniz meydana çıkmışlarsa yaşananların tanıklıklarını getirir. Çıkmamışlarsa Deniz'in kendi dinlediği hikâyeler, Cemal'in sarayda gördükleriyle yan yana gelir. Aras, bir hükmün çok farklı insanlar üzerinde farklı sonuçlara yol açtığını artık soyut bir fikir olarak değil, isimleriyle bilir.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "VI.01"
+  },
+  {
+    "id": "ch06_s02",
+    "satirlar": [
+      {
+        "metin": "Eren'in babasının eski arazisine ait sınır taşı görülür. Taşın üstündeki isim kazınmış, yüzeyinde iz kalmıştır. Eren, Aras'ın ilk gün kendisine verdiği ekmekten söz eder; ancak artık karşısında bir dilenci olarak değil, hakkını talep eden biri olarak durmaktadır. Elif hayattaysa kayıtları getirir; değilse İdris kendi suretlerini açar. Eren'in önceki dava sürecinde gerçekten verilen kararlar değiştirilmez.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Babamın adını geri yazdığınız gün, yalnız benim için bir şey yapmadınız. Sizin gibi düşünen bir hanın burada kalmasını istiyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "eren",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "eren_muttefik"
+          ]
+        }
+      },
+      {
+        "metin": "Eren, diğer mağdur ailelerin yeniden bir araya gelmesine yardım eder ve eski haksızlıklarla ilgili tanıklıklarını meclise taşır. ARAS: Bana borcunu ödemen gerekmiyor. EREN: Ödemiyorum. Kendi payıma düşen şeyi yapıyorum.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "eren_muttefik"
+          ]
+        }
+      },
+      {
+        "metin": "Beni kurtardığınız için minnettarım. Ama bu, toprağın sahibi olduğunuzu kabul ettiğim anlamına gelmez. Ben bir hükümdarın yanında değil, hakkın yanında duracağım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "eren",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "eren_bagimsiz"
+          ]
+        }
+      },
+      {
+        "metin": "Eren, karara bağlanmış mülk kayıtlarını ister; herhangi bir hanedana koşulsuz bağlanmaz.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "eren_bagimsiz"
+          ]
+        }
+      },
+      {
+        "metin": "Beni o gün öldürmelerini engellediniz. Sonra babamın adına ne yapılacağını yine siz belirlediniz. Beni kurtardığınızın hesabını bütün ömrümle ödememi mi istiyorsunuz?",
+        "mekan": "taht_salonu",
+        "konusan_id": "eren",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "eren_rakip"
+          ]
+        }
+      },
+      {
+        "metin": "Aras karşılık vermez. Eren öteki mağdur ailelerle birlikte Aras'a karşı açık siyasi muhalefete geçer; aktif çatışma varsa muhaliflerin safında görünür. Düşmana dönüşmesi gizli ikinci bir komplo değil, geçmişte tanık olunan haksızlığın sonucudur.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "eren_rakip"
+          ]
+        }
+      }
+    ],
+    "source_ref": "VI.02"
+  },
+  {
+    "id": "ch06_s03",
+    "satirlar": [
+      {
+        "metin": "Selim, eski vezir kaftanı olmadan mahkeme önündedir. İdris, suçun ve verilen desteğin kayıtlarını okur. Selim'in yardım edip etmediği, erken itirafı ve sonraki davranışı ayrı ayrı belirtilir. Aras bu sefer karşısındaki kişiyi yalnızca eski öğretmeni olarak değil, yaptığı eylemlerin sorumluluğunu taşıyan biri olarak görür.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bana bir daha evladım demeye hakkım var mı, bilmiyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim"
+      },
+      {
+        "metin": "Burada bana öyle demen gerekmiyor.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Küçükken yanlış yazdığın harfi silip yeniden yazdırırdım. Bazen kâğıt incelir, bir daha yazamazdın. Ben de bunu öğrenemedim. İnsanları istediğim kadar düzeltebileceğimi sandım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim"
+      },
+      {
+        "metin": "Bize ne yaptığını biliyoruz. Bundan sonra ne yapacağına bir daha sen tek başına karar vermeyeceksin.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      }
+    ],
+    "source_ref": "VI.03"
+  },
+  {
+    "id": "ch06_s03_03",
+    "satirlar": [
+      {
+        "metin": "Bir daha kimseyi gizlice kurtarmaya kalkmayacağım. Bana bir iş verirseniz onu herkesin önünde yapacağım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selim_telafi"
+          ]
+        }
+      },
+      {
+        "metin": "Aras denetimli telafi kararı verdiğinde Selim serbest hüküm kurmaz.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selim_telafi"
+          ]
+        }
+      },
+      {
+        "metin": "Yıllarca başka bir sarayın sözüne göre yaşadım. Şimdi kendi sözümün hesabını vereceğim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim",
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "selim_telafi"
+          ]
+        }
+      }
+    ],
+    "source_ref": "VI.03"
+  },
+  {
+    "id": "ch06_s04",
+    "satirlar": [
+      {
+        "metin": "Narin, iki oğlunun çocukluk kılıçlarını ve Aras'ın babasının kaftanını aynı sandığa yerleştirmiştir. Aras kapıdan girer. Narin sandığın kapağını kapatır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Seni doğurduğum gün sana han demedim. Aras dedim. Babanın yaşadığı müddetçe de sana böyle seslendim. Tahtta kaldığın gün de, kalmadığın gün de sen benim oğlumsun.",
+        "mekan": "taht_salonu",
+        "konusan_id": "narin"
+      },
+      {
+        "metin": "Beni bırakırsan her şey düzelir demiyorum. Bırakmam gerektiğini düşünürsen de söyle.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Ne yaparsan yap, kendin için yaptığın bir şey olsun. Babanın sesini susturmak için değil.",
+        "mekan": "taht_salonu",
+        "konusan_id": "narin"
+      }
+    ],
+    "source_ref": "VI.04"
+  },
+  {
+    "id": "ch06_s05",
+    "satirlar": [
+      {
+        "metin": "Togan iki tarafın emrini aynı meclise iletmek için şehir dışına çıkmıştır. Yolda insanlar aceleyle uzaklaşır, atlar ürker.",
+        "mekan": "kale_surlari",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "darbe_aktif"
+          ],
+          "gerceklesmemis_olaylar": [
+            "v08_savunma"
+          ]
+        }
+      },
+      {
+        "metin": "Kardeşler geçit çevresindeki son güvenlik görüşmesine birlikte gitmektedir. Bir yük arabasının tekeri yağmurdan gevşeyen taşlara saplanır.",
+        "mekan": "kale_surlari",
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "darbe_aktif"
+          ]
+        }
+      },
+      {
+        "metin": "Kardeşler, durdurulan çatışmanın ardından geçit çevresini denetlemeye gider. Önlerindeki yol yağmurdan bozulmuştur.",
+        "mekan": "kale_surlari",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "v08_savunma"
+          ]
+        }
+      },
+      {
+        "metin": "Togan, yoldaki bir kişiyi güvenli tarafa çekmeye çalışırken dengesini kaybeder. Aras onun bileğine yetişir. Ses yavaşlar. Beş yıl önceki yamacın görüntüsü bir anla kesişir: çamurlu el, kardeşinin avucu, taşın üzerinde sürünen dizgin. Bu kez Togan'ın eli Aras'ın elindedir. Aras, hiç duraksamadan kendisini dizlerinin üzerine bırakıp kardeşini çekmeye çalışır. Muhafızlar yaklaşır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Yine geç kaldın, ağabey.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "togan_ret"
+          ]
+        }
+      },
+      {
+        "metin": "Aras nefes nefese güler. ARAS: Bu sefer önce ben tuttum.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "togan_ret"
+          ]
+        }
+      },
+      {
+        "metin": "İkisi birlikte yola çıkar.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "togan_ret"
+          ]
+        }
+      },
+      {
+        "metin": "Beni niye tuttun? ARAS: Birlikte büyüdüğümüzü unuttun mu? TOGAN: Senin yerinde olsaydım... ARAS: Şimdi onun hesabını yapma.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan",
+        "kosul": {
+          "relationship": "togan",
+          "gte": 45
+        },
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "togan_ret"
+          ]
+        }
+      },
+      {
+        "metin": "Aras onu sağlam zemine alır. Togan bir süre ağabeyinin bileğini bırakmaz.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "togan",
+          "gte": 45
+        },
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "togan_ret"
+          ]
+        }
+      },
+      {
+        "metin": "Beni bıraksaydın işin kolaylaşırdı. ARAS: Seni bırakarak kendime bir hayat kuramam.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan",
+        "kosul": {
+          "relationship": "togan",
+          "lte": 44
+        },
+        "gerekli_gecmis": {
+          "olaylar": [
+            "togan_talip"
+          ]
+        }
+      },
+      {
+        "metin": "Togan bakışını kaçırır. Kurtulsa bile siyasi talebinden otomatik vazgeçmez; ikisi daha sonra mecliste ayrı görüş bildirebilir.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "togan",
+          "lte": 44
+        },
+        "gerekli_gecmis": {
+          "olaylar": [
+            "togan_talip"
+          ]
+        }
+      },
+      {
+        "metin": "Aras avucundaki çiziklere bakar. Togan da kendi eline bakar; kardeşinin yıllar önce tuttuğu el, bu kez onu kayalıktan çekmiştir.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "varlik": "senaryo_s1",
+    "source_ref": "VI.05"
+  },
+  {
+    "id": "ch06_s06",
+    "satirlar": [
+      {
+        "metin": "Son görüşme, güvenlik sağlanmışsa sınır konuk odasında; çatışma sürüyorsa Akçay sarayının meclisinde gerçekleşir. Suna, Batur ve Kutalmış'ın yetkili temsilini, Togan ile Timur'un açıklamalarını, İdris'in doğrulanmış kayıtlarını masaya getirir. Selim artık yalnız yetkisi ölçüsünde konuşabilir. Eren'in davası ve Elif'in kaderi ayrı kayıtlarda durur. Sonraki sinematik, burada gerçekleşen siyasi sonuçları gösterir; yeni bir sır açılmaz.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "varlik": "senaryo_s1",
+    "source_ref": "VI.06"
+  },
+  {
+    "id": "ch06_s06_04",
+    "satirlar": [
+      {
+        "metin": "Aras önce Kızıl Geçit için iki tarafın egemenliğini tanıyan, ortak geçiş ve güvenlik düzenini önerir. Batur'un güveni yeterliyse ve önceki siyasi görüşmelerde gerçek anlaşma hazırlanmışsa Batur kendi şartlarını kabul ettirerek mührünü basmaya hazırdır. Kutalmış yüksek güven ve yazılı güvenceyle masaya oturur.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "gecit_kabul_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Orhan'ın verdiği sözün varlığı artık inkâr edilmiyor. Ama bu halkın her ferdinin başka bir devletin emrine verilmesini de istemiyorum. Geçiş düzeni ortak olsun.",
+        "mekan": "taht_salonu",
+        "konusan_id": "batur",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "gecit_kabul_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Üç ordu farklı buyruk alırsa bu kâğıtların ömrü kısa olur.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "gecit_kabul_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Üç meclis birbirini dinlemezse tek bir ordunun buyruğu da uzun ömürlü olmaz. Ortak tehlikede ortak karar. Kendi yurdunda herkes kendi sözünü söylesin.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "gecit_kabul_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Bana gücümden vazgeçmemi söylüyorsun.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "gecit_kabul_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Bize hükmetmekten vazgeçmenizi söylüyorum. Gücünüzü kendi halkınızı korumak için kullanın.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "gecit_kabul_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Kutalmış kendi mührünü masaya koyar. KUTALMIŞ: Bu düzenin tek bir hanın ömründen uzun sürmesini istiyorum. Selcen, bu sözü senden önce kendime veriyorum.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "uclu_kabul_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Selcen, babasının elini tutmaz; onun neyi kabul ettiğini duymak ister. KUTALMIŞ: Akçay'ın hükümdarını Akçay belirler.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "uclu_kabul_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Böylece dış müdahale sona erer. Üçlü meclis, iki ülke anlaşması ve iç reformun gerçekleşmesi halinde ideal Altın Çağ'a zemin hazırlanır.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "uclu_kabul_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Geçidin iki yakası bu kavgayı yeterince ödedi. Akçay ile yaptığımız düzeni uygulayacağım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "batur",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "gecit_kabul_hazir"
+          ],
+          "gerceklesmemis_olaylar": [
+            "uclu_kabul_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Kutalmış mührünü geri alır. Karasu ve Akçay kendi şartlarında uzlaşır; Demirhan'ın müdahalesi durdurulabilirse İki Sancak yolu açılır.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "gecit_kabul_hazir"
+          ],
+          "gerceklesmemis_olaylar": [
+            "uclu_kabul_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Kutalmış, Aras'a askerî kayıplar ve kendi ülkesinin güvenliği konusunda şartlar sunar. ALPER veya SUNGUR, gerçekleşen savunma/zafer hakkında rapor verir. ARAS: Bana kendi sarayımda kimin oturacağını söylemeye geldiğiniz gün bitti.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "savunma_rapor_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Kutalmış, yenilgiyi kabul etmek zorunda kalır veya siyasi meclisinin kendisini yalnız bıraktığını öğrenir. Aşağıdaki karar onun kaderine yansır.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "savunma_rapor_hazir"
+          ]
+        }
+      }
+    ],
+    "source_ref": "VI.06"
+  },
+  {
+    "id": "ch06_s08",
+    "satirlar": [
+      {
+        "metin": "Aras, eski aynanın önünde durur. Kaftanına ve elindeki yüzüğe bakar.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Aras yüzüğü düzeltir, aynanın önünden meclise doğru yürür.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "altin_cag"
+          ]
+        }
+      },
+      {
+        "metin": "Aras yüzüğü düzeltir, aynanın önünden meclise doğru yürür.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "iki_sancak"
+          ]
+        }
+      },
+      {
+        "metin": "Yüzüğünü avucunda sıkar, elini açar; kararının bedelini saklamaz.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "demir_taht"
+          ]
+        }
+      },
+      {
+        "metin": "Yüzüğü yoktur; elindeki eski çizgiye bakar.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "kirik_tac"
+          ]
+        }
+      },
+      {
+        "metin": "Kaftanının yıpranan yakasını düzeltir.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "son_han"
+          ]
+        }
+      },
+      {
+        "metin": "Eski kaftanı katlar; ilk defa aynadaki kişi bir törene hazırlanmamaktadır.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "sessiz_veda"
+          ]
+        }
+      },
+      {
+        "metin": "Odada yalnız Aras’ın nefesi duyulur.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "VI.08"
+  },
+  {
+    "id": "ch06_s09",
+    "satirlar": [
+      {
+        "metin": "Selcen ve Aras, evli kaldıkları odaya veya ayrıldıktan sonra uygun güvenli bir mekâna gelir. Selcen masaya annesinin kolyesini bırakır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Buraya geldiğimde evliliğimiz bir ülkenin sözüydü. Sonra ikimizin sözü oldu. Şimdi başka bir şey olacaksa bunu da başkaları değil biz söylemeliyiz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      }
+    ],
+    "source_ref": "VI.09"
+  },
+  {
+    "id": "ch06_s09_03",
+    "satirlar": [
+      {
+        "metin": "Ahu, eski taşını yanında getirir. AHU: Buraya geldiğimde bir sözü kullanabileceğimi sandım. Sonra yeni bir söz vermek istedim. Ama ben senin hayatındaki bir boşluğu doldurmak için gelmedim.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "ahu_karsilikli"
+          ]
+        }
+      },
+      {
+        "metin": "Bana söylediğin her şeyden sonra ne istediğini kendin söyle.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "ahu_karsilikli"
+          ]
+        }
+      },
+      {
+        "metin": "Kendi kararımızı vermek istiyorum. İkimizin de özgürce verebildiği bir karar.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "ahu_karsilikli"
+          ]
+        }
+      }
+    ],
+    "source_ref": "VI.09"
+  },
+  {
+    "id": "ch06_s07a",
+    "satirlar": [
+      {
+        "metin": "Aras meclisin pencerelerini açtırır. Üç devletin mühürleri aynı belgenin ayrı yerlerine basılır. Kızıl Geçit ortak düzeninin uygulanması, mülk davalarının yeniden açılması ve karşılıklı askerî güvenceler okunur. Batur kendi sancağını teslim etmez; Kutalmış kendi sancağını da bırakmaz. Ortak bir söz verilir, üç ayrı egemenlik korunur. Togan, Aras'ın yanında durmaktadır; siyasi itirazı olmuşsa artık görev ve hakları açıkça yazılmıştır.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "altin_cag_ideal"
+          ]
+        }
+      },
+      {
+        "metin": "Bunca yıl bir düzeni nasıl kuracağımı düşündüm. Bir düzenin sahibi olmadan da ona katkıda bulunulabileceğini geç öğrendim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "kutalmis"
+      },
+      {
+        "metin": "Sizden bir ülke istemiyorum. Verdiğiniz sözün arkasında durmanızı istiyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Üç nüsha. Her mecliste okunacak. Birinin kaybı ötekinin sözünü değiştirmeyecek.",
+        "mekan": "taht_salonu",
+        "konusan_id": "suna"
+      },
+      {
+        "metin": "Aras imzasını atar. Elif hayattaysa nüshaları kendi eliyle ayırır; öldüyse İdris onun koruduğu kayıtlarla belgeyi tamamlar. Batur, Karasu'nun aileleri için verilen güvencenin okunduğunu işitir. Kutalmış, Selcen'e bakar; kızı gururla ama kendi yerinden durur. Aras tahtın basamaklarına dönmez. Çocukluğunda çizdiği izi eliyle yoklar, sonra Divan'daki insanların yanında ayakta kalır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Büyük reform tamamlanmamıştır; üçlü anlaşma imzalanmışsa reformların henüz tamamlanmadığı açıkça söylenir, imzalanmamışsa yalnız Akçay’ın istikrarı anlatılır. Aras Akçay'ın işleyen kurumlarını, sınırdaki geçici huzuru ve halkın yavaşça iyileşen hayatını güvenceye alır. Suna gelecekteki görüşmelerin açık kaldığını bildirir. İdris ilk duruşma takvimini okur; Kemal bütçenin hâlâ zorlandığını saklamaz. ARAS: Bugün büyük bir zafer ilan etmeyeceğiz. Bir daha buraya gelen insanın hakkını kendi adından önce yazacağız.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "altin_cag_mutevazi"
+          ]
+        }
+      },
+      {
+        "metin": "Üçlü anlaşma yoksa diğer devletlerin sancakları birlikte zafer işareti olarak gösterilmez. Ulu Çınar altında Akçay sancağı, köylüler ve açık kalan yol görülür; üçlü düzen gerçekten kurulmuşsa üç sancak resmî tören yerine gündelik yol düzeninin parçası olarak görünür.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "altin_cag_mutevazi"
+          ]
+        }
+      },
+      {
+        "metin": "Müzik, açılıştaki kopuz motifini daha sakin bir düzenlemeyle taşır. Aras'ın yüzünde yorgunluk ve huzur bir aradadır. O, babasından kalan tahta oturmuştur ama artık babası olmak için oturmamaktadır.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "VI.07A",
+    "varlik": "senaryo_s1"
+  },
+  {
+    "id": "ch06_s07b",
+    "satirlar": [
+      {
+        "konusan_id": "suna",
+        "metin": "Demirhan heyeti, Kutalmış Han’ın çatışmada öldüğünü bildirdi. Selcen’e haberi kendim vereceğim.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "kutalmis_olu"
+          ]
+        }
+      },
+      {
+        "metin": "Akçay sancağı yeniden en yüksek yerde dalgalanır. Timur veya Aras'a sadık komutan, kazanılmış mücadelenin raporunu sunar. Askerler meydanda sıralanır. Halkın bir kısmı tezahürat eder; yaralı aileler kenarda sessizce bekler. Geçitteki zaferin ekonomik ve insani bedelleri saklanmaz.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Sınırı koruduk. Ama her savaşta bir önceki savaşın hesabını da taşıyoruz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "alper"
+      },
+      {
+        "metin": "Kaybettiklerimizin aileleri buraya alınsın. Kimse bu zaferi yalnızca sağ kalanların adıyla anlatmasın.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Aras tahta oturur. Müzik yükselir, meydandaki alkışlar içeride yankılanır. Sonra kapılar kapanır. Aras'ın elindeki yüzük artık parmağına tam oturmuştur. Aynadaki yüzü, eski portredeki babasının duruşuna benzer. Aras bunu fark eder; yüzüğünü çıkarmaz.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Aras'ın yanındaki boş sandalye görülür. Cemal'in bir zamanlar yaptığı şakaya benzer bir ses dışarıdan gelir ama salonun içinde cevap veren kimse yoktur. Elif ölmüşse masada kalemi durur. Aras, kazandığı gücün bazı insanları geri getiremeyeceğini sessizlikte anlar.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "togan",
+          "lt": 65
+        }
+      },
+      {
+        "metin": "Selcen veya Togan, kendi geçerli ilişki ve konumuna göre içeri girer. TOGAN: Meydanda seni alkışlıyorlar. ARAS: İçeride bir ağabeyin var mı?",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "togan",
+          "gte": 65
+        }
+      },
+      {
+        "metin": "Togan yanına oturur.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "togan",
+          "gte": 65
+        }
+      },
+      {
+        "metin": "Sahne Aras'ın portreye değil, açık kalan tek pencereye bakmasıyla biter.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "VI.07B",
+    "varlik": "senaryo_s1"
+  },
+  {
+    "id": "ch06_s07c",
+    "satirlar": [
+      {
+        "metin": "Karasu ve Akçay sancakları geçidin iki tarafında dalgalanır. Suna ve Savcı deneme usulü değil, imzalanmış kalıcı geçit düzeninin ilk uygulanışını izlemektedir. Kapılar açılır. Kervanın önündeki arabanın sürücüsü, aynı köyün karşı yakasında yaşayan akrabalarını görür. Çocuklar yolun iki tarafından koşarak birbirine yaklaşır. Nöbetçiler onları durdurmaz.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Oğullarımız geçidin kimin olduğunu soracaklar. Ben onlara kimin geçebildiğini de söylemek istiyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "batur"
+      },
+      {
+        "metin": "Bu düzenin sürmesi, bizi bir daha karşı karşıya getirmemelerine bağlı.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Bizi de. Onlara bütün işi bırakmayalım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "batur"
+      },
+      {
+        "metin": "Suna iki ayrı kayıt defterine aynı geçiş tarihini yazar. Savcı ilk ortak makbuzu tüccara verir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Demek ki sonunda bir kâğıt, bir yol açabiliyormuş.",
+        "mekan": "taht_salonu",
+        "konusan_id": "savci"
+      },
+      {
+        "metin": "Yol zaten oradaydı. Biz kapısını açtık.",
+        "mekan": "taht_salonu",
+        "konusan_id": "suna"
+      },
+      {
+        "metin": "Aras'ın birliğe dair büyük hayali henüz tamamlanmamıştır. Demirhan bu düzenin parçası değildir; varsa ayrı çekilme anlaşması gösterilir. Kutalmış mağlup edilmiş, geri çekilmiş ya da yalnız kendi ülkesiyle kalmış olabilir. Aras'a karşı eski siyasi baskı sona ermiştir. Aras, geçidin taşındaki üç eski çizgiye bakar. İkisi bugün aynı yolu kullanmaktadır; üçüncüsü silinmez.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "VI.07C",
+    "varlik": "senaryo_s1"
+  },
+  {
+    "id": "ch06_s07d",
+    "satirlar": [
+      {
+        "metin": "Togan Divan'ın önüne çıkar. Aras'ın iktidarı zorla sona erdirilmiştir. Meclis yeni hanı ilan eder. Aras ayakta kalır; eski yüzüğü avucundadır. Timur, yeni buyruğun düzeni koruması gerektiğini söyler. Togan, kardeşinin güvenliğine ilişkin emri herkese duyurur; Aras'ın rızasını kazandığını iddia etmez.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bugün bu tahta oturuyorum. Ama buraya nasıl geldiğimizi unutmuyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "Unutursan bu taşlar sana da hatırlatır.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Togan ağabeyine sarayın dışında kendi hayatını kurmasını veya sarayda kendi yetkisinden bağımsız bir yer edinmesini teklif eder. TOGAN: Seni görebileceğim bir yerde olmanı isterim. Ama bunu emredemem.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "togan",
+          "gte": 45
+        }
+      },
+      {
+        "metin": "Aras kılıcı değil, kişisel eşyalarını alır.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "togan",
+          "gte": 45
+        }
+      },
+      {
+        "metin": "Togan, Aras'ın siyasi destekçilerinin ayrılmasını şart koşar. ARAS: Bir zamanlar aynı yolda yarışıyorduk. Şimdi benim o yoldan gitmemi istiyorsun. TOGAN: Seni sağ görmek istiyorum. Bu sarayda kaldığında ikimiz de bir savaşa dönüşüyoruz.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "togan",
+          "lt": 45
+        }
+      },
+      {
+        "metin": "Aras sürgün veya güvenli ayrılış kararıyla karşılaşır. Kutalmış'ın galip dalında yüksek saygı varsa Aras'a kişisel zarar verilmemesini destekler.",
+        "mekan": "taht_salonu",
+        "kosul": {
+          "relationship": "togan",
+          "lt": 45
+        }
+      },
+      {
+        "metin": "Dışarıda eski at sürme yolunda Aras artık hükümdarlık kaftanı giymemektedir. Atını bir an durdurur. II. bölümde Togan ile yarıştığı tepeden saraya bakar. Tahtı kaybetmiştir; kendi isteğiyle bırakmış gibi gösterilmez. Ancak hayatı hâlâ devam etmektedir. Togan'ın sonraki yönetimi, başardığı reformlara ve destekçilerine göre umutlu veya sorunlu epilog alır.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "VI.07D",
+    "varlik": "senaryo_s1"
+  },
+  {
+    "id": "ch06_s07e",
+    "satirlar": [
+      {
+        "metin": "Akçay'ın sancağı indirilmektedir. Meclis artık tek bir buyruk çıkaramamaktadır. Dış müdahale ve iç çatışma, iki kardeşin ayrı ayrı bir düzen kurmasını engellemiştir. Suna'nın güvenli geçiş için yazdığı son belgeler, başkentten ayrılan ailelere ulaştırılır. Aras ve Togan hâlâ sağ olabilirler; kardeşini koruma eylemi hanedanın çöküşünü engelleyememiştir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bir evin bütün kapıları aynı anda kapanmaz. Biri açık kalırsa insan oradan çıkar. Siz de çıkın.",
+        "mekan": "taht_salonu",
+        "konusan_id": "narin"
+      },
+      {
+        "metin": "Ana, nereye?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Yaşayacağınız yere.",
+        "mekan": "taht_salonu",
+        "konusan_id": "narin"
+      },
+      {
+        "metin": "Cemal artık taht salonunda şaka yapmaz. Deniz, kalabalığın arasında kopuzunu taşır. Eren düşman dalındaysa yeni siyasi düzenin yanında durabilir, fakat onun ailesinin hakkı için mücadele etmesinin tek başına çöküşe sebep olduğu ima edilmez. Elif öldüyse onun koruduğu kayıtlar şehirden çıkarılır; hayattaysa belgeleri beraberinde götürür. Aras son kez boş taht salonuna girer. Çocukluk çizgisini görür. Yüzüğünü masaya bırakır. Bir muhafız kapıdan başını uzatır, artık “Han'ım” demekte tereddüt eder. Aras eliyle gitmesini söyler.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Burada kimse kalmak zorunda değil.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Kamera boş eyerin açılıştaki görüntüsünü hatırlatan bir atı izler. Bu kez bir ölüm haberi değil, hanedanın sonudur. Ulu Çınar hâlâ ayaktadır. Altında savaşın yolundan geçen insanlar gölgesinde durur; dünya Aras'ın tahtıyla birlikte bitmez.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "VI.07E",
+    "varlik": "senaryo_s1"
+  },
+  {
+    "id": "ch06_s07f",
+    "satirlar": [
+      {
+        "metin": "Divan'da Aras, Togan ve meclisin tanıkları vardır. Dış müdahale sona ermiş, güvenli iktidar devri için gerekli sözler verilmiştir. Aras kendi isteğiyle ayağa kalkar. Babasının yüzüğünü çıkarıp Togan'a uzatır. Togan onu hemen almaz.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bunu yapmak zorunda değilsin.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "Biliyorum. İlk kez gerçekten biliyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Peki sen ne yapacaksın?",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "Bir süre sabah kalktığımda nereye gideceğime kimsenin karar vermediği bir yerde yaşayacağım. Belki iş de öğrenirim. Babamın oğlu olmaktan çıkamam ama babamın hayatını yaşamak zorunda değilim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Togan yüzüğü alır. İdris veya Elif, devrin zorla gerçekleşmediğini ve iki tarafın güvencelerini açıkça okur. Togan yemin eder; Aras onun sözüne tanıklık eder. Sarayda gözyaşı vardır ama bu bir yenilgi töreni değildir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Şimdi ikiniz de aynı eve sığabilecek misiniz?",
+        "mekan": "taht_salonu",
+        "konusan_id": "narin"
+      },
+      {
+        "metin": "Biri han oldu diye öteki kardeşlikten çıkmıyor, ana.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "Aras kaftanını çıkarır. Bir uşağın elinden kendi eşyalarını alır ve kapının önünde kardeşine döner.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bu kez yarışı kazanacağım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Ben orada olmayacağım ki.",
+        "mekan": "taht_salonu",
+        "konusan_id": "togan"
+      },
+      {
+        "metin": "O yüzden.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Atı eski yola çıkar. Müzik açılıştaki motifin daha hafif bir biçimine döner. Aras'ın arkasında kapanan kapı, önünde geniş bir yol vardır.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "VI.07F",
+    "varlik": "senaryo_s1"
+  },
+  {
+    "id": "ch06_s09g1",
+    "satirlar": [
+      {
+        "metin": "Selcen annesinin kolyesini Aras'ın eline verir. Aras bu kez düğün günündeki gibi kopçasını düzeltir. Selcen gülümser.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Hâlâ aynı yerden tutuyorsun.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "İlk gün öğrendim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Sonraki bütün günlerde de öğrenmeye devam et.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "İkisi bahçeye çıkar. Yıllar sonra çocuklar bahçedeki oyuncak atlarla oynar. Aras küçük atı düzeltmek için yere eğilir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Onlara bir buyruğun yok mu?",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Yatmadan önce ellerini yıkasınlar.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Çocuklar kaçarken Selcen güler.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "VI.09G1"
+  },
+  {
+    "id": "ch06_s09g2",
+    "satirlar": [
+      {
+        "metin": "Selcen ile ayrılığın açıkça tamamlanmasından sonra Ahu, Aras ile Kızıl Geçit'in güvenli bir konuk alanında veya ayrılabilecekleri bir avluda buluşur. Aras eski taşı ona uzatır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Çocukken bir gün birbirimizi bulacağımızı söyledik.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Bulduk. Sonra birbirimizi yeniden kaybettik. Şimdi sana başka bir söz verebilir miyim?",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "Ne sözü?",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Kendi hayatımın kararını sana bırakmayacağım. Seninkini de benim almamı istemeyeceksin.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "Anlaştık.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Ahu taşı aralarında duran masaya bırakır. Yıllar sonraki görüntüde iki kişi birlikte yeni bir yerin eşiğinde durur. Aras iktidarda kalmışsa bu hayat açık, siyasi olarak mümkün bir yeni birlikteliktir; özgür yaşamda ortak ev veya yolculuk gösterilir. Son Han'da ancak ikisi de güvenli bir yere ulaşmış ve evlilik önceden bitmişse, zenginlik değil yeniden başlama anlatılır. Ahu, Aras'ın siyasi başarısının ödülü olarak sunulmaz; kendi hayatını da seçmiştir.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "VI.09G2"
+  },
+  {
+    "id": "ch06_s09g3",
+    "satirlar": [
+      {
+        "metin": "Aras bir sabah tek başına uyanır. Masada iki kase yoktur. Bir pencereyi açar; dışarıda çocuklar ve pazar sesi duyulur. Eski yüzüğü varsa masaya koyar. Bir mektup varsa onu açmadan önce üzerinde yazan adı okur.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bazı insanlar bir daha bir ev kurmadı. Bazıları yıllarca bir haber bekledi. Bir insanın yalnız olması, ona bir daha kimsenin değer vermeyeceği anlamına gelmez.",
+        "mekan": "taht_salonu",
+        "konusan_id": "deniz"
+      },
+      {
+        "metin": "Bir sabah kapıda Cemal'i görür. İçeri davet eder. İki dost, pencerenin önünde sessizce çay içer.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "VI.09G3"
+  },
+  {
+    "id": "ch06_s09g4",
+    "satirlar": [
+      {
+        "metin": "Selcen kolyesini takar ve kendi eşyalarını toplar. Aras kapıda durur; ona kalmasını emretmez. Aralarındaki anlaşma yazılı olarak sona ermiştir. Selcen kendi geleceği için bir yer ve çalışma düzeni seçmiştir; siyasi final izin veriyorsa halkın eğitim veya yardım çalışmalarında ya da kendi ülkesindeki mecliste yer alabilir.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Seni bu eve getiren karar benim değildi.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Burada kalmak benimdi. Gitmek de öyle olsun.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Bir gün beni hatırladığında yalnızca son günlerimizi hatırlama.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Sen de yalnız ilk günlerimizi hatırlama. İkisi de bizim hayatımızdı.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Selcen giderken Aras kapıyı açık bırakır. İkisi de geçmişlerini inkâr etmeden ayrı bir hayat kurmaya başlar. Bu sahne G2'den önce de gerçekleşebilir; yeni birliktelikten önce evliliğin açıkça bitmesi gerekir.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "VI.09G4"
+  },
+  {
+    "id": "ch06_s09g5",
+    "satirlar": [
+      {
+        "metin": "Ahu, eski taşı Aras'a gösterir. Yıllar önceki gibi deri ipinin kenarı aşınmıştır. Kızıl Geçit'in ya da sarayın kapısı önünde dururlar. Aras'ın siyasi veya kişisel hayatı Ahu ile birlikte bir geleceğe izin vermiyorsa, Ahu bunu kendi kararıyla kabul eder.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Bir sözü tutmak için her şeyi aynı bırakmamız gerekmediğini geç öğrendim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "Yeniden buluşacağımızı söylemiştim.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Buluştuk. Bu kısmı hiç kimse bizden alamaz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "ahu"
+      },
+      {
+        "metin": "Ahu taşı Aras'ın avucuna bırakır veya kendi kesesine koyar. İkisi birbirini zorla tutmaz. Ahu Karasu'ya döner ya da kendi bağımsız hayatına gider. Aras eşine dönmüşse, ayrılmışsa veya yalnız kalmışsa sahne onun gerçek durumuna uygun sona erer. Ahu'nun vedası diğer romantik epilogla çelişmez; bir daha görüşeceklerine dair zorunlu söz verilmez.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "VI.09G5"
+  },
+  {
+    "id": "ch06_s09g6",
+    "satirlar": [
+      {
+        "metin": "Saray sofrasında Aras ve Selcen karşılıklı oturur. İki kase, iki ayrı dilekçe ve sessiz bir oda. Selcen yeni bir eğitim veya yardım çalışmasının hesabını anlatır. Aras ona yetki verir; özel hayatları hakkında söyleyecekleri azalmıştır.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Yarın heyeti ben karşılayacağım. İzin vermeni istemiyorum. Bunu birlikte kararlaştırmamızı istiyorum.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selcen"
+      },
+      {
+        "metin": "Kararlaştıralım.",
+        "mekan": "taht_salonu",
+        "konusan_id": "aras"
+      },
+      {
+        "metin": "Selcen ona bakıp başını eğer. İkisi birbirine düşman değildir ama eskiden konuşabildikleri şeyleri artık konuşamazlar. Aras odadan çıktığında Selcen kolyesini çıkarıp kendi kutusuna koyar. Yalnızca iktidar düzeni içinde devam eden siyasi evlilikte kullanılır; Son Han ve Sessiz Veda'da bu sahne yoktur. Evlilik sona ermeden Ahu ile yeni romantik birliktelik gösterilemez.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "VI.09G6"
+  },
+  {
+    "id": "ch06_s10",
+    "satirlar": [
+      {
+        "metin": "Ekranda yılların geçişi kısa görüntülerle anlatılır: ağaç kabuğundaki çizgiler, değişen mevsimler, büyüyen çocuklar, onarılan yol, açılan veya kapanan kapılar. Deniz'in yaşı ilerlemiş, sesi biraz kalınlaşmıştır. Elindeki kopuzun birkaç teli yenilenmiştir. Kendi hikâyesini anlatır gibi değil, tanıklık ettiği hayatları başkalarına emanet eder gibi konuşur.",
+        "mekan": "taht_salonu"
+      },
+      {
+        "metin": "Üç kardeşin yemininden sonra çok zaman geçti. Sancaklar hiçbir zaman tek renk olmadı. Bir gün aynı gölgenin altında yeniden dalgalandılar. Aras'ın en büyük buyruğu, başkalarının sözünü de duyabilmek oldu.",
+        "mekan": "taht_salonu",
+        "konusan_id": "deniz",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "altin_cag_ideal"
+          ]
+        },
+        "portre": "deniz_yasli"
+      },
+      {
+        "metin": "Ulu Çınar'ın altında üç sancak, aileler ve tüccarlar.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "altin_cag_ideal"
+          ]
+        }
+      },
+      {
+        "metin": "O gün üç ülkenin birden değiştiğini söyleyen olmadı. Ama bir meclisin kapısı açık kaldı, bazı isimler deftere geri yazıldı. Büyük çağlar bazen küçük işlerle başlar.",
+        "mekan": "taht_salonu",
+        "konusan_id": "deniz",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "altin_cag_mutevazi"
+          ]
+        },
+        "portre": "deniz_yasli"
+      },
+      {
+        "metin": "Akçay sancağı, pazar, yaşayan ağaç.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "altin_cag_mutevazi"
+          ]
+        }
+      },
+      {
+        "metin": "Akçay'ın kılıcı uzun yıllar gölgesini korudu. Onu taşıyan ellerin bir kısmı bu zaferi göremedi. Aras'ın buyruğu uzaklara kadar gitti; bazı sözleri ise yalnız kendi odasında kaldı.",
+        "mekan": "taht_salonu",
+        "konusan_id": "deniz",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "demir_taht"
+          ]
+        },
+        "portre": "deniz_yasli"
+      },
+      {
+        "metin": "Sancak, askerler ve gölgede sessiz bir bank. Aile güçlü ise bankın yanından birlikte yürüyen iki kişi geçer.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "demir_taht"
+          ]
+        }
+      },
+      {
+        "metin": "İki ülkenin arasındaki taşlar aynı yerde kaldı. Bir gün o taşların arasından insanlar yeniden geçmeye başladı. Üçüncü sancağın yolu henüz ayrıydı. Ama çocuklar geçidin adını korkmadan söylemeyi öğrendi.",
+        "mekan": "taht_salonu",
+        "konusan_id": "deniz",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "iki_sancak"
+          ]
+        },
+        "portre": "deniz_yasli"
+      },
+      {
+        "metin": "İki sancak, açık yol.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "iki_sancak"
+          ]
+        }
+      },
+      {
+        "metin": "Bir gün Akçay başka bir hanın buyruğuyla uyandı. Eski hanın adı kayıtlardan kazınmadı. Tahtlar değişir; iki kardeşin aynı evde geçirdiği yıllar, kimin kazandığıyla değişmez.",
+        "mekan": "taht_salonu",
+        "konusan_id": "deniz",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "kirik_tac"
+          ]
+        },
+        "portre": "deniz_yasli"
+      },
+      {
+        "metin": "Togan'ın sancağı, uzaktan geçen eski hanın atı; mevcut kaderlere uygun görüntü.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "kirik_tac"
+          ]
+        }
+      },
+      {
+        "metin": "O gün indirilen sancak bir daha aynı yere asılmadı. İnsanlar evlerine dönmek için yollar aradı. Bazıları hiç dönemedi. Ağaç bütün bunları gördü; yine de bahar geldi. Bir ülkenin sonu, bütün insanların sonu değildir.",
+        "mekan": "taht_salonu",
+        "konusan_id": "deniz",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "son_han"
+          ]
+        },
+        "portre": "deniz_yasli"
+      },
+      {
+        "metin": "Çınarın gölgesinde yolcular, yavaşça yeşeren tarla. Akçay hanedan sancağı iktidar işareti olarak yükselmez.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "son_han"
+          ]
+        }
+      },
+      {
+        "metin": "Herkes bir hanın son buyruğunun ülkesine verileceğini sanır. Aras, bir gün kendisine başka bir hayat verdi. Onun bıraktığı tahtta başka bir han oturdu; eski hanın gittiği yol ise kendisine aitti.",
+        "mekan": "taht_salonu",
+        "konusan_id": "deniz",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "sessiz_veda"
+          ]
+        },
+        "portre": "deniz_yasli"
+      },
+      {
+        "metin": "Çınarın altında açık yol, özgür yaşamın uygun kişisel görüntüsü.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "sessiz_veda"
+          ]
+        }
+      },
+      {
+        "metin": "Son görüntü Ulu Çınar'dır. Rüzgâr açılıştaki gibi eser. Ekran kararır.",
+        "mekan": "taht_salonu"
+      }
+    ],
+    "source_ref": "VI.10",
+    "varlik": "senaryo_s1"
+  },
+  {
+    "id": "ch06_s06_son_meclis",
+    "satirlar": [
+      {
+        "metin": "Batur ve Aras, Kızıl Geçit’in ortak geçiş belgesini iki ayrı mühürle onayladı. Yolun iki yakasında güvenlik düzeni yürürlüğe girdi.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "gecit_kabul_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Kemal ve İdris yeni mülk ve vergi takvimini imzaladı. Başvuruların işleme alınacağı günler deftere yazıldı.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "reform_kabul_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Kutalmış, Aras ve Batur’un imzaladığı belgeye kendi mührünü bastı. Demirhan kuvvetlerinin çekilme emrini verdi.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "uclu_kabul_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Sungur ve Alper, koruma hattının tutulduğunu ve çatışmanın bittiğini meclise bildirdi.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "savunma_rapor_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Meclis, muhafızların ve kâtiplerin güvenliğini ortak buyrukla koruma altına aldı.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "iktidar_guvence_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Ayrı emirler yürürlükte kaldı. Meclis şehirdeki güvenliği henüz sağlayamadı.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "gerceklesmemis_olaylar": [
+            "iktidar_guvence_hazir"
+          ]
+        }
+      }
+    ],
+    "source_ref": "VI.06"
+  },
+  {
+    "id": "ch06_s09_evlilik",
+    "satirlar": [
+      {
+        "metin": "Selcen ve Aras, evliliklerini onarmak için hangi şeyleri değiştireceklerini konuştu. İkisi de birlikte denemeyi açıkça kabul etti.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "evlilik_onarim_hazir"
+          ]
+        }
+      },
+      {
+        "metin": "Selcen kendi evini kurmak istediğini söyledi. Aras bunu kabul etti. Evliliklerini karşılıklı rızayla sona erdirdiler.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "evlilik_ayrilik_hazir"
+          ]
+        }
+      }
+    ],
+    "source_ref": "VI.09"
+  },
+  {
+    "id": "ch06_s09_ahu",
+    "satirlar": [
+      {
+        "metin": "Aras ile Ahu, artık ikisinin de özgürce karar verebildiğini konuştu. İkisi de güvenli bir ortak hayat kurmayı kabul etti.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "ahu_ortak_hayat_hazir"
+          ]
+        }
+      }
+    ],
+    "source_ref": "VI.09"
+  },
+  {
+    "id": "ch05_s08_guvenlik",
+    "satirlar": [
+      {
+        "metin": "Kapılar açık kalacak mı?",
+        "mekan": "taht_salonu",
+        "konusan_id": "cemal",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "v08_savunma"
+          ]
+        }
+      },
+      {
+        "metin": "Bu gece iki ayrı emir gelmeyecek.",
+        "mekan": "taht_salonu",
+        "konusan_id": "sungur",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "v08_savunma"
+          ]
+        }
+      },
+      {
+        "metin": "Dış heyetler, beyler ve Togan’ın destekçileri arasında kriz sürer.",
+        "mekan": "taht_salonu",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "darbe_aktif"
+          ],
+          "gerceklesmemis_olaylar": [
+            "v08_savunma"
+          ]
+        }
+      }
+    ],
+    "source_ref": "V.08"
+  },
+  {
+    "id": "ch03_s07_rota_divan_kilic_ilk_gorusme",
+    "satirlar": [
+      {
+        "metin": "Mülk kayıtlarını ve açık meclisin hazırlığını önce bitirebiliriz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim"
+      },
+      {
+        "metin": "Komutanları ve nöbetçileri önce hazırlayabiliriz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "timur"
+      }
+    ],
+    "source_ref": "III.07"
+  },
+  {
+    "id": "ch03_s07_rota_divan_baris_gorusme",
+    "satirlar": [
+      {
+        "metin": "Mülk kayıtlarını ve açık meclisin hazırlığını önce bitirebiliriz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim"
+      },
+      {
+        "metin": "Geçidin öte yanına gidip görüşme için güvenceyi önce sağlayabiliriz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "suna"
+      }
+    ],
+    "source_ref": "III.07"
+  },
+  {
+    "id": "ch03_s07_rota_kilic_baris_gorusme",
+    "satirlar": [
+      {
+        "metin": "Komutanları ve nöbetçileri önce hazırlayabiliriz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "timur"
+      },
+      {
+        "metin": "Geçidin öte yanına gidip görüşme için güvenceyi önce sağlayabiliriz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "suna"
+      }
+    ],
+    "source_ref": "III.07"
+  },
+  {
+    "id": "ch03_s07_rota_divan_kilic_gorusme",
+    "satirlar": [
+      {
+        "metin": "Mülk kayıtlarını ve açık meclisin hazırlığını önce bitirebiliriz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "selim"
+      },
+      {
+        "metin": "Komutanları ve nöbetçileri önce hazırlayabiliriz.",
+        "mekan": "taht_salonu",
+        "konusan_id": "timur"
+      }
+    ],
+    "source_ref": "III.07"
+  },
+  {
+    "id": "ch03_s06_aciklik",
+    "source_ref": "III.06",
+    "satirlar": [
+      {
+        "konusan_id": "aras",
+        "mekan": "taht_salonu",
+        "metin": "Bu akşam Ahu’la konuştum. Birbirimize çocukluktan kalanın ötesinde duygularımız olduğunu söyledik. Bunu senden saklamak istemiyorum.",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selcen_aciklama_firsati"
+          ]
+        }
+      },
+      {
+        "konusan_id": "selcen",
+        "mekan": "taht_salonu",
+        "metin": "Söylediğini duydum. Bunun evimiz için ne anlama geldiğini birlikte konuşmamız gerekecek.",
+        "gerekli_gecmis": {
+          "olaylar": [
+            "selcen_aciklama_firsati"
+          ]
+        }
+      }
+    ]
+  }
+]

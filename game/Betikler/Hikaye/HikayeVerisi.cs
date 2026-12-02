@@ -12,22 +12,30 @@ namespace Krallik.Hikaye;
 public sealed record HikayeManifest(
     int SchemaVersion, string ContentVersion, string Baslangic, string Oyuncu,
     string KrizPolitikasi, string Deste, string[] DugumDosyalari, int CardSchemaVersion,
-    string ContentHash, string OzelKartlar, bool Kesit = false, string[] OrtakDosyalar = null);
-public sealed record HikayeDenge(int Min, int Max, int Varsayilan, int Istenen, int Diger, int Belirsiz);
+    string ContentHash, string OzelKartlar, bool Kesit = false, string[] OrtakDosyalar = null, string EpilogAlbumu = null,
+    string VarlikEnvanteri = null);
+public sealed record HikayeDenge(int Min, int Max, int Varsayilan, int Istenen, int Diger, int Belirsiz,
+    HikayeSiyasiDenge Siyasi = null);
+public sealed record HikayeSiyasiDenge(int IcToplam, int AskeriToplam, int AsgariYonetim, int AsgariOrdu,
+    int AsgariPara, int AnlasmaGuveni, int IdealOrtak, int DuzenliDevirYonetimi);
 public sealed record HikayeKarakter(
     string Id, string Rol, string Isim, string Unvan, string Cinsiyet, string Portre,
     int? BaslangicIliskisi, string BaslangicDurumu, string[] BiyografiKayitlari, bool UnvanSonda)
 {
     [JsonIgnore] public string Baslik => string.Join(" ", (UnvanSonda ? new[] { Isim, Unvan } : new[] { Unvan, Isim }).Where(s => !string.IsNullOrEmpty(s)));
 }
-public sealed record HikayeChapter(int Id, string Baslik, int SureHedefSn, string Giris);
-public sealed record HikayeHavuz(string Id, string[] Roller, string[] Konular);
-public sealed record HikayeSahne(string Id, string Varlik, HikayeSatir[] Satirlar, string Muzik);
-public sealed record HikayeSatir(string KonusanId, string Metin, string Portre, string Mekan, string Hareket, string Muzik);
+public sealed record HikayeChapter(int Id, string Baslik, int SureHedefSn, string Giris,
+    int? AyBaslangic = null, int? AyBitis = null);
+public sealed record HikayeHavuz(string Id, string[] Roller, string[] Konular,
+    string[] KacinilanKonular = null, string[] OncelikliKonular = null);
+public sealed record HikayeSahne(string Id, string Varlik, HikayeSatir[] Satirlar, string Muzik, string SourceRef = null);
+public sealed record HikayeSatir(string KonusanId, string Metin, string Portre, string Mekan, string Hareket, string Muzik,
+    JsonElement Kosul = default, HikayeGecmisKosulu GerekliGecmis = null, bool Ani = false, string KonusanBasligi = null);
 public sealed record HikayeDevlet(string Id, string Isim, string HukumdarId);
 public sealed record HikayeBilgi(
     string Id, string KarakterId, string Baslik, string Metin, string Seviye,
-    string Dugum, string YerineGectigi, string Sekme, bool YalnizOyuncu = false, string[] Aktorler = null)
+    string Dugum, string YerineGectigi, string Sekme, bool YalnizOyuncu = false, string[] Aktorler = null,
+    HikayeGecmisKosulu GerekliGecmis = null)
 {
     internal string[] Alicilar => Aktorler ?? (YalnizOyuncu ? ["player"] : ["player", "aras"]);
 }
@@ -60,6 +68,9 @@ public sealed record HikayeDugum
     public string Id { get; init; }
     public string Tip { get; init; }
     public string SourceRef { get; init; }
+    public string GirisKurali { get; init; }
+    public string BitisKurali { get; init; }
+    public string RotaAdi { get; init; }
     public int Chapter { get; init; }
     public int? SureHedefSn { get; init; }
     public string SahneId { get; init; }
@@ -92,13 +103,18 @@ public sealed record HikayeFinal(
     Dictionary<string, string> GerekliDurum, HikayeGecmisKosulu GerekliGecmis = null,
     string[] SiyasiSonlar = null);
 public sealed record HikayeFinaller(HikayeFinal[] Siyasi, HikayeFinal[] RotaFallback, HikayeFinal[] Epilog,
-    string SiyasiFallback, string EpilogFallback);
+    string SiyasiFallback, string EpilogFallback, string SonSahne = null);
+public sealed record HikayeEpilogVaryanti(string Metin, string Olay);
+public sealed record HikayeEpilogKaydi(string KarakterId, HikayeEpilogVaryanti[] Varyantlar);
+public sealed record HikayeVarlikKaydi(string Id, string Tip, string Kaynak, string Lisans, string Sha256,
+    string Fallback, bool YerTutucu, bool ExportZorunlu);
 
 public sealed partial class HikayePaketi
 {
     public const int SozlesmeSurumu = 2;
     public const string Dizin = "res://Veri/Hikaye/";
     public const string IlkBuyrukDizini = Dizin + "IlkBuyruk/";
+    public const string SenaryoDizini = Dizin + "Senaryo/";
     private static readonly IReadOnlySet<string> PaylasilabilirDosyalar = new HashSet<string>(StringComparer.Ordinal)
     {
         "karakterler.json", "denge.json", "kart_havuzlari.json", "devletler.json", "varliklar.json", "kartlar.json"
@@ -126,6 +142,8 @@ public sealed partial class HikayePaketi
     public HikayeFinaller Finaller { get; private init; }
     public Kart[] Kartlar { get; private init; }
     public IReadOnlyDictionary<string, HikayeOzelKart> OzelKartlar { get; private init; }
+    public HikayeEpilogKaydi[] EpilogAlbumu { get; private init; }
+    public HikayeVarlikKaydi[] VarlikEnvanteri { get; private init; }
     public IReadOnlyList<string> Uyarilar { get; private set; }
     internal static bool IliskiTutulur(string kimlik) => kimlik is not ("aras" or "orhan");
     internal HikayeOzelKart OzelKart(HikayeDugum dugum) => dugum.KartId == null ? null : OzelKartlar[dugum.KartId];
@@ -172,7 +190,7 @@ public sealed partial class HikayePaketi
         var manifest = Coz<HikayeManifest>(manifestMetni, manifestAdi);
         if (manifest.SchemaVersion != SozlesmeSurumu || !Kart.GecerliKimlik(manifest.ContentVersion) ||
             manifest.CardSchemaVersion is not (1 or YedekDeste.SozlesmeSurumu) ||
-            manifest.KrizPolitikasi != "raporla" || manifest.DugumDosyalari is not { Length: > 0 })
+            manifest.KrizPolitikasi is not ("raporla" or "kuyrukla") || manifest.DugumDosyalari is not { Length: > 0 })
             throw new FormatException("Hikâye manifesti, kart sürümü, kriz politikası veya düğüm dosyaları geçersiz.");
         var hashAlani = Regex.Match(manifestMetni, @"""content_hash""\s*:\s*""([0-9a-f]{64})""");
         if (!hashAlani.Success || hashAlani.Groups[1].Value != manifest.ContentHash)
@@ -196,7 +214,10 @@ public sealed partial class HikayePaketi
             Finaller = manifest.Kesit ? new([], [], [], null, null) : Dosya<HikayeFinaller>("finaller.json"),
             Kartlar = YedekDeste.MetindenYukle(Metin(YerelYol(manifest.Deste)), roller, beklenenSurum: manifest.CardSchemaVersion),
             OzelKartlar = manifest.OzelKartlar == null ? new Dictionary<string, HikayeOzelKart>() :
-                Indeks(Dosya<HikayeOzelKart[]>(YerelYol(manifest.OzelKartlar)), k => k.Id, "özel kart")
+                Indeks(Dosya<HikayeOzelKart[]>(YerelYol(manifest.OzelKartlar)), k => k.Id, "özel kart"),
+            EpilogAlbumu = manifest.EpilogAlbumu == null ? [] : Dosya<HikayeEpilogKaydi[]>(YerelYol(manifest.EpilogAlbumu)),
+            VarlikEnvanteri = manifest.VarlikEnvanteri == null ? [] :
+                Dosya<HikayeVarlikKaydi[]>(YerelYol(manifest.VarlikEnvanteri))
         };
         paket.Uyarilar = paket.Dogrula(roller, varlikVar, yayin);
         string dizinOzetleri = string.Concat(dosyaOzetleri.Select(dosya => $"{dosya.Key}\t{dosya.Value.ToLowerInvariant()}\n"));

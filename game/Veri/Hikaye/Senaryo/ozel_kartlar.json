@@ -1,0 +1,5080 @@
+[
+  {
+    "id": "C001",
+    "source_ref": "I.03",
+    "speaker": "narin",
+    "text": "Togan'ın yarası açılmadan ikinizin de biraz dinlenmesini istiyorum. Divan acele ediyor diye babanızı uğurlamayı unutmayın.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Yanlarında kal",
+        "result": "Narin, iki oğluna çay koyar; Togan ilk kez omzunu gevşetir.",
+        "relation": {
+          "narin": 5,
+          "togan": 5
+        },
+        "gauge": {},
+        "events": [
+          "c001_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Divana dön",
+        "result": "Narin kaftanı toplar. Togan ağabeyinin arkasından sessizce bakar.",
+        "relation": {
+          "narin": -5,
+          "togan": -5
+        },
+        "gauge": {},
+        "events": [
+          "c001_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C002",
+    "source_ref": "I.04",
+    "speaker": "umay",
+    "text": "Sınırdan dönen yaralıların bir kısmı kışlaya sığmadı. Sarayın boş odalarını açarsak daha çok kişiyi tedavi ederiz; muhafızlar kendi yerlerini kaybeder.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Odaları aç",
+        "result": "Umay, sedyelerin içeri taşındığını haber verir.",
+        "relation": {},
+        "gauge": {
+          "halk": 10,
+          "yonetim": -5
+        },
+        "events": [
+          "c002_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Kışlayı genişlet",
+        "result": "Muhafızlar yerinde kalır; Umay ek çadır ister.",
+        "relation": {},
+        "gauge": {
+          "ordu": 5,
+          "para": -5
+        },
+        "events": [
+          "c002_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C003",
+    "source_ref": "I.04",
+    "speaker": "timur",
+    "text": "Yeni hanın askere ilk sözü gecikmemeli. Yaralı bölüklerin ücretini peşin ödeyelim; hazineyi zorlarız ama nöbetler çözülmez.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ücreti peşin öde",
+        "result": "Timur emri kendi eliyle birliklere taşır.",
+        "relation": {
+          "timur": 10
+        },
+        "gauge": {
+          "ordu": 10,
+          "para": -10
+        },
+        "events": [
+          "c003_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Ödemeyi sıraya koy",
+        "result": "Timur hesabı kabul eder ama erlerin önünde mahcup kalır.",
+        "relation": {
+          "timur": -10
+        },
+        "gauge": {
+          "para": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c003_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C004",
+    "source_ref": "I.04",
+    "speaker": "kemal",
+    "text": "Cenaze masrafı beklediğimizden yüksek. Beylerin hediyelerini hazineye yazalım; karşılığında ayrıcalık istemelerine şimdiden razı olmayalım.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Hesaba geçir",
+        "result": "Kemal her hediyeyi kayda alır.",
+        "relation": {
+          "kemal": 5
+        },
+        "gauge": {
+          "para": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c004_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Hazine dışında tut",
+        "result": "Tören hediyeleri aileye kalır; Kemal hesabı kapatmakta zorlanır.",
+        "relation": {
+          "kemal": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "para": -5
+        },
+        "events": [
+          "c004_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C005",
+    "source_ref": "I.04",
+    "speaker": "elif",
+    "text": "Önceki hanın defterlerinde bazı başvurular cevapsız. Onları da yeni deftere geçirirsem bugünkü işleri geciktireceğim.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Eski başvuruları kaydet",
+        "result": "Elif boş bir sayfayı ayırır.",
+        "relation": {
+          "elif": 10
+        },
+        "gauge": {
+          "yonetim": 5,
+          "para": -5
+        },
+        "events": [
+          "c005_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Yeni işlerden başla",
+        "result": "Elif eski dosyaları kaldırır, fakat yok etmez.",
+        "relation": {
+          "elif": -5
+        },
+        "gauge": {
+          "para": 5,
+          "halk": -5
+        },
+        "events": [
+          "c005_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C006",
+    "source_ref": "I.04",
+    "speaker": "selim",
+    "text": "Beyler ilk gün kesin bir söz duymak istiyor. Babanızın düzenini koruyacağınızı ilan etmek huzur verir; yeni tedbirler için elimiz daralır.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Düzeni şimdilik koru",
+        "result": "Selim beyleri yatıştırır.",
+        "relation": {
+          "selim": 5
+        },
+        "gauge": {
+          "yonetim": 10,
+          "halk": -5
+        },
+        "events": [
+          "c006_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Değişime açık ol",
+        "result": "Selim ilanı yumuşatır; bazı beyler ayrılırken kaygılıdır.",
+        "relation": {
+          "selim": -5
+        },
+        "gauge": {
+          "halk": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c006_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C007",
+    "source_ref": "I.05",
+    "speaker": "selcen",
+    "text": "Bu akşam divanı bekletebilir misin? Sana bir hükümdar gibi değil, eşim gibi ihtiyacım var.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Sofrada kal",
+        "result": "Selcen lambayı biraz kısar; ilk kez konuşmanın biteceği saati kimse söylemez.",
+        "relation": {
+          "selcen": 10
+        },
+        "gauge": {},
+        "events": [
+          "c007_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Belgeleri bitir",
+        "result": "Selcen kasesini kaldırmaz ama yemek soğur.",
+        "relation": {
+          "selcen": -10
+        },
+        "gauge": {},
+        "events": [
+          "c007_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C008",
+    "source_ref": "I.05",
+    "speaker": "togan",
+    "text": "Yaralıların başına döneceğim. Yarın Divan'da komutanlarla birlikte bulunmak istiyorum; babamızın son seferinden çıkaracaklarımız var.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Birlikte dinleyelim",
+        "result": "Togan başıyla teşekkür eder.",
+        "relation": {
+          "togan": 5,
+          "timur": 5
+        },
+        "gauge": {
+          "ordu": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c008_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Önce kendini toparla",
+        "result": "Togan, kararlarının yine ertelendiğini düşünür.",
+        "relation": {
+          "togan": -5,
+          "timur": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c008_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C009",
+    "source_ref": "I.06",
+    "speaker": "selim",
+    "text": "Demirhan'a taziye cevabında eski yardımını anmak aramızdaki bağı güçlendirir. Ancak divandaki bağımsızlık yanlıları bunu bir borç kabulü gibi okuyabilir.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Teşekkürü açık yaz",
+        "result": "Selim mektubu memnuniyetle mühürler.",
+        "relation": {
+          "selim": 5,
+          "kutalmis": 5
+        },
+        "gauge": {},
+        "events": [
+          "c009_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Yalnız taziyeye cevap ver",
+        "result": "Elif kısa ve resmî bir cevap hazırlar.",
+        "relation": {
+          "selim": -5,
+          "kutalmis": -5
+        },
+        "gauge": {},
+        "events": [
+          "c009_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C010",
+    "source_ref": "I.07",
+    "speaker": "gokce",
+    "text": "Kışın su yolu çöktü, iki tarlamız kuruyor. Su yolunu birlikte onarırız ama bize kereste verilmezse ekim yetişmeyecek.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Kereste gönder",
+        "result": "Gökçe ürününden bir demeti saraya getirmeye söz verir.",
+        "relation": {},
+        "gauge": {
+          "halk": 10,
+          "para": -5
+        },
+        "events": [
+          "c010_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Köy kendi karşılasın",
+        "result": "Gökçe komşularla iş bölümü yapar; bir tarlayı boş bırakır.",
+        "relation": {},
+        "gauge": {
+          "para": 5,
+          "halk": -10
+        },
+        "events": [
+          "c010_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C011",
+    "source_ref": "I.07",
+    "speaker": "mahmud",
+    "text": "Yeni çırakları sınamak için bir şenlik düzenleyelim. Ustalar kendi mallarını getirecek ama sarayın meydan izni ve birkaç tezgâh gerekli.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Meydanı aç",
+        "result": "Çıraklar hazırlığa başlar.",
+        "relation": {
+          "mahmud": 2
+        },
+        "gauge": {
+          "halk": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c011_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Şimdilik ertele",
+        "result": "Mahmud ustaları küçük dükkânlarda toplar.",
+        "relation": {
+          "mahmud": -2
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c011_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C012",
+    "source_ref": "I.07",
+    "speaker": "sungur",
+    "text": "Kapıda birikmiş kervanlar var. Sınır haberleri yüzünden her yükü ayrı aramak istiyorum; ticaret yavaşlayacaktır.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Denetimi artır",
+        "result": "Sungur nöbetçileri düzenler.",
+        "relation": {
+          "sungur": 5
+        },
+        "gauge": {
+          "ordu": 5,
+          "para": -5
+        },
+        "events": [
+          "c012_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Akışı sürdür",
+        "result": "Kervanlar geçer; Sungur kaygısını kayda geçirir.",
+        "relation": {
+          "sungur": -5
+        },
+        "gauge": {
+          "para": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c012_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C013",
+    "source_ref": "I.07",
+    "speaker": "cemal",
+    "text": "Han'ım, divan sırasındaki insanlar dün gece de burada bekledi. Onlara bir hikâye anlatsam beyler rahatsız olacak; izin verir misiniz?",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Hikâyeyi anlat",
+        "result": "Cemal'in taklitleri arasında ilk kahkahalar duyulur.",
+        "relation": {
+          "cemal": 5
+        },
+        "gauge": {
+          "halk": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c013_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Sıra düzenini koru",
+        "result": "Cemal şapkasını çıkarıp sessizce kenara çekilir.",
+        "relation": {
+          "cemal": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c013_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C014",
+    "source_ref": "I.07",
+    "speaker": "suna",
+    "text": "Karasu'dan bir heyet gelmek istiyor. Yas sürüyor ama elçileri bekletirsek eski anlaşmazlıklar büyüyebilir.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Daveti kabul et",
+        "result": "Suna yol güvenliği ve misafir yerlerini hazırlar.",
+        "relation": {
+          "suna": 5,
+          "batur": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "para": -5
+        },
+        "events": [
+          "c014_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Resmî süre iste",
+        "result": "Suna nazik bir erteleme mektubu yollar. Heyet II'de yine gelir.",
+        "relation": {
+          "suna": -5,
+          "batur": -5
+        },
+        "gauge": {
+          "para": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c014_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C015",
+    "source_ref": "I.07",
+    "speaker": "savci",
+    "text": "Cenaze için yollar kapatıldığında yüklerimiz kaldı. Kervanlara yeni bir geçiş günü verirseniz un ve tuz şehre ulaşır.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Geçiş günü ayır",
+        "result": "Savcı yolculukları düzenler.",
+        "relation": {
+          "savci": 5
+        },
+        "gauge": {
+          "para": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c015_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Önce yas düzeni",
+        "result": "Tüccarlar bekler; fiyatlar yükselir.",
+        "relation": {
+          "savci": -5
+        },
+        "gauge": {
+          "ordu": 5,
+          "para": -5
+        },
+        "events": [
+          "c015_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C016",
+    "source_ref": "I.07",
+    "speaker": "korkut",
+    "text": "Cenaze yolu için köyden üç öküz alındı. Çift sürme vakti geldi. Hayvanları geri istersek sarayın taşıma işi aksayacak.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Öküzleri geri ver",
+        "result": "Korkut hayvanları köye götürür, saray taşıma için ücret öder.",
+        "relation": {},
+        "gauge": {
+          "halk": 10,
+          "para": -5
+        },
+        "events": [
+          "c016_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Bir süre daha tut",
+        "result": "Köyde ekim gecikir, Korkut yeni başvuru hazırlar.",
+        "relation": {},
+        "gauge": {
+          "para": 5,
+          "halk": -10
+        },
+        "events": [
+          "c016_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C017",
+    "source_ref": "I.07",
+    "speaker": "yunus",
+    "text": "Yas günlerinde kapıya gelenlere aş dağıtmak istiyoruz. Mutfakta kalan tahılı verirseniz kimse aç dönmez; erzak sayımı yeniden yapılır.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Tahıl ayır",
+        "result": "Yunus kapıda gönüllülerle sıcak aş dağıtır.",
+        "relation": {},
+        "gauge": {
+          "halk": 5,
+          "para": -5
+        },
+        "events": [
+          "c017_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Mutfak düzenini koru",
+        "result": "Yunus kendi çevresinden yardım toplar.",
+        "relation": {},
+        "gauge": {
+          "para": 5,
+          "halk": -5
+        },
+        "events": [
+          "c017_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C018",
+    "source_ref": "I.08",
+    "speaker": "eren",
+    "text": "Bana bir çorba verdiler. Esnafın parasını da siz ödediniz. Bunu geri vermenin bir yolunu bilmek isterim.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "İş ve barınak sağla",
+        "result": "Eren, hanın avlusunda yük taşımaya başlar.",
+        "relation": {
+          "eren": 10
+        },
+        "gauge": {
+          "halk": 5,
+          "para": -5
+        },
+        "events": [
+          "c018_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Yolu açık olsun",
+        "result": "Eren bir torba erzakla şehirden ayrılır; sonraki tanıklık için tekrar bulunabilir.",
+        "relation": {
+          "eren": -5
+        },
+        "gauge": {
+          "para": 5,
+          "halk": -5
+        },
+        "events": [
+          "c018_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C019",
+    "source_ref": "II.01",
+    "speaker": "togan",
+    "text": "Komutanlar sınır hakkında benimle konuşuyor, ama kararın senden çıkması gerektiğini biliyorum. Bir dahaki mecliste birlikte söz alabilir miyiz?",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Birlikte planlayalım",
+        "result": "Togan çizdiği küçük sınır krokisini Aras'a verir.",
+        "relation": {
+          "togan": 10,
+          "timur": 5
+        },
+        "gauge": {
+          "ordu": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c019_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Görevleri ayır",
+        "result": "Togan kâğıdı katlar; askerî yetkilerinin daraltıldığını düşünür.",
+        "relation": {
+          "togan": -10,
+          "timur": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c019_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C020",
+    "source_ref": "II.01",
+    "speaker": "timur",
+    "text": "Togan, geçit çevresindeki yolları benden iyi tanıyor. Ona bağımsız bir devriye yetkisi verirsek çabuk hareket ederiz; Divan'ın onayı her seferinde beklenmez.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Yetkiyi ver",
+        "result": "Timur Togan'ı destekleyen bir emir düzenler.",
+        "relation": {
+          "timur": 10,
+          "togan": 5
+        },
+        "gauge": {
+          "ordu": 10,
+          "yonetim": -10
+        },
+        "events": [
+          "c020_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Meclis onayı iste",
+        "result": "Timur isteksizce kabul eder; komuta daha yavaş işler.",
+        "relation": {
+          "timur": -10,
+          "togan": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c020_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C021",
+    "source_ref": "II.02",
+    "speaker": "cemal",
+    "text": "Divan'ın dışındaki insanların sözlerini size taşıyayım mı? Duyacağınız şeyler her zaman hoş olmayacak.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Dürüstçe anlat",
+        "result": "Cemal, pazarın gerçek şikâyetlerini getirir.",
+        "relation": {
+          "cemal": 10
+        },
+        "gauge": {},
+        "events": [
+          "c021_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Resmî yoldan gelsin",
+        "result": "Cemal arkadaşça yaklaşımını sürdürür ama siyasete karışmaz.",
+        "relation": {
+          "cemal": -5
+        },
+        "gauge": {},
+        "events": [
+          "c021_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C022",
+    "source_ref": "II.02",
+    "speaker": "mahmud",
+    "text": "Kardeşim İdris bir çırak hakkında ağır bir hüküm istiyor. Çocuk ölçüde hile yapmış; ustası da onu uzun zamandır aç bırakıyor.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ustayı da sorgula",
+        "result": "Mahmud, kardeşiyle görüşür; çırak çalışmaya devam eder.",
+        "relation": {
+          "mahmud": 2,
+          "idris": -2
+        },
+        "gauge": {
+          "halk": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c022_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Hükmü uygula",
+        "result": "İdris kararı verir; Mahmud rahatsızdır.",
+        "relation": {
+          "mahmud": -2,
+          "idris": 2
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c022_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C023",
+    "source_ref": "II.02",
+    "speaker": "leyla",
+    "text": "Kemal'in ölçüleri herkese aynı görünse de ayrıcalıklı aileler daha az ödüyor. Yeni tartı koyarsak eski düzenin sahipleri karşı çıkar.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ortak tartı koy",
+        "result": "Leyla yeni ölçüyü kabul eder.",
+        "relation": {
+          "leyla": 5,
+          "kemal": -5
+        },
+        "gauge": {
+          "halk": 5,
+          "para": -5
+        },
+        "events": [
+          "c023_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Eski tartıyı tut",
+        "result": "Kemal düzeni korur; Leyla rekabetin bozulduğunu söyler.",
+        "relation": {
+          "leyla": -5,
+          "kemal": 5
+        },
+        "gauge": {
+          "para": 5,
+          "halk": -5
+        },
+        "events": [
+          "c023_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C024",
+    "source_ref": "II.02",
+    "speaker": "alper",
+    "text": "Sungur'un kapıda beklettiği atlıların bir kısmını devriyeye almak istiyorum. Durgun kalmak bazen saldırıdan daha çok kayıp verir.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Devriyeyi artır",
+        "result": "Alper atlıları sahaya çıkarır.",
+        "relation": {
+          "alper": 10,
+          "sungur": -5
+        },
+        "gauge": {
+          "ordu": 10,
+          "para": -5
+        },
+        "events": [
+          "c024_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Sungur'u dinle",
+        "result": "Alper söylenir, Sungur düzeni korur.",
+        "relation": {
+          "alper": -5,
+          "sungur": 5
+        },
+        "gauge": {
+          "para": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c024_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C025",
+    "source_ref": "II.02",
+    "speaker": "sungur",
+    "text": "Alper çevikliği seviyor, ben de sağlam kapıyı. Nöbetçilerin dinlenmesine para ayıralım; uykusuz bir kale bize güvenlik sağlamaz.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Nöbeti yenile",
+        "result": "Sungur yorgun askerleri değiştirir.",
+        "relation": {
+          "sungur": 10
+        },
+        "gauge": {
+          "ordu": 5,
+          "para": -5
+        },
+        "events": [
+          "c025_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Mevcut nöbeti sürdür",
+        "result": "Sungur emri tutar; bir sonraki görev için ek süre ister.",
+        "relation": {
+          "sungur": -10
+        },
+        "gauge": {
+          "para": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c025_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C026",
+    "source_ref": "II.02",
+    "speaker": "demir",
+    "text": "Kale için sipariş edilen menteşeler ile çarşıdaki saban demirleri aynı ocaktan çıkıyor. Birkaç gün gündelik işi öne alırsam kalenin teslimi gecikir.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Sabanları tamamla",
+        "result": "Demir köylere alet yetiştirir.",
+        "relation": {},
+        "gauge": {
+          "halk": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c026_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Kaleyi tamamla",
+        "result": "Sungur kapılarını onarır; köylüler sırada bekler.",
+        "relation": {},
+        "gauge": {
+          "ordu": 5,
+          "halk": -5
+        },
+        "events": [
+          "c026_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C027",
+    "source_ref": "II.02",
+    "speaker": "aylin",
+    "text": "Birkaç köyde yabancı kervanlara korkuyla bakılıyor. Yanlış haberler nöbetçilerin kararını bozmasın diye köy gözcülerini dinleyip tek rapor tutalım.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Raporları birleştir",
+        "result": "Aylin söylentiyi ve tanıklığı ayırır.",
+        "relation": {
+          "aylin": 5
+        },
+        "gauge": {
+          "ordu": 5,
+          "para": -5
+        },
+        "events": [
+          "c027_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Nöbeti artır",
+        "result": "Kapılar sıkılaşır, söylentiler devam eder.",
+        "relation": {
+          "aylin": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c027_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C028",
+    "source_ref": "II.03",
+    "speaker": "suna",
+    "text": "Karasu heyetine hangi ağırlığı verelim? Eski dostluğumuzun hatırına açık bir kabul düzenleyebiliriz. Beyler bunun siyasi bir işaret olduğunu düşünecek.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Açık kabul düzenle",
+        "result": "Suna halkın da görebileceği bir karşılama yapar.",
+        "relation": {
+          "suna": 10,
+          "batur": 10
+        },
+        "gauge": {
+          "para": -5,
+          "yonetim": 5
+        },
+        "events": [
+          "c028_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Sade kabul düzenle",
+        "result": "Heyet saray içinde karşılanır; mesafe korunur.",
+        "relation": {
+          "suna": -5,
+          "batur": -5
+        },
+        "gauge": {
+          "para": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c028_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C029",
+    "source_ref": "II.03",
+    "speaker": "ahu",
+    "text": "Sarayın arşivi hâlâ eski bahçenin yanında mı? Çocukken kapısına yaklaşmamıza bile izin vermezlerdi. Karasu'da bazı eski kayıtların kopyası aranıyor.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Elif'e danışsın",
+        "result": "Ahu teşekkür eder; yalnız izinli belgeleri görebilir.",
+        "relation": {
+          "ahu": 5,
+          "elif": 5
+        },
+        "gauge": {},
+        "events": [
+          "c029_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Elçilikle sınırlı tut",
+        "result": "Ahu soruyu uzatmaz, merakı sürer.",
+        "relation": {
+          "ahu": -5
+        },
+        "gauge": {},
+        "events": [
+          "c029_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C030",
+    "source_ref": "II.03",
+    "speaker": "selcen",
+    "text": "Eski dostunuzun burada kalacağı günleri birlikte düzenleyelim. Misafirlik başka, evin kendi düzeni başka.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Birlikte hazırlayalım",
+        "result": "Selcen görevleri Ahu'ya doğrudan iletir.",
+        "relation": {
+          "selcen": 10
+        },
+        "gauge": {},
+        "events": [
+          "c030_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Her şeyi elçiye bırak",
+        "result": "Selcen bunu bir mesafe işareti olarak algılar.",
+        "relation": {
+          "selcen": -5
+        },
+        "gauge": {},
+        "events": [
+          "c030_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C031",
+    "source_ref": "II.05",
+    "speaker": "selcen",
+    "text": "Ahu ile geçmişin hakkında bir şeyleri benden duymak istemen doğal. Ben de şimdi senden, saklamadan anlatmanı istiyorum.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Açıkça anlat",
+        "result": "Aras çocukluk sözünü ve taşın anlamını anlatır; Selcen dinler.",
+        "relation": {
+          "selcen": 10
+        },
+        "gauge": {},
+        "events": [
+          "c031_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Geçmişte bırak",
+        "result": "Aras açıklamayı kısa tutar; Selcen daha fazla sormaz.",
+        "relation": {
+          "selcen": -10
+        },
+        "gauge": {},
+        "events": [
+          "c031_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C032",
+    "source_ref": "II.05",
+    "speaker": "ahu",
+    "text": "Bahçedeki taşı geri getirdim ama çocukken verdiğimiz sözü bugün nasıl anlayacağımı bilmiyorum. Artık ikimiz de başka hayatların içindeyiz.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Hatırayı onurlandır",
+        "result": "Aras, sözün buluşmak anlamına geldiğini söyler; Ahu rahatlar.",
+        "relation": {
+          "ahu": 10
+        },
+        "gauge": {},
+        "events": [
+          "c032_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Resmî mesafe koy",
+        "result": "Ahu taşı kendi kesesine koyar.",
+        "relation": {
+          "ahu": -5
+        },
+        "gauge": {},
+        "events": [
+          "c032_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C033",
+    "source_ref": "II.06",
+    "speaker": "kutalmis",
+    "text": "Genç bir hanın yanında akıl sorabileceği biri olmalı. İstersen divanındaki meseleleri bana da yaz. Elbette son karar yine senin.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Görüşüne başvur",
+        "result": "Kutalmış teklifi içtenlikle kabul eder; siyasi nüfuzu için de bir kapı açılır.",
+        "relation": {
+          "kutalmis": 10,
+          "selim": 5
+        },
+        "gauge": {},
+        "events": [
+          "c033_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Bağımsız kal",
+        "result": "Kutalmış kararı saygıyla karşılar ama Aras'ı daha mesafeli bulur.",
+        "relation": {
+          "kutalmis": -5,
+          "selim": -5
+        },
+        "gauge": {},
+        "events": [
+          "c033_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C034",
+    "source_ref": "II.07",
+    "speaker": "savci",
+    "text": "Karasu kervanlarını bekletmeden geçirirsek mal gelir; ama gümrükte bir süre gelir kaybederiz. Ortak tartı ve makbuz düzenini denemeye hazırlar.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ortak usulü dene",
+        "result": "Savcı ilk yükleri iki tarafın kaydıyla geçirir.",
+        "relation": {
+          "savci": 10,
+          "batur": 5
+        },
+        "gauge": {
+          "para": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c034_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Eski usulü sürdür",
+        "result": "Kervanlar bekler; Savcı yolları yeniden hesaplar.",
+        "relation": {
+          "savci": -10,
+          "batur": -5
+        },
+        "gauge": {
+          "ordu": 5,
+          "para": -5
+        },
+        "events": [
+          "c034_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C035",
+    "source_ref": "II.07",
+    "speaker": "suna",
+    "text": "Batur Han ile doğrudan görüşmeden yeni bir vergi ilan etmeyelim. Gerginliği düşürmek için karşılıklı bir mektup hazırladım.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Mektubu gönder",
+        "result": "Karasu'dan olumlu bir diplomatik cevap gelir.",
+        "relation": {
+          "suna": 10,
+          "batur": 10
+        },
+        "gauge": {},
+        "events": [
+          "c035_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Önce kendi kuralımız",
+        "result": "Suna resmî talebi iletir; görüşme daha sert başlar.",
+        "relation": {
+          "suna": -10,
+          "batur": -10
+        },
+        "gauge": {},
+        "events": [
+          "c035_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C036",
+    "source_ref": "II.07",
+    "speaker": "kemal",
+    "text": "Gümrük gelirleri azaldı. Eski ayrıcalıkları hemen kaldırırsak güçlü aileler ödeme yapmayı durdurabilir. Önce hesaplarını açmalarını isteyelim.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Hesapları iste",
+        "result": "Kemal yeni denetim hazırlığına başlar.",
+        "relation": {
+          "kemal": 10
+        },
+        "gauge": {
+          "para": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c036_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Ayrıcalıkları dondur",
+        "result": "Kemal, beylerin öfkesine karşı temkinli davranır.",
+        "relation": {
+          "kemal": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "para": -5
+        },
+        "events": [
+          "c036_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C037",
+    "source_ref": "II.07",
+    "speaker": "elif",
+    "text": "Karasu elçiliğinin eski görüşmelerine ait defterler birbirini tutmuyor. Bütün yazışmaları karşılaştırmak için bugün dilekçe kabulünü azaltmam gerek.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Araştırmayı sürdür",
+        "result": "Elif tarihleri karşılaştırır.",
+        "relation": {
+          "elif": 10
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c037_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Önce güncel işleri bitir",
+        "result": "Elif dosyayı ertesi güne saklar; III'te zorunlu kanıt yine bulunur.",
+        "relation": {
+          "elif": -5
+        },
+        "gauge": {
+          "halk": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c037_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C038",
+    "source_ref": "III.01",
+    "speaker": "elif",
+    "text": "İki ülkenin kaydı uyuşuyor. Asıl belgelerin suretini çıkartıp Kadı İdris'e de verelim; bu iş bir kişinin hafızasına kalmasın.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Suretleri koru",
+        "result": "Elif ve İdris bağımsız kayıtları mühürler.",
+        "relation": {
+          "elif": 10
+        },
+        "gauge": {
+          "yonetim": 5,
+          "para": -5
+        },
+        "events": [
+          "c038_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Arşivde tut",
+        "result": "Elif dosyayı arşivde korur, ileride zorunlu kanıtlar yine ayrı yere alınır.",
+        "relation": {
+          "elif": -5
+        },
+        "gauge": {
+          "para": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c038_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C039",
+    "source_ref": "III.01",
+    "speaker": "selim",
+    "text": "Babanızın buyruğuna uydum. Anlaşmayı bugün ilan etmek beyleri öfkelendirir; önce bir çözüm hazırlayalım.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Danışarak ilerle",
+        "result": "Selim çözüm için masada kalır.",
+        "relation": {
+          "selim": 10
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c039_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Açık meclis kur",
+        "result": "Selim, mecliste açıklama yapmak zorunda kalır.",
+        "relation": {
+          "selim": -10
+        },
+        "gauge": {
+          "halk": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c039_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C040",
+    "source_ref": "III.01",
+    "speaker": "kemal",
+    "text": "Karasu'nun askerî yardımına karşı verilen sözün mali karşılığını hesaplayabilirim. Bunun için önceki yılların hesaplarını açmamız gerekir.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Hesaplamayı yap",
+        "result": "Kemal gerekli defterleri getirir.",
+        "relation": {
+          "kemal": 10
+        },
+        "gauge": {
+          "para": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c040_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Önce sınırı koru",
+        "result": "Kemal hesapları sonraya bırakır.",
+        "relation": {
+          "kemal": -5
+        },
+        "gauge": {
+          "ordu": 5,
+          "para": -5
+        },
+        "events": [
+          "c040_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C041",
+    "source_ref": "III.02",
+    "speaker": "suna",
+    "text": "Han'ım, babanız Karasu hükümdarına geçidin teslim edileceğine dair söz vermiş. Bu sözü reddedersek sınırdaki barış bozulabilir. Ancak geçidi teslim etmek kendi beylerimizin tepkisini çekecektir.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Sözü yerine getir",
+        "result": "Batur uygulama takvimi ister; Turgut beylerin tepkisini iletir.",
+        "relation": {
+          "suna": 10,
+          "batur": 10,
+          "timur": -5
+        },
+        "gauge": {
+          "yonetim": -10,
+          "para": 5
+        },
+        "events": [
+          "c041_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Geçidi teslim etme",
+        "result": "Batur itiraz eder; Suna yeni müzakere için zaman kazanır.",
+        "relation": {
+          "suna": -5,
+          "batur": -10,
+          "timur": 10
+        },
+        "gauge": {
+          "yonetim": 5,
+          "para": -10
+        },
+        "events": [
+          "c041_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C042",
+    "source_ref": "III.02",
+    "speaker": "batur",
+    "text": "Askerlerimizin ailelerine en azından sözün tanındığını bildirmeliyim. Toprağın yönetimi tartışılır; kayıplarımızı yok sayamazsınız.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Kaybı tanı",
+        "result": "Batur ilk kez sesini yumuşatır.",
+        "relation": {
+          "batur": 10,
+          "suna": 5
+        },
+        "gauge": {},
+        "events": [
+          "c042_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Yalnız toprak konuş",
+        "result": "Batur, görüşmenin resmî sınırını çizer.",
+        "relation": {
+          "batur": -10,
+          "suna": -5
+        },
+        "gauge": {},
+        "events": [
+          "c042_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C043",
+    "source_ref": "III.02",
+    "speaker": "sungur",
+    "text": "İki taraftan gelen askerî emirlerin tek bir defterde görülmesini sağlayalım. Komutanları bu masaya çağırmak zaman alır ama aynı felaketin tekrarını önler.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ortak emir kaydı",
+        "result": "Sungur ve Suna iki tarafa açık bir kayıt düzenler.",
+        "relation": {
+          "sungur": 10,
+          "batur": 5
+        },
+        "gauge": {
+          "ordu": 5,
+          "para": -5
+        },
+        "events": [
+          "c043_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Kendi emir zincirimizi koru",
+        "result": "Sungur kapı güvenliğini tek taraflı sürdürür.",
+        "relation": {
+          "sungur": -5,
+          "batur": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c043_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C044",
+    "source_ref": "III.02",
+    "speaker": "alper",
+    "text": "Geçidin öte yanında asker yığıldığı söyleniyor. Birliklerimizi hazır tutalım, henüz çatışma istemiyorum.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Birlikleri hazırla",
+        "result": "Alper savunma hazırlığını tamamlar.",
+        "relation": {
+          "alper": 10,
+          "timur": 5
+        },
+        "gauge": {
+          "ordu": 10,
+          "para": -10
+        },
+        "events": [
+          "c044_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Diplomasiyi bekle",
+        "result": "Alper ihtiyatlı bir nöbet düzenine döner.",
+        "relation": {
+          "alper": -10,
+          "timur": -5
+        },
+        "gauge": {
+          "para": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c044_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C045",
+    "source_ref": "III.02",
+    "speaker": "savci",
+    "text": "Köylerin un ihtiyacını iki taraftan karşılayabiliriz. Ortak geçiş izni verin; kaçak yük riskini tüccarlar adına üstlenirim.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "İzni dene",
+        "result": "Savcı köylere ulaşır.",
+        "relation": {
+          "savci": 10,
+          "batur": 5
+        },
+        "gauge": {
+          "halk": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c045_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Denetim bitene dek bekle",
+        "result": "Savcı depolarındaki yükü ayırır.",
+        "relation": {
+          "savci": -10,
+          "batur": -5
+        },
+        "gauge": {
+          "ordu": 5,
+          "halk": -5
+        },
+        "events": [
+          "c045_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C046",
+    "source_ref": "III.02",
+    "speaker": "turgut",
+    "text": "Akçaylı ve Karasulu çiftçiler aynı su yolunu kullanıyor. Sınır tartışması bitene kadar suyu ortak bırakalım.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Suyu ortak bırak",
+        "result": "Köyler ekim yapar.",
+        "relation": {
+          "turgut": 5
+        },
+        "gauge": {
+          "halk": 10,
+          "yonetim": -5
+        },
+        "events": [
+          "c046_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Suyu ayrı denetle",
+        "result": "Turgut yeni nöbet düzenini uygular; köylüler bekler.",
+        "relation": {
+          "turgut": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -10
+        },
+        "events": [
+          "c046_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C047",
+    "source_ref": "III.03",
+    "speaker": "kemal",
+    "text": "Vergi ayrıcalıklarını bir gecede kaldırırsak ödemeler kesilebilir. Bir geçiş dönemi hazırlamama izin verin; önce kimlerin ne kadar kazandığını ortaya çıkaralım.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Kademeli reform hazırla",
+        "result": "Kemal beyleri masaya çağırır.",
+        "relation": {
+          "kemal": 10,
+          "elif": 5
+        },
+        "gauge": {
+          "para": 5,
+          "halk": -5
+        },
+        "events": [
+          "c047_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Hızlı iade iste",
+        "result": "Kemal yeni düzenin maliyetini bildirir; muhalefet güçlenir.",
+        "relation": {
+          "kemal": -10,
+          "elif": 5
+        },
+        "gauge": {
+          "halk": 10,
+          "para": -10
+        },
+        "events": [
+          "c047_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C048",
+    "source_ref": "III.03",
+    "speaker": "elif",
+    "text": "Müsadere kayıtlarını başvurularla eşleştirebiliriz. Bazı ailelerin nerede olduğunu bilmiyoruz, ama adlarını yeniden deftere yazmak başlangıç olur.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Adları geri yaz",
+        "result": "Elif dosyanın ilk sayfasını açar.",
+        "relation": {
+          "elif": 10
+        },
+        "gauge": {
+          "yonetim": -5,
+          "halk": 10
+        },
+        "events": [
+          "c048_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Önce hazineyi koru",
+        "result": "Elif incelemeyi geciktirir, kayıtları yok etmez.",
+        "relation": {
+          "elif": -10
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c048_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C049",
+    "source_ref": "III.03",
+    "speaker": "selim",
+    "text": "Orhan'ın eski kararlarını tek tek ilan etmek, bütün hanedanın itibarını sarsabilir. Davaları Kadı'ya verip sonuçlarını açıklamak daha güvenli olur.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Davaları usulle çöz",
+        "result": "Selim önerisini savunur.",
+        "relation": {
+          "selim": 10,
+          "elif": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c049_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Belgeleri halka açıkla",
+        "result": "Elif doğrulanmış kayıtları okunmak üzere hazırlar.",
+        "relation": {
+          "selim": -10,
+          "elif": 5
+        },
+        "gauge": {
+          "halk": 10,
+          "yonetim": -10
+        },
+        "events": [
+          "c049_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C050",
+    "source_ref": "III.03",
+    "speaker": "idris",
+    "text": "Müsadere yüzünden topraklarını yitirenler ile bugünkü sahipleri aynı hükümle cezalandırılmamalı. Her dava için tanık ve defter gerekir.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Duruşmaları aç",
+        "result": "İdris tanıkları çağırır.",
+        "relation": {
+          "idris": 5
+        },
+        "gauge": {
+          "halk": 5,
+          "para": -5
+        },
+        "events": [
+          "c050_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Toplu karar çıkar",
+        "result": "İdris kararın itirazlarını kayda geçirir.",
+        "relation": {
+          "idris": -5
+        },
+        "gauge": {
+          "para": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c050_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C051",
+    "source_ref": "III.03",
+    "speaker": "mahmud",
+    "text": "Kardeşim İdris kanuna bakıyor, ben insanların yüzüne. İkisini birleştirmek için sürgün ailelerine iş verelim, kararlarını sonra beklesinler.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "İş kapısı aç",
+        "result": "Mahmud ustalarıyla konuşur.",
+        "relation": {
+          "mahmud": 5
+        },
+        "gauge": {
+          "halk": 5,
+          "para": -5
+        },
+        "events": [
+          "c051_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Kararı beklet",
+        "result": "Mahmud başvurulara yardım etmeye devam eder.",
+        "relation": {
+          "mahmud": -5
+        },
+        "gauge": {
+          "para": 5,
+          "halk": -5
+        },
+        "events": [
+          "c051_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C052",
+    "source_ref": "III.03",
+    "speaker": "gokce",
+    "text": "Köyümüzün su yolunu onarmak kadar gelecek yıl bakımını yapmak da önemli. Köy başına ortak iş günü koyalım; ayrıcalıklı toprak sahipleri bunu istemiyor.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ortak iş günü koy",
+        "result": "Gökçe köylülerle bakım usulünü kurar.",
+        "relation": {},
+        "gauge": {
+          "halk": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c052_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Eski usulde kal",
+        "result": "Köylüler kendi imkânlarıyla çalışır, su yolu tekrar aksayabilir.",
+        "relation": {},
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c052_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C053",
+    "source_ref": "III.03",
+    "speaker": "selim",
+    "text": "Babanın hatasını kabul ederken yaptığı iyi işleri de kayda geçirelim. Eski askerlerin yıllarca verdiği emek yok sayılmasın.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "İkisini birlikte yaz",
+        "result": "Selim, Orhan'ın başarıları ve haksızlıklarının ayrı kaydını savunur.",
+        "relation": {
+          "selim": 5,
+          "timur": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c053_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Yalnız yeni hükmü duyur",
+        "result": "Selim bunun hanedanı zayıflatacağından çekinir.",
+        "relation": {
+          "selim": -5,
+          "timur": -5
+        },
+        "gauge": {
+          "halk": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c053_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C054",
+    "source_ref": "III.04",
+    "speaker": "eren",
+    "text": "Bize ait olanı geri istiyorum. Bir ekmek beni doyurdu; babamın hakkını yerine getirmedi. Davamız herkesin davası gibi görülsün.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Hakkını incelet",
+        "result": "Eren belgeleri teslim eder; İdris süreci başlatır.",
+        "relation": {
+          "eren": 10,
+          "elif": 5
+        },
+        "gauge": {
+          "halk": 10,
+          "yonetim": -5
+        },
+        "events": [
+          "c054_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Eski hükmü koru",
+        "result": "Eren kâğıtlarını toplar, itirazından vazgeçmez.",
+        "relation": {
+          "eren": -10,
+          "elif": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -10
+        },
+        "events": [
+          "c054_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C055",
+    "source_ref": "III.04",
+    "speaker": "eren",
+    "text": "Ailem gibi başka aileler de var. Saray onların yalnız benimle konuşmasını istiyor; isimlerini vermeden önce güvende olacaklarını bilmeliyim.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Tanıkları koru",
+        "result": "Eren tanıkların sözünü iletir.",
+        "relation": {
+          "eren": 10,
+          "timur": -5
+        },
+        "gauge": {
+          "yonetim": -5,
+          "halk": 5
+        },
+        "events": [
+          "c055_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Önce isimleri iste",
+        "result": "Eren yalnız kendi davasına ilişkin konuşur.",
+        "relation": {
+          "eren": -10,
+          "timur": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c055_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C056",
+    "source_ref": "III.05",
+    "speaker": "togan",
+    "text": "Annem babamın odasını kapatmak istiyor. Portresini tutalım, ama onun bıraktığı şeylerin altında yaşamayalım.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Birlikte düzenleyelim",
+        "result": "Togan eski kılıcı ve kaftanı özenle kaldırır.",
+        "relation": {
+          "togan": 10,
+          "narin": 5
+        },
+        "gauge": {},
+        "events": [
+          "c056_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Odayı olduğu gibi bırak",
+        "result": "Togan, ağabeyinin babasının onayını aramayı sürdürdüğünü düşünür.",
+        "relation": {
+          "togan": -10,
+          "narin": -5
+        },
+        "gauge": {},
+        "events": [
+          "c056_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C057",
+    "source_ref": "III.05",
+    "speaker": "kutalmis",
+    "text": "Orhan'ın hatalarını anlatan belgelerle ne yapacağını görüyorum. Kendi babanın kararlarını sorgulamak istiyorsan ailelerimizi bir kez daha karşı karşıya getirmeden bunu konuşabiliriz.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Görüşünü dinle",
+        "result": "Aras, Kutalmış'ın farklı yönetim anlayışını öğrenir.",
+        "relation": {
+          "kutalmis": 10,
+          "selim": 5
+        },
+        "gauge": {},
+        "events": [
+          "c057_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Kendi meclisime danışırım",
+        "result": "Kutalmış geri çekilir, ilişkide mesafe artar.",
+        "relation": {
+          "kutalmis": -5
+        },
+        "gauge": {},
+        "events": [
+          "c057_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C058",
+    "source_ref": "III.06",
+    "speaker": "selcen",
+    "text": "Bugün çok ağır şeyler öğrendin. Onları düzeltmek zorundasın, ama bu akşam hepsini yalnız taşımak zorunda değilsin.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "İçini aç",
+        "result": "Selcen Aras'ın elini tutar; babasıyla ilgili düşüncelerini dinler.",
+        "relation": {
+          "selcen": 10
+        },
+        "gauge": {},
+        "events": [
+          "c058_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Biraz yalnız kal",
+        "result": "Selcen alan tanır fakat aralarındaki mesafe artar.",
+        "relation": {
+          "selcen": -5
+        },
+        "gauge": {},
+        "events": [
+          "c058_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C059",
+    "source_ref": "III.06",
+    "speaker": "ahu",
+    "text": "Aras, burada olduğum süre boyunca sana çocukluğumuzdan değil, bugünkü hayatımdan da söz etmek istiyorum. Bu konuşmayı elçilik işi gibi yapmayalım.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Gerçeğini dinle",
+        "result": "Ahu Karasu'daki yalnızlığını, kendisinden beklentileri anlatır.",
+        "relation": {
+          "ahu": 10
+        },
+        "gauge": {},
+        "events": [
+          "c059_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Konuyu göreve bırak",
+        "result": "Ahu Karasu'nun taleplerine döner.",
+        "relation": {
+          "ahu": -10
+        },
+        "gauge": {},
+        "events": [
+          "c059_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C060",
+    "source_ref": "III.06",
+    "speaker": "ahu",
+    "text": "Herkes bizi bir hatıranın içinden okuyor. Ama sen evlisin. Ben de buraya yalnız kendi adıma gelmedim. Bir daha yalnız konuşacağımızda bu sınırları bilmek istiyorum.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Duygularını açık söyle",
+        "result": "Aras duygularının karıştığını kabul eder; Ahu aynı duyguları taşır. Evlilik sürerken bu, birlikte hayat vaadi değildir.",
+        "relation": {
+          "ahu": 10
+        },
+        "gauge": {},
+        "events": [
+          "c060_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Dostluğun sınırını koru",
+        "result": "Aras hatırayı dostluğun bir parçası olarak tutar. Ahu bunu kabul eder.",
+        "relation": {
+          "ahu": 5
+        },
+        "gauge": {},
+        "events": [
+          "c060_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C061",
+    "source_ref": "III.07",
+    "speaker": "suna",
+    "text": "Batur Han ortak geçiş düzenini görüşmeye açık. Bir toplantı için tarafların güvence vermesi gerekiyor.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Görüşmeye güvence ver",
+        "result": "Suna müzakere heyetini hazırlar.",
+        "relation": {
+          "suna": 10,
+          "batur": 10,
+          "savci": 5
+        },
+        "gauge": {},
+        "events": [
+          "c061_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Kendi önlemlerini öne al",
+        "result": "Suna dış görüşmeleri erteler.",
+        "relation": {
+          "suna": -10,
+          "batur": -5,
+          "savci": -5
+        },
+        "gauge": {},
+        "events": [
+          "c061_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C062",
+    "source_ref": "III.07",
+    "speaker": "selim",
+    "text": "İç düzeni çözmeden başka devletlerle verilen sözler tehlikelidir. Elif ve Kemal'in dosyasını Divan'ın önüne getirelim.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ortak inceleme kur",
+        "result": "Üçü birlikte hazırlık yapar.",
+        "relation": {
+          "selim": 10,
+          "kemal": 5,
+          "elif": 5
+        },
+        "gauge": {},
+        "events": [
+          "c062_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "İncelemeyi dağıt",
+        "result": "Selim planını savunur, ayrı görüşmeler yapılır.",
+        "relation": {
+          "selim": -10,
+          "kemal": -5,
+          "elif": -5
+        },
+        "gauge": {},
+        "events": [
+          "c062_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C063",
+    "source_ref": "III.07",
+    "speaker": "timur",
+    "text": "Orduyu farklı emirlerden kurtaracak bir askerî meclis kurmayı teklif ediyorum. Alper ve Sungur'un itirazlarını da dinleyelim.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Askerî meclis kur",
+        "result": "Komutanlar birlikte rapor hazırlar.",
+        "relation": {
+          "timur": 10,
+          "alper": 5,
+          "sungur": 5
+        },
+        "gauge": {},
+        "events": [
+          "c063_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Yetkileri mevcut tut",
+        "result": "Timur, Alper ve Sungur kendi birimlerini yönetir.",
+        "relation": {
+          "timur": -10,
+          "alper": -5,
+          "sungur": -5
+        },
+        "gauge": {},
+        "events": [
+          "c063_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C064",
+    "source_ref": "IV.01D",
+    "speaker": "kemal",
+    "text": "Ayrıcalıkları kademeli kaldırırken eski ailelerden bir geçiş vergisi isteyebiliriz. Karşılığında henüz ödeme gücü olmayan küçük üreticiyi koruyalım.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Geçiş vergisi koy",
+        "result": "Kemal beylerin itirazına rağmen uygulanabilir bir hesap hazırlar.",
+        "relation": {
+          "kemal": 10,
+          "elif": 5
+        },
+        "gauge": {
+          "para": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c064_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "İstisnaları uzat",
+        "result": "Eski gelir düzeni kısa süreli korunur; reform yavaşlar.",
+        "relation": {
+          "kemal": -5,
+          "elif": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c064_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C065",
+    "source_ref": "IV.01D",
+    "speaker": "elif",
+    "text": "Bir aileye iade kararı verdiğimizde bugünkü kiracıları da korumalıyız. Önce hak sahiplerini ve orada yaşayanları ayrı ayrı kaydedelim.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "İki tarafı dinle",
+        "result": "Elif tutanakları birleştirir.",
+        "relation": {
+          "elif": 10,
+          "eren": 5
+        },
+        "gauge": {
+          "halk": 5,
+          "para": -5
+        },
+        "events": [
+          "c065_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Hemen tapuyu iade et",
+        "result": "Bazı kiracılar yeni yer arar; dava açılır.",
+        "relation": {
+          "elif": -5,
+          "eren": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c065_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C066",
+    "source_ref": "IV.01D",
+    "speaker": "selim",
+    "text": "Beylerden birinin arkasında geniş bir borç ağı var. Onu tek başına suçlarsak öbürleri de ödemeyi kesebilir. Birlikte açıklama isteyelim.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ortak hesap sor",
+        "result": "Selim beyleri karşı karşıya getirir.",
+        "relation": {
+          "selim": 10,
+          "kemal": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "para": -5
+        },
+        "events": [
+          "c066_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Ayrı ayrı sorgula",
+        "result": "Görüşmeler uzar; Selim nüfuzunun azaltıldığını hisseder.",
+        "relation": {
+          "selim": -5,
+          "kemal": -5
+        },
+        "gauge": {
+          "para": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c066_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C067",
+    "source_ref": "IV.01D",
+    "speaker": "leyla",
+    "text": "Aynı yolda mal taşıyıp aynı vergiyi ödemiyorsak pazar adil değil. Yeni usul için kefalet verebilirim, eski ayrıcalıklara güvenenler karşı çıkar.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ortak vergiye geç",
+        "result": "Leyla tüccarları bir araya getirir.",
+        "relation": {
+          "leyla": 5,
+          "kemal": 5
+        },
+        "gauge": {
+          "halk": 10,
+          "yonetim": -5
+        },
+        "events": [
+          "c067_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Eski usulü sürdür",
+        "result": "Kısa vadeli gelir korunur, küçük tüccarlar huzursuzdur.",
+        "relation": {
+          "leyla": -5,
+          "kemal": -5
+        },
+        "gauge": {
+          "para": 5,
+          "halk": -10
+        },
+        "events": [
+          "c067_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C068",
+    "source_ref": "IV.01D",
+    "speaker": "eren",
+    "text": "Bizim gibi başvurusu reddedilenler kapının dışında bekliyor. Davaların yalnız saray dostlarına açılmayacağını görmek istiyorlar.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Açık duruşma düzenle",
+        "result": "Eren başka aileleri sakinleştirir.",
+        "relation": {
+          "eren": 10,
+          "elif": 5
+        },
+        "gauge": {
+          "halk": 10,
+          "yonetim": -5
+        },
+        "events": [
+          "c068_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Başvuruyu sınırla",
+        "result": "Eren kararın adil olmayacağından kuşkulanır.",
+        "relation": {
+          "eren": -10,
+          "elif": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c068_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C069",
+    "source_ref": "IV.02D",
+    "speaker": "alper",
+    "text": "Geçitteki halkı koruyacak küçük bir birlik ayıralım. Bütün ordunun taşınması gerekmiyor; mevcut izinle hareket edebiliriz.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Sınırlı birlik ayır",
+        "result": "Alper köylere güvence verir.",
+        "relation": {
+          "alper": 10,
+          "timur": 5
+        },
+        "gauge": {
+          "ordu": 5,
+          "para": -5
+        },
+        "events": [
+          "c069_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Meclis kararını bekle",
+        "result": "Alper hazırlığı bekletir.",
+        "relation": {
+          "alper": -10,
+          "timur": -5
+        },
+        "gauge": {
+          "para": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c069_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C070",
+    "source_ref": "IV.02D",
+    "speaker": "selim",
+    "text": "Demirhan ile ticaretin yeniden açılması reform masrafını karşılar. Kutalmış Han'ın teklifini bağımsızlığımızı teslim etmeden değerlendirebiliriz.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Teklifi görüş",
+        "result": "Selim bir gelir planı hazırlar.",
+        "relation": {
+          "selim": 5,
+          "kutalmis": 5
+        },
+        "gauge": {
+          "para": 10,
+          "yonetim": -5
+        },
+        "events": [
+          "c070_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Kendi gelirimizi kullan",
+        "result": "Kemal iç kaynakları arar, Selim itiraz eder.",
+        "relation": {
+          "selim": -5,
+          "kutalmis": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "para": -5
+        },
+        "events": [
+          "c070_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C071",
+    "source_ref": "IV.01K",
+    "speaker": "timur",
+    "text": "Ordunun yetkisini dağınık emirlerden kurtarmak için tek bir komuta meclisi kurmalıyız. Sivil beyler kararın yavaşlatılmasını isteyebilir.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Komutayı birleştir",
+        "result": "Timur birlikleri uyumlu hâle getirir.",
+        "relation": {
+          "timur": 10,
+          "togan": 5
+        },
+        "gauge": {
+          "ordu": 10,
+          "yonetim": -10
+        },
+        "events": [
+          "c071_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Yetkiyi sınırlı tut",
+        "result": "Timur ordu ile Divan arasındaki gerilimi açıkça dile getirir.",
+        "relation": {
+          "timur": -10,
+          "togan": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c071_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C072",
+    "source_ref": "IV.01K",
+    "speaker": "alper",
+    "text": "Köylere baskı yapan silahlı grupları geçitten uzaklaştırabiliriz. Hazırlık için hızlı bir emir istiyorum; savaş ilanı vermenizi değil.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Köyleri koru",
+        "result": "Alper savunma görevini alır.",
+        "relation": {
+          "alper": 10
+        },
+        "gauge": {
+          "ordu": 10,
+          "para": -10
+        },
+        "events": [
+          "c072_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Kale çizgisinde kal",
+        "result": "Alper köylere geçiş izni vermekle yetinir.",
+        "relation": {
+          "alper": -10
+        },
+        "gauge": {
+          "para": 5,
+          "halk": -5
+        },
+        "events": [
+          "c072_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C073",
+    "source_ref": "IV.01K",
+    "speaker": "sungur",
+    "text": "Yaralıların ve sivillerin kaleye alınması için ambarı boşaltalım. Erzağı bölüşmek askerleri de zorlar, fakat korumasız insan bırakmayız.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ambarı aç",
+        "result": "Sungur yeni bir iaşe düzeni kurar.",
+        "relation": {
+          "sungur": 10
+        },
+        "gauge": {
+          "halk": 10,
+          "para": -10
+        },
+        "events": [
+          "c073_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Askerî erzağı ayır",
+        "result": "Sungur dışarıda geçici barınak oluşturur.",
+        "relation": {
+          "sungur": -5
+        },
+        "gauge": {
+          "ordu": 5,
+          "halk": -5
+        },
+        "events": [
+          "c073_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C074",
+    "source_ref": "IV.01K",
+    "speaker": "togan",
+    "text": "Askerlere kendi adımla söz vermemi istiyorlar. Buyruğun senin adına yürüdüğünü söyleyeyim; mecliste askerlerin hakkını da savunabileyim.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Yetkine güveniyorum",
+        "result": "Togan yeminini Aras'ın buyruğu altında verir.",
+        "relation": {
+          "togan": 10,
+          "timur": 5
+        },
+        "gauge": {
+          "yonetim": -5,
+          "ordu": 10
+        },
+        "events": [
+          "c074_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Söz verme yetkini kısıtla",
+        "result": "Togan emri yerine getirir ama kendisini gözetim altında hisseder.",
+        "relation": {
+          "togan": -10,
+          "timur": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c074_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C075",
+    "source_ref": "IV.01K",
+    "speaker": "suna",
+    "text": "Karasu'ya hazırlıklarımızın savunma amaçlı olduğunu iletelim. Yanlış anlaşılma bir başka sınır felaketine dönüşebilir.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Güvence gönder",
+        "result": "Batur Han görüşme kanallarını açık tutar.",
+        "relation": {
+          "suna": 10,
+          "batur": 10
+        },
+        "gauge": {
+          "yonetim": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c075_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Sessiz kal",
+        "result": "Karasu teyit isteyerek daha sert bir mektup yollar.",
+        "relation": {
+          "suna": -10,
+          "batur": -10
+        },
+        "gauge": {
+          "ordu": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c075_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C076",
+    "source_ref": "IV.02K",
+    "speaker": "umay",
+    "text": "Yaralıların bir kısmı karşı taraftan. Onları tedavi etmek için ilaç paylaşmamız gerek; bizim askerlerimiz de ilaç bekliyor.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Yaralıyı ayırma",
+        "result": "Umay herkesi ihtiyacına göre tedavi eder.",
+        "relation": {
+          "umay": 5,
+          "batur": 5
+        },
+        "gauge": {
+          "halk": 5,
+          "para": -10
+        },
+        "events": [
+          "c076_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Önce kendi birliğimiz",
+        "result": "Umay kalan malzemeyle öbür yaralıları tedavi eder.",
+        "relation": {
+          "umay": -5,
+          "batur": -5
+        },
+        "gauge": {
+          "ordu": 5,
+          "halk": -5
+        },
+        "events": [
+          "c076_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C077",
+    "source_ref": "IV.02K",
+    "speaker": "alper",
+    "text": "Geçit çevresi güvenli görünüyor. Daha ileri ilerlemek askerî üstünlük sağlar ama yeni kayıplar ve yeni talepler doğurur.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Kazancı koru",
+        "result": "Alper birlikleri durdurur, savunma düzeni kurar.",
+        "relation": {
+          "alper": -5,
+          "batur": 5
+        },
+        "gauge": {
+          "halk": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c077_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Baskıyı artır",
+        "result": "Alper askerî ilerleme sağlar; sivil yorgunluk ve Karasu gerilimi artar.",
+        "relation": {
+          "alper": 5,
+          "batur": -10
+        },
+        "gauge": {
+          "ordu": 10,
+          "halk": -10
+        },
+        "events": [
+          "c077_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C078",
+    "source_ref": "IV.02K",
+    "speaker": "sungur",
+    "text": "Esirleri ve yerinden edilenleri anlaşmayla geri gönderelim. Her iki tarafın tanıklığı ileride kimin ne yaptığına dair tartışmayı azaltır.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Değişimi kabul et",
+        "result": "Sungur Suna ile geçiş düzeni kurar.",
+        "relation": {
+          "sungur": 10,
+          "suna": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "para": -5
+        },
+        "events": [
+          "c078_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Görüşmeleri ertele",
+        "result": "Sungur esirleri korur ama geçiş durur.",
+        "relation": {
+          "sungur": -5,
+          "suna": -5
+        },
+        "gauge": {
+          "ordu": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c078_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C079",
+    "source_ref": "IV.01B",
+    "speaker": "batur",
+    "text": "Geçidin yönetimini tek başımıza almayı talep edebilirim. Ortak idareyi kabul etmem için Karasu'nun askerî yardımının tanınması ve yol güvenliği gerekir.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ortak idare öner",
+        "result": "Batur, Suna'nın taslak hazırlamasını ister.",
+        "relation": {
+          "batur": 10,
+          "suna": 10,
+          "timur": -5
+        },
+        "gauge": {
+          "yonetim": -5,
+          "para": 5
+        },
+        "events": [
+          "c079_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Akçay yönetimini koru",
+        "result": "Batur yeni şartlar sunar, müzakere devam eder.",
+        "relation": {
+          "batur": -10,
+          "suna": -5,
+          "timur": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "para": -5
+        },
+        "events": [
+          "c079_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C080",
+    "source_ref": "IV.01B",
+    "speaker": "suna",
+    "text": "Geçit çevresinde yaşayanların temsilcilerini toplantıya çağıralım. İki hükümdarın da önünde konuşmaları görüşmeyi uzatır ama uygulanabilir bir karar çıkar.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Temsilcileri dinle",
+        "result": "Köylüler su, yol ve güvenlik şartlarını açıklar.",
+        "relation": {
+          "suna": 10,
+          "batur": 5
+        },
+        "gauge": {
+          "halk": 10,
+          "yonetim": -5
+        },
+        "events": [
+          "c080_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Hükümdarlar görüşsün",
+        "result": "Görüşme hızlanır; Suna halkın itirazını kayda geçirir.",
+        "relation": {
+          "suna": -10,
+          "batur": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c080_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C081",
+    "source_ref": "IV.01B",
+    "speaker": "savci",
+    "text": "Her iki tarafın yol ücretini tek makbuzda göstermek istiyorum. Beyler eski gelirin azalacağını düşünüyor.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ortak makbuz başlat",
+        "result": "Savcı deneme kervanını hazırlar.",
+        "relation": {
+          "savci": 10,
+          "batur": 5
+        },
+        "gauge": {
+          "para": 10,
+          "yonetim": -5
+        },
+        "events": [
+          "c081_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Ayrı vergileri sürdür",
+        "result": "Tüccarlar hangi yoldan gideceğini yeniden hesaplar.",
+        "relation": {
+          "savci": -10,
+          "batur": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "para": -5
+        },
+        "events": [
+          "c081_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C082",
+    "source_ref": "IV.01B",
+    "speaker": "ahu",
+    "text": "Babam bir anlaşmayı imzalamadan önce senin askerlerinin ne yapacağını bilmek istiyor. Togan'ın görüşünü de dinleyelim; böylece barış yalnız kâğıtta kalmaz.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Togan'ı masaya çağır",
+        "result": "Ahu ve Togan askerî güvenceyi konuşur.",
+        "relation": {
+          "ahu": 10,
+          "togan": 5,
+          "batur": 5
+        },
+        "gauge": {},
+        "events": [
+          "c082_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Diplomasiyle sınırlı tut",
+        "result": "Ahu taslağı babasına götürür, askerî kaygılar sürer.",
+        "relation": {
+          "ahu": -5,
+          "togan": -5,
+          "batur": -5
+        },
+        "gauge": {},
+        "events": [
+          "c082_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C083",
+    "source_ref": "IV.01B",
+    "speaker": "timur",
+    "text": "Ortak denetimin sınırda güvenlik zaafı yaratacağını düşünüyorum. Eğer bir anlaşma yapılacaksa Akçay askerinin yetkisini açık yazın.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Güvenceyi ekle",
+        "result": "Timur şartların yazılı olmasını kabul eder.",
+        "relation": {
+          "timur": 10
+        },
+        "gauge": {
+          "ordu": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c083_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Askeri masadan uzak tut",
+        "result": "Timur, kendi sorumluluğuna rağmen dinlenmediğini hisseder.",
+        "relation": {
+          "timur": -10
+        },
+        "gauge": {
+          "yonetim": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c083_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C084",
+    "source_ref": "IV.02B",
+    "speaker": "suna",
+    "text": "Geçici usulü yazılı bir anlaşmaya çevirmek için iki tarafın meclisinden onay isteyelim. Bu, hükümdarın tek başına karar vermesinden daha yavaş.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Onay sürecini başlat",
+        "result": "Suna tarafların sorumluluklarını yazar.",
+        "relation": {
+          "suna": 10,
+          "batur": 10
+        },
+        "gauge": {
+          "yonetim": 5,
+          "para": -5
+        },
+        "events": [
+          "c084_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Geçici usulde kal",
+        "result": "Kervan düzeni sürse bile kalıcı güvence eksik kalır.",
+        "relation": {
+          "suna": -5,
+          "batur": -5
+        },
+        "gauge": {
+          "para": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c084_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C085",
+    "source_ref": "IV.02B",
+    "speaker": "kemal",
+    "text": "Ortak geçit usulünde ilk aylarda gelir azalabilir. Vergiyi düzenli ödeyen tüccarları ödüllendirirsek ileride daha istikrarlı gelir sağlarız.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ödeme planı kur",
+        "result": "Kemal ve Savcı ortak hesap hazırlar.",
+        "relation": {
+          "kemal": 10,
+          "savci": 5
+        },
+        "gauge": {
+          "para": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c085_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Kaybı hemen karşıla",
+        "result": "Ek vergi kısa vadede gelir sağlar; tüccarlar rahatsız olur.",
+        "relation": {
+          "kemal": -5,
+          "savci": -5
+        },
+        "gauge": {
+          "para": 10,
+          "halk": -10
+        },
+        "events": [
+          "c085_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C086",
+    "source_ref": "IV.03",
+    "speaker": "cicek",
+    "text": "Hanımızda yolculuktan kalan aileler var. Savcı, bir sonraki kervana dek onlara yer bulmamı istedi. Saraydan odun alırsak kışa hazırlık yapabiliriz.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Odun ayır",
+        "result": "Çiçek ocağı açık tutar.",
+        "relation": {
+          "cicek": 5,
+          "savci": 5
+        },
+        "gauge": {
+          "halk": 5,
+          "para": -5
+        },
+        "events": [
+          "c086_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Tüccarlarla paylaş",
+        "result": "Çiçek Savcı'nın yardımıyla masrafı karşılar, yer sayısı azalır.",
+        "relation": {
+          "cicek": -5,
+          "savci": -5
+        },
+        "gauge": {
+          "para": 5,
+          "halk": -5
+        },
+        "events": [
+          "c086_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C087",
+    "source_ref": "IV.03",
+    "speaker": "kaya",
+    "text": "Kardeşlerimle şehre getirdiğimiz peynirin tezgâhı yok. Bir günlük meydan izni istiyoruz; mevcut satıcılar yeni tezgâha itiraz ediyor.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Tezgâh aç",
+        "result": "Kaya satış yapar, kardeşlerine yiyecek alır.",
+        "relation": {},
+        "gauge": {
+          "halk": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c087_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Sıra düzenini koru",
+        "result": "Kaya ertesi pazarı bekler.",
+        "relation": {},
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c087_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C088",
+    "source_ref": "IV.03",
+    "speaker": "deniz",
+    "text": "Şenlikte eski ozanın şiirini de okumamı istiyorlar. Sadece hanedanları değil, hasadı getiren insanları da anlatmak isterim.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Halkın türküsünü söyle",
+        "result": "Deniz meydanda üreticilerin ve çocukların ezgisini çalar.",
+        "relation": {
+          "deniz": 5
+        },
+        "gauge": {
+          "halk": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c088_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Tören şiirini koru",
+        "result": "Deniz kuruluş şiirini okur; halkın türküsü daha sonra handa söylenir.",
+        "relation": {
+          "deniz": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c088_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C089",
+    "source_ref": "IV.04",
+    "speaker": "kutalmis",
+    "text": "Üç ülkenin ortak savunma meclisi kurulabilir. Bunun için herkesin sözünü aynı ağırlıkta dinlemeye hazır olduğumuzu göstermek gerekir.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Eşit meclisi savun",
+        "result": "Kutalmış teklifin sınırlarını tartışmayı kabul eder.",
+        "relation": {
+          "kutalmis": 10,
+          "selim": 5,
+          "batur": 5
+        },
+        "gauge": {},
+        "events": [
+          "c089_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Tek başımıza kalalım",
+        "result": "Kutalmış Aras'ın birlik idealine artık daha kuşkuyla bakar.",
+        "relation": {
+          "kutalmis": -10,
+          "selim": -5,
+          "batur": -5
+        },
+        "gauge": {},
+        "events": [
+          "c089_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C090",
+    "source_ref": "IV.05",
+    "speaker": "selcen",
+    "text": "Narin Hatun akşam bizi sofrada toplamak istiyor. Son günlerde evimiz yalnızca bir görüşme odası gibi. Ailemizle bir akşam geçirelim mi?",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Sofraya gel",
+        "result": "Aras, Narin ve Selcen ile gündelik konulardan konuşur.",
+        "relation": {
+          "selcen": 5,
+          "narin": 5,
+          "togan": 5
+        },
+        "gauge": {},
+        "events": [
+          "c090_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Divanda kal",
+        "result": "Selcen ve Narin akşamı birlikte geçirir.",
+        "relation": {
+          "selcen": -5,
+          "narin": -5,
+          "togan": -5
+        },
+        "gauge": {},
+        "events": [
+          "c090_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C091",
+    "source_ref": "IV.05",
+    "speaker": "ahu",
+    "text": "Bir süre burada kalmam gerekiyor. Geçmişimiz ve görevlerimiz birbirine karışıyor. Buluşmalarımızın sarayda bir sır olmasını istemiyorum.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Açık ve saygılı ol",
+        "result": "Aras özel buluşmaları saklamayacağını, sınırlarına sahip çıkacağını söyler.",
+        "relation": {
+          "ahu": 10
+        },
+        "gauge": {},
+        "events": [
+          "c091_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Mesafeyi artır",
+        "result": "Ahu kendine ait siyasi işlere döner.",
+        "relation": {
+          "ahu": -5
+        },
+        "gauge": {},
+        "events": [
+          "c091_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C092",
+    "source_ref": "IV.07",
+    "speaker": "elif",
+    "text": "Kayıtlardaki eksik mektupların bazıları resmî görüşmelere denk geliyor. Araştırmaya devam edersem güçlü kişilerin dikkatini çekeceğim.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Araştırmayı koru",
+        "result": "Elif, İdris ile ikinci bir kayıt hazırlamaya başlar.",
+        "relation": {
+          "elif": 10
+        },
+        "gauge": {
+          "yonetim": 5,
+          "para": -5
+        },
+        "events": [
+          "c092_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Resmî incelemeyi bekle",
+        "result": "Elif ihtiyatlı davranır, V'te zorunlu belgeler yine güvenceye alınır.",
+        "relation": {
+          "elif": -10
+        },
+        "gauge": {
+          "para": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c092_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C093",
+    "source_ref": "IV.07",
+    "speaker": "timur",
+    "text": "Saray muhafızlarının bir kısmını kaleye aktarmam isteniyor. Arşiv ve mahkeme odaları için ayrı güvence ayırabiliriz; sınır nöbetleri azalır.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Saray koruması kur",
+        "result": "Timur emir zincirini Aras'ın onayıyla düzenler.",
+        "relation": {
+          "timur": 10,
+          "elif": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c093_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Birlikleri kaleye gönder",
+        "result": "Timur askerî sorumluluğuna öncelik verir; sarayda koruma kaygısı oluşur.",
+        "relation": {
+          "timur": -10,
+          "elif": -5
+        },
+        "gauge": {
+          "ordu": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c093_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C094",
+    "source_ref": "V.01",
+    "speaker": "ahu",
+    "text": "Sana verdiğim zararı geri alamam. Bildirdiğim raporların tamamını bırakıp bundan sonra yalnız açık elçilik yoluyla konuşabilirim. Bana bunun için bir fırsat verir misin?",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Açık ilişkiyi kabul et",
+        "result": "Ahu raporları teslim eder, gizli siyasi etkiyi bırakmayı taahhüt eder.",
+        "relation": {
+          "ahu": 10,
+          "suna": 5
+        },
+        "gauge": {},
+        "events": [
+          "c094_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Kişisel mesafe koy",
+        "result": "Ahu kararın ağırlığını kabul eder, resmî temsilci olarak kalır.",
+        "relation": {
+          "ahu": -10
+        },
+        "gauge": {},
+        "events": [
+          "c094_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C095",
+    "source_ref": "V.01",
+    "speaker": "ahu",
+    "text": "Sana kendi isteğimle söylemem gereken şeyleri geç söyledim. Eğer bana bir daha güvenmeyeceksen bunu da bilmek istiyorum.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Sözden çok eylem bekle",
+        "result": "Ahu VI'da siyasi iş birliği için somut destek arar.",
+        "relation": {
+          "ahu": 5
+        },
+        "gauge": {},
+        "events": [
+          "c095_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Bu defteri kapat",
+        "result": "Ahu siyasi temas dışındaki görüşmeleri sonlandırır.",
+        "relation": {
+          "ahu": -5
+        },
+        "gauge": {},
+        "events": [
+          "c095_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C096",
+    "source_ref": "V.02",
+    "speaker": "selcen",
+    "text": "Şimdi ailemin ve senin kararların aynı evin içinde karşı karşıya. Bana gerçeği eksiltmeden söylemeni istiyorum; neyi kaybettiğimi kendim bilmeliyim.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Açıkça konuş",
+        "result": "Aras bildiği siyasi gerçekleri ve varsa Ahu ile yaşadığı yakınlaşmayı anlatır.",
+        "relation": {
+          "selcen": 10
+        },
+        "gauge": {},
+        "events": [
+          "c096_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Konuyu siyasete bağla",
+        "result": "Selcen, evliliğin hesabının ertelendiğini düşünür; bağımsız tavrını korur.",
+        "relation": {
+          "selcen": -10
+        },
+        "gauge": {},
+        "events": [
+          "c096_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C097",
+    "source_ref": "V.03",
+    "speaker": "selim",
+    "text": "Hangi beyin, hangi tekliften haberdar olduğunu bildirebilirim. Bundan sonra kendi sözüme değil, verdiğim bilgilerin sınanmasına izin verin.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Denetimli yardım al",
+        "result": "Selim mevcut bağlantıları açıklar, yetkisi sınırlandırılır.",
+        "relation": {
+          "selim": 10,
+          "elif": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "para": -5
+        },
+        "events": [
+          "c097_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Yetkiden uzaklaştır",
+        "result": "Selim belgeleri teslim eder; muhafaza altında tutulur.",
+        "relation": {
+          "selim": -10,
+          "elif": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c097_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C098",
+    "source_ref": "V.03",
+    "speaker": "idris",
+    "text": "Selim'in hizmetleri ve suçu aynı deftere yazılmalı. Kriz geçmeden ceza vermek isteyenler var, fakat herkesin kanıtı görmesini sağlayabiliriz.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Duruşmayı bekle",
+        "result": "İdris dosyayı güvenli yerde tutar.",
+        "relation": {
+          "selim": 5,
+          "idris": 5
+        },
+        "gauge": {
+          "yonetim": -5,
+          "halk": 5
+        },
+        "events": [
+          "c098_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Görevden al ve yargıla",
+        "result": "Selim'in makamı kaldırılır, yargılama hızlandırılır.",
+        "relation": {
+          "selim": -5,
+          "idris": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c098_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C099",
+    "source_ref": "V.04",
+    "speaker": "kutalmis",
+    "text": "Togan'a ulaşan teklifin şartlarını değiştirip dış askerî müdahaleyi durdurabiliriz. Bunun için Akçay'ın güvenliğini sağlayacak bir düzen görmem gerekiyor.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Yazılı güvence iste",
+        "result": "Kutalmış, görüşmede karşılıklı güvenceye açık olduğunu bildirir.",
+        "relation": {
+          "kutalmis": 10,
+          "selcen": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c099_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Dış müdahaleyi reddet",
+        "result": "Aras bağımsızlığını açıkça savunur; Demirhan kendi tutumunu sertleştirebilir.",
+        "relation": {
+          "kutalmis": -10,
+          "selcen": 5
+        },
+        "gauge": {
+          "ordu": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c099_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C100",
+    "source_ref": "V.04",
+    "speaker": "suna",
+    "text": "İki yabancı heyet de birbirini suçlamaya başladı. Güvenli geçiş ve müzakere için elçilerin yazılı teminatlarını meclis önünde okuyalım.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Teminatları duyur",
+        "result": "Suna, dış müdahaleyi durduracak görüşme kanalını açık tutar.",
+        "relation": {
+          "suna": 10,
+          "batur": 5,
+          "kutalmis": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "para": -5
+        },
+        "events": [
+          "c100_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Heyetleri sınırla",
+        "result": "Suna yalnız resmî haberleri iletir; güven kaybı büyür.",
+        "relation": {
+          "suna": -10,
+          "batur": -5,
+          "kutalmis": -5
+        },
+        "gauge": {
+          "ordu": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c100_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C101",
+    "source_ref": "V.04",
+    "speaker": "ahu",
+    "text": "Babama Akçay'ın içindeki gelişmeleri bildirdim. Şimdi Karasu'nun bu planı fırsat bilerek sınırı zorlamamasını sağlamaya çalışacağım.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Açık mektubu gönder",
+        "result": "Batur'a Akçay'ın bağımsızlığını tanıyan açık görüşme talebi iletilir.",
+        "relation": {
+          "ahu": 10,
+          "batur": 10
+        },
+        "gauge": {},
+        "events": [
+          "c101_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Kendi heyetine bırak",
+        "result": "Ahu Karasu'nun resmî tutumuna döner.",
+        "relation": {
+          "ahu": -5,
+          "batur": -10
+        },
+        "gauge": {},
+        "events": [
+          "c101_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C102",
+    "source_ref": "V.04",
+    "speaker": "kemal",
+    "text": "Krizin büyüdüğü günlerde ödeme yapamayan ailelerin hesabını, muhalif beylerin borcuyla karıştırmayalım. Bütçeyi ayrı kalemlerle meclise sunacağım.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ayrı hesap aç",
+        "result": "Kemal, sivil geçim ve ordu ihtiyaçlarını farklı kalemlerde korur.",
+        "relation": {
+          "kemal": 10,
+          "timur": -5
+        },
+        "gauge": {
+          "halk": 5,
+          "para": -5
+        },
+        "events": [
+          "c102_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Askerî ödemeyi öncele",
+        "result": "Ordunun maaşı ödenir; bazı sivil borçlar bekler.",
+        "relation": {
+          "kemal": -5,
+          "timur": 5
+        },
+        "gauge": {
+          "ordu": 10,
+          "halk": -10
+        },
+        "events": [
+          "c102_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C103",
+    "source_ref": "V.05",
+    "speaker": "togan",
+    "text": "Benden yalnız emir uygulayan bir kardeş olmamı mı, yoksa yanlış gördüğümde sana karşı çıkabilen bir kardeş olmamı mı istiyorsun?",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "İtirazını duymak isterim",
+        "result": "Aras, kardeşinin kendi fikri olduğunu kabul eder.",
+        "relation": {
+          "togan": 10,
+          "timur": 5
+        },
+        "gauge": {},
+        "events": [
+          "c103_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Önce buyruğuma uy",
+        "result": "Togan, aralarındaki bağı görevden ibaret görmeye yaklaşır.",
+        "relation": {
+          "togan": -10,
+          "timur": -5
+        },
+        "gauge": {},
+        "events": [
+          "c103_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C104",
+    "source_ref": "V.05",
+    "speaker": "narin",
+    "text": "Babanızın odasındaki eski kılıcı ikinizden birine vermek istemiyorum. Odanın bir kısmını aileye ait bir yer olarak bırakalım.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ailenin olsun",
+        "result": "Narin iki kardeşin çocukluk eşyalarını korur.",
+        "relation": {
+          "narin": 10,
+          "togan": 5
+        },
+        "gauge": {},
+        "events": [
+          "c104_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Devlet arşivine ver",
+        "result": "Narin saygıyla kabul eder ama özel alan kaybolur.",
+        "relation": {
+          "narin": -5,
+          "togan": -5
+        },
+        "gauge": {},
+        "events": [
+          "c104_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C105",
+    "source_ref": "V.05",
+    "speaker": "timur",
+    "text": "Togan'ın askerler arasındaki sözü güçlü. Devletin huzuru için açıkça kimin buyruğuna uyacağımızı belirlememiz gerek. Aras Han, komutanların kaygılarını burada dinleyecek misiniz?",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Mecliste dinle",
+        "result": "Timur konuşur; emirlerin birbiriyle çelişmemesi için uzlaşma arar.",
+        "relation": {
+          "timur": 10,
+          "togan": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c105_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Yetkiyi hatırlat",
+        "result": "Timur emrin yürütülmesini kabul eder ama güvensizlik artar.",
+        "relation": {
+          "timur": -10,
+          "togan": -5
+        },
+        "gauge": {
+          "ordu": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c105_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C106",
+    "source_ref": "V.05",
+    "speaker": "elif",
+    "text": "Saray korumasında son değişikliklerden sonra arşivdeki görevli sayısı azaldı. İdris'e giden suretler güvende, ama asıllar ve insanlar hâlâ burada.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Koruma talep et",
+        "result": "Elif Timur'a resmî güvence isteğini iletir.",
+        "relation": {
+          "timur": 10,
+          "elif": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c106_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Görevler yerinde kalsın",
+        "result": "Elif belgeleri ayırır; nöbetçi desteği eksik kalabilir.",
+        "relation": {
+          "timur": -10,
+          "elif": -5
+        },
+        "gauge": {
+          "ordu": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c106_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C107",
+    "source_ref": "V.08",
+    "speaker": "selcen",
+    "text": "Saraydan ayrılması gereken insanlar var. Ben ailemle kalıp onları güvenli yere gönderebilirim. Ama bu işi babamın buyruğuyla değil kendi kararım olarak yapmak istiyorum.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Kararına güven",
+        "result": "Selcen kendi düzenini kurar.",
+        "relation": {
+          "selcen": 10,
+          "narin": 5
+        },
+        "gauge": {
+          "halk": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c107_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Emirle yönlendir",
+        "result": "Selcen yardım eder ama kendi iradesinin yok sayıldığını düşünür.",
+        "relation": {
+          "selcen": -10,
+          "narin": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c107_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C108",
+    "source_ref": "V.08",
+    "speaker": "ahu",
+    "text": "Karasu heyetinin güvenli çıkışını sağlayabilirsem babam da bu kargaşanın dışarı taşmamasına razı olabilir. Suna ile yazılı güvence istiyorum.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Güvenceyi hazırla",
+        "result": "Ahu elçilikle açık iş birliği kurar.",
+        "relation": {
+          "ahu": 10,
+          "batur": 10,
+          "suna": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c108_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Önce Akçay'ı koru",
+        "result": "Ahu heyetin sorumluluğunu üstlenir, destek gecikir.",
+        "relation": {
+          "ahu": -5,
+          "batur": -5,
+          "suna": -5
+        },
+        "gauge": {
+          "ordu": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c108_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C109",
+    "source_ref": "V.08",
+    "speaker": "sungur",
+    "text": "Muhafızların bir kısmı farklı emirler aldığını söylüyor. Şehrin güvenliği için meclisin tanıdığı tek bir koruma düzeni ilan etmeliyiz.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ortak korumayı kur",
+        "result": "Sungur mevcut sadık veya tarafsız birliklerle sivilleri korur.",
+        "relation": {
+          "sungur": 10,
+          "timur": 5
+        },
+        "gauge": {
+          "halk": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c109_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Sarayı öncele",
+        "result": "Sungur saray muhafızlarını bir araya getirir, şehirdeki güvence daha sınırlı kalır.",
+        "relation": {
+          "sungur": -5,
+          "timur": -5
+        },
+        "gauge": {
+          "ordu": 5,
+          "halk": -5
+        },
+        "events": [
+          "c109_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C110",
+    "source_ref": "V.08",
+    "speaker": "alper",
+    "text": "Destekçiler ayrı emirler veriyor. Eğer bize saldırı gelirse durdururuz; ama şehir meydanına ordunun tümünü sokmak istemiyorum.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Koruyucu görev ver",
+        "result": "Alper, mümkün olan birliklerle muhafızların ayrışmasını önler.",
+        "relation": {
+          "alper": 5,
+          "togan": 5
+        },
+        "gauge": {
+          "halk": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c110_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Baskıyı artır",
+        "result": "Alper siyasi rakiplerin silahlı desteğini durdurmaya çalışır; zarar olasılığı artar.",
+        "relation": {
+          "alper": 5,
+          "togan": -5
+        },
+        "gauge": {
+          "ordu": 10,
+          "halk": -10
+        },
+        "events": [
+          "c110_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C111",
+    "source_ref": "V.09",
+    "speaker": "cemal",
+    "text": "Deniz meydana gidip geceyi yaşayanların hikâyelerini dinlemek istiyor. Ben de onunla gideyim; insanlar ne duyduğumuzu değil ne yaptığımızı bilsin.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Halkı dinleyin",
+        "result": "Cemal ve Deniz, doğru bilgi ile söylentiyi ayırarak geri döner.",
+        "relation": {
+          "cemal": 5
+        },
+        "gauge": {
+          "halk": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c111_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Şimdilik sarayda kalın",
+        "result": "Cemal Aras'ın yanında bekler, Deniz kendi çalışmasına devam eder.",
+        "relation": {
+          "cemal": 2
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c111_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C112",
+    "source_ref": "VI.01",
+    "speaker": "umay",
+    "text": "Yaralıları iyileştirmek için birkaç hafta daha malzeme gerekiyor. Törene ayrılan kumaşların bir kısmını sargı yapabiliriz.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Tören malzemesini ayır",
+        "result": "Umay tedaviyi sürdürür.",
+        "relation": {},
+        "gauge": {
+          "halk": 10,
+          "yonetim": -5
+        },
+        "events": [
+          "c112_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Töreni koru",
+        "result": "Umay kalan malzemeyi dikkatle kullanır, kentte bağış ister.",
+        "relation": {},
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c112_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C113",
+    "source_ref": "VI.01",
+    "speaker": "kemal",
+    "text": "Krizden sonra hazineyi yeniden kurmamız gerekiyor. Dürüst bir hesap çıkaralım; ilk açıklamamız halkın duymak istemediği rakamları içerebilir.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Hesabı açıkla",
+        "result": "Kemal kayıpları ve yükümlülükleri açıkça bildirir.",
+        "relation": {
+          "kemal": 10
+        },
+        "gauge": {
+          "halk": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c113_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Önce düzeni sağla",
+        "result": "Kemal ödemeleri sıraya koyar, açıklamayı erteler.",
+        "relation": {
+          "kemal": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c113_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C114",
+    "source_ref": "VI.01",
+    "speaker": "togan",
+    "text": "Bu sarayda iki buyruğun birden yürürlükte olduğu bir gün daha yaşamak istemiyorum. Hangi düzen kurulursa kurulsun, şehirdeki yaralıların aynı meclis tarafından korunmasını sağlayalım.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ortak güvence ver",
+        "result": "Togan, kendi askerlerinin de karara bağlı olacağını söyler.",
+        "relation": {
+          "togan": 10,
+          "timur": 5
+        },
+        "gauge": {
+          "halk": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c114_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Ayrı emirle ilerle",
+        "result": "İki taraf kendi görevini sürdürür, uzlaşma olasılığı daralır.",
+        "relation": {
+          "togan": -10,
+          "timur": -5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c114_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C115",
+    "source_ref": "VI.02",
+    "speaker": "eren",
+    "text": "Burada bize ait toprakların hesabı kapanmadı. Kimin iktidarda kalacağına bakmadan bu kayıtları açık bir kararla sonuçlandırmak istiyorum.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Dava güvenceye alınsın",
+        "result": "İdris hakkın yeni yönetimde de geçerli olacağını kayda geçirir.",
+        "relation": {
+          "eren": 10
+        },
+        "gauge": {
+          "halk": 10,
+          "yonetim": -5
+        },
+        "events": [
+          "c115_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Yeni meclise bırak",
+        "result": "Eren belirsizliğin sürdüğünü görür.",
+        "relation": {
+          "eren": -10
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c115_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C116",
+    "source_ref": "VI.03",
+    "speaker": "idris",
+    "text": "Vezirin suçu sabit. Kriz sırasında verdiği yardım da kayda geçtiyse hükmü hafifletmek mümkündür. Affetmekle suçu örtmek aynı şey değil.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Telafiye izin ver",
+        "result": "Selim yüksek güven ve somut yardım halinde denetimli hizmette kalabilir; aksi hâlde makamı olmadan sürgün veya gözetim altında yaşar.",
+        "relation": {
+          "selim": 10,
+          "idris": 5
+        },
+        "gauge": {
+          "halk": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c116_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Hükmü uygula",
+        "result": "Selim makamını kaybeder ve yargılanır; ihaneti kamu kaydına geçer.",
+        "relation": {
+          "selim": -10,
+          "idris": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c116_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C117",
+    "source_ref": "VI.04",
+    "speaker": "narin",
+    "text": "Kriz sona erdiğinde bir gün tahtı bırakabileceğini düşünmek seni korkutuyor mu? Yoksa bir gün kendin için yaşayabileceğin düşüncesi sana huzur mu veriyor?",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Taht dışındaki hayatı düşün",
+        "result": "Aras çocukluk yolunu ve kendi evini hatırlar.",
+        "relation": {
+          "narin": 5
+        },
+        "gauge": {},
+        "events": [
+          "c117_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Sorumluluğumu sürdürürüm",
+        "result": "Aras kendisini tahtta kalmaya adar.",
+        "relation": {
+          "narin": 2
+        },
+        "gauge": {},
+        "events": [
+          "c117_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C118",
+    "source_ref": "VI.04",
+    "speaker": "togan",
+    "text": "Bu ülkeyi ikimizden hangisinin yöneteceğinden daha büyük bir mesele var: Bir daha aynı kavganın yaşanmaması. Bir gün yönetimi devretmen gerekirse önce benimle konuşacağını bilmek istiyorum.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Birlikte gelecek kur",
+        "result": "Togan, güvenli bir devrin mümkün olduğunu kabul eder; kendiliğinden tahtı talep etmez.",
+        "relation": {
+          "togan": 10
+        },
+        "gauge": {},
+        "events": [
+          "c118_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Yönetim bende kalacak",
+        "result": "Togan Aras'ın kararlılığını duyar.",
+        "relation": {
+          "togan": -5
+        },
+        "gauge": {},
+        "events": [
+          "c118_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C119",
+    "source_ref": "VI.06",
+    "speaker": "suna",
+    "text": "Hangi yoldan gelmiş olursak olalım, Kızıl Geçit'te tek taraflı buyruklar yerine karşılıklı güvence kurabiliriz. Batur Han bu şartları dinlemeye hazırsa son taslağı sunayım mı?",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ortak düzeni sun",
+        "result": "Batur yeterli güvene sahipse sınırın iki yanında uygulanabilir şartlar görüşülür.",
+        "relation": {
+          "suna": 10,
+          "batur": 10,
+          "savci": 5,
+          "timur": -5
+        },
+        "gauge": {
+          "yonetim": -5,
+          "para": 5
+        },
+        "events": [
+          "c119_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Mevcut egemenliği savun",
+        "result": "Suna dış müdahaleyi önleyecek asgari teması sürdürür; ortak idare anlaşması kurulmaz.",
+        "relation": {
+          "suna": -5,
+          "batur": -10,
+          "savci": -5,
+          "timur": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "para": -5
+        },
+        "events": [
+          "c119_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C120",
+    "source_ref": "VI.06",
+    "speaker": "kemal",
+    "text": "Krizden sonra mülk ve vergi kayıtlarını nihai mecliste kabul ettirmek mümkün. Bazı reformların maliyeti olacak, ama eski davaları yeniden belirsiz bırakırsak aynı sorunlar döner.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Uygulama takvimini onayla",
+        "result": "Kemal ve İdris, önceki mülk kararları ile gerçek mali kaynaklar yeterliyse reformları yürürlüğe koyar.",
+        "relation": {
+          "kemal": 10,
+          "eren": 5
+        },
+        "gauge": {
+          "halk": 5,
+          "para": -5
+        },
+        "events": [
+          "c120_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Sadece acil işleri bitir",
+        "result": "Devlet geçici istikrara yönelir; reformların tamamlandığı iddia edilmez.",
+        "relation": {
+          "kemal": -5,
+          "eren": -5
+        },
+        "gauge": {
+          "para": 5,
+          "halk": -5
+        },
+        "events": [
+          "c120_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C121",
+    "source_ref": "VI.06",
+    "speaker": "kutalmis",
+    "text": "Bugün anlaşmayı reddedebilir, beni yargılayabilir veya kendi ülkemdeki yetkimi sınırlayan bir hüküm verebilirsiniz. Savaşın bitmesini istiyorum; nasıl biteceğini hâlâ konuşabiliriz.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Yazılı barış ve sorumluluk iste",
+        "result": "Kutalmış uygun güven ve karşılıklı güvence varsa çekilmeyi ve ortak düzeni kabul eder; mağlupse hüküm altında yaşar.",
+        "relation": {
+          "kutalmis": 10,
+          "selcen": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c121_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Dış nüfuzu sona erdir",
+        "result": "Kutalmış üstünlük Aras'taysa iktidarını kaybeder veya ülkesine geri dönmek zorunda kalır; üstünlük onda ise teklifini sertleştirir.",
+        "relation": {
+          "kutalmis": -10,
+          "selcen": -5
+        },
+        "gauge": {
+          "ordu": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c121_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C122",
+    "source_ref": "VI.06",
+    "speaker": "timur",
+    "text": "Son meclisin kararına uyulması için askerlerin açık bir güvenceye ihtiyacı var. Hangi hükümdar kalırsa kalsın ayrı buyrukla hareket edilmeyeceğini kayda geçirelim.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ortak güvenceyi kabul et",
+        "result": "Timur güncel ilişkisine ve V'teki tutumuna göre meclise destek verir ya da tarafsızlığını açıklar.",
+        "relation": {
+          "timur": 10,
+          "togan": 5
+        },
+        "gauge": {
+          "yonetim": 5,
+          "ordu": -5
+        },
+        "events": [
+          "c122_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Kendi buyruğumu koru",
+        "result": "Timur tarafların ayrı emirleriyle karşı karşıya kalır.",
+        "relation": {
+          "timur": -10,
+          "togan": -5
+        },
+        "gauge": {
+          "ordu": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c122_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C123",
+    "source_ref": "VI.06",
+    "speaker": "togan",
+    "text": "Meclis iki ayrı buyrukla ayakta kalamaz. İktidarımı kabul etmeni istiyorlar. Şehirdeki insanların korunması için çatışmayı durduracak bir güvence verelim.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Şehri koruyacak devir iste",
+        "result": "Aras istemeyerek iktidarını kaybeder; güvenli düzen mümkünse Togan devralır.",
+        "relation": {
+          "togan": 5,
+          "timur": 5
+        },
+        "gauge": {
+          "halk": 5,
+          "yonetim": -5
+        },
+        "events": [
+          "c123_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Meclisin hesabını sor",
+        "result": "Aras zorla devri kabul etmez, iç destek üzerinden yönetimi korumaya çalışır.",
+        "relation": {
+          "togan": -10,
+          "timur": -10
+        },
+        "gauge": {
+          "yonetim": 5,
+          "halk": -5
+        },
+        "events": [
+          "c123_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C124",
+    "source_ref": "VI.06",
+    "speaker": "togan",
+    "text": "Meclis güvenli bir devir için hazır. Bu buyruğu senden alırsam, sana ya da ailene karşı bir şart öne sürmeyeceğim. Senin gerçekten istediğin bu mu?",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Devrin koşullarını hazırla",
+        "result": "Aras kendi iradesiyle hükümdarlığı bırakır, Togan bağımsız bir meclis önünde kabul eder.",
+        "relation": {
+          "togan": 10,
+          "narin": 5
+        },
+        "gauge": {},
+        "events": [
+          "c124_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Tahtta kal, birlikte yönet",
+        "result": "Togan ağabeyinin kararını kabul eder ve kendi görevini sürdürür.",
+        "relation": {
+          "togan": 5,
+          "narin": 2
+        },
+        "gauge": {},
+        "events": [
+          "c124_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C125",
+    "source_ref": "VI.09",
+    "speaker": "selcen",
+    "text": "Bunca zaman birbirimizin hayatında neyi korumaya çalıştık? Evliliğimizin yalnız bir görev olmamasını istiyorum.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Onarmak için söz ver",
+        "result": "Selcen somut değişiklikler ister; açık yakınlık ve yüksek güven varsa evlilik güçlenir.",
+        "relation": {
+          "selcen": 10
+        },
+        "gauge": {},
+        "events": [
+          "c125_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Birbirimize alan ver",
+        "result": "Selcen bağımsız geleceğini konuşur; düşük ilişki veya çözülememiş çatışmada saygılı ayrılık yolu açılır.",
+        "relation": {
+          "selcen": -10
+        },
+        "gauge": {},
+        "events": [
+          "c125_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C126",
+    "source_ref": "VI.09",
+    "speaker": "ahu",
+    "text": "Geçmişte söz verdiğimiz gibi yeniden buluştuk. Şimdi birbirimize gerçek olmayan bir gelecek vaat etmek istemiyorum.",
+    "kind": "story",
+    "options": [
+      {
+        "id": "A",
+        "label": "Gerçek bir geleceği konuş",
+        "result": "Ahu ilişkiyi ancak mevcut evlilik bitmiş ve koşullar uygunsa sürdürür.",
+        "relation": {
+          "ahu": 10
+        },
+        "gauge": {},
+        "events": [
+          "c126_a"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Hatırayı koru, sınır koy",
+        "result": "Ahu vedayı kabul eder veya dostluğu korur.",
+        "relation": {
+          "ahu": -5
+        },
+        "gauge": {},
+        "events": [
+          "c126_b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C127",
+    "source_ref": "KRIZ",
+    "speaker": "idris",
+    "text": "Yönetim emirleri artık birbirini tutmuyor. Her meclis kendi kararını geçerli sayıyor. Bir ortak kayıt oluşturalım; bazı buyruğu yeniden görüşmek zorundayız.",
+    "kind": "crisis",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ortak kayıt kur",
+        "result": "İdris ve mevcut kâtipler tek karar defteri düzenler.",
+        "relation": {
+          "idris": 5
+        },
+        "gauge": {
+          "yonetim": 10
+        }
+      },
+      {
+        "id": "B",
+        "label": "Acil yetki ver",
+        "result": "Geçici olağanüstü meclis kurulur; yetkinin kimde olduğu açıkça belirtilir.",
+        "relation": {
+          "idris": -5
+        },
+        "gauge": {
+          "yonetim": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "C128",
+    "source_ref": "KRIZ",
+    "speaker": "selim",
+    "text": "Bütün kararlar tek makamdan çıkıyor. İtirazlar kayda girmediği için beylerin ve halkın gerçek ihtiyaçlarını göremiyoruz.",
+    "kind": "crisis",
+    "options": [
+      {
+        "id": "A",
+        "label": "İtirazları kayda al",
+        "result": "Meclis düzenli itiraz oturumu başlatır.",
+        "relation": {},
+        "gauge": {
+          "yonetim": -10
+        }
+      },
+      {
+        "id": "B",
+        "label": "Sıkı düzeni sürdür",
+        "result": "İtirazlar resmî kanalda azalır, muhalefetin nedeni görünür kalır.",
+        "relation": {},
+        "gauge": {
+          "yonetim": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "C129",
+    "source_ref": "KRIZ",
+    "speaker": "korkut",
+    "text": "Pazara ürün getiren köylüler vergi yükünü taşıyamıyor. İnsanlar yarın da yiyecek bulabileceklerine inanmak istiyor.",
+    "kind": "crisis",
+    "options": [
+      {
+        "id": "A",
+        "label": "Geçici vergi kolaylığı",
+        "result": "Korkut köylülerle yeni ödeme günü belirler.",
+        "relation": {},
+        "gauge": {
+          "halk": 5,
+          "para": -5
+        }
+      },
+      {
+        "id": "B",
+        "label": "Erzak yardımı sağla",
+        "result": "Yiyecek dağıtılır, eski vergi yükünün çözümü daha sonra görüşülür.",
+        "relation": {},
+        "gauge": {
+          "halk": 10,
+          "para": -10
+        }
+      }
+    ]
+  },
+  {
+    "id": "C130",
+    "source_ref": "KRIZ",
+    "speaker": "mahmud",
+    "text": "Halkın beklentisi artıyor. Meydandaki her talebi bugün karşılayacağımızı sanıyorlar, fakat çarşının da elindeki malın bir sınırı var.",
+    "kind": "crisis",
+    "options": [
+      {
+        "id": "A",
+        "label": "Beklentiyi açık konuş",
+        "result": "Mahmud teslimat sırasını duyurur.",
+        "relation": {},
+        "gauge": {
+          "halk": -5
+        }
+      },
+      {
+        "id": "B",
+        "label": "Ortak gönüllü iş kur",
+        "result": "Ustalar ve köylüler belirli işleri üstlenir; hazine başka kalemlerden pay ayırır.",
+        "relation": {},
+        "gauge": {
+          "halk": -5,
+          "para": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "C131",
+    "source_ref": "KRIZ",
+    "speaker": "kemal",
+    "text": "Sandıkta ödeme için yeterli gümüş kalmadı. Askere ve köylüye verilen sözlerin ikisini birden bugün tutamayacağız.",
+    "kind": "crisis",
+    "options": [
+      {
+        "id": "A",
+        "label": "Ödemeyi planla",
+        "result": "Kemal vadesi gelen borçları açıkça sıralar.",
+        "relation": {},
+        "gauge": {
+          "para": 5,
+          "ordu": -5
+        }
+      },
+      {
+        "id": "B",
+        "label": "Ticaret avansı iste",
+        "result": "Savcı ve tüccarlar şartlı destek sunar.",
+        "relation": {},
+        "gauge": {
+          "para": 10,
+          "yonetim": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "C132",
+    "source_ref": "KRIZ",
+    "speaker": "leyla",
+    "text": "Hazine dolu, ama bu birikimin büyük bölümü pazarın dışına çekildi. Yeni yatırım mı, güvenli bir yedek mi tutacağız?",
+    "kind": "crisis",
+    "options": [
+      {
+        "id": "A",
+        "label": "Üretime yatırım yap",
+        "result": "Ustalar ve köylüler yeni sipariş alır.",
+        "relation": {},
+        "gauge": {
+          "para": -10,
+          "halk": 5
+        }
+      },
+      {
+        "id": "B",
+        "label": "Yedek oluştur",
+        "result": "Hazine güvenli kalır; artan taleplerin bir kısmı bekler.",
+        "relation": {},
+        "gauge": {
+          "para": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "C133",
+    "source_ref": "KRIZ",
+    "speaker": "sungur",
+    "text": "Nöbetleri tamamlayacak asker kalmadı. Köylere verdiğimiz koruma sözünü de kalenin savunmasını da yeniden düzenlemeliyiz.",
+    "kind": "crisis",
+    "options": [
+      {
+        "id": "A",
+        "label": "Savunmayı yoğunlaştır",
+        "result": "Azalan birlikler kritik görevlerde korunur.",
+        "relation": {},
+        "gauge": {
+          "ordu": 5,
+          "para": -5
+        }
+      },
+      {
+        "id": "B",
+        "label": "Ortak destek iste",
+        "result": "Mevcut müttefiklerden geçici koruma talep edilir.",
+        "relation": {},
+        "gauge": {
+          "ordu": 5,
+          "halk": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "C134",
+    "source_ref": "KRIZ",
+    "speaker": "timur",
+    "text": "Ordu çok güçlü, fakat meclisteki kararların tamamına askerlerin karışmasını isteyenler çoğalıyor. Birliklerin yetkisinin nerede bittiğini açıkça belirtelim.",
+    "kind": "crisis",
+    "options": [
+      {
+        "id": "A",
+        "label": "Görevleri sınırla",
+        "result": "Komuta askerî alana döner.",
+        "relation": {},
+        "gauge": {
+          "ordu": -10,
+          "yonetim": 5
+        }
+      },
+      {
+        "id": "B",
+        "label": "Meclisle ortak çalış",
+        "result": "Yetkiler açık yazılır; askerî nüfuz sürer.",
+        "relation": {},
+        "gauge": {
+          "ordu": -5
+        }
+      }
+    ]
+  }
+]

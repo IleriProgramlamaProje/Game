@@ -1,0 +1,342 @@
+[
+  {
+    "id": "ch06_s01",
+    "tip": "dialogue",
+    "chapter": 6,
+    "source_ref": "VI.01",
+    "sonraki": "ch06_s01_02",
+    "sahne_id": "ch06_s01",
+    "giris_kurali": "elif_donus"
+  },
+  {
+    "id": "ch06_s01_02",
+    "tip": "story_card",
+    "chapter": 6,
+    "source_ref": "VI.01",
+    "sonraki": "ch06_s01_03",
+    "kart_id": "C112"
+  },
+  {
+    "id": "ch06_s01_03",
+    "tip": "story_card",
+    "chapter": 6,
+    "source_ref": "VI.01",
+    "sonraki": "ch06_s01_04",
+    "kart_id": "C113"
+  },
+  {
+    "id": "ch06_s01_04",
+    "tip": "story_card",
+    "chapter": 6,
+    "source_ref": "VI.01",
+    "sonraki": "ch06_s01_05",
+    "kart_id": "C114"
+  },
+  {
+    "id": "ch06_s01_05",
+    "tip": "card_block",
+    "chapter": 6,
+    "source_ref": "VI.01",
+    "sonraki": "ch06_s02",
+    "havuz": "toparlanma",
+    "kart_sayisi": 6,
+    "kotalar": {}
+  },
+  {
+    "id": "ch06_s02",
+    "tip": "dialogue",
+    "chapter": 6,
+    "source_ref": "VI.02",
+    "sonraki": "ch06_s02_02",
+    "sahne_id": "ch06_s02",
+    "giris_kurali": "eren_tutumu"
+  },
+  {
+    "id": "ch06_s02_02",
+    "tip": "story_card",
+    "chapter": 6,
+    "source_ref": "VI.02",
+    "sonraki": "ch06_s03",
+    "kart_id": "C115",
+    "bitis_kurali": "eren_son_tutum"
+  },
+  {
+    "id": "ch06_s03",
+    "tip": "dialogue",
+    "chapter": 6,
+    "source_ref": "VI.03",
+    "sonraki": "ch06_s03_02",
+    "sahne_id": "ch06_s03"
+  },
+  {
+    "id": "ch06_s03_02",
+    "tip": "story_card",
+    "chapter": 6,
+    "source_ref": "VI.03",
+    "sonraki": "ch06_s03_03",
+    "kart_id": "C116",
+    "bitis_kurali": "selim_hukmu"
+  },
+  {
+    "id": "ch06_s03_03",
+    "tip": "dialogue",
+    "chapter": 6,
+    "source_ref": "VI.03",
+    "sonraki": "ch06_s04",
+    "sahne_id": "ch06_s03_03"
+  },
+  {
+    "id": "ch06_s04",
+    "tip": "dialogue",
+    "chapter": 6,
+    "source_ref": "VI.04",
+    "sonraki": "ch06_s04_02",
+    "sahne_id": "ch06_s04"
+  },
+  {
+    "id": "ch06_s04_02",
+    "tip": "story_card",
+    "chapter": 6,
+    "source_ref": "VI.04",
+    "sonraki": "ch06_s04_03",
+    "kart_id": "C117"
+  },
+  {
+    "id": "ch06_s04_03",
+    "tip": "story_card",
+    "chapter": 6,
+    "source_ref": "VI.04",
+    "sonraki": "ch06_s04_04",
+    "kart_id": "C118"
+  },
+  {
+    "id": "ch06_s04_04",
+    "tip": "card_block",
+    "chapter": 6,
+    "source_ref": "VI.04",
+    "sonraki": "ch06_s05",
+    "havuz": "toparlanma",
+    "kart_sayisi": 4,
+    "kotalar": {
+      "saray_hatun": 1
+    }
+  },
+  {
+    "id": "ch06_s05",
+    "tip": "cinematic",
+    "chapter": 6,
+    "source_ref": "VI.05",
+    "sonraki": "ch06_s06",
+    "sahne_id": "ch06_s05",
+    "olaylar": [
+      "aras_togani_korudu"
+    ]
+  },
+  {
+    "id": "ch06_s06",
+    "tip": "cinematic",
+    "chapter": 6,
+    "source_ref": "VI.06",
+    "sonraki": "ch06_s06_02",
+    "sahne_id": "ch06_s06"
+  },
+  {
+    "id": "ch06_s06_02",
+    "tip": "story_card",
+    "chapter": 6,
+    "source_ref": "VI.06",
+    "sonraki": "ch06_s06_03",
+    "kart_id": "C119",
+    "bitis_kurali": "gecit_anlasma"
+  },
+  {
+    "id": "ch06_s06_03",
+    "tip": "story_card",
+    "chapter": 6,
+    "source_ref": "VI.06",
+    "sonraki": "ch06_s06_04",
+    "kart_id": "C120",
+    "bitis_kurali": "reform"
+  },
+  {
+    "id": "ch06_s06_04",
+    "tip": "dialogue",
+    "chapter": 6,
+    "source_ref": "VI.06",
+    "sonraki": "ch06_s06_05",
+    "sahne_id": "ch06_s06_04"
+  },
+  {
+    "id": "ch06_s06_05",
+    "tip": "story_card",
+    "chapter": 6,
+    "source_ref": "VI.06",
+    "sonraki": "ch06_s06_06",
+    "kart_id": "C121"
+  },
+  {
+    "id": "ch06_s06_06",
+    "tip": "story_card",
+    "chapter": 6,
+    "source_ref": "VI.06",
+    "sonraki": "ch06_s06_son_meclis",
+    "kart_id": "C122",
+    "bitis_kurali": "son_meclis"
+  },
+  {
+    "id": "ch06_s06_07",
+    "tip": "gate",
+    "chapter": 6,
+    "source_ref": "VI.06",
+    "strateji": "first_match",
+    "dallar": [
+      {
+        "gerekli_gecmis": {
+          "olaylar": [
+            "zorunlu_devir_acik"
+          ]
+        },
+        "hedef": "ch06_s06_07_kart"
+      }
+    ],
+    "fallback": "ch06_s06_08"
+  },
+  {
+    "id": "ch06_s06_07_kart",
+    "tip": "story_card",
+    "chapter": 6,
+    "source_ref": "VI.06",
+    "sonraki": "ch06_s06_08",
+    "kart_id": "C123",
+    "bitis_kurali": "zorunlu_devir"
+  },
+  {
+    "id": "ch06_s06_08",
+    "tip": "gate",
+    "chapter": 6,
+    "source_ref": "VI.06",
+    "strateji": "first_match",
+    "dallar": [
+      {
+        "gerekli_gecmis": {
+          "olaylar": [
+            "gonullu_devir_acik"
+          ]
+        },
+        "hedef": "ch06_s06_08_kart"
+      }
+    ],
+    "fallback": "ch06_s06_09"
+  },
+  {
+    "id": "ch06_s06_08_kart",
+    "tip": "story_card",
+    "chapter": 6,
+    "source_ref": "VI.06",
+    "sonraki": "ch06_s06_09",
+    "kart_id": "C124",
+    "bitis_kurali": "gonullu_devir"
+  },
+  {
+    "id": "ch06_s06_09",
+    "tip": "political_ending",
+    "chapter": 6,
+    "source_ref": "VI.06",
+    "sonraki": "ch06_s08",
+    "giris_kurali": "siyasi_son"
+  },
+  {
+    "id": "ch06_s08",
+    "tip": "dialogue",
+    "chapter": 6,
+    "source_ref": "VI.08",
+    "sonraki": "ch06_s09",
+    "sahne_id": "ch06_s08"
+  },
+  {
+    "id": "ch06_s09",
+    "tip": "dialogue",
+    "chapter": 6,
+    "source_ref": "VI.09",
+    "sonraki": "ch06_s09_02",
+    "sahne_id": "ch06_s09"
+  },
+  {
+    "id": "ch06_s09_02",
+    "tip": "story_card",
+    "chapter": 6,
+    "source_ref": "VI.09",
+    "sonraki": "ch06_s09_evlilik",
+    "kart_id": "C125",
+    "bitis_kurali": "evlilik_konustu"
+  },
+  {
+    "id": "ch06_s09_03",
+    "tip": "dialogue",
+    "chapter": 6,
+    "source_ref": "VI.09",
+    "sonraki": "ch06_s09_04",
+    "sahne_id": "ch06_s09_03"
+  },
+  {
+    "id": "ch06_s09_04",
+    "tip": "gate",
+    "chapter": 6,
+    "source_ref": "VI.09",
+    "strateji": "first_match",
+    "dallar": [
+      {
+        "gerekli_gecmis": {
+          "olaylar": [
+            "ahu_karsilikli"
+          ]
+        },
+        "hedef": "ch06_s09_04_kart"
+      }
+    ],
+    "fallback": "ch06_s09_05"
+  },
+  {
+    "id": "ch06_s09_04_kart",
+    "tip": "story_card",
+    "chapter": 6,
+    "source_ref": "VI.09",
+    "sonraki": "ch06_s09_ahu",
+    "kart_id": "C126",
+    "bitis_kurali": "ahu_konustu"
+  },
+  {
+    "id": "ch06_s09_05",
+    "tip": "ending",
+    "chapter": 6,
+    "source_ref": "VI.09",
+    "giris_kurali": "kisisel_son"
+  },
+  {
+    "id": "ch06_s06_son_meclis",
+    "tip": "dialogue",
+    "chapter": 6,
+    "source_ref": "VI.06",
+    "sonraki": "ch06_s06_07",
+    "sahne_id": "ch06_s06_son_meclis",
+    "bitis_kurali": "son_meclis_onay"
+  },
+  {
+    "id": "ch06_s09_evlilik",
+    "tip": "dialogue",
+    "chapter": 6,
+    "source_ref": "VI.09",
+    "sonraki": "ch06_s09_03",
+    "sahne_id": "ch06_s09_evlilik",
+    "bitis_kurali": "evlilik_onay"
+  },
+  {
+    "id": "ch06_s09_ahu",
+    "tip": "dialogue",
+    "chapter": 6,
+    "source_ref": "VI.09",
+    "sonraki": "ch06_s09_05",
+    "sahne_id": "ch06_s09_ahu",
+    "bitis_kurali": "ahu_onay"
+  }
+]

@@ -1,0 +1,299 @@
+[
+  {
+    "id": "ch05_s01",
+    "tip": "dialogue",
+    "chapter": 5,
+    "source_ref": "V.01",
+    "sonraki": "ch05_s01_02",
+    "sahne_id": "ch05_s01"
+  },
+  {
+    "id": "ch05_s01_02",
+    "tip": "story_card",
+    "chapter": 5,
+    "source_ref": "V.01",
+    "sonraki": "ch05_s01_03",
+    "kart_id": "C094"
+  },
+  {
+    "id": "ch05_s01_03",
+    "tip": "story_card",
+    "chapter": 5,
+    "source_ref": "V.01",
+    "sonraki": "ch05_s02",
+    "kart_id": "C095",
+    "bilgi_ac": [
+      "ahu_raporu"
+    ]
+  },
+  {
+    "id": "ch05_s02",
+    "tip": "dialogue",
+    "chapter": 5,
+    "source_ref": "V.02",
+    "sonraki": "ch05_s02_02",
+    "sahne_id": "ch05_s02"
+  },
+  {
+    "id": "ch05_s02_02",
+    "tip": "story_card",
+    "chapter": 5,
+    "source_ref": "V.02",
+    "sonraki": "ch05_s02_03",
+    "kart_id": "C096",
+    "bitis_kurali": "gizleme_aciklandi"
+  },
+  {
+    "id": "ch05_s02_03",
+    "tip": "dialogue",
+    "chapter": 5,
+    "source_ref": "V.02",
+    "sonraki": "ch05_s02_04",
+    "sahne_id": "ch05_s02_03"
+  },
+  {
+    "id": "ch05_s02_04",
+    "tip": "card_block",
+    "chapter": 5,
+    "source_ref": "V.02",
+    "sonraki": "ch05_s03",
+    "havuz": "kriz",
+    "kart_sayisi": 7,
+    "kotalar": {
+      "saray_hatun": 2
+    }
+  },
+  {
+    "id": "ch05_s03",
+    "tip": "dialogue",
+    "chapter": 5,
+    "source_ref": "V.03",
+    "sonraki": "ch05_s03_02",
+    "sahne_id": "ch05_s03"
+  },
+  {
+    "id": "ch05_s03_02",
+    "tip": "story_card",
+    "chapter": 5,
+    "source_ref": "V.03",
+    "sonraki": "ch05_s03_03",
+    "kart_id": "C097"
+  },
+  {
+    "id": "ch05_s03_03",
+    "tip": "story_card",
+    "chapter": 5,
+    "source_ref": "V.03",
+    "sonraki": "ch05_s03_04",
+    "kart_id": "C098"
+  },
+  {
+    "id": "ch05_s03_04",
+    "tip": "dialogue",
+    "chapter": 5,
+    "source_ref": "V.03",
+    "sonraki": "ch05_s04",
+    "sahne_id": "ch05_s03_04",
+    "bilgi_ac": [
+      "selim_mektuplari"
+    ]
+  },
+  {
+    "id": "ch05_s04",
+    "tip": "cinematic",
+    "chapter": 5,
+    "source_ref": "V.04",
+    "sonraki": "ch05_s04_02",
+    "sahne_id": "ch05_s04"
+  },
+  {
+    "id": "ch05_s04_02",
+    "tip": "story_card",
+    "chapter": 5,
+    "source_ref": "V.04",
+    "sonraki": "ch05_s04_03",
+    "kart_id": "C099"
+  },
+  {
+    "id": "ch05_s04_03",
+    "tip": "story_card",
+    "chapter": 5,
+    "source_ref": "V.04",
+    "sonraki": "ch05_s04_04",
+    "kart_id": "C100"
+  },
+  {
+    "id": "ch05_s04_04",
+    "tip": "story_card",
+    "chapter": 5,
+    "source_ref": "V.04",
+    "sonraki": "ch05_s04_05",
+    "kart_id": "C101"
+  },
+  {
+    "id": "ch05_s04_05",
+    "tip": "story_card",
+    "chapter": 5,
+    "source_ref": "V.04",
+    "sonraki": "ch05_s05",
+    "kart_id": "C102",
+    "bilgi_ac": [
+      "darbe_plani"
+    ]
+  },
+  {
+    "id": "ch05_s05",
+    "tip": "dialogue",
+    "chapter": 5,
+    "source_ref": "V.05",
+    "sonraki": "ch05_s05_02",
+    "sahne_id": "ch05_s05"
+  },
+  {
+    "id": "ch05_s05_02",
+    "tip": "story_card",
+    "chapter": 5,
+    "source_ref": "V.05",
+    "sonraki": "ch05_s05_03",
+    "kart_id": "C103"
+  },
+  {
+    "id": "ch05_s05_03",
+    "tip": "story_card",
+    "chapter": 5,
+    "source_ref": "V.05",
+    "sonraki": "ch05_s05_04",
+    "kart_id": "C104"
+  },
+  {
+    "id": "ch05_s05_04",
+    "tip": "story_card",
+    "chapter": 5,
+    "source_ref": "V.05",
+    "sonraki": "ch05_s05_05",
+    "kart_id": "C105"
+  },
+  {
+    "id": "ch05_s05_05",
+    "tip": "story_card",
+    "chapter": 5,
+    "source_ref": "V.05",
+    "sonraki": "ch05_s05_06",
+    "kart_id": "C106"
+  },
+  {
+    "id": "ch05_s05_06",
+    "tip": "card_block",
+    "chapter": 5,
+    "source_ref": "V.05",
+    "sonraki": "ch05_s06",
+    "havuz": "kriz",
+    "kart_sayisi": 9,
+    "kotalar": {
+      "baskatip": 1
+    }
+  },
+  {
+    "id": "ch05_s06",
+    "tip": "dialogue",
+    "chapter": 5,
+    "source_ref": "V.06",
+    "sonraki": "ch05_s07",
+    "sahne_id": "ch05_s06",
+    "giris_kurali": "taht_teklifi",
+    "bitis_kurali": "taht_teklifi_bitis"
+  },
+  {
+    "id": "ch05_s07",
+    "tip": "dialogue",
+    "chapter": 5,
+    "source_ref": "V.07",
+    "sonraki": "ch05_s08",
+    "sahne_id": "ch05_s07",
+    "giris_kurali": "elif_tehlike",
+    "bitis_kurali": "elif_sonucu"
+  },
+  {
+    "id": "ch05_s08",
+    "tip": "dialogue",
+    "chapter": 5,
+    "source_ref": "V.08",
+    "sonraki": "ch05_s08_02",
+    "sahne_id": "ch05_s08"
+  },
+  {
+    "id": "ch05_s08_02",
+    "tip": "story_card",
+    "chapter": 5,
+    "source_ref": "V.08",
+    "sonraki": "ch05_s08_03",
+    "kart_id": "C107"
+  },
+  {
+    "id": "ch05_s08_03",
+    "tip": "story_card",
+    "chapter": 5,
+    "source_ref": "V.08",
+    "sonraki": "ch05_s08_04",
+    "kart_id": "C108"
+  },
+  {
+    "id": "ch05_s08_04",
+    "tip": "story_card",
+    "chapter": 5,
+    "source_ref": "V.08",
+    "sonraki": "ch05_s08_05",
+    "kart_id": "C109"
+  },
+  {
+    "id": "ch05_s08_05",
+    "tip": "story_card",
+    "chapter": 5,
+    "source_ref": "V.08",
+    "sonraki": "ch05_s08_guvenlik",
+    "kart_id": "C110",
+    "bitis_kurali": "v08_guvenlik"
+  },
+  {
+    "id": "ch05_s08_06",
+    "tip": "card_block",
+    "chapter": 5,
+    "source_ref": "V.08",
+    "sonraki": "ch05_s09",
+    "havuz": "kriz",
+    "kart_sayisi": 9,
+    "kotalar": {}
+  },
+  {
+    "id": "ch05_s09",
+    "tip": "dialogue",
+    "chapter": 5,
+    "source_ref": "V.09",
+    "sonraki": "ch05_s09_02",
+    "sahne_id": "ch05_s09"
+  },
+  {
+    "id": "ch05_s09_02",
+    "tip": "story_card",
+    "chapter": 5,
+    "source_ref": "V.09",
+    "sonraki": "ch05_s09_03",
+    "kart_id": "C111"
+  },
+  {
+    "id": "ch05_s09_03",
+    "tip": "dialogue",
+    "chapter": 5,
+    "source_ref": "V.09",
+    "sonraki": "ch06_s01",
+    "sahne_id": "ch05_s09_03"
+  },
+  {
+    "id": "ch05_s08_guvenlik",
+    "tip": "dialogue",
+    "chapter": 5,
+    "source_ref": "V.08",
+    "sonraki": "ch05_s08_06",
+    "sahne_id": "ch05_s08_guvenlik"
+  }
+]

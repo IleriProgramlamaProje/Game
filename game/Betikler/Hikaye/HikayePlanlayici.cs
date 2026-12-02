@@ -10,7 +10,8 @@ internal static class HikayePlanlayici
     {
         var havuz = paket.Havuzlar[d.Havuz];
         return paket.Kartlar.Where(k => havuz.Roller.Contains(k.Konusan) &&
-            (havuz.Konular.Length == 0 || havuz.Konular.Contains(k.Konu)));
+            (havuz.Konular.Length == 0 || havuz.Konular.Contains(k.Konu)) &&
+            !(havuz.KacinilanKonular ?? []).Contains(k.Konu));
     }
 
     internal static string Grup(Kart k) => k.OlayGrubu == null ? "kart:" + k.OlayKimligi : "grup:" + k.OlayGrubu;
@@ -39,6 +40,7 @@ internal static class HikayePlanlayici
             (adaylar[i], adaylar[j]) = (adaylar[j], adaylar[i]);
         }
         var secilen = new List<Kart>();
+        var oncelikliKonular = (paket.Havuzlar[dugum.Havuz].OncelikliKonular ?? []).ToHashSet(StringComparer.Ordinal);
         var kalan = new Dictionary<string, int>(dugum.Kotalar);
         var gruplar = new HashSet<string>();
         // Her adımda kotayı tehlikeye atan kartlar elenir. Sınırlı arama açık veri hatasıyla biter.
@@ -56,7 +58,7 @@ internal static class HikayePlanlayici
                 return false;
             bool KotayaSayilir(Kart k) => k.BelirliTercih && kalan.GetValueOrDefault(k.Konusan) > 0;
             foreach (var kart in uygun.Where(k => k.Konusan != onceki && (yuva > eksik || KotayaSayilir(k)))
-                .OrderByDescending(KotayaSayilir))
+                .OrderByDescending(KotayaSayilir).ThenByDescending(k => oncelikliKonular.Contains(k.Konu)))
             {
                 bool kota = KotayaSayilir(kart);
                 if (kota) kalan[kart.Konusan]--;
@@ -72,7 +74,31 @@ internal static class HikayePlanlayici
         }
 
         if (!Sec(sonRol))
+        {
+            if (paket.Manifest.KrizPolitikasi == "kuyrukla")
+                return EsnekPlanla(adaylar, dugum.KartSayisi, dugum.Kotalar, sonRol, oncelikliKonular);
             throw new FormatException($"{dugum.Id}: canlı rollerle tekrarsız kart sırası ve belirli tercih kotaları sağlanamadı.");
+        }
+        return secilen.ToArray();
+    }
+
+    private static Kart[] EsnekPlanla(Kart[] adaylar, int kartSayisi, Dictionary<string, int> kotalar, string sonRol,
+        IReadOnlySet<string> oncelikliKonular)
+    {
+        var kullanilan = new HashSet<string>();
+        var secilen = new List<Kart>();
+        var kalan = new Dictionary<string, int>(kotalar);
+        while (secilen.Count < kartSayisi)
+        {
+            bool Kota(Kart k) => k.BelirliTercih && kalan.GetValueOrDefault(k.Konusan) > 0;
+            var secim = adaylar.Where(k => k.Konusan != sonRol && !kullanilan.Contains(Grup(k)))
+                .OrderByDescending(Kota).ThenByDescending(k => oncelikliKonular.Contains(k.Konu)).FirstOrDefault();
+            if (secim == null) break;
+            if (Kota(secim)) kalan[secim.Konusan]--;
+            kullanilan.Add(Grup(secim));
+            secilen.Add(secim);
+            sonRol = secim.Konusan;
+        }
         return secilen.ToArray();
     }
 

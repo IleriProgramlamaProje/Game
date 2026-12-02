@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "baslik": "Bir Hükümdarın Doğuşu",
+    "sure_hedef_sn": 2100,
+    "giris": "ch01_s01",
+    "ay_baslangic": 0,
+    "ay_bitis": 0
+  },
+  {
+    "id": 2,
+    "baslik": "Tahtın Gölgesinde",
+    "sure_hedef_sn": 3000,
+    "giris": "ch02_s01",
+    "ay_baslangic": 1,
+    "ay_bitis": 3
+  },
+  {
+    "id": 3,
+    "baslik": "Geçmişin Bedeli",
+    "sure_hedef_sn": 3600,
+    "giris": "ch03_s01",
+    "ay_baslangic": 4,
+    "ay_bitis": 6
+  },
+  {
+    "id": 4,
+    "baslik": "Üç Yol",
+    "sure_hedef_sn": 3900,
+    "giris": "ch04_rota_baslangic",
+    "ay_baslangic": 7,
+    "ay_bitis": 12
+  },
+  {
+    "id": 5,
+    "baslik": "Parçalanan Hanedan",
+    "sure_hedef_sn": 4800,
+    "giris": "ch05_s01",
+    "ay_baslangic": 13,
+    "ay_bitis": 15
+  },
+  {
+    "id": 6,
+    "baslik": "Son Buyruk",
+    "sure_hedef_sn": 3900,
+    "giris": "ch06_s01",
+    "ay_baslangic": 16,
+    "ay_bitis": 18
+  }
+]

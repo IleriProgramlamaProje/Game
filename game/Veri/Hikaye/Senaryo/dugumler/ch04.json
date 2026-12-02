@@ -1,0 +1,523 @@
+[
+  {
+    "id": "ch04_rota_divan_sahne",
+    "tip": "dialogue",
+    "chapter": 4,
+    "source_ref": "IV.01",
+    "sahne_id": "rota_divan",
+    "sonraki": "ch04_s01d"
+  },
+  {
+    "id": "ch04_rota_kilic_sahne",
+    "tip": "dialogue",
+    "chapter": 4,
+    "source_ref": "IV.01",
+    "sahne_id": "rota_kilic",
+    "sonraki": "ch04_s01k"
+  },
+  {
+    "id": "ch04_rota_baris_sahne",
+    "tip": "dialogue",
+    "chapter": 4,
+    "source_ref": "IV.01",
+    "sahne_id": "rota_baris",
+    "sonraki": "ch04_s01b"
+  },
+  {
+    "id": "ch04_s01d",
+    "tip": "dialogue",
+    "chapter": 4,
+    "source_ref": "IV.01D",
+    "sonraki": "ch04_s01d_02",
+    "sahne_id": "ch04_s01d"
+  },
+  {
+    "id": "ch04_s01d_02",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.01D",
+    "sonraki": "ch04_s01d_03",
+    "kart_id": "C064"
+  },
+  {
+    "id": "ch04_s01d_03",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.01D",
+    "sonraki": "ch04_s01d_04",
+    "kart_id": "C065"
+  },
+  {
+    "id": "ch04_s01d_04",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.01D",
+    "sonraki": "ch04_s01d_05",
+    "kart_id": "C066"
+  },
+  {
+    "id": "ch04_s01d_05",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.01D",
+    "sonraki": "ch04_s01d_06",
+    "kart_id": "C067"
+  },
+  {
+    "id": "ch04_s01d_06",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.01D",
+    "sonraki": "ch04_s01d_07",
+    "kart_id": "C068",
+    "bitis_kurali": "iade_hazirligi"
+  },
+  {
+    "id": "ch04_s01d_07",
+    "tip": "dialogue",
+    "chapter": 4,
+    "source_ref": "IV.01D",
+    "sonraki": "ch04_s01d_08",
+    "sahne_id": "ch04_s01d_07"
+  },
+  {
+    "id": "ch04_s01d_08",
+    "tip": "card_block",
+    "chapter": 4,
+    "source_ref": "IV.01D",
+    "sonraki": "ch04_s02d",
+    "havuz": "divan",
+    "kart_sayisi": 16,
+    "kotalar": {
+      "vezir": 2,
+      "baskatip": 2,
+      "hazinedar": 2
+    }
+  },
+  {
+    "id": "ch04_s02d",
+    "tip": "cinematic",
+    "chapter": 4,
+    "source_ref": "IV.02D",
+    "sonraki": "ch04_s02d_02",
+    "sahne_id": "ch04_s02d"
+  },
+  {
+    "id": "ch04_s02d_02",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.02D",
+    "sonraki": "ch04_s02d_03",
+    "kart_id": "C069"
+  },
+  {
+    "id": "ch04_s02d_03",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.02D",
+    "sonraki": "ch04_s02d_04",
+    "kart_id": "C070"
+  },
+  {
+    "id": "ch04_s02d_04",
+    "tip": "card_block",
+    "chapter": 4,
+    "source_ref": "IV.02D",
+    "sonraki": "ch04_s03",
+    "havuz": "divan",
+    "kart_sayisi": 9,
+    "kotalar": {}
+  },
+  {
+    "id": "ch04_s01k",
+    "tip": "dialogue",
+    "chapter": 4,
+    "source_ref": "IV.01K",
+    "sonraki": "ch04_s01k_02",
+    "sahne_id": "ch04_s01k"
+  },
+  {
+    "id": "ch04_s01k_02",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.01K",
+    "sonraki": "ch04_s01k_03",
+    "kart_id": "C071"
+  },
+  {
+    "id": "ch04_s01k_03",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.01K",
+    "sonraki": "ch04_s01k_04",
+    "kart_id": "C072"
+  },
+  {
+    "id": "ch04_s01k_04",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.01K",
+    "sonraki": "ch04_s01k_05",
+    "kart_id": "C073"
+  },
+  {
+    "id": "ch04_s01k_05",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.01K",
+    "sonraki": "ch04_s01k_06",
+    "kart_id": "C074"
+  },
+  {
+    "id": "ch04_s01k_06",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.01K",
+    "sonraki": "ch04_s01k_07",
+    "kart_id": "C075"
+  },
+  {
+    "id": "ch04_s01k_07",
+    "tip": "card_block",
+    "chapter": 4,
+    "source_ref": "IV.01K",
+    "sonraki": "ch04_s02k",
+    "havuz": "kilic",
+    "kart_sayisi": 16,
+    "kotalar": {
+      "akinci_beyi": 2,
+      "kale_kumandani": 2
+    }
+  },
+  {
+    "id": "ch04_s02k",
+    "tip": "cinematic",
+    "chapter": 4,
+    "source_ref": "IV.02K",
+    "sonraki": "ch04_s02k_02",
+    "sahne_id": "ch04_s02k",
+    "giris_kurali": "kilic_sinir"
+  },
+  {
+    "id": "ch04_s02k_02",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.02K",
+    "sonraki": "ch04_s02k_03",
+    "kart_id": "C076"
+  },
+  {
+    "id": "ch04_s02k_03",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.02K",
+    "sonraki": "ch04_s02k_04",
+    "kart_id": "C077"
+  },
+  {
+    "id": "ch04_s02k_04",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.02K",
+    "sonraki": "ch04_s02k_05",
+    "kart_id": "C078"
+  },
+  {
+    "id": "ch04_s02k_05",
+    "tip": "dialogue",
+    "chapter": 4,
+    "source_ref": "IV.02K",
+    "sonraki": "ch04_s02k_06",
+    "sahne_id": "ch04_s02k_05"
+  },
+  {
+    "id": "ch04_s02k_06",
+    "tip": "card_block",
+    "chapter": 4,
+    "source_ref": "IV.02K",
+    "sonraki": "ch04_s03",
+    "havuz": "kilic",
+    "kart_sayisi": 8,
+    "kotalar": {}
+  },
+  {
+    "id": "ch04_s01b",
+    "tip": "dialogue",
+    "chapter": 4,
+    "source_ref": "IV.01B",
+    "sonraki": "ch04_s01b_02",
+    "sahne_id": "ch04_s01b"
+  },
+  {
+    "id": "ch04_s01b_02",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.01B",
+    "sonraki": "ch04_s01b_03",
+    "kart_id": "C079"
+  },
+  {
+    "id": "ch04_s01b_03",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.01B",
+    "sonraki": "ch04_s01b_04",
+    "kart_id": "C080"
+  },
+  {
+    "id": "ch04_s01b_04",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.01B",
+    "sonraki": "ch04_s01b_05",
+    "kart_id": "C081"
+  },
+  {
+    "id": "ch04_s01b_05",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.01B",
+    "sonraki": "ch04_s01b_06",
+    "kart_id": "C082"
+  },
+  {
+    "id": "ch04_s01b_06",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.01B",
+    "sonraki": "ch04_s01b_07",
+    "kart_id": "C083"
+  },
+  {
+    "id": "ch04_s01b_07",
+    "tip": "card_block",
+    "chapter": 4,
+    "source_ref": "IV.01B",
+    "sonraki": "ch04_s02b",
+    "havuz": "baris",
+    "kart_sayisi": 16,
+    "kotalar": {
+      "elci": 2,
+      "kervan_basi": 2
+    }
+  },
+  {
+    "id": "ch04_s02b",
+    "tip": "cinematic",
+    "chapter": 4,
+    "source_ref": "IV.02B",
+    "sonraki": "ch04_s02b_02",
+    "sahne_id": "ch04_s02b"
+  },
+  {
+    "id": "ch04_s02b_02",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.02B",
+    "sonraki": "ch04_s02b_03",
+    "kart_id": "C084",
+    "bitis_kurali": "gecit_hazirligi"
+  },
+  {
+    "id": "ch04_s02b_03",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.02B",
+    "sonraki": "ch04_s02b_04",
+    "kart_id": "C085"
+  },
+  {
+    "id": "ch04_s02b_04",
+    "tip": "dialogue",
+    "chapter": 4,
+    "source_ref": "IV.02B",
+    "sonraki": "ch04_s02b_05",
+    "sahne_id": "ch04_s02b_04"
+  },
+  {
+    "id": "ch04_s02b_05",
+    "tip": "card_block",
+    "chapter": 4,
+    "source_ref": "IV.02B",
+    "sonraki": "ch04_s03",
+    "havuz": "baris",
+    "kart_sayisi": 9,
+    "kotalar": {}
+  },
+  {
+    "id": "ch04_s03",
+    "tip": "dialogue",
+    "chapter": 4,
+    "source_ref": "IV.03",
+    "sonraki": "ch04_s03_02",
+    "sahne_id": "ch04_s03"
+  },
+  {
+    "id": "ch04_s03_02",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.03",
+    "sonraki": "ch04_s03_03",
+    "kart_id": "C086"
+  },
+  {
+    "id": "ch04_s03_03",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.03",
+    "sonraki": "ch04_s03_04",
+    "kart_id": "C087"
+  },
+  {
+    "id": "ch04_s03_04",
+    "tip": "dialogue",
+    "chapter": 4,
+    "source_ref": "IV.03",
+    "sonraki": "ch04_s03_05",
+    "sahne_id": "ch04_s03_04"
+  },
+  {
+    "id": "ch04_s03_05",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.03",
+    "sonraki": "ch04_s03_06",
+    "kart_id": "C088"
+  },
+  {
+    "id": "ch04_s03_06",
+    "tip": "card_block",
+    "chapter": 4,
+    "source_ref": "IV.03",
+    "sonraki": "ch04_s04",
+    "havuz": "halk",
+    "kart_sayisi": 8,
+    "kotalar": {}
+  },
+  {
+    "id": "ch04_s04",
+    "tip": "dialogue",
+    "chapter": 4,
+    "source_ref": "IV.04",
+    "sonraki": "ch04_s04_02",
+    "sahne_id": "ch04_s04"
+  },
+  {
+    "id": "ch04_s04_02",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.04",
+    "sonraki": "ch04_s05",
+    "kart_id": "C089"
+  },
+  {
+    "id": "ch04_s05",
+    "tip": "dialogue",
+    "chapter": 4,
+    "source_ref": "IV.05",
+    "sonraki": "ch04_s05_02",
+    "sahne_id": "ch04_s05"
+  },
+  {
+    "id": "ch04_s05_02",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.05",
+    "sonraki": "ch04_s05_03",
+    "kart_id": "C090"
+  },
+  {
+    "id": "ch04_s05_03",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.05",
+    "sonraki": "ch04_s06",
+    "kart_id": "C091",
+    "bilgi_ac": [
+      "bahce_konusmasi"
+    ]
+  },
+  {
+    "id": "ch04_s06",
+    "tip": "dialogue",
+    "chapter": 4,
+    "source_ref": "IV.06",
+    "sonraki": "ch04_s07",
+    "sahne_id": "ch04_s06",
+    "giris_kurali": "selcen_mektup",
+    "bilgi_ac": [
+      "darbe_mektup"
+    ],
+    "bitis_kurali": "selcen_mektup_bitis"
+  },
+  {
+    "id": "ch04_s07",
+    "tip": "dialogue",
+    "chapter": 4,
+    "source_ref": "IV.07",
+    "sonraki": "ch04_s07_02",
+    "sahne_id": "ch04_s07"
+  },
+  {
+    "id": "ch04_s07_02",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.07",
+    "sonraki": "ch04_s07_03",
+    "kart_id": "C092"
+  },
+  {
+    "id": "ch04_s07_03",
+    "tip": "story_card",
+    "chapter": 4,
+    "source_ref": "IV.07",
+    "sonraki": "ch04_s07_04",
+    "kart_id": "C093",
+    "bitis_kurali": "erken_itiraf"
+  },
+  {
+    "id": "ch04_s07_04",
+    "tip": "dialogue",
+    "chapter": 4,
+    "source_ref": "IV.07",
+    "sonraki": "ch05_s01",
+    "sahne_id": "ch04_s07_04",
+    "olaylar": [
+      "arsiv_suretleri"
+    ],
+    "bilgi_ac": [
+      "selim_itiraf",
+      "ahu_itiraf",
+      "arsiv_kopyalari"
+    ]
+  },
+  {
+    "id": "ch04_rota_baslangic",
+    "tip": "gate",
+    "chapter": 4,
+    "source_ref": "IV.01",
+    "strateji": "first_match",
+    "dallar": [
+      {
+        "gerekli_gecmis": {
+          "olaylar": [
+            "rota_divan"
+          ]
+        },
+        "hedef": "ch04_rota_divan_sahne"
+      },
+      {
+        "gerekli_gecmis": {
+          "olaylar": [
+            "rota_kilic"
+          ],
+          "gerceklesmemis_olaylar": [
+            "rota_divan"
+          ]
+        },
+        "hedef": "ch04_rota_kilic_sahne"
+      }
+    ],
+    "fallback": "ch04_rota_baris_sahne"
+  }
+]

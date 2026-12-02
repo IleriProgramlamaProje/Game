@@ -1,0 +1,18 @@
+{
+  "min": 0,
+  "max": 100,
+  "varsayilan": 50,
+  "istenen": 2,
+  "diger": -2,
+  "belirsiz": 0,
+  "siyasi": {
+    "ic_toplam": 195,
+    "askeri_toplam": 195,
+    "asgari_yonetim": 35,
+    "asgari_ordu": 35,
+    "asgari_para": 25,
+    "anlasma_guveni": 65,
+    "ideal_ortak": 80,
+    "duzenli_devir_yonetimi": 15
+  }
+}

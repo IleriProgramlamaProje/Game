@@ -1,0 +1,336 @@
+[
+  {
+    "id": "saray",
+    "roller": [
+      "vezir",
+      "kadi",
+      "baskatip",
+      "saray_hatun",
+      "elci",
+      "beylerbeyi",
+      "soytari",
+      "akinci_beyi",
+      "kale_kumandani",
+      "gozcu_basi",
+      "sinir_beyi",
+      "koy_kethudasi",
+      "dervis",
+      "ciftci",
+      "hekim",
+      "ozan",
+      "coban",
+      "hazinedar",
+      "ahi_ustasi",
+      "kervan_basi",
+      "demirci_usta",
+      "hanci",
+      "tuccar"
+    ],
+    "konular": [],
+    "kacinilan_konular": [
+      "evlilik",
+      "saray_evliligi"
+    ],
+    "oncelikli_konular": [
+      "beylerin_bagliligi",
+      "saray_harcamalari",
+      "yoksullara_yardim",
+      "ipek_ticareti",
+      "koy_gocleri",
+      "hakimiyete_yemin"
+    ]
+  },
+  {
+    "id": "kayit_sinir",
+    "roller": [
+      "vezir",
+      "kadi",
+      "baskatip",
+      "saray_hatun",
+      "elci",
+      "beylerbeyi",
+      "soytari",
+      "akinci_beyi",
+      "kale_kumandani",
+      "gozcu_basi",
+      "sinir_beyi",
+      "koy_kethudasi",
+      "dervis",
+      "ciftci",
+      "hekim",
+      "ozan",
+      "coban",
+      "hazinedar",
+      "ahi_ustasi",
+      "kervan_basi",
+      "demirci_usta",
+      "hanci",
+      "tuccar"
+    ],
+    "konular": [],
+    "kacinilan_konular": [
+      "evlilik",
+      "saray_evliligi"
+    ],
+    "oncelikli_konular": [
+      "kayip_kayitlar",
+      "sahte_akce",
+      "kadi_karari",
+      "elci",
+      "esirler",
+      "gozcu_haberleri",
+      "kacak_askerler"
+    ]
+  },
+  {
+    "id": "divan",
+    "roller": [
+      "vezir",
+      "kadi",
+      "baskatip",
+      "saray_hatun",
+      "elci",
+      "beylerbeyi",
+      "soytari",
+      "akinci_beyi",
+      "kale_kumandani",
+      "gozcu_basi",
+      "sinir_beyi",
+      "koy_kethudasi",
+      "dervis",
+      "ciftci",
+      "hekim",
+      "ozan",
+      "coban",
+      "hazinedar",
+      "ahi_ustasi",
+      "kervan_basi",
+      "demirci_usta",
+      "hanci",
+      "tuccar"
+    ],
+    "konular": [],
+    "kacinilan_konular": [
+      "evlilik",
+      "saray_evliligi"
+    ],
+    "oncelikli_konular": [
+      "kadi_karari",
+      "kayip_kayitlar",
+      "han_gelirleri",
+      "beylerin_bagliligi",
+      "mal_saklayan_tuccarlar",
+      "borc"
+    ]
+  },
+  {
+    "id": "kilic",
+    "roller": [
+      "vezir",
+      "kadi",
+      "baskatip",
+      "saray_hatun",
+      "elci",
+      "beylerbeyi",
+      "soytari",
+      "akinci_beyi",
+      "kale_kumandani",
+      "gozcu_basi",
+      "sinir_beyi",
+      "koy_kethudasi",
+      "dervis",
+      "ciftci",
+      "hekim",
+      "ozan",
+      "coban",
+      "hazinedar",
+      "ahi_ustasi",
+      "kervan_basi",
+      "demirci_usta",
+      "hanci",
+      "tuccar"
+    ],
+    "konular": [],
+    "kacinilan_konular": [
+      "evlilik",
+      "saray_evliligi"
+    ],
+    "oncelikli_konular": [
+      "asker_toplama",
+      "kacak_askerler",
+      "asker_egitimi",
+      "kusatma",
+      "rehine",
+      "gozcu_haberleri",
+      "esirler"
+    ]
+  },
+  {
+    "id": "baris",
+    "roller": [
+      "vezir",
+      "kadi",
+      "baskatip",
+      "saray_hatun",
+      "elci",
+      "beylerbeyi",
+      "soytari",
+      "akinci_beyi",
+      "kale_kumandani",
+      "gozcu_basi",
+      "sinir_beyi",
+      "koy_kethudasi",
+      "dervis",
+      "ciftci",
+      "hekim",
+      "ozan",
+      "coban",
+      "hazinedar",
+      "ahi_ustasi",
+      "kervan_basi",
+      "demirci_usta",
+      "hanci",
+      "tuccar"
+    ],
+    "konular": [],
+    "kacinilan_konular": [
+      "evlilik",
+      "saray_evliligi"
+    ],
+    "oncelikli_konular": [
+      "ipek_ticareti",
+      "elci",
+      "komsu_krallikla_antlasma",
+      "siginmaci_bey",
+      "rehine",
+      "goc_edenler"
+    ]
+  },
+  {
+    "id": "halk",
+    "roller": [
+      "vezir",
+      "kadi",
+      "baskatip",
+      "saray_hatun",
+      "elci",
+      "beylerbeyi",
+      "soytari",
+      "akinci_beyi",
+      "kale_kumandani",
+      "gozcu_basi",
+      "sinir_beyi",
+      "koy_kethudasi",
+      "dervis",
+      "ciftci",
+      "hekim",
+      "ozan",
+      "coban",
+      "hazinedar",
+      "ahi_ustasi",
+      "kervan_basi",
+      "demirci_usta",
+      "hanci",
+      "tuccar"
+    ],
+    "konular": [],
+    "kacinilan_konular": [
+      "evlilik",
+      "saray_evliligi"
+    ],
+    "oncelikli_konular": [
+      "yetimler",
+      "cekirge",
+      "goc_edenler",
+      "kuyu_kazma",
+      "ekmek_fiyati",
+      "yaslilarin_bakimi",
+      "halkin_sikayet_turkuleri",
+      "dervis"
+    ]
+  },
+  {
+    "id": "kriz",
+    "roller": [
+      "vezir",
+      "kadi",
+      "baskatip",
+      "saray_hatun",
+      "elci",
+      "beylerbeyi",
+      "soytari",
+      "akinci_beyi",
+      "kale_kumandani",
+      "gozcu_basi",
+      "sinir_beyi",
+      "koy_kethudasi",
+      "dervis",
+      "ciftci",
+      "hekim",
+      "ozan",
+      "coban",
+      "hazinedar",
+      "ahi_ustasi",
+      "kervan_basi",
+      "demirci_usta",
+      "hanci",
+      "tuccar"
+    ],
+    "konular": [],
+    "kacinilan_konular": [
+      "evlilik",
+      "saray_evliligi"
+    ],
+    "oncelikli_konular": [
+      "gozcu_haberleri",
+      "kayip_kayitlar",
+      "sahte_akce",
+      "kacak_askerler",
+      "beylerin_bagliligi",
+      "borc",
+      "saray_harcamalari"
+    ]
+  },
+  {
+    "id": "toparlanma",
+    "roller": [
+      "vezir",
+      "kadi",
+      "baskatip",
+      "saray_hatun",
+      "elci",
+      "beylerbeyi",
+      "soytari",
+      "akinci_beyi",
+      "kale_kumandani",
+      "gozcu_basi",
+      "sinir_beyi",
+      "koy_kethudasi",
+      "dervis",
+      "ciftci",
+      "hekim",
+      "ozan",
+      "coban",
+      "hazinedar",
+      "ahi_ustasi",
+      "kervan_basi",
+      "demirci_usta",
+      "hanci",
+      "tuccar"
+    ],
+    "konular": [],
+    "kacinilan_konular": [
+      "evlilik",
+      "saray_evliligi"
+    ],
+    "oncelikli_konular": [
+      "goc_edenler",
+      "yoksullara_yardim",
+      "yetimler",
+      "kuyu_kazma",
+      "han_gelirleri",
+      "kadi_karari",
+      "borc"
+    ]
+  }
+]

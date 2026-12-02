@@ -11,6 +11,14 @@ public sealed partial class HikayePaketi
         var uyarilar = new List<string>();
         Sart(Denge.Min < Denge.Max && Denge.Varsayilan >= Denge.Min && Denge.Varsayilan <= Denge.Max &&
             Denge.Istenen > 0 && Denge.Diger < 0 && Denge.Belirsiz == 0, "İlişki dengesi geçersiz.");
+        if (Manifest.KrizPolitikasi == "kuyrukla")
+        {
+            var siyasi = Denge.Siyasi;
+            Sart(siyasi != null && siyasi.IcToplam is >= 0 and <= 300 && siyasi.AskeriToplam is >= 0 and <= 300 &&
+                new[] { siyasi.AsgariYonetim, siyasi.AsgariOrdu, siyasi.AsgariPara, siyasi.AnlasmaGuveni,
+                    siyasi.IdealOrtak, siyasi.DuzenliDevirYonetimi }.All(n => n is >= 0 and <= 100),
+                "Siyasi denge ve prototip eşikleri geçersiz.");
+        }
         Sart(roller.SetEquals(Roller.Keys), "Karakter kataloğu mevcut rollerin her birini kapsamalı.");
         Sart(Roller.Count == 23 && (!yayin || Karakterler.Count == 31) &&
             Karakterler.Values.Where(k => k.Rol == null).Select(k => k.Id).ToHashSet()
@@ -82,12 +90,15 @@ public sealed partial class HikayePaketi
         }
         foreach (var h in Havuzlar.Values)
             Sart(h.Roller?.Length > 0 && h.Roller.All(r => r != null && roller.Contains(r)) &&
-                h.Konular != null && h.Konular.All(Kart.GecerliKimlik), $"{h.Id}: havuz filtresi geçersiz.");
+                h.Konular != null && h.Konular.Concat(h.KacinilanKonular ?? []).Concat(h.OncelikliKonular ?? [])
+                    .All(Kart.GecerliKimlik), $"{h.Id}: havuz filtresi geçersiz.");
 
         Sart(Chapterlar.Count > 0 && Chapterlar.Keys.Order().SequenceEqual(Enumerable.Range(1, Chapterlar.Count)),
             "Chapter numaraları 1'den başlayarak sıralı olmalı.");
         foreach (var c in Chapterlar.Values)
             Sart(c.SureHedefSn > 0 && !string.IsNullOrWhiteSpace(c.Baslik) &&
+                (Manifest.KrizPolitikasi != "kuyrukla" || c.AyBaslangic is >= 0 &&
+                    c.AyBitis >= c.AyBaslangic && c.AyBitis <= 18) &&
                 c.Giris != null && Dugumler.TryGetValue(c.Giris, out var giris) && giris.Chapter == c.Id,
                 $"Chapter {c.Id}: başlık, süre veya giriş geçersiz.");
         Sart(Manifest.Baslangic == Chapterlar[1].Giris, "Manifest başlangıcı ilk chapter girişiyle uyuşmuyor.");
@@ -97,6 +108,8 @@ public sealed partial class HikayePaketi
         var siyasiSonlar = Finaller.Siyasi.Concat(Finaller.RotaFallback).Select(f => f.Id).ToHashSet();
 
         var olaylar = new HashSet<string>(StringComparer.Ordinal);
+        bool tamAnlati = Manifest.KrizPolitikasi == "kuyrukla";
+        if (tamAnlati) olaylar.UnionWith(HikayeOturumu.AnlatiOlaylari);
         foreach (var kart in OzelKartlar.Values)
         {
             Sart(kart.Id.Length == 4 && kart.Id[0] == 'C' && kart.Id[1..].All(char.IsAsciiDigit) &&
@@ -111,9 +124,15 @@ public sealed partial class HikayePaketi
                 olaylar.UnionWith(secenek.Events ?? []);
             }
         }
+        if (Manifest.KrizPolitikasi == "kuyrukla")
+            Sart(Enumerable.Range(127, 8).All(n => OzelKartlar.ContainsKey($"C{n}")), "Kriz kuyruğu sekiz kart gerektirir.");
         foreach (var d in Dugumler.Values)
         {
             Sart(d.SourceRef == null || Kart.GecerliKimlik(d.SourceRef), $"{d.Id}: kaynak referansı geçersiz.");
+            Sart(new[] { d.GirisKurali, d.BitisKurali }.All(k => k == null ||
+                    tamAnlati && HikayeOturumu.AnlatiKurallari.Contains(k)) &&
+                (d.RotaAdi == null || tamAnlati && d.Tip == "route_entry" && d.RotaAdi is "divan" or "kilic" or "baris"),
+                $"{d.Id}: anlatı kuralı veya rota kimliği geçersiz.");
             OlaylariDogrula(d.Olaylar, d.Id);
             olaylar.UnionWith(d.Olaylar ?? []);
             if (d.Tip != "story_card" || d.KartId != null) continue;
@@ -221,10 +240,15 @@ public sealed partial class HikayePaketi
                     Sart(Manifest.Kesit && d.Sonraki == null && d.SahneId == null,
                         $"{d.Id}: kesit bitişi yalnızca kesit paketinde terminal olabilir.");
                     break;
+                case "route_entry":
+                    Sart(tamAnlati && d.RotaAdi != null, $"{d.Id}: rota girişi bir rota kimliği gerektirir.");
+                    break;
                 default: throw new FormatException($"{d.Id}: bilinmeyen düğüm türü {d.Tip}");
             }
             if (d.Tip is not ("ending" or "slice_end" or "gate")) Sart(d.Sonraki != null, $"{d.Id}: sonraki düğüm eksik.");
         }
+        foreach (var b in Gunluk.Values)
+            GecmisiDogrula(b.GerekliGecmis, olaylar, siyasiSonlar, b.Id);
 
         var tamamlanan = new HashSet<string>();
         var ziyaretYolu = new HashSet<string>();
@@ -265,7 +289,31 @@ public sealed partial class HikayePaketi
                 f.SiyasiSonlar.All(siyasiSonlar.Contains)), $"{f.Id}: epilog siyasi sonuç kısıtı geçersiz.");
             if (!HikayeKosulu.Bos(f.Kosul)) HikayeKosulu.Eslesir(f.Kosul, iliskiler);
         }
-        Sart(Manifest.Kesit || Finaller.SiyasiFallback != null && Finaller.EpilogFallback != null &&
+        foreach (var sahne in Sahneler.Values)
+        foreach (var satir in sahne.Satirlar)
+        {
+            if (!HikayeKosulu.Bos(satir.Kosul)) HikayeKosulu.Eslesir(satir.Kosul, iliskiler);
+            GecmisiDogrula(satir.GerekliGecmis, olaylar, siyasiSonlar, sahne.Id);
+        }
+        Sart(!tamAnlati || Finaller.SonSahne != null && Sahneler.ContainsKey(Finaller.SonSahne) &&
+            Finaller.Siyasi.Length == 7 && Finaller.Epilog.Length == 6, "Tam senaryo siyasi ve kişisel kapanışları gerektirir.");
+        var album = Indeks(EpilogAlbumu, e => e.KarakterId, "karakter epilogu");
+        Sart(!tamAnlati || album.Keys.ToHashSet().SetEquals(Karakterler.Keys), "Epilog albümü tüm karakterleri kapsamalı.");
+        foreach (var kayit in album.Values)
+            Sart(Karakterler.ContainsKey(kayit.KarakterId) && kayit.Varyantlar is { Length: > 0 } &&
+                kayit.Varyantlar.All(v => v != null && !string.IsNullOrWhiteSpace(v.Metin) &&
+                    (v.Olay == null || olaylar.Contains(v.Olay))) &&
+                kayit.Varyantlar.Select(v => v.Olay).Distinct().Count() == kayit.Varyantlar.Length,
+                $"{kayit.KarakterId}: epilog albümü kaydı geçersiz.");
+        var envanter = Indeks(VarlikEnvanteri, v => v.Id, "varlık envanteri");
+        Sart(!tamAnlati || envanter.Keys.ToHashSet().SetEquals(Varliklar.Keys), "Varlık envanteri paket yollarını kapsamalı.");
+        foreach (var kayit in envanter.Values)
+            Sart(Varliklar.ContainsKey(kayit.Id) && kayit.Tip is "portre" or "mekan" or "sahne" or "ses" &&
+                !string.IsNullOrWhiteSpace(kayit.Kaynak) && !string.IsNullOrWhiteSpace(kayit.Lisans) &&
+                kayit.Sha256 is { Length: 64 } && kayit.Sha256.All(c => c is >= '0' and <= '9' or >= 'a' and <= 'f') &&
+                (kayit.Fallback == null || kayit.Fallback != kayit.Id && envanter.ContainsKey(kayit.Fallback)),
+                $"{kayit.Id}: varlık envanteri kaydı geçersiz.");
+        Sart(Manifest.Kesit || tamAnlati || Finaller.SiyasiFallback != null && Finaller.EpilogFallback != null &&
             Finaller.Siyasi.Any(f => f.Id == Finaller.SiyasiFallback && VarsayilanFinal(f)) &&
             Finaller.Epilog.Any(f => f.Id == Finaller.EpilogFallback && VarsayilanFinal(f)),
             "Siyasi ve kişisel koşulsuz fallback gerekli.");

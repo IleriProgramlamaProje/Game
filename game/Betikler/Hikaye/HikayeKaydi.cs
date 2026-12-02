@@ -16,7 +16,9 @@ public sealed record HikayeCheckpoint(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string[] Olaylar = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string[] YalnizOyuncuBilgileri = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string SiyasiSon = null,
-    string InstanceToken = null, Dictionary<string, Dictionary<string, string>> AktorBilgileri = null);
+    string InstanceToken = null, Dictionary<string, Dictionary<string, string>> AktorBilgileri = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] HikayeKrizAnligi Kriz = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] HikayeIktidar? Iktidar = null);
 public sealed record HikayeKayit(
     int SchemaVersion, string ContentVersion, string Mod, ulong Seed, HikayeGirdi[] Girdiler,
     HikayeCheckpoint Checkpoint, string ContentHash, Guid RunId, int EventSeq);
@@ -42,7 +44,9 @@ public sealed partial class HikayeOturumu
         OyuncuBilgisi.SetEquals(_aktorBilgileri[Oyuncu]) ? null :
             OyuncuBilgisi.Except(_aktorBilgileri[Oyuncu]).Order(StringComparer.Ordinal).ToArray(),
         SiyasiSon, Asama == HikayeAsama.Bitti ? null : Kimlik,
-        _aktorBilgileri.OrderBy(k => k.Key, StringComparer.Ordinal).ToDictionary(k => k.Key, k => BilgiAnligi(k.Value)));
+        _aktorBilgileri.OrderBy(k => k.Key, StringComparer.Ordinal).ToDictionary(k => k.Key, k => BilgiAnligi(k.Value)),
+        KrizKuyruguVar ? new(_sinirDonemleri, _bekleyenKrizler.ToArray(), _aktifKriz, _blokKrizSayisi, _oncekiKartKriz) : null,
+        KrizKuyruguVar ? Iktidar : null);
 
     private Dictionary<string, string> BilgiAnligi(IEnumerable<string> bilgiler) =>
         bilgiler.Order(StringComparer.Ordinal).ToDictionary(id => id, id => _paket.Gunluk[id].Seviye);
@@ -85,6 +89,26 @@ public static class HikayeKayitDeposu
     private static readonly object YazmaKilidi = new();
 
     public static bool Var(string yol) => File.Exists(yol) || File.Exists(YedekYolu(yol));
+
+    public static string[] KesifleriOku(string yol)
+    {
+        if (!File.Exists(yol)) return [];
+        var kesifler = HikayePaketi.Coz<string[]>(File.ReadAllText(yol), "hikâye profili");
+        if (kesifler.Any(k => !Kart.GecerliKimlik(k)))
+            throw new FormatException("Hikâye profilindeki keşif kimliği geçersiz.");
+        return kesifler;
+    }
+
+    public static void KesifKaydet(string yol, string son)
+    {
+        lock (YazmaKilidi)
+        {
+            using var kilit = SlotaYazmaKilidi(yol);
+            var onceki = KesifleriOku(yol);
+            if (!onceki.Contains(son))
+                AtomikYaz(yol, JsonSerializer.Serialize(onceki.Append(son).Order(StringComparer.Ordinal)));
+        }
+    }
 
     public static HikayeOturumu Isle(string yol, HikayeOturumu oturum, Func<HikayeOturumu, bool> islem)
     {

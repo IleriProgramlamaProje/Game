@@ -1,0 +1,140 @@
+{
+  "siyasi": [
+    {
+      "id": "altin_cag_ideal",
+      "baslik": "Altın Çağ",
+      "sahne_id": "ch06_s07a",
+      "gerekli_gecmis": {
+        "olaylar": [
+          "altin_cag_ideal"
+        ]
+      }
+    },
+    {
+      "id": "altin_cag_mutevazi",
+      "baslik": "Altın Çağ",
+      "sahne_id": "ch06_s07a",
+      "gerekli_gecmis": {
+        "olaylar": [
+          "altin_cag_mutevazi"
+        ]
+      }
+    },
+    {
+      "id": "demir_taht",
+      "baslik": "Demir Taht",
+      "sahne_id": "ch06_s07b",
+      "gerekli_gecmis": {
+        "olaylar": [
+          "demir_taht"
+        ]
+      }
+    },
+    {
+      "id": "iki_sancak",
+      "baslik": "İki Sancak",
+      "sahne_id": "ch06_s07c",
+      "gerekli_gecmis": {
+        "olaylar": [
+          "iki_sancak"
+        ]
+      }
+    },
+    {
+      "id": "kirik_tac",
+      "baslik": "Kırık Taç",
+      "sahne_id": "ch06_s07d",
+      "gerekli_gecmis": {
+        "olaylar": [
+          "kirik_tac"
+        ]
+      }
+    },
+    {
+      "id": "son_han",
+      "baslik": "Son Han",
+      "sahne_id": "ch06_s07e",
+      "gerekli_gecmis": {
+        "olaylar": [
+          "son_han"
+        ]
+      }
+    },
+    {
+      "id": "sessiz_veda",
+      "baslik": "Sessiz Veda",
+      "sahne_id": "ch06_s07f",
+      "gerekli_gecmis": {
+        "olaylar": [
+          "sessiz_veda"
+        ]
+      }
+    }
+  ],
+  "epilog": [
+    {
+      "id": "g1",
+      "baslik": "Bizim evimiz",
+      "sahne_id": "ch06_s09g1",
+      "gerekli_gecmis": {
+        "olaylar": [
+          "g1"
+        ]
+      }
+    },
+    {
+      "id": "g2",
+      "baslik": "Yeni bir söz",
+      "sahne_id": "ch06_s09g2",
+      "gerekli_gecmis": {
+        "olaylar": [
+          "g2"
+        ]
+      }
+    },
+    {
+      "id": "g3",
+      "baslik": "Yalnız bir sabah",
+      "sahne_id": "ch06_s09g3",
+      "gerekli_gecmis": {
+        "olaylar": [
+          "g3"
+        ]
+      }
+    },
+    {
+      "id": "g4",
+      "baslik": "İki ayrı hayat",
+      "sahne_id": "ch06_s09g4",
+      "gerekli_gecmis": {
+        "olaylar": [
+          "g4"
+        ]
+      }
+    },
+    {
+      "id": "g5",
+      "baslik": "Saklanan taş",
+      "sahne_id": "ch06_s09g5",
+      "gerekli_gecmis": {
+        "olaylar": [
+          "g5"
+        ]
+      }
+    },
+    {
+      "id": "g6",
+      "baslik": "Aynı masanın iki ucu",
+      "sahne_id": "ch06_s09g6",
+      "gerekli_gecmis": {
+        "olaylar": [
+          "g6"
+        ]
+      }
+    }
+  ],
+  "rota_fallback": [],
+  "siyasi_fallback": "son_han",
+  "epilog_fallback": "g3",
+  "son_sahne": "ch06_s10"
+}

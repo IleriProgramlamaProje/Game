@@ -1,0 +1,186 @@
+[
+  {
+    "id": "orhan_olumu",
+    "baslik": "Orhan’ın ölümü",
+    "metin": "Orhan Han sınır çatışmasında öldü. Togan son anı görmedi.",
+    "seviye": "taniklik",
+    "dugum": "ch01_s02",
+    "sekme": "gecmis",
+    "karakter_id": "orhan"
+  },
+  {
+    "id": "gecit_soylenti",
+    "baslik": "Gönderilmemiş mektup",
+    "metin": "Orhan’ın Karasu’ya verdiği eski bir söz olabilir.",
+    "seviye": "soylenti",
+    "dugum": "ch01_s09",
+    "sekme": "gecmis"
+  },
+  {
+    "id": "gecit_talebi",
+    "baslik": "Karasu’nun talebi",
+    "metin": "Karasu Kızıl Geçit’i istiyor. Orhan’ın taahhüdünün tamamı henüz bilinmiyor.",
+    "seviye": "taniklik",
+    "dugum": "ch02_s08",
+    "sekme": "gecmis",
+    "yerine_gectigi": "gecit_soylenti"
+  },
+  {
+    "id": "gecit_sozu",
+    "baslik": "Kızıl Geçit sözü",
+    "metin": "Karasu’nun askerî yardımı karşılığında Orhan Kızıl Geçit’in teslimini taahhüt etmiş.",
+    "seviye": "dogrulanmis",
+    "dugum": "ch03_s02_08",
+    "sekme": "gecmis",
+    "yerine_gectigi": "gecit_talebi"
+  },
+  {
+    "id": "orhan_haksizliklar",
+    "baslik": "Sürgün ve mülk kayıtları",
+    "metin": "Sürgün edilen aileler ve mülklere el konulması eski defterlerde kayıtlı.",
+    "seviye": "dogrulanmis",
+    "dugum": "ch03_s03_08",
+    "sekme": "gecmis",
+    "karakter_id": "orhan"
+  },
+  {
+    "id": "eren_tanik",
+    "baslik": "Eren’in kimliği",
+    "metin": "Eren, sürgün edilen ve toprağına el konulan beyin oğlu.",
+    "seviye": "dogrulanmis",
+    "dugum": "ch03_s04_03",
+    "sekme": "gecmis",
+    "karakter_id": "eren"
+  },
+  {
+    "id": "orhan_miras",
+    "baslik": "Orhan’ın tercihi",
+    "metin": "Orhan’ın Togan’ı hükümdarlığa uygun gördüğüne ilişkin işaretler var.",
+    "seviye": "soylenti",
+    "dugum": "ch03_s05_04",
+    "sekme": "gecmis",
+    "karakter_id": "orhan"
+  },
+  {
+    "id": "darbe_mektup",
+    "baslik": "Mühürlü mektup",
+    "metin": "Selcen’in babasının mektubunda Togan’a yapılacak bir teklif ve Selcen’in saraydan çıkarılması anılıyor.",
+    "seviye": "taniklik",
+    "dugum": "ch04_s06",
+    "sekme": "gecmis",
+    "aktorler": [
+      "player",
+      "selcen"
+    ],
+    "karakter_id": "selcen"
+  },
+  {
+    "id": "ahu_raporu",
+    "baslik": "Ahu’nun raporları",
+    "metin": "Elçilik sureti Ahu’nun Akçay’daki askerî ve siyasi gelişmeleri Karasu’ya bildirdiğini doğruluyor.",
+    "seviye": "dogrulanmis",
+    "dugum": "ch05_s01_03",
+    "sekme": "gecmis",
+    "karakter_id": "ahu",
+    "yerine_gectigi": "ahu_itiraf"
+  },
+  {
+    "id": "selim_mektuplari",
+    "baslik": "Selim’in yazışmaları",
+    "metin": "Selim’in Demirhan’a bilgi verdiği imzalı mektuplar ve suretlerle doğrulandı.",
+    "seviye": "dogrulanmis",
+    "dugum": "ch05_s03_04",
+    "sekme": "gecmis",
+    "aktorler": [
+      "player",
+      "aras",
+      "elif",
+      "idris"
+    ],
+    "karakter_id": "selim",
+    "yerine_gectigi": "selim_itiraf"
+  },
+  {
+    "id": "darbe_plani",
+    "baslik": "Taht değişikliği planı",
+    "metin": "Kutalmış’ın Akçay muhalefetini desteklediği ve bir taht değişikliği hazırladığı doğrulandı.",
+    "seviye": "dogrulanmis",
+    "dugum": "ch05_s04_05",
+    "sekme": "gecmis",
+    "aktorler": [
+      "player",
+      "aras",
+      "selcen",
+      "idris",
+      "suna"
+    ],
+    "karakter_id": "selcen",
+    "yerine_gectigi": "darbe_mektup"
+  },
+  {
+    "id": "selim_itiraf",
+    "baslik": "Selim’in erken itirafı",
+    "metin": "Selim kendi yazışmalarını ve Demirhan mühürlü suretleri Aras’a teslim etti.",
+    "seviye": "taniklik",
+    "dugum": "ch04_s07_04",
+    "sekme": "gecmis",
+    "karakter_id": "selim",
+    "aktorler": [
+      "player",
+      "aras",
+      "selim"
+    ],
+    "gerekli_gecmis": {
+      "olaylar": [
+        "selim_erken"
+      ]
+    }
+  },
+  {
+    "id": "ahu_itiraf",
+    "baslik": "Ahu’nun erken itirafı",
+    "metin": "Ahu Karasu’dan aldığı arşiv görevini ve gönderdiği raporları Aras’a anlattı.",
+    "seviye": "taniklik",
+    "dugum": "ch04_s07_04",
+    "sekme": "gecmis",
+    "karakter_id": "ahu",
+    "aktorler": [
+      "player",
+      "aras",
+      "ahu"
+    ],
+    "gerekli_gecmis": {
+      "olaylar": [
+        "ahu_erken"
+      ]
+    }
+  },
+  {
+    "id": "arsiv_kopyalari",
+    "baslik": "Arşiv suretleri",
+    "metin": "Elif ve İdris, asıl belgelerden ayrı kayıtlar koruma altına aldı.",
+    "seviye": "taniklik",
+    "dugum": "ch04_s07_04",
+    "sekme": "gecmis",
+    "karakter_id": "elif",
+    "aktorler": [
+      "player",
+      "elif",
+      "idris"
+    ]
+  },
+  {
+    "id": "bahce_konusmasi",
+    "karakter_id": "selcen",
+    "baslik": "İki kadın, bir ev",
+    "metin": "Selcen ve Ahu, geçmişin, elçilik görevinin ve saraydaki hayatın birbirine değdiği yerleri konuştular.",
+    "seviye": "taniklik",
+    "dugum": "ch04_s05_03",
+    "sekme": "baglar",
+    "aktorler": [
+      "player",
+      "selcen",
+      "ahu"
+    ]
+  }
+]

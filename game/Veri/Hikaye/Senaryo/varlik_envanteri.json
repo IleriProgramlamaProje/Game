@@ -1,0 +1,397 @@
+[
+  {
+    "id": "ahi_babasi",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/ahi_babasi.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "7058808cf910e5b4eb157512c0ce84cc82482cfdf09a65ce5fac0cf7bf54072d",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "akinci_beyi",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/akinci_beyi.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "3f9427983d53fb8fcf229098facdee681e1323203814e084b708a05e8a41a680",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "bas_hekim",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/bas_hekim.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "b88847ecebe79d2224e8b22abefe9eef58a82fa5fc55e78cafc49fccfc22e40b",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "baskatip",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/baskatip.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "a79883b2e0a2122fff8edb729e63afc8060583945147b1dea04ec53e8510bfb9",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "beylerbeyi",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/beylerbeyi.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "5480e4d929a7eff1aa2f8b71f1388b9f8be9b2f8ac335adaeee5eba4011952cb",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "casusbasi",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/casusbasi.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "6ded09815fc67f646c005979a032949d2df7e51f564fb291cfe08f8c81e727e0",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "ciftci",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/ciftci.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "e110f810ac773c2f774ff1283be2bc26ac0f8fe45662f381edada476f3675bdf",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "coban",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/coban.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "8f2b9a388df796800dc255d6ef50daa64110412df55a5dd9925da34a3315302d",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "defterdar",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/defterdar.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "bd8b39c259901fb5c07d28d93b10a63de4a925ea13316743770a1202d95b77df",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "demirci_usta",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/demirci_usta.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "ab467f79d43de56fca9757b72aed10fd16ac2aaa82213d81b8fe2ce8b610ae8b",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "elci",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/elci.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "6f28122bb45fa6cfa552d7a8759fd7ce796c107f31c20d6a6f0c19df09691283",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "hanci",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/hanci.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "57c3fbf41ee0e4c3218d7e07cb0b3af578d2dcef8a6e69e567064caf76195e96",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "hukumdar_bey",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/hukumdar_bey.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "dab34b1d199e264647a28fbf7d4d7e607c52547aca30ac8faad6ed5023098e04",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "hukumdar_hatun",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/hukumdar_hatun.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "801f8faa2177eeddaf5b870fa829064fdff222dfe29c019009c6daf3db605ec5",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "kadi",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/kadi.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "842a3884e885464088a9c0c107468311d68ce9e62619c71724fa91c110b0bb3a",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "kale_kumandani",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/kale_kumandani.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "4a23a6b803739ca5967d78cf6306a35f124101e18221c49348e12725cdbccc68",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "kam_ata",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/kam_ata.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "92ed6baf0a60ea0d23b769443505bdca46f9f13b52bcb8bff271a8d9dffdcdce",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "kervan_basi",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/kervan_basi.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "9c97037ad6bd8df7e24c4784588f07f6be8c4d4d02b010ee44caa1ab75ec913d",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "koy_yaslisi",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/koy_yaslisi.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "4bbbab9398ece42a0792b23376718a482e47e9b244de9d142719d094c971b65b",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "ozan",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/ozan.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "577d3ce7f34d7e95f9db787c88e680b8820d95df633f1b0856a0347d42b131aa",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "sinir_beyi",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/sinir_beyi.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "4e1412006e5831aa452dcbb3e9187dab6ca68c8834329c90a9f0c5be1a90267e",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "soytari",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/soytari.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "e7defc456812183243ff3176f628407a7dd5b6f24c396b4c2a5a31782ad36e7c",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "tuccar",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/tuccar.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "e2c220cd3891f7c8c813f6d327c1f09bd73e3de3b96f5bebc73eed54c68b177d",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "valide_hatun",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/valide_hatun.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "2dd8e8ff925b6d6d45dcef9ddbb43e0e88f36b3de6d15aac1ee28cfdd801bad6",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "vezir",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/vezir.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "53c3d4f109d6e5501fbe1dae31ccbf70ae7c89197791d46a7da1d49da3e6157d",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "carsi",
+    "tip": "mekan",
+    "kaynak": "res://Assets/mekanlar/carsi.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "f714cb37713b91fe378f857ff7a1657ac9b016bd9916e734feb32d2a63cde807",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "hazine_odasi",
+    "tip": "mekan",
+    "kaynak": "res://Assets/mekanlar/hazine_odasi.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "021d5622ffce4cbb4566c74c0b17cf2848735a72b2ad1b29dca9af1195c3781d",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "kale_surlari",
+    "tip": "mekan",
+    "kaynak": "res://Assets/mekanlar/kale_surlari.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "250d9f7544ff052ac4ccb54786a5a9cbface14762d7570e5dbae7d4b8cc80ebc",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "kervansaray",
+    "tip": "mekan",
+    "kaynak": "res://Assets/mekanlar/kervansaray.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "3b117c698514e886c92ab28c1dc7a754a5d820aa330bf12cb6594db1e7e1ab4c",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "koy_tarla",
+    "tip": "mekan",
+    "kaynak": "res://Assets/mekanlar/koy_tarla.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "88648296a26bdab0e76824966996361702b3a37009df0486e4de93116b40800b",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "taht_salonu",
+    "tip": "mekan",
+    "kaynak": "res://Assets/mekanlar/taht_salonu.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "2582bfd74efc7676e06bff6fd72fe3ee93168877f4546111c430d552290f9bff",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "demo_acilis",
+    "tip": "sahne",
+    "kaynak": "res://Sahneler/HikayeAcilis.tscn",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "94ef851e73dbb7c2652a9a3b8af8fd08c2f59d22619717f2f4bf746a5332cc31",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "portre_placeholder",
+    "tip": "portre",
+    "kaynak": "res://icon.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "6c80384360a5b269d1054bfb27241258154e2cc8167c522016fdc1820e84e0f8",
+    "yer_tutucu": true,
+    "export_zorunlu": true
+  },
+  {
+    "id": "demo_taht_sesi",
+    "tip": "ses",
+    "kaynak": "res://Assets/hikaye/taht_acilis.wav",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "33f7faadf35173c0e9897be6820eb3d94693c5d9f930ecd42369b3d627523334",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "senaryo_s1",
+    "tip": "sahne",
+    "kaynak": "res://Sahneler/HikayeAcilis.tscn",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "94ef851e73dbb7c2652a9a3b8af8fd08c2f59d22619717f2f4bf746a5332cc31",
+    "yer_tutucu": true,
+    "export_zorunlu": true
+  },
+  {
+    "id": "aras_cocuk",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/hukumdar_bey.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "dab34b1d199e264647a28fbf7d4d7e607c52547aca30ac8faad6ed5023098e04",
+    "yer_tutucu": true,
+    "export_zorunlu": true,
+    "fallback": "portre_placeholder"
+  },
+  {
+    "id": "aras_genc",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/hukumdar_bey.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "dab34b1d199e264647a28fbf7d4d7e607c52547aca30ac8faad6ed5023098e04",
+    "yer_tutucu": true,
+    "export_zorunlu": true,
+    "fallback": "portre_placeholder"
+  },
+  {
+    "id": "ahu_cocuk",
+    "tip": "portre",
+    "kaynak": "res://icon.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "6c80384360a5b269d1054bfb27241258154e2cc8167c522016fdc1820e84e0f8",
+    "yer_tutucu": true,
+    "export_zorunlu": true,
+    "fallback": "portre_placeholder"
+  },
+  {
+    "id": "ahu_genc",
+    "tip": "portre",
+    "kaynak": "res://icon.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "6c80384360a5b269d1054bfb27241258154e2cc8167c522016fdc1820e84e0f8",
+    "yer_tutucu": true,
+    "export_zorunlu": true,
+    "fallback": "portre_placeholder"
+  },
+  {
+    "id": "togan_cocuk",
+    "tip": "portre",
+    "kaynak": "res://icon.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "6c80384360a5b269d1054bfb27241258154e2cc8167c522016fdc1820e84e0f8",
+    "yer_tutucu": true,
+    "export_zorunlu": true,
+    "fallback": "portre_placeholder"
+  },
+  {
+    "id": "togan_genc",
+    "tip": "portre",
+    "kaynak": "res://icon.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "6c80384360a5b269d1054bfb27241258154e2cc8167c522016fdc1820e84e0f8",
+    "yer_tutucu": true,
+    "export_zorunlu": true,
+    "fallback": "portre_placeholder"
+  },
+  {
+    "id": "selcen_genc",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/valide_hatun.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "2dd8e8ff925b6d6d45dcef9ddbb43e0e88f36b3de6d15aac1ee28cfdd801bad6",
+    "yer_tutucu": true,
+    "export_zorunlu": true,
+    "fallback": "portre_placeholder"
+  },
+  {
+    "id": "deniz_yasli",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/ozan.svg",
+    "lisans": "ekip_dogrulamasi_bekliyor",
+    "sha256": "577d3ce7f34d7e95f9db787c88e680b8820d95df633f1b0856a0347d42b131aa",
+    "yer_tutucu": true,
+    "export_zorunlu": true,
+    "fallback": "portre_placeholder"
+  }
+]

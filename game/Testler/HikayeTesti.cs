@@ -16,12 +16,19 @@ public partial class HikayeTesti : Node
         try
         {
             var demo = HikayePaketi.GodotYukle(yayin: true);
+            if (OS.GetCmdlineUserArgs().Contains("--senaryo"))
+            {
+                TamSenaryo();
+                GetTree().Quit();
+                return;
+            }
             var tam = Paket(fixture: true);
             Sozlesme(demo);
             Kararlar(demo);
             MuhurVeKayit(demo);
             OzelKartVeAktorBilgisi();
             IlkBuyruk();
+            TamSenaryo();
             Demo(demo);
             AnlatiSurekliligi(demo);
             KapilarVeFinaller(tam);
@@ -31,6 +38,7 @@ public partial class HikayeTesti : Node
             YazarDali();
             await Arayuz();
             await IlkBuyrukArayuzu();
+            await TamSenaryoArayuzu();
             GD.Print($"HİKÂYE TESTLERİ BAŞARILI ({_kontrol} kontrol)");
             GetTree().Quit();
         }

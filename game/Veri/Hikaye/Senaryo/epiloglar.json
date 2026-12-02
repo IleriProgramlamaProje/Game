@@ -1,0 +1,400 @@
+[
+  {
+    "karakter_id": "aras",
+    "varyantlar": [
+      {
+        "metin": "Aras'ın döneminden kalan en uzun kayıt, kazandığı savaşları değil, yeniden açılan davaları anlatıyordu.",
+        "olay": "altin_cag"
+      },
+      {
+        "metin": "Akçay güçlü kaldı. Zaferin bedeli, kimi evlerde uzun yıllar konuşuldu.",
+        "olay": "demir_taht"
+      },
+      {
+        "metin": "Kızıl Geçit'teki iki mühür, Aras'ın adından sonra da kullanıldı.",
+        "olay": "iki_sancak"
+      },
+      {
+        "metin": "Bir zamanlar mühürlediği belgeleri artık başkaları yazıyordu. Kendisi, hükümdarlığı dışında bir hayatı öğrenmek zorunda kaldı.",
+        "olay": "kirik_tac"
+      },
+      {
+        "metin": "Adı bir hanedanın son sayfasında kaldı; hayatta kaldığı yıllar ise o sayfadan çok daha uzundu.",
+        "olay": "son_han"
+      },
+      {
+        "metin": "Bazıları eski hanı yıllar sonra bir at pazarında gördüklerini anlattı. Ona bu kez yalnızca Aras dediler.",
+        "olay": "sessiz_veda"
+      }
+    ]
+  },
+  {
+    "karakter_id": "orhan",
+    "varyantlar": [
+      {
+        "metin": "Orhan'ın zaferleri de hataları da aynı defterde kaldı. Oğulları, kendilerine bırakılan mirası farklı biçimlerde taşıdı.",
+        "olay": "c049_b"
+      },
+      {
+        "metin": "Orhan hakkında söylenenler yıllarca birbirini tutmadı. Arşivdeki kayıtlar, anlatılanların hepsinden daha sessizdi."
+      }
+    ]
+  },
+  {
+    "karakter_id": "togan",
+    "varyantlar": [
+      {
+        "metin": "Ağabeyinin buyruğunda askerlerini yönetirken kendi görüşünü saklamamayı öğrendi. İki kardeş bir daha aynı yarışta kazanmak için yaşamadı.",
+        "olay": "togan_komutan"
+      },
+      {
+        "metin": "Togan tahta çıktığı gün kardeşinin kendisine verdiği hakkı değil, üstlendiği sorumluluğu hatırladı.",
+        "olay": "sessiz_veda"
+      },
+      {
+        "metin": "Togan yeni han oldu. Düzenin ne kadarını koruyabildiği, onu tahta çıkaranlarla kurduğu ilişkilerin ve aldığı kararların sonucuydu.",
+        "olay": "kirik_tac"
+      },
+      {
+        "metin": "İki kardeş artık bir tahtı paylaşmak zorunda değildi. Bunun özgürlük mü yoksa yoksunluk mu olduğunu her biri başka türlü yaşadı.",
+        "olay": "son_han"
+      }
+    ]
+  },
+  {
+    "karakter_id": "narin",
+    "varyantlar": [
+      {
+        "metin": "Narin eski sandığa iki oğlunun çocukluk eşyalarını koydu. Hanedan törenleri devam etse de o sandığı aileye ayırdı.",
+        "olay": "aile_birlik"
+      },
+      {
+        "metin": "Bir süre iki ayrı evden mektup aldı. Mektupların tarihlerini birbirine yakın tutmaya çalıştı; oğullarını artık aynı sofraya çağırmak kolay değildi."
+      }
+    ]
+  },
+  {
+    "karakter_id": "selcen",
+    "varyantlar": [
+      {
+        "metin": "Selcen bir zamanlar siyasi bir evlilikle geldiği yeri, kendi kararlarıyla bir eve dönüştürdü.",
+        "olay": "g1"
+      },
+      {
+        "metin": "Selcen kendi işlerini, kendi mektuplarını ve kendi evini kurdu. Geçmişteki evliliği yeni hayatının bütün anlamı değildi.",
+        "olay": "evlilik_bitti"
+      },
+      {
+        "metin": "Sarayda etkili bir isim olarak kaldı; meclisteki yetkileri ile evdeki yakınlığının aynı şey olmadığını artık kimse onun kadar iyi bilmiyordu.",
+        "olay": "g6"
+      },
+      {
+        "metin": "Krizden sonra kendi güvenliğini ve yanındaki insanları korudu. Haber alabildiği ölçüde geçmişindeki bağları sürdürdü."
+      }
+    ]
+  },
+  {
+    "karakter_id": "ahu",
+    "varyantlar": [
+      {
+        "metin": "Karasu'nun elçisi olarak başladığı yolculuğun sonunu kendisi belirledi. Aras'la kurduğu hayat, eski bir görevden değil iki insanın sözünden doğdu.",
+        "olay": "g2"
+      },
+      {
+        "metin": "Taşı sakladı. Buluşma sözünün tutulduğu gün, ayrılık sözünün de dürüstçe verilebileceğini öğrendi.",
+        "olay": "ahu_veda"
+      },
+      {
+        "metin": "Karasu'nun görüşmelerinde yeniden yer aldı veya kendi seçtiği yolculuğa çıktı. Akçay'da yaşadıkları, sonraki kararlarının tek sebebi olmadı."
+      }
+    ]
+  },
+  {
+    "karakter_id": "selim",
+    "varyantlar": [
+      {
+        "metin": "Bir zamanlar gizli yazışmalarla kurduğu düzenin yerine, herkesçe denetlenebilen işlerde çalıştı. Aras'ın ona verdiği fırsat, yaptıklarının kaydını silmedi.",
+        "olay": "selim_telafi"
+      },
+      {
+        "metin": "Selim sarayın kapısından vezir olarak değil, ailesinin geçimini yeniden kurmak zorunda olan bir insan olarak çıktı.",
+        "olay": "selim_surgun"
+      },
+      {
+        "metin": "Adı, hem Orhan'ın uzun yıllar hizmetinde bulunan hem Akçay'ın sırlarını başka bir hanedana taşıyan kişi olarak yazıldı.",
+        "olay": "selim_yargi"
+      }
+    ]
+  },
+  {
+    "karakter_id": "elif",
+    "varyantlar": [
+      {
+        "metin": "Elif yeni kâtiplere ilk öğrettiği şeyin yazı değil, bir kaydı saklayan kişinin sorumluluğu olduğunu söylerdi. Aras'ın ilk buyruğu hâlâ defterin kenarındaydı.",
+        "olay": "elif_hayatta"
+      },
+      {
+        "metin": "Elif'in kendi eliyle tamamlayamadığı son kayıt, İdris'in koruduğu suretlerle kapatıldı. O gece arşivden çıkan insanların isimleri onun adının altına yazıldı.",
+        "olay": "elif_olum"
+      }
+    ]
+  },
+  {
+    "karakter_id": "cemal",
+    "varyantlar": [
+      {
+        "metin": "Aras'ın yanında kalan Cemal, artık bazı şakalarını bir taht salonunda değil, küçük bir sofrada anlatıyordu. Yeri değişse de dostluğunun adı değişmedi.",
+        "olay": "cemal_dost"
+      },
+      {
+        "metin": "Cemal şehrin hikâyelerini Deniz ile topladı. Sarayın kapısı ona her zaman aynı açıklıkta değildi; meydanın kapısı ise açıktı."
+      }
+    ]
+  },
+  {
+    "karakter_id": "deniz",
+    "varyantlar": [
+      {
+        "metin": "Deniz, üç kardeşin eski şiirine Aras'ın döneminden yeni dizeler ekledi. Şiiri her söylediğinde birilerinin ona başka bir hatıra anlattığını gördü. Bazı dizeler sonraki yıllarda değişti; bu, onun hikâyesinin de yaşamaya devam ettiğinin işaretiydi."
+      }
+    ]
+  },
+  {
+    "karakter_id": "kutalmis",
+    "varyantlar": [
+      {
+        "metin": "Demirhan hükümdarı, ortak meclis için kendi buyruğunun sınırlarını ilk defa yazılı olarak tanıdı. Kızıyla ilişkisi, bir siyasi evliliğin ötesinde yeniden kurulduysa ziyaretler başladı.",
+        "olay": "kutalmis_uzlasti"
+      },
+      {
+        "metin": "Bir zamanlar üç devletin düzenini tek başına kurabileceğini düşünen adam, kendi meclisinin hükmüyle yetkisini yitirdi.",
+        "olay": "kutalmis_makam_kaybi"
+      },
+      {
+        "metin": "Kutalmış'ın ölümünden sonra Demirhan'da onun birleştirme ülküsünü ve bu uğurda verdiği zararları ayrı ayrı anlatanlar oldu.",
+        "olay": "kutalmis_olu"
+      },
+      {
+        "metin": "Akçay üzerindeki nüfuzu arttı. Bunun ne kadar süreceği, yeni yönetimin gerçekten bağımsız karar alabilmesine bağlıydı.",
+        "olay": "kutalmis_galip"
+      },
+      {
+        "metin": "Kutalmış Demirhan'a döndü. Akçay ile ilişkisini, başarısız olan teklifin ardından yeniden kurmak zorunda kaldı."
+      }
+    ]
+  },
+  {
+    "karakter_id": "batur",
+    "varyantlar": [
+      {
+        "metin": "Batur, Orhan'ın eski sözü için verdiği mücadelenin sonunda, iki ülkenin de uygulayabildiği yeni bir düzen kurdu.",
+        "olay": "gecit_onayli"
+      },
+      {
+        "metin": "Karasu, geçit üzerindeki talebinden vazgeçmiş sayılmadı. Batur sonraki görüşmeler için şartlarını açık bıraktı; iki ülkenin geleceği artık yeni hükümdarların ellerindeydi."
+      }
+    ]
+  },
+  {
+    "karakter_id": "eren",
+    "varyantlar": [
+      {
+        "metin": "Babası adına açılan davayı tek bir kişinin iyiliğiyle sınırlamadı. Başka ailelerin başvurularını da meclise götürdü.",
+        "olay": "eren_son_muttefik"
+      },
+      {
+        "metin": "Eren ne hükümdarın dostu olmayı ne düşmanı olmayı kendisine görev saydı. Hangi yönetim gelirse gelsin ailesinin kaydını korudu.",
+        "olay": "eren_son_bagimsiz"
+      },
+      {
+        "metin": "Aras'ın bir zamanlar kurtardığı genç, ona karşı duranların arasında yer aldı. Hayatının ilk kurtuluşu ile sonraki öfkesi aynı insana aitti.",
+        "olay": "eren_son_rakip"
+      }
+    ]
+  },
+  {
+    "karakter_id": "timur",
+    "varyantlar": [
+      {
+        "metin": "Ordunun tek bir buyruğa bağlanmasını sağladı. Aras'ın bütün kararlarını benimsemese de askerî sorumluluğunu yerine getirdi.",
+        "olay": "timur_aras"
+      },
+      {
+        "metin": "Yeni yönetimin oluşmasında güçlü bir rol oynadı; eski koruma kararlarının yol açtığı sonuçlar meclisin ve halkın hafızasında kaldı.",
+        "olay": "timur_togan"
+      },
+      {
+        "metin": "Ordunun iki kardeş arasında bölünmesini önlemeye çalıştı; hangi düzen kurulursa kurulsun bundan sonra verdiği sözler yeni kayıtlara geçti.",
+        "olay": "timur_tarafsiz"
+      }
+    ]
+  },
+  {
+    "karakter_id": "alper",
+    "varyantlar": [
+      {
+        "metin": "Geçidin savunmasında adı anıldı. Sonraki yıllarda askerlerini geri getirmeyi, kazandığı toprak kadar önemli saydı.",
+        "olay": "savunma_zaferi"
+      },
+      {
+        "metin": "Alper atlılarını açık savaştan çok güvenli devriyelere yönlendirdi. Sungur ile tartışmaları hiç bitmedi."
+      }
+    ]
+  },
+  {
+    "karakter_id": "sungur",
+    "varyantlar": [
+      {
+        "metin": "Kalenin kapılarının hangi gün açılacağı artık iki ayrı emirle belirlenmiyordu. Sungur emekliliğe ayrılana kadar nöbet çizelgesini kendi eliyle tuttu.",
+        "olay": "iktidar_guvende"
+      },
+      {
+        "metin": "Kale düzeni parçalandığında korumaya çalıştığı insanların kayıtlarını teslim etti; savaşın hesabını yalnız askerî raporlarla kapatmadı."
+      }
+    ]
+  },
+  {
+    "karakter_id": "aylin",
+    "varyantlar": [
+      {
+        "metin": "Söylentiyi tanıklıktan ayıran raporları sonraki yıllarda da kullanıldı. Bir haberin kaç kişinin ağzından çıktığı değil, nereden geldiği soruldu."
+      }
+    ]
+  },
+  {
+    "karakter_id": "turgut",
+    "varyantlar": [
+      {
+        "metin": "Sınırdaki köylerin ortak su yolunu iki ayrı buyruktan koruyan düzeni sürdürdü.",
+        "olay": "gecit_onayli"
+      },
+      {
+        "metin": "Turgut, iki yakanın gündelik ihtiyaçlarını ağırlaşan sınır şartları arasında karşılamaya çalıştı."
+      }
+    ]
+  },
+  {
+    "karakter_id": "suna",
+    "varyantlar": [
+      {
+        "metin": "Suna'nın hazırladığı belgelerde yalnız hükümdarların değil, o anlaşmanın uygulanmasını üstlenen insanların da adı vardı.",
+        "olay": "gecit_onayli"
+      },
+      {
+        "metin": "Görüşmeler sonuçsuz kaldığında bile güvenli geçiş belgelerini hazırlamayı sürdürdü. Savaş bitmese de bazı aileler o belgelerle evlerine ulaştı."
+      }
+    ]
+  },
+  {
+    "karakter_id": "kemal",
+    "varyantlar": [
+      {
+        "metin": "Bir dönem eski ayrıcalıkları savunan Kemal, daha sonra yeni hesap düzenini yürüttü. Her yıl rakamların yanında hangi kararın verildiğini de yazdırdı.",
+        "olay": "reform_tamam"
+      },
+      {
+        "metin": "Kemal yıllarca hazineyi ayakta tutmaya çalıştı. Eski usulün neyi koruduğu ve neyi engellediği, onun ardından da tartışıldı."
+      }
+    ]
+  },
+  {
+    "karakter_id": "idris",
+    "varyantlar": [
+      {
+        "metin": "İdris, bir hükümdarın davası ile bir köylünün davasının aynı kayıt usulüne tabi olduğunu savunmayı sürdürdü. Kardeşi Mahmud, bunun yeterli olup olmadığını sormaktan vazgeçmedi."
+      }
+    ]
+  },
+  {
+    "karakter_id": "mahmud",
+    "varyantlar": [
+      {
+        "metin": "Mahmud'un tezgâhından yetişen çıraklar, yeni ustalara aynı ölçüyü kullanmayı öğretti. Kardeşinin sert hükümlerine itiraz ederken onu ziyarete gitmeyi de sürdürdü."
+      }
+    ]
+  },
+  {
+    "karakter_id": "savci",
+    "varyantlar": [
+      {
+        "metin": "Savcı her geçişte iki mührü aynı kâğıda basan düzeni öğrendi. Kervanları Çiçek'in hanına her gelişinde yeni insanlar getirdi.",
+        "olay": "gecit_onayli"
+      },
+      {
+        "metin": "Savcı daha uzun yollar aradı. Yolculuklar arttı, kardeşinin hanındaki bekleyişler uzadı."
+      }
+    ]
+  },
+  {
+    "karakter_id": "cicek",
+    "varyantlar": [
+      {
+        "metin": "Çiçek'in ocağı, giden ve dönen insanların hikâyeleriyle anıldı. Savcı yoldayken hanın hesabını kendisi tuttu; kızının geleceğine ilişkin kararını da kendisi verdi."
+      }
+    ]
+  },
+  {
+    "karakter_id": "leyla",
+    "varyantlar": [
+      {
+        "metin": "Leyla yıllarca istediği ortak tartı düzeninde kendi dükkânını genişletti.",
+        "olay": "c067_a"
+      },
+      {
+        "metin": "Büyük ailelerle rekabet etmek için yeni ortaklıklar aradı. Hazinedar ile tartışmaları sonraki nesillere kadar bir çarşı hikâyesine dönüştü."
+      }
+    ]
+  },
+  {
+    "karakter_id": "demir",
+    "varyantlar": [
+      {
+        "metin": "Demir aynı ocakta hem kapı menteşesi hem saban demiri dövdü. Barış günlerinde hangi siparişin arttığını çırakları herkesten önce fark etti."
+      }
+    ]
+  },
+  {
+    "karakter_id": "korkut",
+    "varyantlar": [
+      {
+        "metin": "Korkut, köyünün her yeni buyruğu kendi hayatlarıyla karşılaştırmasını istedi. Bir defterde yazan tarih ile ekim vakti arasındaki farkı şehirdekilere yıllarca hatırlattı."
+      }
+    ]
+  },
+  {
+    "karakter_id": "gokce",
+    "varyantlar": [
+      {
+        "metin": "Gökçe'nin çocukları onarılan su yolunda büyüdü. İlk hasat demetinin hikâyesini evde sakladı.",
+        "olay": "c010_a"
+      },
+      {
+        "metin": "Bir oğlunu çıraklığa verdi; diğer tarlanın işini komşularıyla bölüştü. Geçim mücadelesi hanedanların değişmesinden önce de vardı, sonra da sürdü."
+      }
+    ]
+  },
+  {
+    "karakter_id": "kaya",
+    "varyantlar": [
+      {
+        "metin": "Kaya kardeşlerinin bakımını sürdürdü. Bir gün pazara kendi sürüsünden yaptığı peyniri getirirken, eskiden bir tezgâh için sarayın kararını beklediği zamanı hatırladı."
+      }
+    ]
+  },
+  {
+    "karakter_id": "umay",
+    "varyantlar": [
+      {
+        "metin": "Umay'ın defterinde yaralıların yanında sancak değil, tedavi tarihi yazıyordu. Onu hatırlayanlar hangi orduda savaştığını değil, kimin hayatını koruduğunu anlatırdı."
+      }
+    ]
+  },
+  {
+    "karakter_id": "yunus",
+    "varyantlar": [
+      {
+        "metin": "Yunus bayram ve yas günlerinde aynı ocağın başına geçti. Eski ozanın dizelerini geleceği haber veren bir sözden çok, insanların birbirlerine ne borçlu olduğunu düşündüren bir şiir olarak okudu."
+      }
+    ]
+  }
+]

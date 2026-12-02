@@ -1,0 +1,855 @@
+[
+  {
+    "id": "ch03_s01",
+    "tip": "dialogue",
+    "chapter": 3,
+    "source_ref": "III.01",
+    "sonraki": "ch03_s01_02",
+    "sahne_id": "ch03_s01"
+  },
+  {
+    "id": "ch03_s01_02",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.01",
+    "sonraki": "ch03_s01_03",
+    "kart_id": "C038"
+  },
+  {
+    "id": "ch03_s01_03",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.01",
+    "sonraki": "ch03_s01_04",
+    "kart_id": "C039"
+  },
+  {
+    "id": "ch03_s01_04",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.01",
+    "sonraki": "ch03_s01_05",
+    "kart_id": "C040"
+  },
+  {
+    "id": "ch03_s01_05",
+    "tip": "card_block",
+    "chapter": 3,
+    "source_ref": "III.01",
+    "sonraki": "ch03_s02",
+    "havuz": "kayit_sinir",
+    "kart_sayisi": 5,
+    "kotalar": {
+      "vezir": 1,
+      "baskatip": 1,
+      "hazinedar": 1
+    }
+  },
+  {
+    "id": "ch03_s02",
+    "tip": "cinematic",
+    "chapter": 3,
+    "source_ref": "III.02",
+    "sonraki": "ch03_s02_02",
+    "sahne_id": "ch03_s02",
+    "durum_degisimleri": {
+      "batur": "canli"
+    }
+  },
+  {
+    "id": "ch03_s02_02",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.02",
+    "sonraki": "ch03_s02_03",
+    "kart_id": "C041"
+  },
+  {
+    "id": "ch03_s02_03",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.02",
+    "sonraki": "ch03_s02_04",
+    "kart_id": "C042"
+  },
+  {
+    "id": "ch03_s02_04",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.02",
+    "sonraki": "ch03_s02_05",
+    "kart_id": "C043"
+  },
+  {
+    "id": "ch03_s02_05",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.02",
+    "sonraki": "ch03_s02_06",
+    "kart_id": "C044"
+  },
+  {
+    "id": "ch03_s02_06",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.02",
+    "sonraki": "ch03_s02_07",
+    "kart_id": "C045"
+  },
+  {
+    "id": "ch03_s02_07",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.02",
+    "sonraki": "ch03_s02_08",
+    "kart_id": "C046"
+  },
+  {
+    "id": "ch03_s02_08",
+    "tip": "card_block",
+    "chapter": 3,
+    "source_ref": "III.02",
+    "sonraki": "ch03_s03",
+    "havuz": "kayit_sinir",
+    "kart_sayisi": 5,
+    "kotalar": {
+      "akinci_beyi": 1,
+      "kale_kumandani": 1
+    },
+    "bilgi_ac": [
+      "gecit_sozu"
+    ]
+  },
+  {
+    "id": "ch03_s03",
+    "tip": "dialogue",
+    "chapter": 3,
+    "source_ref": "III.03",
+    "sonraki": "ch03_s03_02",
+    "sahne_id": "ch03_s03"
+  },
+  {
+    "id": "ch03_s03_02",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.03",
+    "sonraki": "ch03_s03_03",
+    "kart_id": "C047",
+    "bitis_kurali": "iade_hazirligi"
+  },
+  {
+    "id": "ch03_s03_03",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.03",
+    "sonraki": "ch03_s03_04",
+    "kart_id": "C048"
+  },
+  {
+    "id": "ch03_s03_04",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.03",
+    "sonraki": "ch03_s03_05",
+    "kart_id": "C049"
+  },
+  {
+    "id": "ch03_s03_05",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.03",
+    "sonraki": "ch03_s03_06",
+    "kart_id": "C050",
+    "bitis_kurali": "iade_hazirligi"
+  },
+  {
+    "id": "ch03_s03_06",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.03",
+    "sonraki": "ch03_s03_07",
+    "kart_id": "C051"
+  },
+  {
+    "id": "ch03_s03_07",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.03",
+    "sonraki": "ch03_s03_08",
+    "kart_id": "C052"
+  },
+  {
+    "id": "ch03_s03_08",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.03",
+    "sonraki": "ch03_s04",
+    "kart_id": "C053",
+    "bilgi_ac": [
+      "orhan_haksizliklar"
+    ]
+  },
+  {
+    "id": "ch03_s04",
+    "tip": "dialogue",
+    "chapter": 3,
+    "source_ref": "III.04",
+    "sonraki": "ch03_s04_02",
+    "sahne_id": "ch03_s04"
+  },
+  {
+    "id": "ch03_s04_02",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.04",
+    "sonraki": "ch03_s04_03",
+    "kart_id": "C054"
+  },
+  {
+    "id": "ch03_s04_03",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.04",
+    "sonraki": "ch03_s05",
+    "kart_id": "C055",
+    "olaylar": [
+      "eren_kimligi"
+    ],
+    "bilgi_ac": [
+      "eren_tanik"
+    ]
+  },
+  {
+    "id": "ch03_s05",
+    "tip": "cinematic",
+    "chapter": 3,
+    "source_ref": "III.05",
+    "sonraki": "ch03_s05_02",
+    "sahne_id": "ch03_s05"
+  },
+  {
+    "id": "ch03_s05_02",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.05",
+    "sonraki": "ch03_s05_03",
+    "kart_id": "C056"
+  },
+  {
+    "id": "ch03_s05_03",
+    "tip": "dialogue",
+    "chapter": 3,
+    "source_ref": "III.05",
+    "sonraki": "ch03_s05_04",
+    "sahne_id": "ch03_s05_03"
+  },
+  {
+    "id": "ch03_s05_04",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.05",
+    "sonraki": "ch03_s06",
+    "kart_id": "C057",
+    "bilgi_ac": [
+      "orhan_miras"
+    ]
+  },
+  {
+    "id": "ch03_s06",
+    "tip": "dialogue",
+    "chapter": 3,
+    "source_ref": "III.06",
+    "sonraki": "ch03_s06_02",
+    "sahne_id": "ch03_s06"
+  },
+  {
+    "id": "ch03_s06_02",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.06",
+    "sonraki": "ch03_s06_03",
+    "kart_id": "C058"
+  },
+  {
+    "id": "ch03_s06_03",
+    "tip": "dialogue",
+    "chapter": 3,
+    "source_ref": "III.06",
+    "sonraki": "ch03_s06_04",
+    "sahne_id": "ch03_s06_03"
+  },
+  {
+    "id": "ch03_s06_04",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.06",
+    "sonraki": "ch03_s06_05",
+    "kart_id": "C059"
+  },
+  {
+    "id": "ch03_s06_05",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.06",
+    "sonraki": "ch03_s06_06",
+    "kart_id": "C060",
+    "bitis_kurali": "ahu_duygular"
+  },
+  {
+    "id": "ch03_s06_06",
+    "tip": "dialogue",
+    "chapter": 3,
+    "source_ref": "III.06",
+    "sonraki": "ch03_s06_aciklik",
+    "sahne_id": "ch03_s06_06"
+  },
+  {
+    "id": "ch03_s06_07",
+    "tip": "card_block",
+    "chapter": 3,
+    "source_ref": "III.06",
+    "sonraki": "ch03_s07",
+    "havuz": "kayit_sinir",
+    "kart_sayisi": 4,
+    "kotalar": {
+      "saray_hatun": 2
+    }
+  },
+  {
+    "id": "ch03_s07",
+    "tip": "dialogue",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "sonraki": "ch03_s07_02",
+    "sahne_id": "ch03_s07"
+  },
+  {
+    "id": "ch03_s07_02",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "sonraki": "ch03_s07_03",
+    "kart_id": "C061",
+    "bitis_kurali": "gecit_hazirligi"
+  },
+  {
+    "id": "ch03_s07_03",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "sonraki": "ch03_s07_04",
+    "kart_id": "C062"
+  },
+  {
+    "id": "ch03_s07_04",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "sonraki": "ch03_s07_05",
+    "kart_id": "C063"
+  },
+  {
+    "id": "ch03_s07_05",
+    "tip": "dialogue",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "sonraki": "ch03_s07_06",
+    "sahne_id": "ch03_s07_05"
+  },
+  {
+    "id": "ch03_s07_rota_divan_kilic_ilk",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "konusan_id": "selim",
+    "metin": "İki hazırlığı birden tamamlamaya zamanımız yok. Önce hangisine başlayalım?",
+    "sol": {
+      "etiket": "Divan hazırlıklarına öncelik ver",
+      "iliski_etkisi": {},
+      "devlet_etkisi": {},
+      "sonuc": "Hazırlık sırası kayda geçti.",
+      "olaylar": [
+        "esitlik_divan_kilic_ilk_a"
+      ]
+    },
+    "sag": {
+      "etiket": "Komutanların hazırlığına öncelik ver",
+      "iliski_etkisi": {},
+      "devlet_etkisi": {},
+      "sonuc": "Hazırlık sırası kayda geçti.",
+      "olaylar": [
+        "esitlik_divan_kilic_ilk_b"
+      ]
+    },
+    "sonraki": "ch03_s07_rota_divan_kilic_ilk_sonuc"
+  },
+  {
+    "id": "ch03_s07_rota_divan_baris",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "konusan_id": "selim",
+    "metin": "İki hazırlığı birden tamamlamaya zamanımız yok. Önce hangisine başlayalım?",
+    "sol": {
+      "etiket": "Divan hazırlıklarına öncelik ver",
+      "iliski_etkisi": {},
+      "devlet_etkisi": {},
+      "sonuc": "Hazırlık sırası kayda geçti.",
+      "olaylar": [
+        "esitlik_divan_baris_a"
+      ]
+    },
+    "sag": {
+      "etiket": "Görüşme hazırlığına öncelik ver",
+      "iliski_etkisi": {},
+      "devlet_etkisi": {},
+      "sonuc": "Hazırlık sırası kayda geçti.",
+      "olaylar": [
+        "esitlik_divan_baris_b"
+      ]
+    },
+    "sonraki": "ch03_s07_rota_divan_baris_sonuc"
+  },
+  {
+    "id": "ch03_s07_rota_divan_baris_sonuc",
+    "tip": "gate",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "strateji": "first_match",
+    "dallar": [
+      {
+        "gerekli_gecmis": {
+          "olaylar": [
+            "esitlik_divan_baris_a"
+          ]
+        },
+        "hedef": "ch04_rota_divan"
+      }
+    ],
+    "fallback": "ch04_rota_baris"
+  },
+  {
+    "id": "ch03_s07_rota_kilic_baris",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "konusan_id": "timur",
+    "metin": "İki hazırlığı birden tamamlamaya zamanımız yok. Önce hangisine başlayalım?",
+    "sol": {
+      "etiket": "Komutanların hazırlığına öncelik ver",
+      "iliski_etkisi": {},
+      "devlet_etkisi": {},
+      "sonuc": "Hazırlık sırası kayda geçti.",
+      "olaylar": [
+        "esitlik_kilic_baris_a"
+      ]
+    },
+    "sag": {
+      "etiket": "Görüşme hazırlığına öncelik ver",
+      "iliski_etkisi": {},
+      "devlet_etkisi": {},
+      "sonuc": "Hazırlık sırası kayda geçti.",
+      "olaylar": [
+        "esitlik_kilic_baris_b"
+      ]
+    },
+    "sonraki": "ch03_s07_rota_kilic_baris_sonuc"
+  },
+  {
+    "id": "ch03_s07_rota_kilic_baris_sonuc",
+    "tip": "gate",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "strateji": "first_match",
+    "dallar": [
+      {
+        "gerekli_gecmis": {
+          "olaylar": [
+            "esitlik_kilic_baris_a"
+          ]
+        },
+        "hedef": "ch04_rota_kilic"
+      }
+    ],
+    "fallback": "ch04_rota_baris"
+  },
+  {
+    "id": "ch03_s07_rota_divan_kilic_ilk_sonuc",
+    "tip": "gate",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "strateji": "first_match",
+    "dallar": [
+      {
+        "gerekli_gecmis": {
+          "olaylar": [
+            "esitlik_divan_kilic_ilk_a"
+          ]
+        },
+        "hedef": "ch03_s07_rota_divan_baris_gorusme"
+      }
+    ],
+    "fallback": "ch03_s07_rota_kilic_baris_gorusme"
+  },
+  {
+    "id": "ch03_s07_rota_divan_kilic",
+    "tip": "story_card",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "konusan_id": "selim",
+    "metin": "İki hazırlığı birden tamamlamaya zamanımız yok. Önce hangisine başlayalım?",
+    "sol": {
+      "etiket": "Divan hazırlıklarına öncelik ver",
+      "iliski_etkisi": {},
+      "devlet_etkisi": {},
+      "sonuc": "Hazırlık sırası kayda geçti.",
+      "olaylar": [
+        "esitlik_divan_kilic_a"
+      ]
+    },
+    "sag": {
+      "etiket": "Komutanların hazırlığına öncelik ver",
+      "iliski_etkisi": {},
+      "devlet_etkisi": {},
+      "sonuc": "Hazırlık sırası kayda geçti.",
+      "olaylar": [
+        "esitlik_divan_kilic_b"
+      ]
+    },
+    "sonraki": "ch03_s07_rota_divan_kilic_sonuc"
+  },
+  {
+    "id": "ch03_s07_rota_divan_kilic_sonuc",
+    "tip": "gate",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "strateji": "first_match",
+    "dallar": [
+      {
+        "gerekli_gecmis": {
+          "olaylar": [
+            "esitlik_divan_kilic_a"
+          ]
+        },
+        "hedef": "ch04_rota_divan"
+      }
+    ],
+    "fallback": "ch04_rota_kilic"
+  },
+  {
+    "id": "ch03_s07_rota",
+    "tip": "gate",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "strateji": "first_match",
+    "dallar": [
+      {
+        "kosul": {
+          "all": [
+            {
+              "relationship_sum": [
+                "selim",
+                "kemal",
+                "elif"
+              ],
+              "eq": {
+                "relationship_sum": [
+                  "timur",
+                  "alper",
+                  "sungur"
+                ]
+              }
+            },
+            {
+              "relationship_sum": [
+                "timur",
+                "alper",
+                "sungur"
+              ],
+              "eq": {
+                "relationship_sum": [
+                  "suna",
+                  "savci",
+                  "batur"
+                ]
+              }
+            },
+            {
+              "relationship_sum": [
+                "selim",
+                "kemal",
+                "elif"
+              ],
+              "eq": {
+                "relationship_sum": [
+                  "suna",
+                  "savci",
+                  "batur"
+                ]
+              }
+            }
+          ]
+        },
+        "hedef": "ch03_s07_rota_divan_kilic_ilk_gorusme"
+      },
+      {
+        "kosul": {
+          "all": [
+            {
+              "relationship_sum": [
+                "selim",
+                "kemal",
+                "elif"
+              ],
+              "eq": {
+                "relationship_sum": [
+                  "timur",
+                  "alper",
+                  "sungur"
+                ]
+              }
+            },
+            {
+              "relationship_sum": [
+                "selim",
+                "kemal",
+                "elif"
+              ],
+              "gt": {
+                "relationship_sum": [
+                  "suna",
+                  "savci",
+                  "batur"
+                ]
+              }
+            }
+          ]
+        },
+        "hedef": "ch03_s07_rota_divan_kilic_gorusme"
+      },
+      {
+        "kosul": {
+          "all": [
+            {
+              "relationship_sum": [
+                "selim",
+                "kemal",
+                "elif"
+              ],
+              "eq": {
+                "relationship_sum": [
+                  "suna",
+                  "savci",
+                  "batur"
+                ]
+              }
+            },
+            {
+              "relationship_sum": [
+                "selim",
+                "kemal",
+                "elif"
+              ],
+              "gt": {
+                "relationship_sum": [
+                  "timur",
+                  "alper",
+                  "sungur"
+                ]
+              }
+            }
+          ]
+        },
+        "hedef": "ch03_s07_rota_divan_baris_gorusme"
+      },
+      {
+        "kosul": {
+          "all": [
+            {
+              "relationship_sum": [
+                "timur",
+                "alper",
+                "sungur"
+              ],
+              "eq": {
+                "relationship_sum": [
+                  "suna",
+                  "savci",
+                  "batur"
+                ]
+              }
+            },
+            {
+              "relationship_sum": [
+                "timur",
+                "alper",
+                "sungur"
+              ],
+              "gt": {
+                "relationship_sum": [
+                  "selim",
+                  "kemal",
+                  "elif"
+                ]
+              }
+            }
+          ]
+        },
+        "hedef": "ch03_s07_rota_kilic_baris_gorusme"
+      },
+      {
+        "kosul": {
+          "all": [
+            {
+              "relationship_sum": [
+                "timur",
+                "alper",
+                "sungur"
+              ],
+              "gt": {
+                "relationship_sum": [
+                  "selim",
+                  "kemal",
+                  "elif"
+                ]
+              }
+            },
+            {
+              "relationship_sum": [
+                "timur",
+                "alper",
+                "sungur"
+              ],
+              "gt": {
+                "relationship_sum": [
+                  "suna",
+                  "savci",
+                  "batur"
+                ]
+              }
+            }
+          ]
+        },
+        "hedef": "ch04_rota_kilic"
+      },
+      {
+        "kosul": {
+          "all": [
+            {
+              "relationship_sum": [
+                "suna",
+                "savci",
+                "batur"
+              ],
+              "gt": {
+                "relationship_sum": [
+                  "selim",
+                  "kemal",
+                  "elif"
+                ]
+              }
+            },
+            {
+              "relationship_sum": [
+                "suna",
+                "savci",
+                "batur"
+              ],
+              "gt": {
+                "relationship_sum": [
+                  "timur",
+                  "alper",
+                  "sungur"
+                ]
+              }
+            }
+          ]
+        },
+        "hedef": "ch04_rota_baris"
+      }
+    ],
+    "fallback": "ch04_rota_divan"
+  },
+  {
+    "id": "ch03_s07_06",
+    "tip": "gate",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "strateji": "first_match",
+    "dallar": [
+      {
+        "kosul": {
+          "relationship": "selim",
+          "gte": 0
+        },
+        "hedef": "ch03_s07_rota"
+      }
+    ],
+    "fallback": "ch03_s07_rota"
+  },
+  {
+    "id": "ch04_rota_divan",
+    "tip": "route_entry",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "sonraki": "ch04_rota_baslangic",
+    "rota_adi": "divan"
+  },
+  {
+    "id": "ch04_rota_kilic",
+    "tip": "route_entry",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "sonraki": "ch04_rota_baslangic",
+    "rota_adi": "kilic"
+  },
+  {
+    "id": "ch04_rota_baris",
+    "tip": "route_entry",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "sonraki": "ch04_rota_baslangic",
+    "rota_adi": "baris"
+  },
+  {
+    "id": "ch03_s07_rota_divan_kilic_ilk_gorusme",
+    "tip": "dialogue",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "sonraki": "ch03_s07_rota_divan_kilic_ilk",
+    "sahne_id": "ch03_s07_rota_divan_kilic_ilk_gorusme"
+  },
+  {
+    "id": "ch03_s07_rota_divan_baris_gorusme",
+    "tip": "dialogue",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "sonraki": "ch03_s07_rota_divan_baris",
+    "sahne_id": "ch03_s07_rota_divan_baris_gorusme"
+  },
+  {
+    "id": "ch03_s07_rota_kilic_baris_gorusme",
+    "tip": "dialogue",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "sonraki": "ch03_s07_rota_kilic_baris",
+    "sahne_id": "ch03_s07_rota_kilic_baris_gorusme"
+  },
+  {
+    "id": "ch03_s07_rota_divan_kilic_gorusme",
+    "tip": "dialogue",
+    "chapter": 3,
+    "source_ref": "III.07",
+    "sonraki": "ch03_s07_rota_divan_kilic",
+    "sahne_id": "ch03_s07_rota_divan_kilic_gorusme"
+  },
+  {
+    "id": "ch03_s06_aciklik",
+    "tip": "dialogue",
+    "chapter": 3,
+    "source_ref": "III.06",
+    "sonraki": "ch03_s06_07",
+    "sahne_id": "ch03_s06_aciklik",
+    "bitis_kurali": "erken_aciklama"
+  }
+]
