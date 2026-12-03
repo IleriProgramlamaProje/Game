@@ -20,6 +20,7 @@ public partial class HikayeEkrani : Control
     private DiyalogKutusu _diyalog;
     private SahneGorunumu _gorunum;
     private HikayeSahneOynaticisi _oynatici;
+    private HikayeAcilisSinematigi _acilisSinematigi;
     private HikayePaketi _paket;
     private HikayeOturumu _oturum;
     private Label _baslik, _durum, _onizleme, _etkiler;
@@ -153,6 +154,27 @@ public partial class HikayeEkrani : Control
         Dugme("Vazgeç", Giris);
     }
 
+    private void SinematigiOynat(HikayeSahne sahne, Action bitis)
+    {
+        Bul<Control>("Cerceve").Hide();
+        _gorunum.Hide();
+        var sinematik = new HikayeAcilisSinematigi();
+        sinematik.Kur(sahne, id => _paket.Karakterler[id].Isim,
+            id => Doku(_paket.Karakterler[id].Portre), () => SinematikMenusunuAc(sinematik), () => _diyalog.HarfHizi, _paket.Sahneler[sahne.Id], _oturum.OlayGerceklesti);
+        _acilisSinematigi = sinematik;
+        sinematik.Tamamlandi += bitis;
+        Bul<Control>("Sinematik").AddChild(sinematik);
+    }
+
+    private void SinematigiKaldir()
+    {
+        if (_acilisSinematigi == null) return;
+        _acilisSinematigi.GetParent().RemoveChild(_acilisSinematigi);
+        _acilisSinematigi.QueueFree();
+        _acilisSinematigi = null;
+        _gorunum.Show();
+    }
+
     private void Baslat(bool yukle)
     {
         try
@@ -169,10 +191,19 @@ public partial class HikayeEkrani : Control
 
     private void Goster()
     {
+        SinematigiKaldir();
         _oynatici.Temizle();
         _ekranDegisti = true;
         Callable.From(() => _ekranDegisti = false).CallDeferred();
         _gosterilenKimlik = _oturum.Kimlik;
+        if (_secim == HikayeSecimi.Senaryo && _oturum.Sahne is { } acilis &&
+            HikayeAcilisSinematigi.Destekler(acilis.Id))
+        {
+            string kimlik = _gosterilenKimlik;
+            SinematigiOynat(acilis, () => Isle(oturum => oturum.DevamEt(kimlik)));
+            return;
+        }
+        Bul<Control>("Cerceve").Show();
         _baslik.Text = _oturum.Chapter.Baslik;
         if (_oturum.Chapter.AyBaslangic is { } ay)
             _baslik.Text += ay == 0 ? "\nİlk hafta" : $"\nAy {ay}–{_oturum.Chapter.AyBitis}";
@@ -244,6 +275,47 @@ public partial class HikayeEkrani : Control
     private string KartMekani() => _oturum.AktifKartRolu is { } rol &&
         KarakterGorselleri.Mekanlar.TryGetValue(rol, out var mekan) ? mekan : "taht_salonu";
 
+    private static readonly Dictionary<string, Texture2D> KartDekorlari = new();
+
+    private bool SenaryoKartiniGoster(string id)
+    {
+        if (_secim != HikayeSecimi.Senaryo || _oturum.Asama is not (HikayeAsama.Kart or HikayeAsama.Sonuc))
+            return false;
+        string dekor = _oturum.Dugum.SourceRef switch
+        {
+            "I.03" => "yas_odasi",
+            "I.05" => "sofra",
+            "I.06" => "kabul",
+            "I.08" => "saray_onu",
+            "II.01" => "akcay_ovasi",
+            "II.02" => "carsi_gun",
+            "II.03" => "kabul",
+            "II.05" => id == "ahu" ? "saray_bahcesi" : "sofra",
+            "II.06" => "misafir_odasi",
+            "II.07" => "elcilik_odasi",
+            "III.01" or "III.03" or "III.04" => "arsiv",
+            "III.02" => id is "savci" or "sungur" or "turgut" or "alper" ? "sinir_kapisi" : "elcilik_odasi",
+            "III.05" => id == "togan" ? "orhan_odasi" : "arsiv",
+            "III.06" => id == "ahu" ? "gece_bahcesi" : "misafir_odasi",
+            "III.07" => "divan",
+            _ => null
+        };
+        if (dekor == null) return false;
+        if (!KartDekorlari.TryGetValue(dekor, out var zemin))
+        {
+            zemin = new AtlasTexture
+            {
+                Atlas = GD.Load<Texture2D>($"res://Assets/hikaye/acilis/{dekor}.svg"),
+                Region = new Rect2(0, 159, 480, 360)
+            };
+            KartDekorlari.Add(dekor, zemin);
+        }
+        var aras = Doku(_paket.Karakterler[_oturum.Oyuncu].Portre);
+        var konusan = id != null && id != _oturum.Oyuncu ? Doku(_paket.Karakterler[id].Portre) : null;
+        _gorunum.Mekan(zemin, konusan == null ? [aras] : [aras, konusan], new Color("fff5e9"));
+        return true;
+    }
+
     private void KimligiGoster(string id, string metin, string mekan, string portre, bool hareket, string konusanBasligi = null)
     {
         KonusaniGoster(id, mekan, portre, hareket);
@@ -252,6 +324,7 @@ public partial class HikayeEkrani : Control
 
     private void KonusaniGoster(string id, string mekan, string portre, bool hareket)
     {
+        if (SenaryoKartiniGoster(id)) return;
         _gorunum.TahtSalonu(Doku(mekan), Doku(_paket.Karakterler[_oturum.Oyuncu].Portre));
         if (id == null || id == _oturum.Oyuncu) _gorunum.ZiyaretciGitsin();
         else
@@ -328,6 +401,25 @@ public partial class HikayeEkrani : Control
         Satir("Sahne ortasında çıkarsan son güvenli kayıt noktasına dönersin.");
         Dugme("Oyuna Dön", KatmaniKapat, "PrimaryButton");
         Dugme("Kaydet ve Çık", MenuyeDon);
+        OynatmaAyarlari();
+    }
+
+    private void SinematikMenusunuAc(HikayeAcilisSinematigi sinematik)
+    {
+        if (_katmanAcik) return;
+        KatmanAc("Sahne Menüsü", KatmaniKapat);
+        Dugme("Oyuna Dön", KatmaniKapat, "PrimaryButton");
+        Dugme("Sahneyi Atla", () =>
+        {
+            KatmaniKapat();
+            sinematik.Bitir();
+        });
+        Dugme("Kaydet ve Çık", MenuyeDon);
+        OynatmaAyarlari();
+    }
+
+    private void OynatmaAyarlari()
+    {
         var hiz = new OptionButton { CustomMinimumSize = new Vector2(0, 44) };
         hiz.AddItem("Yazı hızı · Yavaş");
         hiz.AddItem("Yazı hızı · Normal");
@@ -451,6 +543,7 @@ public partial class HikayeEkrani : Control
         _diyalog.SuruklemeyiIptalEt();
         _diyalog.Etkin = false;
         _oynatici.Duraklat(true);
+        _acilisSinematigi?.Duraklat(true);
         if (_zemin != null)
         {
             RemoveChild(_zemin);
@@ -491,6 +584,7 @@ public partial class HikayeEkrani : Control
         }
         _katmanAcik = false;
         _oynatici.Duraklat(false);
+        _acilisSinematigi?.Duraklat(false);
         _diyalog.Etkin = _diyalog.Kaydirilabilir && _diyalog.Bitti;
         if (IsInstanceValid(_eskiOdak) && _eskiOdak.IsVisibleInTree()) _eskiOdak.GrabFocus(true);
     }
@@ -533,6 +627,14 @@ public partial class HikayeEkrani : Control
             Geri();
             GetViewport().SetInputAsHandled();
         }
+        else if (_acilisSinematigi != null)
+        {
+            if (!_katmanAcik && olay.IsActionPressed("ui_accept") && olay is not InputEventKey { Echo: true })
+            {
+                _acilisSinematigi.Ilerle();
+                GetViewport().SetInputAsHandled();
+            }
+        }
         else if (!_katmanAcik && olay.IsActionPressed("ui_accept") && olay is not InputEventKey { Echo: true } &&
             _oturum?.Asama != HikayeAsama.Kart)
         {
@@ -551,6 +653,7 @@ public partial class HikayeEkrani : Control
     private void Geri()
     {
         if (_katmanAcik) _katmanGeri?.Invoke();
+        else if (_acilisSinematigi != null) _acilisSinematigi.Geri();
         else Duraklat();
     }
 }

@@ -1,0 +1,709 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+
+namespace Krallik.Hikaye;
+
+public partial class HikayeAcilisSinematigi : Control
+{
+    private static readonly Vector2 Kadraj = new(480, 720);
+    private static readonly Color Karanlik = new("0c1218");
+    private static readonly Color AltyaziZemini = new(.99f, .985f, .965f, .78f);
+    private static readonly Color KoyuYazi = new("242426");
+    private static readonly Color Krem = new("eee0bf");
+    private static readonly Color[] Kumas = { new("b97a55"), new("68aaa5"), new("be9a56") };
+    private static readonly float[] KurulusKesimleri = { 28.2f, 32.1f, 36.1f, 41, 44.3f, 47.7f };
+    private const float OdaAvluKesimi = 7.5f;
+    private const float GecisYarisi = .38f;
+    private readonly record struct Replik(float Bas, float Son, int Satir, int Parca = 0);
+    private static readonly Replik[] KurulusSozleri =
+    {
+        new(5.5f, 9.6f, 0), new(9.6f, 12.7f, 0, 1), new(12.7f, 16.7f, 0, 2),
+        new(16.8f, 19.6f, 1), new(19.8f, 22.4f, 2), new(22.6f, 27.8f, 3),
+        new(36.2f, 40.2f, 4), new(40.2f, 46.7f, 4, 1)
+    };
+    private static readonly Replik[] BosEyerSozleri =
+    {
+        new(10, 13, 0), new(16, 19, 1), new(20, 24, 2), new(24.7f, 26.8f, 3),
+        new(31, 33.5f, 4), new(33.8f, 40.6f, 5), new(42.1f, 45, 6)
+    };
+
+    private readonly Dictionary<string, Texture2D> _dokular = new();
+    private HikayeSatir[] _sozler;
+    private string[][] _altyaziMetinleri;
+    private string _sahneId;
+    private CekimPlani _bolumPlani;
+    private Func<string, Texture2D> _portre;
+    private bool KurulusSahnesi => _sahneId == "ch01_s01";
+    private bool BosEyerSahnesi => _sahneId == "ch01_s02";
+    private Label _metin, _konusan;
+    private Rect2 _altyaziAlani;
+    private string _aktifReplik;
+    private Button _menuDugmesi, _devamDugmesi;
+    private Func<float> _harfHizi;
+    private float _harfKonumu;
+    private int _sonSesliHarf;
+    private int _siradakiSoz;
+    private Func<string, string> _konusanAdi;
+    private readonly Dictionary<string, AudioStreamPlayer> _sesler = new();
+    private Action _duraklatMenu;
+    private bool _tamamlandi;
+    public bool Durakladi { get; private set; }
+    public float Zaman { get; private set; }
+    internal float OrtamZamani { get; private set; }
+    private float Sure => _bolumPlani?.Sure ?? (KurulusSahnesi ? 52 : 48);
+    internal Rect2 AltyaziAlani => _altyaziAlani;
+    public event Action Tamamlandi;
+
+    public static bool Destekler(string id) => id is "ch01_s01" or "ch01_s02" ||
+        BolumBirPlanlari.ContainsKey(id) || BolumIkiPlanlari.ContainsKey(id) || BolumUcPlanlari.ContainsKey(id);
+
+    public void Kur(HikayeSahne sahne, Func<string, string> konusanAdi, Func<string, Texture2D> portre, Action duraklatMenu, Func<float> harfHizi, HikayeSahne kaynak, Func<string, bool> olayGerceklesti)
+    {
+        _sahneId = sahne.Id;
+        _bolumPlani = BolumBirPlanlari.GetValueOrDefault(sahne.Id) ?? BolumIkiPlanlari.GetValueOrDefault(sahne.Id)
+            ?? BolumUcPlanlari.GetValueOrDefault(sahne.Id);
+        _portre = portre;
+        _konusanAdi = konusanAdi;
+        _harfHizi = harfHizi;
+        _duraklatMenu = duraklatMenu;
+        if (BolumUcPlanlari.ContainsKey(sahne.Id)) BolumUcSozleriniKur(sahne, kaynak, olayGerceklesti);
+        else _sozler = SahneReplikleri(sahne);
+        _altyaziMetinleri = _sozler.Select((satir, sira) => (_sahneId, sira) switch
+        {
+            ("ch01_s01", 0) => AltyaziyiBol(satir.Metin, "Üç kardeş,", "Savaş bitince"),
+            ("ch01_s01", 4) => AltyaziyiBol(satir.Metin, "Bu, onların"),
+            ("ch02_s02_07", 0) => satir.Metin.Split(" / ", StringSplitOptions.TrimEntries),
+            ("ch02_s01", 3) => AltyaziyiBol(satir.Metin, "Ama Timur"),
+            ("ch02_s02", 6) => AltyaziyiBol(satir.Metin, "Biri sana kızdığında"),
+            _ => new[] { satir.Metin }
+        }).ToArray();
+    }
+
+    private static string[] AltyaziyiBol(string metin, params string[] ayraclar)
+    {
+        var parcalar = new string[ayraclar.Length + 1];
+        int bas = 0;
+        for (int i = 0; i < ayraclar.Length; i++)
+        {
+            int son = metin.IndexOf(ayraclar[i], bas, StringComparison.Ordinal);
+            if (son < 0) return new[] { metin };
+            parcalar[i] = metin[bas..son].Trim();
+            bas = son;
+        }
+        parcalar[^1] = metin[bas..].Trim();
+        return parcalar;
+    }
+
+    public override void _Ready()
+    {
+        MouseFilter = MouseFilterEnum.Stop;
+        SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+        string[] ortak = { "avlu", "at" };
+        string[] sahne = KurulusSahnesi ? new[] { "vadi", "cinar", "kardes", "kaleler", "gecit", "koy" } :
+            _bolumPlani?.Dekorlar ?? new[] { "oda" };
+        foreach (string ad in ortak.Concat(sahne))
+            _dokular[ad] = GD.Load<Texture2D>($"res://Assets/hikaye/acilis/{ad}.svg");
+        if (BosEyerSahnesi)
+            foreach (var (ad, dosya) in new[] { ("aras", "aras_genc"), ("togan", "togan_genc"), ("selcen", "selcen_genc"), ("narin", "narin") })
+                _dokular[ad] = GD.Load<Texture2D>($"res://Assets/karakterler/senaryo_{dosya}.svg");
+
+        if (_bolumPlani != null)
+            foreach (string id in _bolumPlani.Kisiler)
+                _dokular[id] = BolumIkiPortreleri.TryGetValue(id, out string dosya)
+                    ? GD.Load<Texture2D>($"res://Assets/karakterler/senaryo_{dosya}.svg") : _portre(id);
+
+        _konusan = new Label { Name = "Konusan", MouseFilter = MouseFilterEnum.Ignore };
+        _konusan.AddThemeFontSizeOverride("font_size", 12);
+        _konusan.AddThemeColorOverride("font_color", new Color("614a35"));
+        _metin = new Label { Name = "Replik", AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            VisibleCharactersBehavior = TextServer.VisibleCharactersBehavior.CharsAfterShaping, MouseFilter = MouseFilterEnum.Ignore };
+        _metin.AddThemeFontSizeOverride("font_size", 17);
+        _metin.AddThemeColorOverride("font_color", KoyuYazi);
+        _metin.AddThemeConstantOverride("line_spacing", 3);
+        AddChild(_konusan);
+        AddChild(_metin);
+
+        _menuDugmesi = Dugme("", _duraklatMenu, new Color("182129"), Krem);
+        _menuDugmesi.Name = "SahneMenusu";
+        _menuDugmesi.TooltipText = "Sahne menüsü";
+        _menuDugmesi.CustomMinimumSize = new Vector2(44, 44);
+        _menuDugmesi.Draw += () =>
+        {
+            Vector2 merkez = _menuDugmesi.Size / 2;
+            for (int i = -1; i <= 1; i++)
+                _menuDugmesi.DrawLine(merkez + new Vector2(-8, i * 5), merkez + new Vector2(8, i * 5), Krem, 1.8f, true);
+        };
+        _devamDugmesi = Dugme("Devam Et", Ilerle, new Color("eee7d9", .8f), KoyuYazi, kompakt: true);
+        _devamDugmesi.Name = "ReplikDevam";
+        Resized += Yerlesim;
+        SesleriKur();
+        Bastan();
+    }
+
+    private Button Dugme(string yazi, Action eylem, Color zemin, Color metin, bool kompakt = false)
+    {
+        var dugme = new Button { Text = yazi, CustomMinimumSize = new Vector2(0, kompakt ? 28 : 40) };
+        dugme.AddThemeFontSizeOverride("font_size", kompakt ? 11 : 13);
+        foreach (string durum in new[] { "font_color", "font_hover_color", "font_pressed_color", "font_focus_color" })
+            dugme.AddThemeColorOverride(durum, metin);
+        var normal = new StyleBoxFlat { BgColor = zemin, BorderColor = new Color(metin, .35f),
+            BorderWidthBottom = 1, ContentMarginLeft = kompakt ? 6 : 10, ContentMarginRight = kompakt ? 6 : 10 };
+        var vurgu = (StyleBoxFlat)normal.Duplicate();
+        vurgu.BgColor = zemin.Lerp(metin, .13f);
+        dugme.AddThemeStyleboxOverride("normal", normal);
+        dugme.AddThemeStyleboxOverride("hover", vurgu);
+        dugme.AddThemeStyleboxOverride("pressed", vurgu);
+        dugme.Pressed += eylem;
+        AddChild(dugme);
+        return dugme;
+    }
+
+    internal Rect2 FilmAlani()
+    {
+        float oran = Mathf.Max(0, Mathf.Min(Size.X / Kadraj.X, Size.Y / Kadraj.Y));
+        Vector2 boyut = Kadraj * oran;
+        return new Rect2((Size - boyut) / 2, boyut);
+    }
+
+    private void Yerlesim()
+    {
+        var kenar = GuvenliAlan.Kenarlar(GetWindow());
+        _menuDugmesi.Size = new Vector2(44, 44);
+        _menuDugmesi.Position = new Vector2(Size.X - kenar.Z - 54, kenar.Y + 10);
+        bool goster = _aktifReplik != null;
+        _metin.Visible = _konusan.Visible = goster;
+        _devamDugmesi.Visible = goster && _metin.VisibleCharacters < 0;
+        if (goster)
+        {
+            const float bosluk = 7;
+            Rect2 alan = FilmAlani();
+            float sol = Mathf.Max(alan.Position.X, kenar.X) + 10;
+            float sag = Mathf.Min(alan.End.X, Size.X - kenar.Z) - 10;
+            float altBosluk = Mathf.Max(0, alan.End.Y - (Size.Y - kenar.W));
+            _devamDugmesi.ResetSize();
+            float metinGenisligi = Mathf.Max(1, sag - sol - _devamDugmesi.Size.X - bosluk);
+            _metin.Size = new Vector2(metinGenisligi, _metin.Size.Y);
+            _metin.Text = _aktifReplik;
+            int satirSayisi = _metin.GetLineCount();
+            float metinBoyu = Mathf.Max(0, satirSayisi - 1) * _metin.GetThemeConstant("line_spacing");
+            for (int i = 0; i < satirSayisi; i++) metinBoyu += _metin.GetLineHeight(i);
+            float konusanBoyu = _konusan.GetLineHeight();
+            _metin.Size = new Vector2(metinGenisligi, metinBoyu);
+            _konusan.Size = new Vector2(metinGenisligi, konusanBoyu);
+            float icerikBoyu = Mathf.Max(konusanBoyu + metinBoyu + 1, _devamDugmesi.Size.Y);
+            float toplam = icerikBoyu + bosluk * 2 + altBosluk;
+            _altyaziAlani = new Rect2(alan.Position.X, alan.End.Y - toplam, alan.Size.X, toplam);
+            float ust = _altyaziAlani.Position.Y + bosluk;
+            _konusan.Position = new Vector2(sol, ust);
+            _metin.Position = new Vector2(sol, ust + konusanBoyu + 1);
+            _devamDugmesi.Position = new Vector2(sag - _devamDugmesi.Size.X,
+                _altyaziAlani.End.Y - altBosluk - bosluk - _devamDugmesi.Size.Y);
+        }
+        else _altyaziAlani = default;
+        QueueRedraw();
+    }
+
+    public void Bastan()
+    {
+        Zaman = 0;
+        OrtamZamani = 0;
+        _siradakiSoz = 0;
+        _aktifReplik = null;
+        Yerlesim();
+        foreach (var ses in _sesler.Values) ses.Stop();
+        OrtamSesiniAyarla();
+        if (KurulusSahnesi || UcuncuBolumDisMekan || _sahneId is "ch01_s03" or "ch01_s07" or "ch01_s08" or "ch01_s08_03"
+            or "ch02_s01" or "ch02_s01_04" or "ch02_s02" or "ch02_s02_07" or "ch02_s03" or "ch02_s04")
+            _sesler["ruzgar"].Play();
+        else if (BosEyerSahnesi) _sesler["yagmur"].Play();
+        Duraklat(false);
+    }
+
+    public void Duraklat(bool deger)
+    {
+        Durakladi = deger;
+        foreach (var ses in _sesler.Values) ses.StreamPaused = deger;
+    }
+
+    public void Geri() => _duraklatMenu();
+
+    public void Bitir()
+    {
+        if (_tamamlandi) return;
+        _tamamlandi = true;
+        SetProcess(false);
+        foreach (var ses in _sesler.Values) ses.Stop();
+        Tamamlandi?.Invoke();
+    }
+
+    public override void _GuiInput(InputEvent olay)
+    {
+        if (olay is not InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: false }) return;
+        Ilerle();
+        AcceptEvent();
+    }
+
+    public void Ilerle()
+    {
+        if (Durakladi || _tamamlandi || _aktifReplik == null) return;
+        if (_metin.VisibleCharacters >= 0)
+        {
+            _metin.VisibleCharacters = -1;
+            _sesler["yazi"].Stop();
+            _devamDugmesi.Show();
+            return;
+        }
+        _aktifReplik = null;
+        _siradakiSoz++;
+        Yerlesim();
+    }
+
+    public override void _Process(double delta)
+    {
+        if (Durakladi || _tamamlandi) return;
+        OrtamZamani += (float)delta;
+        var zamanlar = _bolumPlani?.Sozler ?? (KurulusSahnesi ? KurulusSozleri : BosEyerSozleri);
+        float onceki = Zaman;
+        float sonraki = Zaman + (float)delta;
+        bool repligiActi = false;
+        if (_siradakiSoz < zamanlar.Length)
+        {
+            var replik = zamanlar[_siradakiSoz];
+            Zaman = Mathf.Min(sonraki, _aktifReplik == null ? replik.Bas : replik.Son);
+            if (_aktifReplik == null && Zaman >= replik.Bas)
+            {
+                if (replik.Satir < _sozler.Length)
+                {
+                    RepligiAc(replik);
+                    repligiActi = true;
+                }
+                else _siradakiSoz++;
+            }
+        }
+        else Zaman = sonraki;
+        SesliIsaretler(onceki);
+        if (Zaman != onceki) OrtamSesiniAyarla();
+        if (!repligiActi) YaziyiAkit((float)delta);
+        QueueRedraw();
+        if (Zaman >= Sure) Bitir();
+    }
+
+    private void RepligiAc(Replik replik)
+    {
+        var satir = _sozler[replik.Satir];
+        var parcalar = _altyaziMetinleri[replik.Satir];
+        _aktifReplik = parcalar[Mathf.Min(replik.Parca, parcalar.Length - 1)];
+        _konusan.Text = satir.KonusanBasligi ?? _konusanAdi(satir.KonusanId);
+        _metin.VisibleCharacters = 0;
+        _harfKonumu = 0;
+        _sonSesliHarf = -3;
+        Yerlesim();
+    }
+
+    private void YaziyiAkit(float delta)
+    {
+        if (_aktifReplik == null || _metin.VisibleCharacters < 0) return;
+        _harfKonumu += delta * _harfHizi();
+        int onceki = _metin.VisibleCharacters;
+        int harf = Mathf.Min((int)_harfKonumu, _aktifReplik.Length);
+        if (harf == onceki) return;
+        _metin.VisibleCharacters = harf == _aktifReplik.Length ? -1 : harf;
+        if (_metin.VisibleCharacters < 0) _devamDugmesi.Show();
+        for (int i = Mathf.Max(onceki, _sonSesliHarf + 3); i < harf; i++)
+        {
+            if (!char.IsLetterOrDigit(_aktifReplik[i])) continue;
+            _sesler["yazi"].PitchScale = 1 + (i % 5 - 2) * .035f;
+            _sesler["yazi"].Play();
+            _sonSesliHarf = i;
+            break;
+        }
+    }
+
+    public override void _Draw()
+    {
+        Rect2 alan = FilmAlani();
+        float oran = alan.Size.X / Kadraj.X;
+        if (oran <= 0) return;
+        DrawRect(new Rect2(Vector2.Zero, Size), Karanlik);
+        if (KurulusSahnesi) Kurulus(alan.Position, oran);
+        else if (BosEyerSahnesi) BosEyer(alan.Position, oran);
+        else if (BolumIkiPlanlari.ContainsKey(_sahneId)) BolumIkisiniCiz(alan.Position, oran);
+        else if (BolumUcPlanlari.ContainsKey(_sahneId)) BolumUcunuCiz(alan.Position, oran);
+        else BolumBirSahnesiniCiz(alan.Position, oran);
+        DrawSetTransform(alan.Position, 0, Vector2.One * oran);
+        DrawRect(new Rect2(Vector2.Zero, Kadraj), new Color(Karanlik, GecisKararmasi(Zaman)));
+        for (int i = 0; i < 22; i++)
+        {
+            DrawRect(new Rect2(0, i * 5, 480, 5), new Color(Karanlik, .19f * (1 - i / 22f)));
+            DrawRect(new Rect2(0, 720 - (i + 1) * 9, 480, 9), new Color(Karanlik, .48f * (1 - i / 22f)));
+        }
+        DrawSetTransform(Vector2.Zero);
+        DrawRect(new Rect2(0, 0, Size.X, alan.Position.Y), Karanlik);
+        DrawRect(new Rect2(0, alan.End.Y, Size.X, Size.Y - alan.End.Y), Karanlik);
+        DrawRect(new Rect2(0, alan.Position.Y, alan.Position.X, alan.Size.Y), Karanlik);
+        DrawRect(new Rect2(alan.End.X, alan.Position.Y, Size.X - alan.End.X, alan.Size.Y), Karanlik);
+        if (_aktifReplik != null) DrawRect(_altyaziAlani, AltyaziZemini);
+    }
+
+    internal float GecisKararmasi(float an)
+    {
+        float kararma = Mathf.Max(1 - Yumusat(an / 1.5f), Yumusat((an - (Sure - 1.2f)) / 1.2f));
+        if (BosEyerSahnesi) return Mathf.Max(kararma, KesimKararmasi(an, OdaAvluKesimi));
+        foreach (float kesim in _bolumPlani?.Kesimler ?? KurulusKesimleri)
+            kararma = Mathf.Max(kararma, KesimKararmasi(an, kesim));
+        return kararma;
+    }
+
+    private static float KesimKararmasi(float an, float kesim) =>
+        Yumusat(1 - Mathf.Abs(an - kesim) / GecisYarisi);
+
+    private static float Yumusat(float oran)
+    {
+        oran = Mathf.Clamp(oran, 0, 1);
+        return oran * oran * (3 - 2 * oran);
+    }
+
+    private float Akis(float bas, float son) => Yumusat((Zaman - bas) / (son - bas));
+
+    private void Kamera(Vector2 kok, float oran, Vector2 odak, float yakinlik)
+    {
+        DrawSetTransform(kok + (Kadraj / 2 - odak * yakinlik) * oran, 0, Vector2.One * oran * yakinlik);
+    }
+
+    private void Doku(string ad, float x, float y, float w, float h, Color? ton = null)
+        => DrawTextureRect(_dokular[ad], new Rect2(x, y, w, h), false, ton ?? Colors.White);
+
+    private void Kurulus(Vector2 kok, float oran)
+    {
+        if (Zaman < KurulusKesimleri[0])
+        {
+            float yuksel = Akis(1.7f, 6.4f);
+            Vector2 odak = new Vector2(269, 548).Lerp(new Vector2(240, 362), yuksel);
+            float zoom = Mathf.Lerp(3.24f, 1.04f, yuksel);
+            Kamera(kok, oran, odak + new Vector2(Mathf.Sin(OrtamZamani * .19f) * 3 * yuksel, 0), zoom);
+            Doku("vadi", 0, 0, 480, 720);
+            float ruzgar = Mathf.Sin(OrtamZamani * .67f);
+            Doku("cinar", -10 + ruzgar * 3, -4, 480, 720);
+            Kuslar();
+            float adim = Akis(14, 17) * 2;
+            for (int i = 0; i < 3; i++)
+            {
+                float x = 156 + i * 60;
+                float y = 353 + ((i == 1) ? -15 : 2) + Mathf.Sin(OrtamZamani * 2 + i) * 1.6f - adim;
+                DrawCircle(new Vector2(x + 36, y + 176), 23, new Color("2f3025"));
+                Doku("kardes", x, y, 91, 180, Kumas[i]);
+            }
+            Kilic(new Vector2(272, 537 - (1 - Akis(.9f, 1.9f)) * 42));
+            for (int i = 0; i < 3; i++)
+            {
+                float omuz = Mathf.Sin(OrtamZamani * 2 + i) * 1.6f - adim;
+                Vector2 a = new(220 + i * 49, (i == 1 ? 415 : 429) + omuz);
+                Vector2 b = new(271 + (i - 1) * 4, 429 + i * 4);
+                Vector2 dir = (b - a).Normalized();
+                DrawLine(a, b, new Color(Kumas[i], 1), 9, true);
+                DrawCircle(b, 5, new Color("d3a581"));
+                DrawLine(b - dir.Orthogonal() * 3, b + dir.Orthogonal() * 3, new Color("9e6e57"), 1, true);
+            }
+            Otlar();
+            Yapraklar();
+            return;
+        }
+        if (Zaman < KurulusKesimleri[1])
+        {
+            Vector2 odak = new(240, 542);
+            Kamera(kok, oran, odak, 2.03f);
+            Doku("vadi", 0, 0, 480, 720);
+            DrawRect(new Rect2(100, 375, 280, 346), new Color("3c3431"));
+            for (int i = 0; i < 9; i++)
+                DrawLine(new Vector2(110, 410 + i * 35), new Vector2(378, 431 + i * 34), new Color("514239"), 1, true);
+            float ayril = Akis(28.55f, 29.65f);
+            float sar = Akis(30.0f, 31.7f);
+            for (int i = 0; i < 3; i++)
+            {
+                float x = 240 + (i - 1) * 60 * ayril;
+                float y = 595 - i * 48 * (1 - ayril);
+                float genislik = 23 * (1 - sar) + 40 * sar;
+                DrawSetTransform(kok + (Kadraj / 2 + (new Vector2(x, y) - odak) * 2.03f) * oran,
+                    (i - 1) * (.07f + .24f * ayril), Vector2.One * (oran * 2.03f));
+                DrawRect(new Rect2(-genislik / 2, -44, genislik, 42), Kumas[i]);
+                Cokgen(new Color("eadcc0"), new(-8, -48), new(6, -51), new(7, -14), new(-5, -5), new(-8, -19));
+                DrawRect(new Rect2(-genislik / 2, -38, genislik * sar, 39), Kumas[i]);
+                DrawLine(new Vector2(-genislik / 2, -20), new Vector2(genislik / 2, -22), new Color("5b4936"), 1 + 2 * sar, true);
+            }
+            return;
+        }
+        if (Zaman < KurulusKesimleri[2])
+        {
+            Kamera(kok, oran, new Vector2(195, 418), 2.1f);
+            Doku("vadi", 0, 0, 480, 720);
+            Doku("cinar", 0, 0, 480, 720);
+            for (int i = 0; i < 3; i++)
+            {
+                float kesik = Akis(32.2f + i * .58f, 32.7f + i * .58f);
+                Vector2 uc = new(180 + i * 10, 391);
+                DrawLine(uc, uc + new Vector2(-3, 40 * kesik), new Color("ce9a6a"), 2.2f, true);
+                DrawLine(uc + new Vector2(4, 1), uc + new Vector2(4, 39 * kesik), new Color("342720"), 1 + 5 * Akis(34, 35.5f), true);
+                if (kesik is > 0 and < 1)
+                    DrawCircle(uc + new Vector2(-4, 40 * kesik + 4), 5, new Color("dba481"));
+            }
+            Yapraklar();
+            return;
+        }
+        if (Zaman < KurulusKesimleri[3])
+        {
+            Kamera(kok, oran, new Vector2(240, 360), 1);
+            Doku("kaleler", 0, 0, 480, 720);
+            Sancak(54, 340, Kumas[1]);
+            Sancak(268, 399, Kumas[0]);
+            Sancak(435, 361, Kumas[2]);
+            return;
+        }
+        if (Zaman < KurulusKesimleri[4])
+        {
+            Kamera(kok, oran, new Vector2(240, 360), 1);
+            Doku("gecit", 0, 0, 480, 720);
+            for (int i = 0; i < 5; i++)
+            {
+                float x = 57 + 34 * i + 104 * Akis(40.1f, 45);
+                float y = 624 - .42f * x + Mathf.Sin(OrtamZamani * 7 + i) * 1.6f;
+                Doku("at", x, y, 55, 42, new Color("9d7363"));
+                DrawRect(new Rect2(x + 16, y + 5, 12, 13), Kumas[i % 3]);
+            }
+            return;
+        }
+        if (Zaman < KurulusKesimleri[5])
+        {
+            Kamera(kok, oran, new Vector2(240, 385), 1.08f);
+            Doku("koy", 0, 0, 480, 720);
+            Doku("kardes", 118, 443, 58, 118, new Color("8d8e7b"));
+            Doku("kardes", 278, 454, 58, 118, new Color("a98568"));
+            float su = Akis(44.5f, 46);
+            var kova = new Vector2(128, 529 - 31 * su);
+            DrawLine(new Vector2(107, 497), kova, new Color("aec8c0", .7f), 1.6f, true);
+            Cokgen(new Color("62483c"), kova + new Vector2(-7, 0), kova + new Vector2(7, 0),
+                kova + new Vector2(5, 12), kova + new Vector2(-5, 12));
+            float koruk = Mathf.Sin(OrtamZamani * 6) * 5;
+            Cokgen(new Color("42322d"), new(312, 527), new(337, 526), new(331, 538 + koruk), new(306, 538 + koruk));
+            for (int i = 0; i < 21; i++)
+            {
+                float faz = Mathf.PosMod(OrtamZamani * 1.66f + i * .087f, 1);
+                var p = new Vector2(362 + (i % 8 - 4) * 7 * faz, 535 - faz * (28 + i % 17));
+                DrawCircle(p, 1.1f, new Color("f5ac66", 1 - faz));
+            }
+            DrawRect(new Rect2(Vector2.Zero, Kadraj), new Color(Karanlik, Akis(45.8f, 47.7f) * .86f));
+            return;
+        }
+        Kamera(kok, oran, new Vector2(240, 360), 1);
+        Doku("avlu", 0, 0, 480, 720);
+        AvluAti(144, 455, 1);
+        Yagmur();
+    }
+
+    private void BosEyer(Vector2 kok, float oran)
+    {
+        if (Zaman < OdaAvluKesimi)
+        {
+            float pencere = Akis(4, 7.4f);
+            Kamera(kok, oran, new Vector2(240, 360).Lerp(new Vector2(316, 319), pencere), 1 + .63f * pencere);
+            Doku("oda", 0, 0, 480, 720);
+            float uyan = Akis(2.15f, 4.25f);
+            Doku("selcen", 252, 340 + Mathf.Sin(OrtamZamani * 1.8f) * 2, 92, 137, new Color("ba9a82"));
+            Doku("aras", 145 + 137 * pencere, 386 - 54 * uyan, 122, 172, new Color("c2a688"));
+            if (Zaman < 5)
+                Cokgen(new Color("765238"), new(97, 529), new(156, 484), new(209, 484), new(201, 516),
+                    new(278, 516), new(266, 485), new(372, 485), new(428, 529));
+            DrawLine(new Vector2(108, 528), new Vector2(429, 528), new Color("8a6546"), 3);
+            DrawRect(new Rect2(172, 480, 4, 19), Krem);
+            DrawCircle(new Vector2(174, 476), 5 + Mathf.Sin(OrtamZamani * 13) * .9f, new Color("ffc176"));
+            DrawCircle(new Vector2(174, 476), 2, new Color("fff0b1"));
+            if (Zaman is > 2 and < 3.35f)
+            {
+                float vurgu = Mathf.Max(0, Mathf.Sin((Zaman - 2) * 15)) * .35f;
+                DrawLine(new Vector2(143, 255), new Vector2(143, 438), new Color(Krem, vurgu), 2);
+            }
+            Yagmur(new Rect2(290, 255, 144, 160));
+            return;
+        }
+
+        float yaklas = Akis(11, 14.5f);
+        float sik = Akis(27, 30) * (1 - Akis(39, 45));
+        var odak = new Vector2(240 + sik * 4, 385 + 73 * sik);
+        Kamera(kok, oran, odak, 1.08f + .4f * sik);
+        Doku("avlu", 0, 0, 480, 720);
+        AvluAti(154, 404, 1 + .02f * Mathf.Sin(OrtamZamani * 2.5f));
+        float arasX = Mathf.Lerp(61, 116, Akis(8, 11)) + yaklas * 14;
+        float toganX = Mathf.Lerp(309, 252, Akis(12.4f, 15.4f));
+        float toganNefes = Mathf.Sin(OrtamZamani * 1.8f) * 1.7f;
+        float arasNefes = Mathf.Sin(OrtamZamani * 2.07f) * 1.5f;
+        if (Zaman > 27)
+            Doku("selcen", 385 - 68 * Akis(28, 30), 391 + Mathf.Sin(OrtamZamani * 1.6f) * 1.3f,
+                89, 128, new Color("aaa5a7", Akis(27, 28.1f)));
+        Doku("togan", toganX, 429 + toganNefes, 117, 163, new Color("a2a9b0"));
+        Doku("aras", arasX, 438 + arasNefes, 118, 165, new Color("bdb0a1"));
+        if (Zaman > 41)
+            Doku("narin", 340 - 112 * Akis(41, 46), 438 + Mathf.Sin(OrtamZamani * 1.7f) * 1.2f, 121, 165, new Color("b3a7a3", Akis(41, 42)));
+        Vector2 kol = new(toganX + 35, 531 + toganNefes);
+        DrawLine(kol, kol + new Vector2(21, -14), new Color("d1c6a8"), 11, true);
+        for (int i = 0; i < 4; i++)
+            DrawLine(kol + new Vector2(4 * i, -2.6f * i - 3), kol + new Vector2(4 * i + 5, -2.6f * i + 4), new Color("88867b"), 1.1f, true);
+
+        float uzat = Akis(14, 15.8f);
+        Vector2 sagEl = new(toganX + 8 - 27 * uzat, 537 + toganNefes - 12 * Akis(26.9f, 28.6f));
+        Vector2 solEl = new(arasX + 84 + 25 * uzat, 540 + arasNefes - 15 * Akis(40, 41));
+        DrawLine(new Vector2(toganX + 23, 524 + toganNefes), sagEl, new Color("666a64"), 10, true);
+        DrawCircle(sagEl, 5, new Color("b38d73"));
+        DrawLine(new Vector2(arasX + 73, 533 + arasNefes), solEl, new Color("8d715e"), 9, true);
+        DrawCircle(solEl, 5, new Color("c2997d"));
+        if (Zaman < 16)
+            DrawLine(new Vector2(331, 456), sagEl.Lerp(solEl, Akis(14.6f, 15.8f)), new Color("bc9577"), 1.3f, true);
+        if (Zaman >= 27.2f)
+        {
+            Vector2 yuzuk = sagEl.Lerp(solEl, Akis(39.9f, 41));
+            DrawArc(yuzuk, 5, 0, Mathf.Tau, 16, new Color("ffe5a1"), 2, true);
+            DrawCircle(yuzuk - new Vector2(0, 4), 2.5f, new Color("c27f51"));
+            if (Zaman > 44) DrawArc(yuzuk, 7 + Mathf.PosMod(OrtamZamani * 8, 4), 0, Mathf.Tau, 16,
+                new Color("a4c2d1", .45f), 1, true);
+        }
+        Yagmur();
+    }
+
+    private void Cokgen(Color renk, params Vector2[] noktalar) => DrawColoredPolygon(noktalar, renk);
+
+    private void Kilic(Vector2 uc)
+    {
+        Vector2 N(float x, float y) => uc + new Vector2(x, y);
+        DrawLine(N(-23, -98), N(9, -98), new Color("bb9060"), 5, true);
+        DrawLine(N(-9, -118), N(-7, -97), new Color("644936"), 8, true);
+        DrawCircle(N(-9, -120), 5, new Color("c19863"));
+        Cokgen(new Color("dcd4bc"), uc, N(-14, -95), N(-1, -97), N(5, -16));
+        Cokgen(new Color("938e7e"), uc, N(-7, -96), N(-1, -97), N(5, -16));
+    }
+
+    private void Sancak(float x, float y, Color renk)
+    {
+        DrawLine(new Vector2(x, y), new Vector2(x, y - 63), new Color("dfbd91"), 1.7f, true);
+        float dalga = Mathf.Sin(OrtamZamani * 4 + x * .04f) * 4;
+        Cokgen(renk, new(x, y - 59), new(x + 19, y - 60 + dalga), new(x + 38, y - 55 - dalga),
+            new(x + 31, y - 44 - dalga), new(x + 17, y - 43 + dalga), new(x, y - 40));
+        DrawLine(new Vector2(x + 5, y - 55), new Vector2(x + 14, y - 47 + dalga), Krem, 1, true);
+    }
+
+    private void AvluAti(float x, float y, float boy)
+    {
+        DrawArc(new Vector2(x + 106, y + 151), 60, .04f, 2.95f, 24, new Color("60707a", .5f), 2, true);
+        Doku("at", x, y + Mathf.Sin(OrtamZamani * 3) * 1.1f, 205 * boy, 155 * boy);
+        float sallan = Mathf.Sin(OrtamZamani * 4.5f) * 2;
+        DrawArc(new Vector2(x + 96 + sallan, y + 96), 5, 0, Mathf.Tau, 12, new Color("dbb384"), 1, true);
+    }
+
+    private void Kuslar()
+    {
+        for (int i = 0; i < 5; i++)
+        {
+            var p = new Vector2(Mathf.PosMod(287 + OrtamZamani * (11 + i) + i * 23, 510), 286 + i * 8 - 9 * Mathf.Sin(i + OrtamZamani * .42f));
+            float kanat = Mathf.Sin(OrtamZamani * 8 + i) * 2;
+            DrawPolyline(new[] { p + new Vector2(-5, kanat), p, p + new Vector2(5, kanat - 1) }, new Color("625649"), 1, true);
+        }
+    }
+
+    private void Otlar()
+    {
+        for (int i = 0; i < 64; i++)
+        {
+            float x = (i * 71) % 484;
+            float y = 550 + (i * 43) % 168;
+            float boy = 6 + i % 17;
+            float egim = Mathf.Sin(OrtamZamani * 2.4f + i) * 4 + 4;
+            DrawLine(new Vector2(x, y), new Vector2(x + egim, y - boy), i % 5 == 0 ? new Color("8f7e50") : new Color("49543a"), 1, true);
+        }
+    }
+
+    private void Yapraklar()
+    {
+        for (int i = 0; i < 31; i++)
+        {
+            float x = Mathf.PosMod(i * 67 + OrtamZamani * (11 + i % 7), 500);
+            float y = 157 + Mathf.PosMod(i * 31 + OrtamZamani * (8 + i % 6), 354);
+            float egim = Mathf.Sin(OrtamZamani * 4 + i) * 3;
+            DrawLine(new Vector2(x, y), new Vector2(x + 3, y + egim), new Color("b39555", .63f), 1.6f, true);
+        }
+    }
+
+    private void Yagmur(Rect2? bolge = null)
+    {
+        Rect2 alan = bolge ?? new Rect2(0, 0, 480, 720);
+        int adet = bolge.HasValue ? 26 : 105;
+        for (int i = 0; i < adet; i++)
+        {
+            float x = alan.Position.X + Mathf.PosMod(i * 109 - OrtamZamani * (23 + i % 13), alan.Size.X);
+            float y = alan.Position.Y + Mathf.PosMod(i * 73 + OrtamZamani * (210 + i % 8 * 18), alan.Size.Y);
+            var p = new Vector2(x, y);
+            DrawLine(p, p + new Vector2(-4, 10 + i % 14), new Color("a4bdc9", .18f + i % 4 * .045f), 1, true);
+        }
+        if (bolge.HasValue) return;
+        for (int i = 0; i < 16; i++)
+        {
+            float faz = Mathf.PosMod(OrtamZamani * 2.2f + i * .37f, 1);
+            Vector2 p = new(i * 107 % 477, 544 + i * 57 % 171);
+            DrawLine(p - new Vector2(8 * faz, 0), p + new Vector2(8 * faz, 0),
+                new Color("acc6d2", .38f * (1 - faz)), 1, true);
+        }
+    }
+
+    private void SesliIsaretler(float onceki)
+    {
+        void Ses(float an, string ad)
+        {
+            if (onceki <= an && Zaman > an) _sesler[ad].Play();
+        }
+
+        if (KurulusSahnesi)
+        {
+            Ses(.22f, "nefes"); Ses(.64f, "nefes"); Ses(1.08f, "nefes");
+            Ses(1.72f, "nal"); Ses(2.06f, "nal"); Ses(2.34f, "nal");
+            Ses(1.86f, "metal"); Ses(28.62f, "metal");
+            float kesim = KurulusKesimleri[^1];
+            Ses(kesim - .45f, "yagmur");
+            if (onceki < kesim + .45f && Zaman >= kesim + .45f) _sesler["ruzgar"].Stop();
+            Ses(49.2f, "kisneme");
+        }
+        else if (BosEyerSahnesi)
+        {
+            Ses(2f, "kapi"); Ses(2.32f, "kapi"); Ses(2.68f, "kapi");
+            Ses(3.34f, "nal"); Ses(3.78f, "nal");
+            Ses(8.2f, "nal"); Ses(8.65f, "nal"); Ses(27.9f, "metal");
+        }
+        else
+        {
+            foreach (var (an, ad) in _bolumPlani.Sesler) Ses(an, ad);
+        }
+    }
+
+    private void OrtamSesiniAyarla()
+    {
+        float duzey = Akis(0, .6f) * (1 - Akis(Sure - .9f, Sure));
+        float kesim = KurulusKesimleri[^1];
+        float yagmur = KurulusSahnesi ? Akis(kesim - .45f, kesim + .45f) : BosEyerSahnesi ? 1 : 0;
+        _sesler["ruzgar"].VolumeDb = -14 + Mathf.LinearToDb(Mathf.Max(.001f, duzey * (1 - yagmur)));
+        _sesler["yagmur"].VolumeDb = -14 + Mathf.LinearToDb(Mathf.Max(.001f, duzey * yagmur));
+    }
+
+    private void SesleriKur()
+    {
+        foreach (string ad in new[] { "ruzgar", "yagmur", "nefes", "nal", "kapi", "metal", "kisneme", "yazi", "kopuz", "tas" })
+        {
+            bool ortam = ad is "ruzgar" or "yagmur";
+            var akis = GD.Load<AudioStreamWav>($"res://Assets/hikaye/acilis/{ad}.wav");
+            if (ortam)
+            {
+                akis.LoopEnd = (int)Math.Round(akis.GetLength() * akis.MixRate);
+                akis.LoopMode = AudioStreamWav.LoopModeEnum.Forward;
+            }
+            var ses = new AudioStreamPlayer { Stream = akis, VolumeDb = ortam ? -14 : ad == "yazi" ? -20 : -10 };
+            _sesler.Add(ad, ses);
+            AddChild(ses);
+        }
+    }
+}
