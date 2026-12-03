@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="720" viewBox="0 0 480 720">
+<defs><linearGradient id="sky" x2="0%" y2="100%"><stop stop-color="#788894"/><stop offset=".52" stop-color="#d8bca2"/><stop offset="1" stop-color="#8c8176"/></linearGradient><linearGradient id="stone" x2="0%" y2="100%"><stop stop-color="#a48b77"/><stop offset="1" stop-color="#544f51"/></linearGradient></defs>
+<rect width="480" height="720" fill="url(#sky)"/><circle cx="356" cy="166" r="35" fill="#ecd4a5" opacity=".85"/>
+<path d="M0 310L109 200l92 104 74-68 122 104 83-64v140H0Z" fill="#86888c"/><path d="M0 333l66-42 80 48 114-51 116 63 104-32v136H0Z" fill="#a49389"/>
+<path d="M0 378l86-25 95 23 96-24 110 18 93-12v362H0Z" fill="url(#stone)"/>
+<path d="M0 459q135-40 480 0M0 520q156-60 480-7M0 608q230-58 480-43" stroke="#d1ada0" stroke-width="3" opacity=".35" fill="none"/>
+<path d="M0 475l44-9 16 8-55 12M357 485l45-10 21 7-45 10M33 585l41-12 18 7-47 14M419 568l31-7 25 4-34 11" fill="#544d4e"/>
+<path d="M18 375v-43h48v43M418 381v-45h48v45" fill="#675d59" stroke="#9c8171" stroke-width="3"/>
+</svg>

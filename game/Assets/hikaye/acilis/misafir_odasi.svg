@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="720" viewBox="0 0 480 720">
+<defs><linearGradient id="room" x2="0%" y2="100%"><stop stop-color="#373743"/><stop offset=".78" stop-color="#74564b"/><stop offset="1" stop-color="#483b3b"/></linearGradient></defs>
+<rect width="480" height="720" fill="url(#room)"/>
+<path d="M157 399V193q38-78 82-108 51 32 85 108v206z" fill="#5d6273" stroke="#9b795c" stroke-width="7"/>
+<path d="M238 95v303m-78-101h160m-160-65h160" stroke="#84756d" stroke-width="4"/>
+<path d="M0 122h114v294H0zm366 0h114v294H366z" fill="#514750" stroke="#956e53" stroke-width="5"/>
+<path d="M23 144h68v242H23zm366 0h67v242h-67z" stroke="#97745a" stroke-width="2" fill="none"/>
+<path d="M0 487h480v233H0z" fill="#504749"/><path d="M71 692l89-198h160l82 198z" fill="#78605a" stroke="#a5866a" stroke-width="3"/>
+</svg>

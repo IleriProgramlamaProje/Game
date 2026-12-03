@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="114" height="217" viewBox="0 0 114 217">
+ <defs><linearGradient id="cloth"><stop stop-color="#28282a"/><stop offset=".55" stop-color="#f0e0bb"/><stop offset="1" stop-color="#675c54"/></linearGradient></defs>
+ <path d="M22 210l12-36-1-62 20 3 6 55-11 38-1 6H21zm48-6-12-32-3-59 23-4 6 62 13 38 9 3v4H76z" fill="#262727"/>
+ <path d="M34 142l-6 24 37 6 30-12-16-41-4-66-43-1-16 33z" fill="url(#cloth)"/>
+ <path d="M25 68q12-14 23-13l-6 41 19 69-35-2-15-17 12-48z" fill="#fff0ca" opacity=".22"/>
+ <path d="M27 104l53 6-1 11-53-8z" fill="#241e1a"/><path d="M51 108l11 1v9l-11-1z" fill="#dab779"/>
+ <path d="M44 39l-1 20 23 7 7-16-8-16z" fill="#986a53"/>
+ <path d="M37 19q5-20 24-18 26 2 27 24l-7 13-8 14-17-1-16-12z" fill="#302724"/>
+ <path d="M55 21q10 5 19-4l5 10 7 9-8 4-4 9-13-3-11-11z" fill="#dfaf85"/>
+ <path d="M58 35l16 7 5-2-5 10-14-3z" fill="#694d40"/><path d="M72 29l6 1" stroke="#493429" stroke-width="2"/>
+ <path d="M73 65q10-8 17 2l7 31 13 13-9 13-23-15-10-28z" fill="url(#cloth)"/>
+ <path d="M102 108l10 2 2 9-11 4-6-5z" fill="#e0ac82"/>
+ <path d="M22 79l11 22-7 36-10-3-2-32z" fill="#272523" opacity=".55"/>
+</svg>

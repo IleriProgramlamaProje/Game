@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="720" viewBox="0 0 480 720">
+<defs><linearGradient id="room" x2="0%" y2="100%"><stop stop-color="#594449"/><stop offset=".75" stop-color="#ab7755"/><stop offset="1" stop-color="#583f42"/></linearGradient></defs>
+<rect width="480" height="720" fill="url(#room)"/>
+<path d="M24 434V196q43-79 105 0v238zm325 0V196q43-79 105 0v238z" fill="#c3a584" stroke="#876454" stroke-width="9"/>
+<path d="M0 134q87 72 160 11t160 0 160-11" fill="none" stroke="#e9b276" stroke-width="4"/>
+<path d="M39 161v20m45-4v20m48-32v23m52-46v23m55-35v24m53-11v23m54-1v23m50-7v21m45-36v20" stroke="#f9cb8a" stroke-width="6"/>
+<path d="M156 99v368m167-368v368" stroke="#c9a479" stroke-width="11"/>
+<path d="M0 478h480v242H0z" fill="#67504e"/><path d="M183 478h115l95 242H84Z" fill="#8d5360"/><path d="M185 492h112l79 208H101z" stroke="#c6946e" stroke-width="3" fill="none"/>
+<path d="M0 563h480m-480 95h480" stroke="#7d6154" stroke-width="3"/>
+</svg>

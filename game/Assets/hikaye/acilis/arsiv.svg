@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="720" viewBox="0 0 480 720">
+<defs><linearGradient id="room" x2="0%" y2="100%"><stop stop-color="#242735"/><stop offset="1" stop-color="#494043"/></linearGradient></defs>
+<rect width="480" height="720" fill="url(#room)"/>
+<path d="M19 107h145v390H19zm299 0h143v390H318z" fill="#32292e" stroke="#674e45" stroke-width="8"/>
+<path d="M22 180h135m-135 82h135m-135 84h135m-135 78h135m163-243h137m-137 81h137m-137 85h137m-137 78h137" stroke="#705146" stroke-width="7"/>
+<path d="M32 170v-44h16v44m10 0v-54h15v54m30 0v-37h30v37m-100 84v-36h31v36m21 0v-53h17v53m19 0v-46h24v46m179-83v-42h25v42m22 0v-52h18v52m18 0v-44h28v44m-114 82v-37h22v37m24 0v-53h17v53m43 0v-38h17v38" stroke="#947457" stroke-width="4" opacity=".55"/>
+<path d="M179 424V250q24-50 59-61 40 13 61 61v174z" fill="#252b3b" stroke="#625452" stroke-width="5"/>
+<path d="M241 195v227m-57-116h110" stroke="#474353" stroke-width="4"/>
+<path d="M0 522h480v198H0z" fill="#40343a"/><path d="M0 659l99-138m334 169L351 522" stroke="#675047" stroke-width="3"/>
+</svg>

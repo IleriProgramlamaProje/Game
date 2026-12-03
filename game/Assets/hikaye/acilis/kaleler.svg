@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="720" viewBox="0 0 480 720">
+ <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#293344"/><stop offset=".53" stop-color="#955e5c"/><stop offset="1" stop-color="#de9862"/></linearGradient></defs>
+ <path d="M0 0h480v720H0z" fill="url(#sky)"/>
+ <circle cx="246" cy="280" r="71" fill="#eab37a" opacity=".8"/>
+ <path d="M0 330l89-37 37 17 31-52 42 34 43 88 66-27 60-69 53 18 59-19v437H0z" fill="#63555a"/>
+ <path d="M0 446l76-59 50-2 54 40 46 18 43-30 37-5 78-77 39 19 57 71v299H0z" fill="#464549"/>
+ <path d="M0 493l121-33 62 74 108 10 84-63 105-24v263H0z" fill="#33373d"/>
+ <g fill="#353d44" stroke="#c28a68" stroke-width="1.5">
+  <path d="M41 432v-39h-7v-53h9v10h8v-10h9v10h8v-10h8v53h33v-24h-5v-40h8v9h7v-9h8v9h7v-9h7v40h-5v63z"/>
+  <path d="M187 532v-45h-8v-53h8v10h7v-10h8v10h7v-10h8v52h31v-38h-5v-49h9v10h8v-10h8v10h8v-10h8v49h-5v82z"/>
+  <path d="M347 515v-51h-7v-59h9v11h9v-11h9v11h8v-11h9v59h36v-50h-6v-53h9v10h9v-10h9v10h8v-10h9v53h-6v101z"/>
+ </g>
+ <path d="M51 390v-13q4-9 8 0v13m68 12v-11q-4-8-8 0v11m98 107v-19q5-9 10 0v19m43-38v-10q-4-8-8 0v10m97 3v-15q4-9 8 0v15m64-35v-13q4-8 9 0v13" stroke="#e6ad63" stroke-width="3" fill="none" opacity=".8"/>
+ <path d="M0 609q118-70 219-39 112 27 261-28v178H0z" fill="#232931"/>
+ <path d="M0 619q115-55 198-36 150 30 282-15" stroke="#9e7971" stroke-width="2" stroke-dasharray="26 8 5 19" fill="none" opacity=".45"/>
+</svg>
