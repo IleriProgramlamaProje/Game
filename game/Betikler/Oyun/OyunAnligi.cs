@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json.Serialization;
 
 namespace Krallik;
 
@@ -13,6 +14,9 @@ public sealed record KararKaydi
 
 public sealed record OyunAnligi
 {
+    internal const string GemmaDesteSurumu = "gemma-1";
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string DesteSurumu { get; init; }
     public required Hukumdar Hukumdar { get; init; }
     public required Asama Asama { get; init; }
     public required int KararSayisi { get; init; }
@@ -25,7 +29,8 @@ public sealed record OyunAnligi
 
     internal OyunDurumu Dogrula(IReadOnlySet<string> roller)
     {
-        if (!Enum.IsDefined(Hukumdar) || Asama is not (Asama.Kart or Asama.Sonuc or Asama.Son) ||
+        if (DesteSurumu is not (null or GemmaDesteSurumu) ||
+            !Enum.IsDefined(Hukumdar) || Asama is not (Asama.Kart or Asama.Sonuc or Asama.Son) ||
             Kararlar == null || Kararlar.Length != KararSayisi || YilOrani <= 0 ||
             Yil != KararSayisi / YilOrani || KaynakKonumu < 0 || AktifOlay == null ||
             Gostergeler == null || Gostergeler.Count != Krallik.Gostergeler.Siralama.Count)

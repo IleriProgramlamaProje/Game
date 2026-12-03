@@ -15,7 +15,7 @@ public partial class DengeTesti : Node
         try
         {
             var tema = Tema.Oku(FileAccess.GetFileAsString("res://Veri/tema.json"));
-            var deste = new YedekDeste(FileAccess.GetFileAsString("res://Veri/yedek_deste.json"),
+            var deste = new YedekDeste(FileAccess.GetFileAsString(OyunEkranlari.GemmaDesteYolu),
                 tema.Karakterler.Select(r => r.Anahtar).ToHashSet());
             var oyun = new OyunYoneticisi(deste, tema.Yil.KacKarttaBirYil);
             Yaz("Sürekli sol", Simule(oyun, _ => false, true));

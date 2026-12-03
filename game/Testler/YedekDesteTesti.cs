@@ -38,20 +38,24 @@ public partial class YedekDesteTesti : Node
             if (yeni.KartlariYukle().Any(k => !k.OlayKimligi.StartsWith("yerel:", StringComparison.Ordinal)))
                 throw new Exception("Kimliksiz eski kartlara kararlı kimlik atanmalı.");
             DisOlaylariDene(yeni, roller);
-            GD.Print("YEDEK DESTE TESTİ BAŞARILI: iki biçim, Altın Set, kimlik, bozuk JSON, varyant ve dış olay yedeği.");
+            GD.Print("YEDEK DESTE TESTİ BAŞARILI: Gemma ve eski Altın Set, kimlik, bozuk JSON, varyant ve dış olay yedeği.");
             GetTree().Quit();
         }
         catch (Exception hata) { GD.PushError(hata.ToString()); GetTree().Quit(1); }
     }
 
-    /// <summary>2.8: Oyunun varsayılan destesi altın setten gelir ve oyun gerçekten onu kullanır.</summary>
     private static void GercekDesteyiDene(System.Collections.Generic.IReadOnlySet<string> roller)
     {
         const string yol = "res://Veri/yedek_deste.json";
         var oyun = GD.Load<PackedScene>("res://Sahneler/Oyun.tscn").Instantiate<OyunEkranlari>();
         string varsayilan = oyun.DesteYolu;
         oyun.Free();
-        if (varsayilan != yol) throw new Exception("Oyun varsayılan olarak altın set destesini açmalı.");
+        if (varsayilan != OyunEkranlari.GemmaDesteYolu) throw new Exception("Yeni oyun Gemma destesini açmalı.");
+        var gemma = YedekDeste.MetindenYukle(FileAccess.GetFileAsString(varsayilan), roller, beklenenSurum: 2);
+        if (gemma.Length != 600 || gemma.Any(k => k.Kaynak != "ogretmen" || k.Lisans != "sadece_ders") ||
+            !gemma.Select(k => k.Konusan).ToHashSet().SetEquals(roller) ||
+            gemma.Zip(gemma.Skip(1)).Any(s => s.First.Konusan == s.Second.Konusan))
+            throw new Exception("600 kart ve 23 rol içeren Gemma yedek destesi geçersiz.");
         // Tek geçersiz kart bütün desteyi reddettirir; yükleme başarısı tüm kartların geçerli olduğunu gösterir.
         var kartlar = new YedekDeste(FileAccess.GetFileAsString(yol), roller).KartlariYukle();
         if (kartlar.Count < 100) throw new Exception("Yedek deste en az 100 altın set kartı içermeli.");

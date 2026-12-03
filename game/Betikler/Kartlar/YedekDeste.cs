@@ -96,13 +96,18 @@ public sealed class YedekDeste : IKartKaynagi
     }
 
     public IReadOnlyList<Kart> KartlariYukle() => Array.AsReadOnly(_kartlar);
+    internal Kart SonrakiAdayi(int konum)
+    {
+        var grup = _gruplar[konum % _gruplar.Length];
+        return grup[(konum / _gruplar.Length) % grup.Length];
+    }
+
     public Kart Sonraki()
     {
         // Her olay grubundan tur başına bir kart. Sonraki tur aynı olayın başka varyantını seçer.
-        var grup = _gruplar[_sira % _gruplar.Length];
-        int varyant = (_sira / _gruplar.Length) % grup.Length;
+        var kart = SonrakiAdayi(_sira);
         _sira = _sira == int.MaxValue ? 0 : _sira + 1;
-        return grup[varyant];
+        return kart;
     }
     public void Sifirla() => _sira = 0;
     public void KonumaGit(int konum)

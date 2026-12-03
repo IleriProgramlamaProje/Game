@@ -422,3 +422,7 @@ Aşağıdakiler bu planla kendiliğinden kesinleşmez:
 - İki ekibin onaylayacağı `api.md` — H5.
 
 Bu kararlar toplantıda netleştiğinde ilgili görev, test ve merkezî karar günlüğü birlikte güncellenir.
+
+### M6 uygulama kaydı
+
+Güncel çalışan sözleşme, model komutları, doğrulanan hata senaryoları ve Gemma destesi [M6 entegrasyon raporundadır](m6_model.md).

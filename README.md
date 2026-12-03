@@ -129,6 +129,8 @@ M4 için [beta doğrulama raporu](docs/m4_beta.md), tam senaryo simülasyonunu, 
 
 [M5 yayın hazırlığı](docs/m5_yayin.md), 0.3.0 Android paketini, yenilenen portre ve S1 sahnelerini, eski beta kayıtlarının uyumunu ve kamuya açık sürümün lisans ve onay koşullarını açıklar.
 
+[M6 yerel model entegrasyonu](docs/m6_model.md), masaüstünde canlı kartı açmayı, çevrimdışı Gemma destesini ve doğrulama adımlarını açıklar.
+
 ## Android durumu
 
 **G0 yapıldı (7 Kasım 2026):** debug APK gerçek telefonda (POCO X5 Pro 5G, Android 14, arm64) kuruldu; altın set destesiyle üç tam oyun dokunarak, modelsiz oynandı. Bulunan sekiz sorun düzeltildi ve testlere eklendi: Android'de C# derlenmiyordu (C# 13); oyun yatay açılıyordu (artık dikey); dokunmayla ses kaydırıcısı ve sayfa kaydırma çalışmıyordu; geri tuşu uygulamayı kapatıyordu; dikeyde oyun ekranı sığmıyordu; kamera deliği sayacın üstüne denk geliyordu; geri tuşu odak çerçevesi açıyordu; telefonda klavye ipucu görünüyordu. Ayrıntı, komutlar ve kalanlar: [Android G0 notu](docs/android_g0.md). Ömer'in kayıt/rekor çalışmasıyla birleşik sürüm de 8 Kasım'da aynı telefonda denendi: iki tam oyun, geri tuşuyla kaydedip çıkma, kayıttan birebir dönüş, uygulama kapanınca kaydın korunması, rekor ve geçmiş.

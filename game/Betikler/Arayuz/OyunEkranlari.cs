@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading;
 
 /// <summary>
 /// Oyun sahnesi. Hükümdar seçildikten sonra taht salonu bütün ekranı kaplar: hükümdar tahtta oturur, kartın
@@ -15,9 +16,12 @@ using System.Linq;
 public partial class OyunEkranlari : Control
 {
 	[Export(PropertyHint.File, "*.json")]
-	public string DesteYolu { get; set; } = "res://Veri/yedek_deste.json";
+	public string DesteYolu { get; set; } = GemmaDesteYolu;
+	internal const string GemmaDesteYolu = "res://Veri/yedek_deste_gemma.json";
+	private const string OncekiDesteYolu = "res://Veri/yedek_deste.json";
+	internal string ModelAdresi { get; set; }
 	public const string MekanlarYolu = "res://Veri/mekanlar.json";
-	public enum Ekran { Acilis, Oyun, Sonuc, Son, Harita, Mekan }
+	public enum Ekran { Acilis, Oyun, Sonuc, Son, Harita, Mekan, KartBekliyor }
 	public Ekran AktifEkran { get; private set; }
 	public OyunYoneticisi Oyun { get; private set; }
 	public OyunKayitDeposu KayitDeposu { get; set; }
@@ -42,6 +46,12 @@ public partial class OyunEkranlari : Control
 	private MetinYerlestirici _metin;
 	private long _gosterilenKart;
 	private int _olaySayisi;
+	private YedekDeste _yerelDeste;
+	private string _desteSurumu;
+	private string _hazirModelKarti;
+	private CancellationTokenSource _istek;
+	private Uri _modelAdresi;
+	private IReadOnlySet<string> _roller;
 	private Mekan[] _mekanlar = Array.Empty<Mekan>();
 	private DiyalogKutusu _diyalog;
 	private SahneGorunumu _sahne;
@@ -85,7 +95,7 @@ public partial class OyunEkranlari : Control
 
 	public static string PanelAdi(Ekran ekran) => ekran switch
 	{
-		Ekran.Oyun or Ekran.Sonuc or Ekran.Mekan => "SahnePaneli",
+		Ekran.Oyun or Ekran.Sonuc or Ekran.Mekan or Ekran.KartBekliyor => "SahnePaneli",
 		_ => ekran + "Paneli"
 	};
 	private static readonly string[] Paneller = { "AcilisPaneli", "SahnePaneli", "HaritaPaneli", "SonPaneli" };
@@ -96,6 +106,7 @@ public partial class OyunEkranlari : Control
 		{
 			KayitDeposu ??= new OyunKayitDeposu(ProjectSettings.GlobalizePath(KayitDizini));
 			BaslangicRastgele ??= Random.Shared;
+			if (!OS.HasFeature("mobile")) ModelAdresi ??= OS.GetEnvironment("BUYRUK_MODEL_URL");
 		}
 		_diyalog = Bul<DiyalogKutusu>("DiyalogKutusu");
 		_sahne = Bul<SahneGorunumu>("Sahne");
@@ -107,10 +118,15 @@ public partial class OyunEkranlari : Control
 		Bul<Button>("IstatistikCubugu").Toggled += acik => { _istatistikAcik = acik; IstatistikleriGoster(); };
 		_sahne.Takip(SahneAlani);
 		Bul<AcilisEkrani>("AcilisPaneli").TahtaCikildi += Baslat;
-		Bul<Button>("Devam").Pressed += () => { if (AktifEkran == Ekran.Sonuc && Oyun?.DevamEt() == true) { Kaydet(); Guncelle(); } };
+		Bul<Button>("Devam").Pressed += DevamEt;
 		Bul<Button>("Yeniden").Pressed += () =>
 		{
 			if (AktifEkran != Ekran.Son) return;
+			if (DesteYolu == GemmaDesteYolu && _desteSurumu == null)
+			{
+				Yukle();
+				return;
+			}
 			Oyun?.AcilisaDon();
 			_metin = null;
 			_gosterilenKart = 0;
@@ -170,15 +186,22 @@ public partial class OyunEkranlari : Control
 	}
 	public void Yukle()
 	{
+		IstekIptal();
 		try
 		{
 			_tema = Tema.Oku(Oku("res://Veri/tema.json"));
-			var roller = _tema.Karakterler.Select(r => r.Anahtar).ToHashSet();
-			var deste = new YedekDeste(Oku(DesteYolu), roller);
-			_mekanlar = MekanListesi.Oku(Oku(MekanlarYolu), roller);
+			_roller = _tema.Karakterler.Select(r => r.Anahtar).ToHashSet(StringComparer.Ordinal);
+			string yol = DesteYolu;
+			if (yol == GemmaDesteYolu && YuklenecekKayit is { Oyun.DesteSurumu: null }) yol = OncekiDesteYolu;
+			_yerelDeste = new YedekDeste(Oku(yol), _roller);
+			_desteSurumu = yol == GemmaDesteYolu ? OyunAnligi.GemmaDesteSurumu : null;
+			_modelAdresi = PythonBaglantisi.YerelAdres(ModelAdresi);
+			_mekanlar = MekanListesi.Oku(Oku(MekanlarYolu), _roller);
 			_harita.Kur(_mekanlar);
-			Oyun = new OyunYoneticisi(deste, _tema.Yil.KacKarttaBirYil);
-			_olaySayisi = deste.OlayGrubuSayisi;
+			IKartKaynagi kaynak = _modelAdresi == null ? _yerelDeste :
+				new YedekliKartKaynagi(_yerelDeste, ModelKartiniAl, _roller);
+			Oyun = new OyunYoneticisi(kaynak, _tema.Yil.KacKarttaBirYil);
+			_olaySayisi = _yerelDeste.OlayGrubuSayisi;
 			Bul<Label>("AcilisMetni").Text = _tema.Acilis;
 			Bul<Control>("HataAlani").Hide();
 			Bul<AcilisEkrani>("AcilisPaneli").EtkinligiAyarla(true);
@@ -200,10 +223,64 @@ public partial class OyunEkranlari : Control
 		if (Oyun == null || AktifEkran != Ekran.Acilis) return;
 		_metin = new MetinYerlestirici(_tema.Karakterler, hukumdar, Random.Shared);
 		_oturumId = Guid.NewGuid();
-		Oyun.Baslat(hukumdar, BaslangicRastgele?.Next(_olaySayisi) ?? 0);
-		Kaydet();
-		Guncelle();
+		int konum = BaslangicRastgele?.Next(_olaySayisi) ?? 0;
+		KartIste(konum, new Gostergeler().Degerler, () =>
+		{
+			Oyun.Baslat(hukumdar, konum);
+			Kaydet();
+			Guncelle();
+		});
 	}
+	private void DevamEt()
+	{
+		if (AktifEkran != Ekran.Sonuc || Oyun == null) return;
+		void Ilerle()
+		{
+			if (!Oyun.DevamEt()) return;
+			Kaydet();
+			Guncelle();
+		}
+		if (Oyun.Durum.Gostergeler.Sinirda) Ilerle();
+		else KartIste((int)(((long)_yerelDeste.Konum + Oyun.Durum.KararSayisi) % int.MaxValue),
+			Oyun.Durum.Gostergeler.Degerler, Ilerle);
+	}
+
+	private string ModelKartiniAl()
+	{
+		string json = _hazirModelKarti;
+		_hazirModelKarti = null;
+		return json;
+	}
+
+	private async void KartIste(int konum, IReadOnlyDictionary<string, int> durum, Action ilerle)
+	{
+		if (_modelAdresi == null)
+		{
+			ilerle();
+			return;
+		}
+		var aday = _yerelDeste.SonrakiAdayi(konum);
+		using var istek = new CancellationTokenSource();
+		_istek = istek;
+		EkraniGoster(Ekran.KartBekliyor);
+		_diyalog.Goster("", "Sıradaki kart hazırlanıyor…");
+		string json = await PythonBaglantisi.KartIste(_modelAdresi, durum, aday, _roller, istek.Token);
+		if (_istek != istek) return;
+		_istek = null;
+		_hazirModelKarti = json;
+		ilerle();
+	}
+
+	private void IstekIptal()
+	{
+		var istek = _istek;
+		_istek = null;
+		_hazirModelKarti = null;
+		istek?.Cancel();
+	}
+
+	public override void _ExitTree() => IstekIptal();
+
 	private void KararVer(bool sag)
 	{
 		if (AktifEkran != Ekran.Oyun || Oyun == null) return;
@@ -218,6 +295,7 @@ public partial class OyunEkranlari : Control
 	}
 	private void MenuyuAc()
 	{
+		IstekIptal();
 		if (SahneGecisi != null) SahneGecisi(AnaMenuYolu);
 		else GetTree().ChangeSceneToFile(AnaMenuYolu);
 	}
@@ -236,6 +314,7 @@ public partial class OyunEkranlari : Control
 		switch (AktifEkran)
 		{
 			case Ekran.Acilis: MenuyuAc(); break;
+			case Ekran.KartBekliyor: if (Kaydet()) MenuyuAc(); break;
 			case Ekran.Son: AnaMenuyeDon(); break;
 			case Ekran.Mekan: HaritayiAc(); break;
 			case Ekran.Harita: TahtaDon(); break;
@@ -279,7 +358,7 @@ public partial class OyunEkranlari : Control
 			KayitDeposu.Kaydet(new OturumKaydi
 			{
 				Surum = OturumKaydi.GuncelSurum, Id = _oturumId, KayitZamani = DateTimeOffset.UtcNow,
-				Oyun = Oyun.AnligiAl(), Karakterler = _metin.KarakterKaydi()
+				Oyun = Oyun.AnligiAl() with { DesteSurumu = _desteSurumu }, Karakterler = _metin.KarakterKaydi()
 			});
 			KayitMesaji("");
 			return true;
@@ -423,7 +502,7 @@ public partial class OyunEkranlari : Control
 	private void TahtSalonunuKur() =>
 		_sahne.TahtSalonu(Doku(KarakterGorselleri.MekanCizimi(Mekan.TahtSalonuAnahtari)), Doku(KarakterGorselleri.HukumdarYolu(Oyun.Durum.Cinsiyet)));
 
-	private bool OyunSuruyor => Oyun?.Durum != null && Oyun.Asama is Asama.Kart or Asama.Sonuc;
+	private bool OyunSuruyor => AktifEkran != Ekran.KartBekliyor && Oyun?.Durum != null && Oyun.Asama is Asama.Kart or Asama.Sonuc;
 
 	/// <summary>Üstten bakışlı harita; son gezilen mekân seçili gelir. Yalnız hükümdarlık sürerken açılır.</summary>
 	public void HaritayiAc()
