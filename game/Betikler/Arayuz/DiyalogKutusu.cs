@@ -21,6 +21,8 @@ public partial class DiyalogKutusu : KaydirmaKontrolu
     private const float TelefonGenisligi = 290;
     /// <summary>Bu genişlikte sayfa başına satır: telefonda <see cref="EnFazlaSatir"/>, geniş ekranda en az 4.</summary>
     public int SatirSiniri { get; private set; }
+    private float _kartBoyuSiniri = float.PositiveInfinity;
+    private bool _yenidenSayfala;
     private readonly Dictionary<int, float> _satirYukseklikleri = new();
     /// <summary>Saniyede yazılan harf.</summary>
     [Export] public float HarfHizi { get; set; } = 55f;
@@ -28,6 +30,7 @@ public partial class DiyalogKutusu : KaydirmaKontrolu
     public bool Aninda { get; set; }
     /// <summary>Son sayfa tamamen yazıldı, eylemler açıldı.</summary>
     public event Action MetinBitti;
+    public event Action SonrakiIstegi;
 
     public string TamMetin { get; private set; } = "";
     public int Sayfa { get; private set; }
@@ -43,6 +46,7 @@ public partial class DiyalogKutusu : KaydirmaKontrolu
     private Label _isim;
     private Label _metin;
     private Label _isaret;
+    private Label _sayfaYardimi;
     private Control _eylemler;
     private readonly List<string> _sayfalar = new() { "" };
     private float _gorunen;
@@ -60,7 +64,8 @@ public partial class DiyalogKutusu : KaydirmaKontrolu
         _isimPlakasi = GetNode<Control>("%IsimPlakasi");
         _isim = GetNode<Label>("%KonusanAdi");
         _metin = GetNode<Label>("%DiyalogMetni");
-        _isaret = GetNode<Label>("%DevamIsareti");
+        _isaret = GetNodeOrNull<Label>("%DevamIsareti");
+        _sayfaYardimi = GetNodeOrNull<Label>("%SayfaYardimi");
         _eylemler = GetNode<Control>("%Eylemler");
         // Harfler yerleşmiş satırların üstünde belirir; kelimeler yazılırken satır değiştirmez.
         _metin.VisibleCharactersBehavior = TextServer.VisibleCharactersBehavior.CharsAfterShaping;
@@ -84,13 +89,22 @@ public partial class DiyalogKutusu : KaydirmaKontrolu
         // olduysa (ör. hükümdar seçilince ilk kart) genişlik yerleşimle gelir; başlangıç o zamana kalır.
         _sayfaTamam = true;
         SetProcess(false);
-        _isaret.Visible = false;
+        if (_isaret != null) _isaret.Hide();
+        _sayfaYardimi?.Hide();
         _metin.Text = "";
         _baslamayiBekliyor = true;
         if (!BaslamayiDene()) Callable.From(() => BaslamayiDene()).CallDeferred();
     }
 
     private bool _baslamayiBekliyor;
+
+    public void KartBoyunuSinirla(float sinir)
+    {
+        if (Mathf.IsEqualApprox(_kartBoyuSiniri, sinir)) return;
+        _kartBoyuSiniri = sinir;
+        _yenidenSayfala = true;
+        Callable.From(GenislikDegisti).CallDeferred();
+    }
 
     /// <summary>Genişlik hazırsa sayfaları böler ve yazmaya başlar; değilse genişlik gelince yeniden denenir.</summary>
     private bool BaslamayiDene()
@@ -148,7 +162,9 @@ public partial class DiyalogKutusu : KaydirmaKontrolu
         // Telefonda dokunma Godot'ta fare tıklaması olarak da gelir; yalnız tıklama dinlenir, iki kez ilerlemez.
         if (olay is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } || olay.IsActionPressed("ui_accept"))
         {
-            Ilerle();
+            if (olay is InputEventKey { Echo: true }) return;
+            if (Bitti && !Kaydirilabilir) SonrakiIstegi?.Invoke();
+            else Ilerle();
             AcceptEvent();
         }
     }
@@ -167,11 +183,11 @@ public partial class DiyalogKutusu : KaydirmaKontrolu
     private void SayfayiBaslat()
     {
         _metin.Text = _sayfalar[Sayfa];
-        _isaret.Visible = false;
+        _sayfaTamam = false;
+        SayfaYardiminiGuncelle();
         if (Aninda) { SayfayiTamamla(); return; }
         _gorunen = 0;
         _metin.VisibleCharacters = 0;
-        _sayfaTamam = false;
         SetProcess(true);
     }
 
@@ -180,13 +196,22 @@ public partial class DiyalogKutusu : KaydirmaKontrolu
         _metin.VisibleCharacters = -1;
         _sayfaTamam = true;
         SetProcess(false);
-        bool son = Sayfa >= _sayfalar.Count - 1;
-        _isaret.Visible = !son;
-        if (!son || Bitti) return;
+        SayfaYardiminiGuncelle();
+        if (Sayfa < _sayfalar.Count - 1 || Bitti) return;
         Bitti = true;
         Etkin = Kaydirilabilir;
         EylemleriAc(true);
         MetinBitti?.Invoke();
+    }
+
+    private void SayfaYardiminiGuncelle()
+    {
+        bool devamVar = Sayfa + 1 < _sayfalar.Count;
+        if (_isaret != null) _isaret.Visible = devamVar && _sayfaTamam;
+        if (_sayfaYardimi == null) return;
+        _sayfaYardimi.Visible = devamVar && _sayfaTamam;
+        if (_sayfaYardimi.Visible)
+            _sayfaYardimi.Text = $"{Sayfa + 1}/{_sayfalar.Count} · Devamı için karta dokun";
     }
 
     /// <summary>
@@ -202,7 +227,7 @@ public partial class DiyalogKutusu : KaydirmaKontrolu
         {
             SatirSiniriniAyarla();
             _sayfalar.AddRange(Bol(SatirSiniri));
-            if (_sayfalar.Count > 1)
+            if (_sayfalar.Count > 1 && float.IsPositiveInfinity(_kartBoyuSiniri))
             {
                 // Sığmayan söz eşit bölünür: son sayfada birkaç kelime kalmaz.
                 _metin.Text = TamMetin;
@@ -228,19 +253,32 @@ public partial class DiyalogKutusu : KaydirmaKontrolu
         float genislik = _metin.Size.X;
         int satir = genislik < 40 ? EnFazlaSatir
             : Math.Clamp((int)Math.Ceiling(EnFazlaSatir * TelefonGenisligi / genislik), Math.Min(4, EnFazlaSatir), EnFazlaSatir);
+        if (float.IsFinite(_kartBoyuSiniri))
+        {
+            // Ölçülen metin alanından kutu kenarını, isim satırını ve dokunma alanını çıkar.
+            float ayir = GetThemeStylebox("panel").GetMinimumSize().Y + _isimPlakasi.GetCombinedMinimumSize().Y +
+                2 * _metin.GetParent<VBoxContainer>().GetThemeConstant("separation") + _eylemler.CustomMinimumSize.Y;
+            satir = EnFazlaSatir;
+            while (satir > 1 && SatirBoyu(satir) + ayir > _kartBoyuSiniri) satir--;
+        }
         if (satir == SatirSiniri) return;
         SatirSiniri = satir;
-        if (!_satirYukseklikleri.TryGetValue(satir, out float yukseklik))
-        {
-            string metin = _metin.Text;
-            var kaydir = _metin.AutowrapMode;
-            _metin.AutowrapMode = TextServer.AutowrapMode.Off;
-            _metin.Text = string.Join("\n", Enumerable.Repeat("Ağ", satir));
-            yukseklik = _satirYukseklikleri[satir] = Mathf.Ceil(_metin.GetMinimumSize().Y);
-            _metin.AutowrapMode = kaydir;
-            _metin.Text = metin;
-        }
-        _metin.CustomMinimumSize = new Vector2(0, yukseklik);
+        _metin.CustomMinimumSize = new Vector2(0, SatirBoyu(satir));
+    }
+
+    private float SatirBoyu(int satir)
+    {
+        if (_satirYukseklikleri.TryGetValue(satir, out float yukseklik)) return yukseklik;
+        string metin = _metin.Text;
+        var kaydir = _metin.AutowrapMode;
+        _metin.AutowrapMode = TextServer.AutowrapMode.Off;
+        _metin.Text = string.Join("\n", Enumerable.Repeat("Ağ", satir));
+        float satirlar = 0;
+        for (int i = 0; i < satir; i++) satirlar += _metin.GetLineHeight(i);
+        yukseklik = Mathf.Ceil(satirlar + (satir - 1) * _metin.GetThemeConstant("line_spacing"));
+        _metin.AutowrapMode = kaydir;
+        _metin.Text = metin;
+        return _satirYukseklikleri[satir] = yukseklik;
     }
 
     /// <summary>Kelimeleri sırayla ekleyip satır sayısını etiketin kendisiyle ölçer; sınır aşılınca yeni sayfa.</summary>
@@ -266,12 +304,17 @@ public partial class DiyalogKutusu : KaydirmaKontrolu
     private void GenislikDegisti()
     {
         if (_baslamayiBekliyor) { BaslamayiDene(); return; }
-        if (!IsInsideTree() || Mathf.IsEqualApprox(_metin.Size.X, _sayfalananGenislik)) return;
+        if (!IsInsideTree() || (!_yenidenSayfala && Mathf.IsEqualApprox(_metin.Size.X, _sayfalananGenislik))) return;
+        _yenidenSayfala = false;
         bool yaziyordu = !_sayfaTamam;
         Sayfala();
         if (Bitti) Tamamla();
         else if (!yaziyordu) SayfayiTamamla();
-        else _metin.VisibleCharacters = Mathf.Min((int)_gorunen, _metin.Text.Length);
+        else
+        {
+            _metin.VisibleCharacters = Mathf.Min((int)_gorunen, _metin.Text.Length);
+            SayfaYardiminiGuncelle();
+        }
     }
 
     /// <summary>Eylemler yer kaplamaya devam eder (kutu boyu sıçramaz); metin bitene kadar saydam ve basılamaz.</summary>
@@ -281,6 +324,7 @@ public partial class DiyalogKutusu : KaydirmaKontrolu
         foreach (var dugme in _eylemler.FindChildren("*", "BaseButton", true, false).Cast<BaseButton>())
         {
             dugme.Disabled = !acik;
+            dugme.MouseFilter = acik ? MouseFilterEnum.Stop : MouseFilterEnum.Ignore;
             dugme.FocusMode = acik ? FocusModeEnum.All : FocusModeEnum.None;
         }
     }

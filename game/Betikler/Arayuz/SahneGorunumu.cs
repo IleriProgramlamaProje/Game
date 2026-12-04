@@ -116,6 +116,14 @@ public partial class SahneGorunumu : Control
         Yerlestir();
     }
 
+    /// <summary>Mekânın tonu: çöküşte soluk, olağanda doğal, taşkınlıkta sıcak.</summary>
+    private static readonly Color[] MekanTonlari =
+    {
+        new(0.6f, 0.6f, 0.68f), new(0.82f, 0.8f, 0.84f), Colors.White, Colors.White, new(1f, 0.88f, 0.72f)
+    };
+
+    public static Color MekanTonu(int deger) => MekanTonlari[Krallik.Mekan.Aralik(deger)];
+
     /// <summary>Gezilen mekân: hükümdar ve ziyaretçi yok, mekânın sakinleri durur. Ton krallığın durumunu yansıtır.</summary>
     public void Mekan(Texture2D zemin, IReadOnlyList<Texture2D> sakinler, Color ton)
     {

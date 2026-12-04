@@ -36,14 +36,12 @@ public partial class KayitliOyunlarEkrani : AltEkran
                 : "Devam etmek istediğin hükümdarlığı seç. Yeni oyun eski kayıtları korur.";
             if (bozuk > 0) durum.Text += $"\nOkunamayan kayıt: {bozuk}.";
             var liste = GetNode<VBoxContainer>("%KayitListesi");
-            var devamIkonu = GD.Load<Texture2D>("res://Assets/ui/icons/icon_13.png");
             foreach (var kayit in devamEden)
             {
-                // En yeni kayıt üstte; ikon "devam et" anlamındaki Yeni Oyun ikonudur.
+                // En yeni kayıt üstte.
                 var dugme = new Button
                 {
                     Text = $"{(kayit.Oyun.Hukumdar == Hukumdar.Bey ? "Beyim" : "Hatunum")} · {kayit.Oyun.Yil} yıl · {kayit.Oyun.KararSayisi} karar\n{kayit.KayitZamani.ToLocalTime():dd.MM.yyyy · HH:mm}",
-                    Icon = devamIkonu,
                     CustomMinimumSize = new Vector2(0, 56),
                     AutowrapMode = TextServer.AutowrapMode.WordSmart
                 };

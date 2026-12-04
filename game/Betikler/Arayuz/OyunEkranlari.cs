@@ -64,26 +64,20 @@ public partial class OyunEkranlari : Control
 	public Random BaslangicRastgele { get; set; }
 	private T Bul<T>(string ad) where T : Node => GetNode<T>("%" + ad);
 
-	/// <summary>Oyun boyunca lacivert fırçalı zemin; hükümdarlık bitince bordo kadife.</summary>
-	public const string OyunZemini = "res://Assets/ui/backgrounds/bg_navy_brushed.png";
-	public const string SonZemini = "res://Assets/ui/backgrounds/bg_crimson_cloth.png";
+	/// <summary>Oyun boyunca gündüz şato zemini, hükümdarlık bitince akşam zemini.</summary>
+	public const string OyunZemini = "res://Assets/zeminler/sato_duvari.svg";
+	public const string SonZemini = "res://Assets/zeminler/aksam_duvari.svg";
 	/// <summary>Tek sebepli sonda o göstergenin simgesi görünür; birden çok sebepte taç kalır.</summary>
 	private static readonly Dictionary<string, string> SonSimgeleri = new()
 	{
-		["yonetim"] = "res://Assets/ui/icons/icon_02.png",
-		["halk"] = "res://Assets/ui/icons/icon_03.png",
-		["para"] = "res://Assets/ui/icons/icon_04.png",
-		["ordu"] = "res://Assets/ui/icons/icon_05.png",
+		["yonetim"] = "res://Assets/simgeler/yonetim.svg",
+		["halk"] = "res://Assets/simgeler/halk.svg",
+		["para"] = "res://Assets/simgeler/para.svg",
+		["ordu"] = "res://Assets/simgeler/ordu.svg",
 	};
-	public const string GenelSonSimgesi = "res://Assets/ui/icons/icon_01.png";
+	public const string GenelSonSimgesi = "res://Assets/simgeler/arma.svg";
 	internal static string SonSimgesi(IReadOnlyList<string> sonAnahtarlari) =>
 		sonAnahtarlari.Count == 1 && SonSimgeleri.TryGetValue(sonAnahtarlari[0].Split('_')[0], out var yol) ? yol : GenelSonSimgesi;
-	/// <summary>Mekânın tonu: çöküşte soluk, olağanda doğal, taşkınlıkta sıcak.</summary>
-	private static readonly Color[] MekanTonlari =
-	{
-		new(0.6f, 0.6f, 0.68f), new(0.82f, 0.8f, 0.84f), Colors.White, Colors.White, new(1f, 0.88f, 0.72f)
-	};
-
 	/// <summary>Ekranın paneli: taht salonu ve mekânlar aynı sahne panelini kullanır.</summary>
 	public const string BeklemeMetni = "← Sola veya sağa kaydır →";
 	// Parşömen üzerindeki mürekkep ve eşik geçildiğinde vurgulanan bordo.
@@ -435,7 +429,7 @@ public partial class OyunEkranlari : Control
 		{
 			var etiket = Bul<Label>("OzetDeger_" + anahtar);
 			etiket.Text = deger.ToString();
-			etiket.AddThemeColorOverride("font_color", Krallik.Mekan.Tehlikede(deger) ? new Color(1, 0.45f, 0.4f) : new Color(1, 0.92f, 0.72f));
+			etiket.AddThemeColorOverride("font_color", Krallik.Mekan.Tehlikede(deger) ? new Color(0.75f, 0.12f, 0.12f) : new Color(0.17f, 0.105f, 0.055f));
 		}
 		Bul<Label>("OzetYil").Text = $"Yıl {Oyun.Durum.Zaman.TamamlananYil}";
 	}
@@ -531,7 +525,7 @@ public partial class OyunEkranlari : Control
 		AktifMekan = mekan;
 		int deger = Oyun.Durum.Gostergeler.Degerler[mekan.Gosterge];
 		var sakinler = KarakterGorselleri.Sakinler(mekan.Anahtar, mekan.Sozcu).Select(Portre).ToArray();
-		_sahne.Mekan(Doku(KarakterGorselleri.MekanCizimi(mekan.Anahtar)), sakinler, MekanTonlari[Krallik.Mekan.Aralik(deger)]);
+		_sahne.Mekan(Doku(KarakterGorselleri.MekanCizimi(mekan.Anahtar)), sakinler, SahneGorunumu.MekanTonu(deger));
 		Bul<Label>("EylemBilgisi").Text = $"{Gostergeler.Ad(mekan.Gosterge)}: {deger}";
 		EkraniGoster(Ekran.Mekan);
 		_diyalog.Goster(_metin.Baslik(mekan.Sozcu), _metin.Yerlestir(mekan.Durum(deger)));
@@ -589,7 +583,15 @@ public partial class OyunEkranlari : Control
 			_ => _diyalog,
 		};
 		// Odak klavye için hazırdır; çerçevesi yalnız klavyeyle gezinince görünür.
-		odak?.GrabFocus(true);
+		if (ekran == Ekran.Oyun && odak != null)
+		{
+			// Kart odaklanırken kısa ekranda başlangıç göstergeleri görünür kalır.
+			bool odagiIzle = kaydirma.FollowFocus;
+			kaydirma.FollowFocus = false;
+			odak.GrabFocus(true);
+			kaydirma.FollowFocus = odagiIzle;
+		}
+		else odak?.GrabFocus(true);
 		if (odak != null && ekran is Ekran.Acilis or Ekran.Son) OdagaKaydir(odak, ekran);
 	}
 
