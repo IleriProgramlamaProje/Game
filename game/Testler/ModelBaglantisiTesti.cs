@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -9,6 +10,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Godot;
 using Krallik;
+using Krallik.Hikaye;
 using FileAccess = Godot.FileAccess;
 
 public partial class ModelBaglantisiTesti : Node
@@ -36,7 +38,11 @@ public partial class ModelBaglantisiTesti : Node
             var roller = tema.Karakterler.Select(r => r.Anahtar).ToHashSet();
             var deste = new YedekDeste(FileAccess.GetFileAsString(OyunEkranlari.GemmaDesteYolu), roller);
             var gercek = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--gercek-model=", StringComparison.Ordinal));
-            if (gercek != null)
+            const string hikayeModelArgumani = "--gercek-hikaye-model=";
+            var gercekHikaye = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith(hikayeModelArgumani, StringComparison.Ordinal));
+            if (gercekHikaye != null)
+                await BirlesikOyun(gercekHikaye[hikayeModelArgumani.Length..]);
+            else if (gercek != null)
             {
                 const string siraArgumani = "--model-kart-sirasi=";
                 var sira = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith(siraArgumani, StringComparison.Ordinal));
@@ -65,6 +71,7 @@ public partial class ModelBaglantisiTesti : Node
                 kapali.QueueFree();
                 Dogrula(PythonBaglantisi.YerelAdres("http://example.com/kart") == null, "Ağ adresi loopback olmalı.");
                 await Kayitlar(sahne, tema, roller);
+                await BirlesikOyun();
             }
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             GD.Print("MODEL BAĞLANTISI TESTİ BAŞARILI");
@@ -77,6 +84,157 @@ public partial class ModelBaglantisiTesti : Node
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             GetTree().Quit(1);
+        }
+    }
+
+    private async Task BirlesikOyun(string gercekAdres = null)
+    {
+        var paket = HikayePaketi.GodotYukle(HikayePaketi.SenaryoDizini);
+        var oturum = new HikayeOturumu(paket, 24);
+        HikayeOturumu onceki = null;
+        for (int i = 0; oturum.ModelKartiAdayi == null && i < 160; i++)
+        {
+            var aday = oturum.KayitAdayi(o => o.Asama == HikayeAsama.Kart
+                ? o.KararVer(o.Kimlik, HikayeYon.Sol) : o.DevamEt(o.Kimlik));
+            Dogrula(aday != null, "Hikâye havuzuna geçerli karar geçmişiyle ulaşılmalı.");
+            onceki = oturum;
+            oturum = aday;
+        }
+        var planKarti = oturum.ModelKartiAdayi;
+        Dogrula(planKarti != null && onceki != null, "Model için normal hikâye havuz kartı bulunmalı.");
+        string dizin = Path.Combine(Path.GetTempPath(), $"buyruk-birlesik-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(dizin);
+        string yol = Path.Combine(dizin, "hikaye_senaryo.json");
+        HikayeEkrani ekran = null;
+        using var sunucu = gercekAdres == null ? new HttpListener() : null;
+        string taban = $"http://127.0.0.1:{BosPort()}/";
+        string adres = gercekAdres ?? taban + "kart";
+        if (sunucu != null)
+        {
+            sunucu.Prefixes.Add(taban);
+            sunucu.Start();
+        }
+
+        async Task Bekle() => await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+
+        void DugmeyeBas(string metin) => ekran.FindChildren("*", "Button", true, false)
+            .OfType<Button>().Single(b => b.IsVisibleInTree() && b.Text == metin).EmitSignal(BaseButton.SignalName.Pressed);
+
+        HikayeEkrani Ac(string sahne, string model)
+        {
+            if (ekran != null)
+            {
+                RemoveChild(ekran);
+                ekran.QueueFree();
+            }
+            ekran = GD.Load<PackedScene>(sahne).Instantiate<HikayeEkrani>();
+            ekran.SenaryoKayitYolu = yol;
+            ekran.ProfilYolu = Path.Combine(dizin, "profil.json");
+            ekran.ModelAdresi = model;
+            AddChild(ekran);
+            return ekran;
+        }
+
+        async Task<HikayeOturumu> DiskeYazilmasiniBekle(Func<HikayeOturumu, bool> hazir)
+        {
+            var zaman = Stopwatch.StartNew();
+            while (zaman.Elapsed.TotalSeconds < 4.5)
+            {
+                var guncel = HikayeKayitDeposu.Oku(yol, paket);
+                if (hazir(guncel)) return guncel;
+                await Bekle();
+            }
+            throw new InvalidOperationException("Hikâye kartı kayıt zaman sınırında gelmedi.");
+        }
+
+        try
+        {
+            HikayeKayitDeposu.Yaz(yol, onceki);
+            string eski = File.ReadAllText(yol);
+            Ac("res://Sahneler/BuyrukYeniOyun.tscn", "");
+            var slotlar = HikayeKayitDeposu.SlotlariBul(yol).ToDictionary(s => s.No, s => s.Yol);
+            Dogrula(slotlar.Count == 2 && File.ReadAllText(yol) == eski &&
+                HikayeKayitDeposu.Oku(slotlar[2], paket).Dugum.Id == "ch01_s01",
+                "Yeni Oyuna Başla yeni slot oluşturmalı ve mevcut kaydı olduğu gibi korumalı.");
+
+            Ac("res://Sahneler/BuyrukKayitlari.tscn", adres);
+            DugmeyeBas("Slot 2 · Bölüm 1 · 0 karar");
+            Dogrula(ekran.GetNode<Control>("%Sinematik").GetChildren().OfType<HikayeAcilisSinematigi>().Any(),
+                "İkinci kayıt slotu gerçek hikâye açılışına dönmeli.");
+            Ac("res://Sahneler/BuyrukKayitlari.tscn", adres);
+            DugmeyeBas($"Slot 1 · Bölüm {onceki.Chapter.Id} · {onceki.Kararlar.Count} karar");
+            await Bekle();
+            await Bekle();
+
+            var diyalog = ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu");
+            var yanit = sunucu == null ? Task.CompletedTask : Hazirla(sunucu,
+                planKarti with { Metin = "Sarayın kapısında toplanan insanlar bu sabah boyunca bir haber için uzun süre bekledi. " +
+                    "Görevliler durumu dinledi, fakat hangi kararın verileceği hâlâ açıklanmadı." }, "gecerli", oturum.Devlet);
+            var sinematik = ekran.GetNode<Control>("%Sinematik").GetChildren().OfType<HikayeAcilisSinematigi>().SingleOrDefault();
+            if (sinematik != null) sinematik.Bitir();
+            else
+            {
+                diyalog.Tamamla();
+                ekran.GetNode<Button>("%Devam").EmitSignal(BaseButton.SignalName.Pressed);
+            }
+            await yanit.WaitAsync(TimeSpan.FromSeconds(5));
+            var etkin = await DiskeYazilmasiniBekle(o => o.Asama == HikayeAsama.Kart && o.ModelKartiAdayi == null);
+            if (gercekAdres != null)
+            {
+                for (int i = 0; i < 8 && etkin.Kart?.Metin == oturum.Kart?.Metin; i++)
+                {
+                    diyalog.Tamamla();
+                    diyalog.KlavyeyleYonel(KartTarafi.Sol);
+                    diyalog.KlavyeyleOnayla();
+                    var araSonuc = await DiskeYazilmasiniBekle(o => o.Asama == HikayeAsama.Sonuc);
+                    oturum = araSonuc.KayitAdayi(o => o.DevamEt(o.Kimlik));
+                    if (oturum?.ModelKartiAdayi == null) break;
+                    diyalog.Tamamla();
+                    await Bekle();
+                    ekran.GetNode<Button>("%Devam").EmitSignal(BaseButton.SignalName.Pressed);
+                    etkin = await DiskeYazilmasiniBekle(o => o.Asama == HikayeAsama.Kart && o.ModelKartiAdayi == null);
+                }
+            }
+            var dosya = HikayePaketi.Coz<HikayeKayit>(File.ReadAllText(yol), "model test kaydı");
+            var modelJson = dosya.Girdiler.Last().ModelKarti;
+            Dogrula(modelJson != null && etkin.Kart.Metin != oturum.Kart.Metin,
+                "Normal hikâye akışı model yanıtını gösterilmeden önce kaydetmeli.");
+            var modelKarti = YedekDeste.MetindenOlayYukle(modelJson, paket.Roller.Keys.ToHashSet());
+            string saklanan = etkin.KaydiAl();
+            sunucu?.Stop();
+            Ac("res://Sahneler/BuyrukKayitlari.tscn", adres);
+            DugmeyeBas($"Slot 1 · Bölüm {etkin.Chapter.Id} · {etkin.Kararlar.Count} karar");
+            Dogrula(ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu").TamMetin == etkin.Kart.Metin &&
+                HikayeKayitDeposu.Oku(yol, paket).KaydiAl() == saklanan, "Model kartı çevrimdışı aynı slotta açılmalı.");
+            await Bekle();
+            await Bekle();
+            diyalog = ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu");
+            diyalog.Tamamla();
+            diyalog.KlavyeyleYonel(KartTarafi.Sol);
+            Dogrula(diyalog.KlavyeyleOnayla() == KartTarafi.Sol, "Model kartı gerçek hikâye arayüzünde oynanmalı.");
+            var sonuc = await DiskeYazilmasiniBekle(o => o.Asama == HikayeAsama.Sonuc);
+            Dogrula(sonuc.SonKarar.KartId == modelKarti.OlayKimligi, "Model kartının kimliği ve sonucu karara işlenmeli.");
+            if (gercekAdres != null)
+            {
+                GD.Print($"GERÇEK HİKÂYE MODEL KARTI · {modelKarti.Konusan} · {modelKarti.Konu} · {modelKarti.Metin}");
+                return;
+            }
+
+            diyalog.Tamamla();
+            await Bekle();
+            ekran.GetNode<Button>("%Devam").EmitSignal(BaseButton.SignalName.Pressed);
+            var beklenen = sonuc.KayitAdayi(o => o.DevamEt(o.Kimlik));
+            if (beklenen.ModelKartiAdayi != null)
+            {
+                var cevrimdisi = await DiskeYazilmasiniBekle(o => o.Asama == HikayeAsama.Kart && o.ModelKartiAdayi == null);
+                Dogrula(cevrimdisi.Kart.Metin == beklenen.Kart.Metin,
+                    "Model kapalıyken hikâyenin sırasındaki çevrimdışı havuz kartı görünmeli.");
+            }
+        }
+        finally
+        {
+            ekran?.QueueFree();
+            Directory.Delete(dizin, recursive: true);
         }
     }
 
@@ -164,14 +322,15 @@ public partial class ModelBaglantisiTesti : Node
         ekran.QueueFree();
     }
 
-    private static async Task Hazirla(HttpListener sunucu, Kart kart, string tur)
+    private static async Task Hazirla(HttpListener sunucu, Kart kart, string tur,
+        IReadOnlyDictionary<string, int> durum = null)
     {
         var baglam = await sunucu.GetContextAsync().ConfigureAwait(false);
         using var istek = await JsonDocument.ParseAsync(baglam.Request.InputStream).ConfigureAwait(false);
         var veri = istek.RootElement;
         Dogrula(baglam.Request.RawUrl == "/kart" && baglam.Request.HttpMethod == "POST" &&
             veri.GetProperty("konusan").GetString() == kart.Konusan && veri.GetProperty("konu").GetString() == kart.Konu &&
-            Gostergeler.Siralama.All(k => veri.GetProperty(k).GetInt32() == 50), "HTTP istek sözleşmesi geçersiz.");
+            Gostergeler.Siralama.All(k => veri.GetProperty(k).GetInt32() == (durum?.GetValueOrDefault(k) ?? 50)), "HTTP istek sözleşmesi geçersiz.");
         if (tur == "sure_icinde") await Task.Delay(2500).ConfigureAwait(false);
         if (tur == "yavas") await Task.Delay(3200).ConfigureAwait(false);
         if (tur == "uzun")

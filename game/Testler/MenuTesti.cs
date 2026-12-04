@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 /// <summary>
@@ -73,6 +74,8 @@ public partial class MenuTesti : Node
         {
             var dugme = (Control)dugum;
             if (!dugme.IsVisibleInTree()) continue;
+            Dogrula(dugme is Button && dugme.GetThemeStylebox("normal") is StyleBoxFlat,
+                $"{ad} {boyut}: {dugme.Name} tema ile çizilmeli.");
             Dogrula(dugme.Size.Y >= 48, $"{ad} {boyut}: {dugme.Name} dokunma hedefi küçük.");
             Dogrula(dugme.GetGlobalRect().End.X <= boyut.X, $"{ad} {boyut}: {dugme.Name} ekrandan taşıyor.");
         }
@@ -121,8 +124,8 @@ public partial class MenuTesti : Node
         Dogrula(GetViewport().GuiGetFocusOwner() == ana.GetNode<Control>("%YeniOyun"), "Ana menüde odak Yeni Oyun'da başlamalı.");
         var beklenen = new Dictionary<string, string>
         {
-            ["YeniOyun"] = "res://Sahneler/YeniOyun.tscn",
-            ["KayitliOyun"] = "res://Sahneler/KayitliOyunlar.tscn",
+            ["YeniOyun"] = "res://Sahneler/BuyrukYeniOyun.tscn",
+            ["KayitliOyun"] = "res://Sahneler/BuyrukKayitlari.tscn",
             ["Ayarlar"] = "res://Sahneler/Ayarlar.tscn",
             ["Credits"] = "res://Sahneler/Credits.tscn",
         };
@@ -133,6 +136,10 @@ public partial class MenuTesti : Node
             Dogrula(gecisler.Count == 1 && gecisler[0] == yol, $"{dugme} doğru sahneyi açmalı.");
             Dogrula(ResourceLoader.Exists(yol), $"{yol} bulunmalı.");
         }
+        Dogrula(ana.GetNodeOrNull<Button>("%Hikaye") == null &&
+            ana.GetNode<Button>("%YeniOyun").Text == "Yeni Oyuna Başla" &&
+            ana.GetNode<Button>("%KayitliOyun").Text == "Oyuna Devam Et",
+            "Ana menü tek oyun akışı sunmalı.");
         int cikis = 0;
         ana.CikisGecisi = () => cikis++;
         gecisler.Clear();
@@ -162,6 +169,14 @@ public partial class MenuTesti : Node
                 gecisler.Clear();
                 Bas(alt, "Devam");
                 Dogrula(gecisler.Count == 1 && gecisler[0] == "res://Sahneler/Oyun.tscn", "Yeni Oyun, oyun sahnesini açmalı.");
+            }
+            if (ad == "Ayarlar")
+            {
+                gecisler.Clear();
+                Bas(alt, "HikayesizOyna");
+                Bas(alt, "HikayesizKayitlar");
+                Dogrula(gecisler.SequenceEqual(new[] { "res://Sahneler/Oyun.tscn", "res://Sahneler/KayitliOyunlar.tscn" }),
+                    "Hikâyesiz deneme akışı ve eski klasik kayıtlar ayarlardan açılmalı.");
             }
             alt.Free();
         }

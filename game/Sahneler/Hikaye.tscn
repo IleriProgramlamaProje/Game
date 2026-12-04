@@ -4,13 +4,34 @@
 [ext_resource type="Script" path="res://Betikler/Arayuz/SahneGorunumu.cs" id="gorunum"]
 [ext_resource type="Script" path="res://Betikler/Arayuz/DiyalogKutusu.cs" id="diyalog"]
 [ext_resource type="Theme" path="res://Assets/ui/krallik_tema.tres" id="tema"]
-[ext_resource type="Texture2D" path="res://Assets/ui/icons/icon_18.png" id="ikon_devam"]
+
+[ext_resource type="Texture2D" path="res://Assets/simgeler/yonetim.svg" id="yonetim"]
+[ext_resource type="Texture2D" path="res://Assets/simgeler/halk.svg" id="halk"]
+[ext_resource type="Texture2D" path="res://Assets/simgeler/para.svg" id="para"]
+[ext_resource type="Texture2D" path="res://Assets/simgeler/ordu.svg" id="ordu"]
+[ext_resource type="Texture2D" path="res://Assets/simgeler/duraklat.svg" id="duraklat"]
+[ext_resource type="Texture2D" path="res://Assets/simgeler/gunluk.svg" id="gunluk"]
+[ext_resource type="Texture2D" path="res://Assets/simgeler/harita.svg" id="harita"]
+
+[sub_resource type="StyleBoxFlat" id="GostergeZemini"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0.08, 0.12, 0.22, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.75, 0.57, 0.28, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
 
 [sub_resource type="StyleBoxFlat" id="DiyalogZemini"]
-content_margin_left = 18.0
-content_margin_top = 12.0
-content_margin_right = 18.0
-content_margin_bottom = 14.0
+content_margin_left = 14.0
+content_margin_top = 9.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
 bg_color = Color(0.94, 0.88, 0.74, 1)
 border_width_left = 3
 border_width_top = 3
@@ -47,6 +68,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme = ExtResource("tema")
 script = ExtResource("ekran")
 
@@ -85,26 +107,155 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="BaslikPaneli" type="PanelContainer" parent="Cerceve/Icerik"]
+[node name="UstCubuk" type="HBoxContainer" parent="Cerceve/Icerik"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("IsimPlakasi")
+theme_override_constants/separation = 4
 
-[node name="BaslikDuzeni" type="VBoxContainer" parent="Cerceve/Icerik/BaslikPaneli"]
+[node name="Gostergeler" type="PanelContainer" parent="Cerceve/Icerik/UstCubuk"]
 layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("GostergeZemini")
 
-[node name="Chapter" type="Label" parent="Cerceve/Icerik/BaslikPaneli/BaslikDuzeni"]
+[node name="Degerler" type="HBoxContainer" parent="Cerceve/Icerik/UstCubuk/Gostergeler"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="yonetim" type="HBoxContainer" parent="Cerceve/Icerik/UstCubuk/Gostergeler/Degerler"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Simge" type="TextureRect" parent="Cerceve/Icerik/UstCubuk/Gostergeler/Degerler/yonetim"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("yonetim")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Deger_yonetim" type="Label" parent="Cerceve/Icerik/UstCubuk/Gostergeler/Degerler/yonetim"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(18, 0)
 layout_mode = 2
-autowrap_mode = 3
-theme_override_font_sizes/font_size = 21
-
-[node name="Durum" type="Label" parent="Cerceve/Icerik/BaslikPaneli/BaslikDuzeni"]
-unique_name_in_owner = true
-layout_mode = 2
-autowrap_mode = 3
+mouse_filter = 2
+theme_type_variation = &"IsimEtiketi"
 theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+text = "100"
+
+[node name="halk" type="HBoxContainer" parent="Cerceve/Icerik/UstCubuk/Gostergeler/Degerler"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Simge" type="TextureRect" parent="Cerceve/Icerik/UstCubuk/Gostergeler/Degerler/halk"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("halk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Deger_halk" type="Label" parent="Cerceve/Icerik/UstCubuk/Gostergeler/Degerler/halk"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(18, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"IsimEtiketi"
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+text = "100"
+
+[node name="para" type="HBoxContainer" parent="Cerceve/Icerik/UstCubuk/Gostergeler/Degerler"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Simge" type="TextureRect" parent="Cerceve/Icerik/UstCubuk/Gostergeler/Degerler/para"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("para")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Deger_para" type="Label" parent="Cerceve/Icerik/UstCubuk/Gostergeler/Degerler/para"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(18, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"IsimEtiketi"
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+text = "100"
+
+[node name="ordu" type="HBoxContainer" parent="Cerceve/Icerik/UstCubuk/Gostergeler/Degerler"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Simge" type="TextureRect" parent="Cerceve/Icerik/UstCubuk/Gostergeler/Degerler/ordu"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("ordu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Deger_ordu" type="Label" parent="Cerceve/Icerik/UstCubuk/Gostergeler/Degerler/ordu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(18, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"IsimEtiketi"
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+text = "100"
+
+[node name="Aralik" type="Control" parent="Cerceve/Icerik/UstCubuk"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Harita" type="Button" parent="Cerceve/Icerik/UstCubuk"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+tooltip_text = "Harita"
+accessibility_name = "Harita"
+theme_override_constants/h_separation = 4
+theme_override_constants/icon_max_width = 18
+icon = ExtResource("harita")
+icon_alignment = 1
+
+[node name="Gunluk" type="Button" parent="Cerceve/Icerik/UstCubuk"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+tooltip_text = "Günlük"
+accessibility_name = "Günlük"
+theme_override_constants/h_separation = 4
+theme_override_constants/icon_max_width = 18
+icon = ExtResource("gunluk")
+text = "Günlük"
+
+[node name="Duraklat" type="Button" parent="Cerceve/Icerik/UstCubuk"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+tooltip_text = "Duraklat"
+accessibility_name = "Duraklat"
+theme_override_constants/h_separation = 4
+theme_override_constants/icon_max_width = 18
+icon = ExtResource("duraklat")
+icon_alignment = 1
 
 [node name="SahneBosluk" type="Control" parent="Cerceve/Icerik"]
 unique_name_in_owner = true
@@ -127,7 +278,7 @@ script = ExtResource("diyalog")
 [node name="Duzen" type="VBoxContainer" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="Ust" type="HBoxContainer" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen"]
 layout_mode = 2
@@ -142,21 +293,10 @@ theme_override_styles/panel = SubResource("IsimPlakasi")
 [node name="KonusanAdi" type="Label" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen/Ust/IsimPlakasi"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"IsimEtiketi"
 theme_override_colors/font_color = Color(1, 0.9, 0.62, 1)
 theme_override_font_sizes/font_size = 18
 text = ""
-
-[node name="Bosluk" type="Control" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen/Ust"]
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
-
-[node name="DevamIsareti" type="Label" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen/Ust"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"ParchmentHeading"
-theme_override_font_sizes/font_size = 16
-text = "▼"
 
 [node name="DiyalogMetni" type="Label" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen"]
 unique_name_in_owner = true
@@ -167,17 +307,23 @@ theme_override_font_sizes/font_size = 17
 text = ""
 autowrap_mode = 3
 
-[node name="Eylemler" type="VBoxContainer" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 50)
+[node name="AltSatir" type="MarginContainer" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen"]
 layout_mode = 2
-theme_override_constants/separation = 8
-alignment = 1
+mouse_filter = 2
 
-[node name="KararOnizleme" type="Label" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen/Eylemler"]
+[node name="Eylemler" type="HBoxContainer" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen/AltSatir"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="KararOnizleme" type="Label" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen/AltSatir/Eylemler"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_type_variation = &"ParchmentHeading"
 theme_override_font_sizes/font_size = 15
 text = "← Sola veya sağa kaydır →"
@@ -185,47 +331,32 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="EylemBilgisi" type="Label" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen/Eylemler"]
+[node name="EylemBilgisi" type="Label" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen/AltSatir/Eylemler"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 theme_type_variation = &"ParchmentHeading"
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 14
 horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 3
 text = ""
 
-[node name="Devam" type="Button" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen/Eylemler"]
+[node name="Devam" type="Button" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen/AltSatir/Eylemler"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(110, 44)
 layout_mode = 2
 theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 17
 text = "Devam Et"
+
+[node name="SayfaYardimi" type="Label" parent="Cerceve/Icerik/KartYuvasi/DiyalogKutusu/Duzen/AltSatir"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ParchmentHeading"
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 3
-icon = ExtResource("ikon_devam")
-expand_icon = true
-
-[node name="Gezinti" type="HBoxContainer" parent="Cerceve/Icerik"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="Gunluk" type="Button" parent="Cerceve/Icerik/Gezinti"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-custom_minimum_size = Vector2(0, 44)
-text = "Günlük"
-
-[node name="Duraklat" type="Button" parent="Cerceve/Icerik/Gezinti"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-custom_minimum_size = Vector2(0, 44)
-text = "Duraklat"
-
-[node name="Atla" type="Button" parent="Cerceve/Icerik/Gezinti"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-custom_minimum_size = Vector2(0, 44)
-text = "Sahneyi Atla"

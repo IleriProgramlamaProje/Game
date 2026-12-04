@@ -15,7 +15,9 @@ public sealed record HikayeKarar(
 public sealed record HikayeKapi(string DugumId, string Hedef, Dictionary<string, int> Iliskiler,
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     Dictionary<string, int> RotaPuanlari = null);
-public sealed record HikayeGirdi(string Islem, string Kimlik);
+public sealed record HikayeGirdi(string Islem, string Kimlik,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    string ModelKarti = null);
 public sealed record HikayeKartGosterimi(
     string Kimlik, string KonusanId, string Metin, string Sol, string Sag, string Rol, bool Ters);
 
@@ -35,6 +37,8 @@ public sealed partial class HikayeOturumu
     private readonly List<HikayeKapi> _kapilar = new();
     private readonly List<HikayeGirdi> _girdiler = new();
     private Kart[] _plan = [];
+    private Kart _modelKarti;
+    private bool _modelSecildi;
     private string _sonRol;
     private bool _ters;
     private ulong _rastgele;
@@ -66,6 +70,7 @@ public sealed partial class HikayeOturumu
     public int BlokKonumu => _konum;
     public int BlokUzunlugu => _plan.Length;
     internal Kart AktifNormalKart => _aktifKriz == null && Dugum.Tip == "card_block" && _konum < _plan.Length ? _plan[_konum] : null;
+    internal Kart ModelKartiAdayi => Asama == HikayeAsama.Kart && !_modelSecildi ? AktifNormalKart : null;
     internal string AktifOzelKartId => _aktifKriz?.KartId ?? Dugum.KartId;
     internal string AktifKartRolu => AktifNormalKart?.Konusan;
     internal string AktifKonusan => _aktifKriz != null ? KrizKonusani(_paket.OzelKartlar[_aktifKriz.KartId]) :
@@ -128,6 +133,8 @@ public sealed partial class HikayeOturumu
         _kapilar = new(kaynak._kapilar);
         _girdiler = new(kaynak._girdiler);
         _plan = kaynak._plan;
+        _modelKarti = kaynak._modelKarti;
+        _modelSecildi = kaynak._modelSecildi;
         _sonRol = kaynak._sonRol;
         _ters = kaynak._ters;
         _rastgele = kaynak._rastgele;
@@ -167,10 +174,36 @@ public sealed partial class HikayeOturumu
                     return new(Kimlik, ozel.Speaker, Yerlestir(ozel.Text), ozel.Options[0].Label, ozel.Options[1].Label, null, false);
                 return new(Kimlik, Dugum.KonusanId, Yerlestir(Dugum.Metin), Dugum.Sol.Etiket, Dugum.Sag.Etiket, null, false);
             }
-            var kart = _ters ? _plan[_konum].TaraflariTersCevir() : _plan[_konum];
+            var normal = _modelKarti ?? _plan[_konum];
+            var kart = _ters ? normal.TaraflariTersCevir() : normal;
             return new(Kimlik, _paket.Roller[kart.Konusan].Id, Yerlestir(kart.Metin),
                 Yerlestir(kart.Sol.Etiket), Yerlestir(kart.Sag.Etiket), kart.Konusan, _ters);
         }
+    }
+
+    internal bool ModelKartiniSec(string kimlik, string json, bool gecmisten = false)
+    {
+        if (kimlik != Kimlik || ModelKartiAdayi is not { } aday) return false;
+        Kart model = null;
+        if (json is { Length: > 0 and <= 8192 })
+        {
+            try
+            {
+                var kart = YedekDeste.MetindenOlayYukle(json, _paket.Roller.Keys.ToHashSet(StringComparer.Ordinal));
+                if (kart.Kaynak == "model" && kart.Konusan == aday.Konusan && kart.Konu == aday.Konu &&
+                    (!aday.BelirliTercih || !Dugum.Kotalar.ContainsKey(aday.Konusan) || kart.BelirliTercih) && kart.Metin.Length <= 600 && kart.Sol.Sonuc.Length <= 400 && kart.Sag.Sonuc.Length <= 400 &&
+                    !_kararlar.Any(k => k.KartId == kart.OlayKimligi) &&
+                    !_paket.Kartlar.Any(k => k.OlayKimligi == kart.OlayKimligi) &&
+                    !_paket.OzelKartlar.ContainsKey(kart.OlayKimligi))
+                    model = kart;
+            }
+            catch (FormatException) { }
+        }
+        if (gecmisten && json != null && model == null) return false;
+        _modelKarti = model;
+        _modelSecildi = true;
+        _girdiler.Add(new("model", kimlik, model == null ? null : json));
+        return true;
     }
 
     private static string Yerlestir(string metin) => MetinYerlestirici.Yerlestir(metin, "Beyim");
@@ -207,8 +240,9 @@ public sealed partial class HikayeOturumu
         else
         {
             normal = _plan[_konum];
-            var gosterilen = _ters ? normal.TaraflariTersCevir() : normal;
-            kartId = normal.OlayKimligi;
+            var secilen = _modelKarti ?? normal;
+            var gosterilen = _ters ? secilen.TaraflariTersCevir() : secilen;
+            kartId = secilen.OlayKimligi;
             konusan = _paket.Roller[normal.Konusan].Id;
             tercih = gosterilen.Istedigi;
             var karar = yon == HikayeYon.Sol ? gosterilen.Sol : gosterilen.Sag;
@@ -228,7 +262,7 @@ public sealed partial class HikayeOturumu
         _olaylar.UnionWith(secenek.Olaylar ?? []);
         if (normal != null)
         {
-            _kullanilanKartlar.Add(kartId);
+            _kullanilanKartlar.Add(normal.OlayKimligi);
             _gruplar.Add(HikayePlanlayici.Grup(normal));
             _sonRol = normal.Konusan;
             if (normal.BelirliTercih && Dugum.Kotalar.ContainsKey(normal.Konusan))
@@ -239,7 +273,8 @@ public sealed partial class HikayeOturumu
         var krizler = SonKontrolu.Bul(_devlet).ToArray();
         _kararlar.Add(new(_kararlar.Count + 1, Dugum.Id, kartId, kaynakYon, yon,
             normal == null ? _paket.Manifest.ContentVersion :
-                $"{_paket.Manifest.ContentVersion}/kart-v{_paket.Manifest.CardSchemaVersion}",
+                $"{_paket.Manifest.ContentVersion}/kart-v{_paket.Manifest.CardSchemaVersion}" +
+                (_modelKarti == null ? "" : "/model"),
             devletFarki, iliskiFarki, Yerlestir(secenek.Sonuc), krizler, kimlik,
             _girdiler.Count + 1, kaynakYon == HikayeYon.Sol ? "A" : "B", new(secenek.DevletEtkisi), iliski));
         _girdiler.Add(new(yon == HikayeYon.Sol ? "sol" : "sag", kimlik));
@@ -306,6 +341,8 @@ public sealed partial class HikayeOturumu
             _konum = 0;
             _ters = false;
             _plan = [];
+            _modelKarti = null;
+            _modelSecildi = false;
             _blokKota.Clear();
             _blokKrizSayisi = 0;
             _oncekiKartKriz = false;
@@ -391,6 +428,8 @@ public sealed partial class HikayeOturumu
 
     private void KartiAc()
     {
+        _modelKarti = null;
+        _modelSecildi = false;
         _aktifKriz = KrizSec();
         _ters = _aktifKriz == null && (HikayePlanlayici.Rastgele(ref _rastgele) & 1) != 0;
         Asama = HikayeAsama.Kart;

@@ -2,8 +2,8 @@ using Godot;
 
 public partial class AnaMenu : MenuSahnesi
 {
-    private const string YeniOyunSahnesi = "res://Sahneler/YeniOyun.tscn";
-    private const string KayitliOyunlarSahnesi = "res://Sahneler/KayitliOyunlar.tscn";
+    private const string YeniOyunSahnesi = "res://Sahneler/BuyrukYeniOyun.tscn";
+    private const string KayitliOyunlarSahnesi = "res://Sahneler/BuyrukKayitlari.tscn";
     private const string AyarlarSahnesi = "res://Sahneler/Ayarlar.tscn";
     private const string CreditsSahnesi = "res://Sahneler/Credits.tscn";
 
@@ -12,7 +12,6 @@ public partial class AnaMenu : MenuSahnesi
     protected override void BaglantilariKur()
     {
         SahneGecisiBagla("YeniOyun", YeniOyunSahnesi);
-        SahneGecisiBagla("Hikaye", "res://Sahneler/Hikaye.tscn");
         SahneGecisiBagla("KayitliOyun", KayitliOyunlarSahnesi);
         SahneGecisiBagla("Ayarlar", AyarlarSahnesi);
         SahneGecisiBagla("Credits", CreditsSahnesi);

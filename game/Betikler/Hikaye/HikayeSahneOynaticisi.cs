@@ -22,8 +22,7 @@ public sealed class HikayeSahneOynaticisi
     public event Action<HikayeSatir> SatirDegisti;
     public event Action<string> SahneTamamlandi;
     public event Action DurumDegisti;
-    public bool Ilerleyebilir => !_tamamlandi && !_durakladi &&
-        (!_diyalog.Bitti || _satir + 1 < (_sahne?.Satirlar.Length ?? 0) || _animasyonBitti);
+    public bool Ilerleyebilir => !_tamamlandi && !_durakladi;
 
     public HikayeSahneOynaticisi(Control yuva, DiyalogKutusu diyalog)
     {
@@ -85,8 +84,18 @@ public sealed class HikayeSahneOynaticisi
     public void Ilerle()
     {
         if (!Ilerleyebilir) return;
-        if (!_diyalog.Bitti) _diyalog.Ilerle();
-        else if (++_satir < _sahne.Satirlar.Length) SatirOynat();
+        if (!_diyalog.Bitti)
+        {
+            _diyalog.Ilerle();
+            return;
+        }
+        if (_animasyon?.IsPlaying() == true)
+        {
+            _animasyon.Seek(_animasyon.CurrentAnimationLength, update: true, updateOnly: true);
+            _animasyon.Pause();
+            _animasyonBitti = true;
+        }
+        if (++_satir < _sahne.Satirlar.Length) SatirOynat();
         else Tamamla();
     }
 

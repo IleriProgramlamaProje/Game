@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Testler/HikayeMimikProvasi.cs" id="prova"]
+[ext_resource type="Theme" path="res://Assets/ui/krallik_tema.tres" id="tema"]
+
+[node name="HikayeMimikProvasi" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("tema")
+script = ExtResource("prova")

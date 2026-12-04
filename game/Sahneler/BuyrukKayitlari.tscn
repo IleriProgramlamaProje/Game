@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Sahneler/Hikaye.tscn" id="hikaye"]
+
+[node name="BuyrukKayitlari" instance=ExtResource("hikaye")]
+AnaGiris = 2

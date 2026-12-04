@@ -18,7 +18,8 @@ public sealed record HikayeCheckpoint(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string SiyasiSon = null,
     string InstanceToken = null, Dictionary<string, Dictionary<string, string>> AktorBilgileri = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] HikayeKrizAnligi Kriz = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] HikayeIktidar? Iktidar = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] HikayeIktidar? Iktidar = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string ModelKarti = null);
 public sealed record HikayeKayit(
     int SchemaVersion, string ContentVersion, string Mod, ulong Seed, HikayeGirdi[] Girdiler,
     HikayeCheckpoint Checkpoint, string ContentHash, Guid RunId, int EventSeq);
@@ -46,7 +47,8 @@ public sealed partial class HikayeOturumu
         SiyasiSon, Asama == HikayeAsama.Bitti ? null : Kimlik,
         _aktorBilgileri.OrderBy(k => k.Key, StringComparer.Ordinal).ToDictionary(k => k.Key, k => BilgiAnligi(k.Value)),
         KrizKuyruguVar ? new(_sinirDonemleri, _bekleyenKrizler.ToArray(), _aktifKriz, _blokKrizSayisi, _oncekiKartKriz) : null,
-        KrizKuyruguVar ? Iktidar : null);
+        KrizKuyruguVar ? Iktidar : null,
+        _modelKarti == null ? null : _girdiler.Last(girdi => girdi.Islem == "model").ModelKarti);
 
     private Dictionary<string, string> BilgiAnligi(IEnumerable<string> bilgiler) =>
         bilgiler.Order(StringComparer.Ordinal).ToDictionary(id => id, id => _paket.Gunluk[id].Seviye);
@@ -73,6 +75,7 @@ public sealed partial class HikayeOturumu
                 "sol" => oturum.KararVer(girdi.Kimlik, HikayeYon.Sol),
                 "sag" => oturum.KararVer(girdi.Kimlik, HikayeYon.Sag),
                 "devam" => oturum.DevamEt(girdi.Kimlik),
+                "model" => oturum.ModelKartiniSec(girdi.Kimlik, girdi.ModelKarti, gecmisten: true),
                 _ => false
             };
             if (!gecerli) throw new FormatException("Hikâye olay geçmişi geçersiz.");
@@ -133,6 +136,44 @@ public static class HikayeKayitDeposu
         return Oku(yol, paket).KaydiAl() == beklenen;
     }
 
+    internal static string YeniSlot(string ilkSlot, HikayeOturumu oturum)
+    {
+        lock (YazmaKilidi)
+        {
+            using var kilit = SlotaYazmaKilidi(ilkSlot + ".slotlar");
+            for (int no = 1; ; no++)
+            {
+                string yol = SlotYolu(ilkSlot, no);
+                if (Var(yol)) continue;
+                using var slotKilidi = SlotaYazmaKilidi(yol);
+                if (Var(yol)) continue;
+                AtomikYaz(yol, oturum.KaydiAl(), uzerineYaz: false);
+                return yol;
+            }
+        }
+    }
+
+    internal static IEnumerable<(int No, string Yol)> SlotlariBul(string ilkSlot)
+    {
+        string dizin = Path.GetDirectoryName(ilkSlot);
+        string ad = Path.GetFileNameWithoutExtension(ilkSlot);
+        if (Var(ilkSlot)) yield return (1, ilkSlot);
+        if (!Directory.Exists(dizin)) yield break;
+        var numaralar = new SortedSet<int>();
+        foreach (string yol in Directory.EnumerateFiles(dizin, $"{ad}.*.json*"))
+        {
+            string dosya = Path.GetFileName(yol);
+            if (dosya.EndsWith(".bak", StringComparison.Ordinal)) dosya = dosya[..^4];
+            if (dosya.StartsWith(ad + ".", StringComparison.Ordinal) && dosya.Length > ad.Length + 6 &&
+                dosya.EndsWith(".json", StringComparison.Ordinal) && int.TryParse(dosya.AsSpan(ad.Length + 1, dosya.Length - ad.Length - 6), out int no) &&
+                no >= 2 && dosya == Path.GetFileName(SlotYolu(ilkSlot, no))) numaralar.Add(no);
+        }
+        foreach (int no in numaralar.Reverse()) yield return (no, SlotYolu(ilkSlot, no));
+    }
+
+    private static string SlotYolu(string ilkSlot, int no) =>
+        no == 1 ? ilkSlot : Path.ChangeExtension(ilkSlot, $".{no}.json");
+
     public static void Yaz(string yol, HikayeOturumu oturum)
     {
         lock (YazmaKilidi)
@@ -154,7 +195,7 @@ public static class HikayeKayitDeposu
         }
     }
 
-    private static void AtomikYaz(string yol, string metin)
+    private static void AtomikYaz(string yol, string metin, bool uzerineYaz = true)
     {
         string tamYol = Path.GetFullPath(yol);
         string gecici = $"{tamYol}.{Guid.NewGuid():N}.tmp";
@@ -165,7 +206,7 @@ public static class HikayeKayitDeposu
                 akim.Write(System.Text.Encoding.UTF8.GetBytes(metin));
                 akim.Flush(flushToDisk: true);
             }
-            File.Move(gecici, tamYol, overwrite: true);
+            File.Move(gecici, tamYol, overwrite: uzerineYaz);
         }
         finally { File.Delete(gecici); }
     }

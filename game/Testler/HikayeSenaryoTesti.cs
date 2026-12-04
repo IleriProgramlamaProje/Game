@@ -9,6 +9,10 @@ using Krallik.Hikaye;
 public partial class HikayeTesti
 {
     private readonly Dictionary<string, string> _bolumUcDalKayitlari = new();
+    private readonly Dictionary<string, string> _bolumDortRotaKayitlari = new();
+    private readonly Dictionary<string, string> _bolumDortDalKayitlari = new();
+    private readonly Dictionary<string, string> _bolumBesDalKayitlari = new();
+    private readonly Dictionary<string, string> _bolumAltiDalKayitlari = new();
 
     private void TamSenaryo()
     {
@@ -48,6 +52,7 @@ public partial class HikayeTesti
             var normalGruplar = new HashSet<string>();
             var kaydaDeger = new HashSet<string>();
             string siyasiKilit = null;
+            string rotaOncesi = null;
             HikayeBetaRaporu.FinalOncesi finalOncesi = null;
             for (int adim = 0; adim < 800 && oyun.Asama != HikayeAsama.Bitti; adim++)
             {
@@ -67,6 +72,39 @@ public partial class HikayeTesti
                     };
                     if (dal != null && !_bolumUcDalKayitlari.ContainsKey($"{onceki.Id}~{dal}"))
                         _bolumUcDalKayitlari.Add($"{onceki.Id}~{dal}", oyun.KaydiAl());
+                }
+                if (oyun.Asama == HikayeAsama.Sahne && onceki.Id == "ch03_s07_05")
+                    rotaOncesi = oyun.KaydiAl();
+                if (oyun.Asama == HikayeAsama.Sahne && onceki.Chapter == 4)
+                {
+                    if (onceki.Id == $"ch04_rota_{oyun.Rota}_sahne" && rotaOncesi != null)
+                        _bolumDortRotaKayitlari.TryAdd(oyun.Rota, rotaOncesi);
+                    string dal = onceki.Id switch
+                    {
+                        "ch04_s01d_07" => HikayeOturumu.Aralik(oyun.Iliskiler["kemal"], "yavas", "sinirli", "destek"),
+                        "ch04_s02d" => oyun.OlayGerceklesti("iade_basladi") ? "iade" : "bekleme",
+                        "ch04_s02k" => oyun.OlayGerceklesti("sinir_ateskes") ? "ateskes" : "catisma",
+                        "ch04_s02b" => oyun.OlayGerceklesti("gecit_hazir") ? "acik" : "kapali",
+                        "ch04_s05" => oyun.OlayGerceklesti("selcen_yakinligi_biliyor") ? "biliyor" : "bilmiyor",
+                        "ch04_s06" => oyun.OlayGerceklesti("selcen_erken") ? "erken"
+                            : oyun.OlayGerceklesti("selcen_gec") ? "gec" : "dis-delil",
+                        "ch04_s07_04" => (oyun.OlayGerceklesti("selim_erken") ? "itiraf"
+                            : oyun.OlayGerceklesti("selim_ima") ? "ima" : "resmi") +
+                            (oyun.OlayGerceklesti("ahu_erken") ? "-ahu" : ""),
+                        _ => null
+                    };
+                    if (dal != null && !_bolumDortDalKayitlari.ContainsKey($"{onceki.Id}~{dal}"))
+                        _bolumDortDalKayitlari.Add($"{onceki.Id}~{dal}", oyun.KaydiAl());
+                }
+                if (oyun.Asama == HikayeAsama.Sahne && onceki.Chapter == 5)
+                    BesDaliKaydet(oyun);
+                if (onceki.Chapter == 6)
+                    AltiDaliKaydet(oyun);
+                if (oyun is { Asama: HikayeAsama.Sonuc, AktifOzelKartId: "C110" } && !oyun.OlayGerceklesti("darbe_aktif"))
+                {
+                    string dal = oyun.OlayGerceklesti("darbe_onlendi") ? "onlendi" : "uzlasma";
+                    string anahtar = $"ch05_s08_guvenlik~{dal}";
+                    if (!_bolumBesDalKayitlari.ContainsKey(anahtar)) _bolumBesDalKayitlari.Add(anahtar, oyun.KaydiAl());
                 }
                 try
                 {
@@ -194,6 +232,7 @@ public partial class HikayeTesti
             if (seed < 24 || seed is 24 or 48 or 72) GD.Print(
                 $"BUYRUK seed={seed}, rota={oyun.Rota}, son={oyun.SiyasiSon}, kişisel={romantik}, karar={oyun.Kararlar.Count}");
         }
+        BolumDortAteskesKaydiniBul(paket);
         Kosul(rotalar.Count == 3, "Simülasyonda üç rota açılmalı.");
         Kosul(dalTohumlari.Count == 134, $"134 özel kartın iki dalı da denetlenmeli. Açılan kart: {dalTohumlari.Count}.");
         Kosul(aciklikSonuclari.Count == 4,
@@ -206,6 +245,75 @@ public partial class HikayeTesti
         GD.Print($"KİŞİSEL {string.Join(", ", kisiselSonlar.Order())} · V.06 {tutumlar.Count}/9 · ELİF {string.Join(", ", elifKaderleri.Order())} · KRİZ {string.Join(", ", krizler.Order())}");
         GD.Print($"FİNAL TOHUMLARI {string.Join(", ", sonTohumlari.OrderBy(s => s.Key).Select(s => $"{s.Key}={s.Value}"))}");
         beta.Yaz(dalTohumlari);
+    }
+
+    private void BesDaliKaydet(HikayeOturumu oyun)
+    {
+        string Olay(params string[] olaylar) => olaylar.Single(oyun.OlayGerceklesti);
+        string Aralik(string kisi) => HikayeOturumu.Aralik(oyun.Iliskiler[kisi], "dusuk", "orta", "yuksek");
+        string Kriz() => oyun.OlayGerceklesti("v08_savunma") ? "savunma" :
+            oyun.OlayGerceklesti("darbe_onlendi") ? "onlendi" :
+            oyun.OlayGerceklesti("darbe_uzlasildi") ? "uzlasma" : "suruyor";
+
+        string dal = oyun.Dugum.Id switch
+        {
+            "ch05_s01" => oyun.OlayGerceklesti("ahu_erken") ? "erken" : Aralik("ahu"),
+            "ch05_s02_03" => Aralik("selcen"),
+            "ch05_s03" => oyun.OlayGerceklesti("selim_erken") ? "erken" :
+                oyun.OlayGerceklesti("selim_ima") ? "ima" : oyun.Iliskiler["selim"] >= 45 ? "kabul" : "inkar",
+            "ch05_s04" => oyun.Iliskiler["kutalmis"] >= 65 ? "guvence" : "baski",
+            "ch05_s06" => Olay("togan_talip", "togan_ret", "togan_muzakere") + "-" +
+                Olay("timur_togan", "timur_aras", "timur_tarafsiz"),
+            "ch05_s07" => Olay("elif_olum", "elif_guvende", "elif_cekildi", "elif_tehlikeyi_atlatti", "elif_korundu"),
+            "ch05_s08" => (oyun.Iliskiler["selcen"] >= 65 ? "s" : "x") + (oyun.Iliskiler["ahu"] >= 65 ? "a" : "x"),
+            "ch05_s08_guvenlik" => Kriz(),
+            "ch05_s09" => (oyun.Iliskiler["cemal"] >= 60 ? "dost" : "mesafe") + "-" +
+                (oyun.OlayGerceklesti("elif_olum") ? "kalem" : "kayit"),
+            _ => null
+        };
+        if (dal == null) return;
+        string anahtar = $"{oyun.Dugum.Id}~{dal}";
+        if (!_bolumBesDalKayitlari.ContainsKey(anahtar)) _bolumBesDalKayitlari.Add(anahtar, oyun.KaydiAl());
+        if (oyun.Dugum.Id == "ch05_s06")
+        {
+            string kriz = Olay("darbe_onlendi", "darbe_uzlasma_firsati", "darbe_aktif");
+            anahtar = $"ch05_s06~{kriz}";
+            if (!_bolumBesDalKayitlari.ContainsKey(anahtar)) _bolumBesDalKayitlari.Add(anahtar, oyun.KaydiAl());
+        }
+    }
+
+    private void BolumDortAteskesKaydiniBul(HikayePaketi paket)
+    {
+        const string anahtar = "ch04_s02k~ateskes";
+        for (ulong seed = 0; seed < 32 && !_bolumDortDalKayitlari.ContainsKey(anahtar); seed++)
+        {
+            var oyun = new HikayeOturumu(paket, seed);
+            var rastgele = new Random((int)seed);
+            while (oyun.Chapter.Id < 5)
+            {
+                if (oyun.Dugum.Id == "ch04_s02k" && oyun.OlayGerceklesti("sinir_ateskes"))
+                {
+                    _bolumDortDalKayitlari.Add(anahtar, oyun.KaydiAl());
+                    break;
+                }
+                if (oyun.Chapter.Id == 4 && oyun.Rota != "kilic") break;
+                if (oyun.Asama != HikayeAsama.Kart)
+                {
+                    Kosul(oyun.DevamEt(oyun.Kimlik), "Ateşkes örneğinde sahne ilerlemeli.");
+                    continue;
+                }
+                var yon = oyun.AktifOzelKartId switch
+                {
+                    "C003" or "C008" or "C012" or "C014" or "C019" or "C020" or "C024" or "C025" or
+                    "C028" or "C042" or "C043" or "C044" or "C053" or "C063" or "C075" => HikayeYon.Sol,
+                    "C035" or "C041" or "C055" or "C061" => HikayeYon.Sag,
+                    _ => SenaryoSecimi(oyun, seed, rastgele)
+                };
+                Kosul(oyun.KararVer(oyun.Kimlik, yon), "Ateşkes örneğinde kart ilerlemeli.");
+            }
+        }
+        Kosul(_bolumDortDalKayitlari.ContainsKey(anahtar),
+            "Kılıç rotasında diplomatik güvence ve C075-A ile geri çekilme oluşmalı.");
     }
 
     private void BetaEsikleri()
@@ -304,14 +412,45 @@ public partial class HikayeTesti
             int.TryParse(k.KartId.AsSpan(1), out int n) && n is >= 64 and <= 85)
             .Select(k => int.Parse(k.KartId.AsSpan(1))).SequenceEqual(Enumerable.Range(ilk, son - ilk + 1));
 
-    private async Task TamSenaryoArayuzu()
+    private void AltiDaliKaydet(HikayeOturumu oyun)
+    {
+        string anahtar = oyun.Asama switch
+        {
+            HikayeAsama.Kart when oyun.AktifOzelKartId is "C123" or "C124" => oyun.AktifOzelKartId,
+            HikayeAsama.SiyasiSon => $"{oyun.Sahne.Id}~{oyun.SiyasiSon}",
+            HikayeAsama.Final when oyun.Sahne.Id == "ch06_s10" => $"ch06_s10~{oyun.SiyasiSon}",
+            HikayeAsama.Sahne or HikayeAsama.Final when oyun.Sahne is { } sahne => sahne.Id switch
+            {
+                "ch06_s01" => $"{sahne.Id}~{oyun.Yasam["elif"]}",
+                "ch06_s02" => $"{sahne.Id}~{HikayeOturumu.Aralik(oyun.Iliskiler["eren"], "rakip", "bagimsiz", "muttefik")}",
+                "ch06_s05" => $"{sahne.Id}~{(oyun.OlayGerceklesti("darbe_aktif") ? oyun.OlayGerceklesti("v08_savunma") ? "savunma" : "kriz" : "durgun")}",
+                "ch06_s08" => $"{sahne.Id}~{oyun.SiyasiSon}",
+                _ => sahne.Id
+            },
+            _ => null
+        };
+        if (anahtar != null && !_bolumAltiDalKayitlari.ContainsKey(anahtar))
+            _bolumAltiDalKayitlari.Add(anahtar, oyun.KaydiAl());
+    }
+
+    private async Task TamSenaryoArayuzu(bool ilkIkiBolum = false)
     {
         string klasor = Path.Combine(Path.GetTempPath(), $"buyruk-tam-{Guid.NewGuid():N}");
         Directory.CreateDirectory(klasor);
-        var ekran = GD.Load<PackedScene>("res://Sahneler/Hikaye.tscn").Instantiate<HikayeEkrani>();
-        ekran.SenaryoKayitYolu = Path.Combine(klasor, "oyun.json");
-        ekran.ProfilYolu = Path.Combine(klasor, "profil.json");
-        ekran.KayitYolu = Path.Combine(klasor, "demo.json");
+        HikayeEkrani ekran = null;
+        var anaMenu = GD.Load<PackedScene>("res://Sahneler/AnaMenu.tscn").Instantiate<AnaMenu>();
+        anaMenu.SahneGecisi = yol =>
+        {
+            Kosul(yol == "res://Sahneler/BuyrukYeniOyun.tscn", "Ana menünün Hikâye düğmesi normal hikâye ekranını açmalı.");
+            ekran = GD.Load<PackedScene>(yol).Instantiate<HikayeEkrani>();
+            ekran.ModelAdresi = "";
+            ekran.SenaryoKayitYolu = Path.Combine(klasor, "oyun.json");
+            ekran.ProfilYolu = Path.Combine(klasor, "profil.json");
+            ekran.KayitYolu = Path.Combine(klasor, "demo.json");
+            RemoveChild(anaMenu);
+            anaMenu.QueueFree();
+            AddChild(ekran);
+        };
         var paket = HikayePaketi.GodotYukle(HikayePaketi.SenaryoDizini);
 
         void Tikla(string metin) => ekran.FindChildren("*", "Button", true, false)
@@ -331,6 +470,9 @@ public partial class HikayeTesti
             var boyut = GetWindow().Size;
             string bolum = ad switch
             {
+                _ when ad.StartsWith("VI-", StringComparison.Ordinal) => "bolum_vi",
+                _ when ad.StartsWith("V-", StringComparison.Ordinal) => "bolum_v",
+                _ when ad.StartsWith("IV-", StringComparison.Ordinal) => "bolum_iv",
                 _ when ad.StartsWith("III-", StringComparison.Ordinal) || ad.StartsWith("ch03_", StringComparison.Ordinal) => "bolum_iii",
                 _ when ad.StartsWith("II-", StringComparison.Ordinal) || ad.StartsWith("ch02_", StringComparison.Ordinal) => "bolum_ii",
                 _ => "bolum_i"
@@ -342,19 +484,14 @@ public partial class HikayeTesti
 
         try
         {
-            AddChild(ekran);
+            AddChild(anaMenu);
             await Bekle();
-            Tikla("Hikâyeyi Oyna");
+            anaMenu.GetNode<Button>("%YeniOyun").EmitSignal(BaseButton.SignalName.Pressed);
+            await Bekle();
             Kosul(!GorunenMetinler().Contains("Sinematik Provalar") &&
                 !ekran.FindChildren("*", "Button", true, false).OfType<Button>()
                     .Any(dugme => dugme.IsVisibleInTree() && dugme.Text == "Sinematik Provalar"),
                 "Sinematikler normal hikâye içinde açılmalı.");
-            Tikla("Keşifler");
-            Kosul(GorunenMetinler().Contains("Henüz bir siyasi son keşfedilmedi."),
-                "Keşifler açılmamış siyasi sonları göstermemeli.");
-            Tikla("Geri Dön");
-            Tikla("Yeni Hikâye");
-            await Bekle();
             var giris = HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket);
             Kosul(giris.Dugum.Id == "ch01_s01" && !File.Exists(ekran.KayitYolu),
                 "Hikâye menüsü tam senaryoyu ayrı kayıt yuvasında açmalı.");
@@ -401,6 +538,33 @@ public partial class HikayeTesti
                     $"kadraj {sahne.FilmAlani()}, menü {menu.GetRect()}.");
             }
 
+            async Task MimikleriDogrula(HikayeAcilisSinematigi sahne, string ad)
+            {
+                var portreler = sahne.HareketliPortreler.ToArray();
+                Kosul(portreler.Length > 0, $"{ad}: Bölüm I–II hareketli portreleri hazırlanmış olmalı.");
+                var oyuncu = sahne.AktifOyuncu();
+                if (oyuncu == null) return; // I.01'deki kadraj dışı anlatıcı.
+                Kosul(portreler.Contains(oyuncu), $"{ad}: {oyuncu} doğru yaşta ve rolde bir yüz kullanmalı.");
+                var replik = sahne.GetNode<Label>("Replik");
+                bool hareket = false;
+                for (int i = 0; i < 24 && replik.VisibleCharacters >= 0; i++)
+                {
+                    sahne._Process(1d / 60);
+                    Kosul(portreler.Where(id => id != oyuncu).All(id => sahne.DudakPozu(id).Aciklik == 0),
+                        $"{ad}: {oyuncu} konuşurken dinleyenlerin ağzı kapalı kalmalı.");
+                    if (sahne.DudakPozu(oyuncu).Aciklik < .7f) continue;
+                    hareket = true;
+                    await GoruntuKaydet($"{ad}-acik");
+                    break;
+                }
+                Kosul(hareket || replik.VisibleCharacters < 0 && replik.Text.All(c => !char.IsLetter(c)),
+                    $"{ad}: {oyuncu} yazı akarken ağzını oynatmalı.");
+                sahne.Ilerle();
+                Kosul(replik.IsVisibleInTree() && replik.VisibleCharacters == -1 && sahne.DudakPozu(oyuncu).Aciklik == 0,
+                    $"{ad}: dokunarak tamamlanan replikte {oyuncu} bekleme pozuna dönmeli.");
+                await GoruntuKaydet($"{ad}-kapali");
+            }
+
             kurulus._Process(2.1);
             Rect2 altyazisizKadraj = kurulus.FilmAlani();
             Kosul(!GorunenMetinler().Any(metin => metin.Contains("Kamera yükselir", StringComparison.Ordinal)),
@@ -441,6 +605,7 @@ public partial class HikayeTesti
             for (int i = 2; i <= 5; i++)
             {
                 kurulus._Process(12);
+                if (i >= 3) await MimikleriDogrula(kurulus, $"ch01_s01-replik-{i}");
                 RepligiGec(kurulus);
             }
             do
@@ -474,7 +639,10 @@ public partial class HikayeTesti
                 Mathf.IsEqualApprox(eyer.GecisKararmasi(7.5f), 1) &&
                 eyer.GecisKararmasi(7.69f) is > 0 and < 1 && eyer.GecisKararmasi(7.9f) == 0,
                 "Oda ve avlu arasındaki kesim iki yönde yumuşak kararmalı.");
-            eyer._Process(10);
+            SahneyeTikla(eyer);
+            Kosul(eyer.Zaman == 10 && eyer.GetNode<Label>("Replik") is { Visible: true, VisibleCharacters: 0 },
+                "Sessiz oda planına dokununca avluya geçilip ilk replik aynı karede başlamalı.");
+            await MimikleriDogrula(eyer, "ch01_s02-replik-1");
             eyer._Process(2);
             AltyaziyiDogrula(eyer);
             float soruKutuYuksekligi = eyer.AltyaziAlani.Size.Y;
@@ -483,10 +651,12 @@ public partial class HikayeTesti
                 soruKutuYuksekligi < ilkKutuYuksekligi),
                 "Kısa replik daha az satır kullandığında konuşma kutusu kısalmalı.");
             await GoruntuKaydet("05-avlu");
+            Kosul(eyer.AktifOyuncu() == "aras_genc", "Avluda konuşan Aras genç portresinin ağzını hareket ettirmeli.");
             RepligiGec(eyer);
             for (int i = 1; i < 7; i++)
             {
                 eyer._Process(12);
+                await MimikleriDogrula(eyer, $"ch01_s02-replik-{i + 1}");
                 if (i == 4)
                 {
                     eyer._Process(1);
@@ -507,7 +677,7 @@ public partial class HikayeTesti
                 ["ch01_s04"] = [2.8f, 8, 24],
                 ["ch01_s04_07"] = [2.5f],
                 ["ch01_s05"] = [5, 17],
-                ["ch01_s06"] = [6, 18],
+                ["ch01_s06"] = [6, 13.8f, 15.6f, 16.15f, 16.85f, 17.55f, 21],
                 ["ch01_s07"] = [3.4f, 9.4f],
                 ["ch01_s08"] = [5, 16],
                 ["ch01_s08_03"] = [4, 10.5f],
@@ -515,6 +685,7 @@ public partial class HikayeTesti
             };
             var gorulenSahneler = new HashSet<string>();
             var gorulenKartlar = new List<string>();
+            HikayeOturumu digerVeda = null;
             int adim = 0;
             while (bolumBir.Chapter.Id == 1 && adim++ < 65)
             {
@@ -525,9 +696,17 @@ public partial class HikayeTesti
                     gorulenKartlar.Add(bolumBir.Dugum.KartId);
                     if (bolumBir.Dugum.KartId == "C018")
                     {
-                        var (sol, sag) = (ErenVedasi(HikayeYon.Sol), ErenVedasi(HikayeYon.Sag));
+                        digerVeda = ErenVedasi(HikayeYon.Sag);
+                        var (sol, sag) = (EreninSozu(ErenVedasi(HikayeYon.Sol)), EreninSozu(digerVeda));
                         Kosul(sol.Length == 1 && sag.Length == 1 && sol[0] != sag[0],
                             "C018’in her seçimi aynı veda çekiminde kendi Eren repliğini açmalı.");
+                    }
+                    if (DisplayServer.GetName() != "headless" && bolumBir.Dugum.KartId is "C009" or "C011")
+                    {
+                        await ToSignal(GetTree().CreateTimer(.85), SceneTreeTimer.SignalName.Timeout);
+                        if (diyalog.Yaziyor) await GoruntuKaydet($"{bolumBir.Dugum.KartId}-yazi-akiyor");
+                        if (diyalog.Yaziyor) diyalog.Ilerle();
+                        await GoruntuKaydet($"{bolumBir.Dugum.KartId}-ilk-sayfa");
                     }
                     diyalog.Tamamla();
                     if (DisplayServer.GetName() != "headless" && ekran.GetNode<SahneGorunumu>("%Gorunum").Yuruyor)
@@ -555,13 +734,16 @@ public partial class HikayeTesti
                 bolumBir = HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket);
             }
 
-            string[] ErenVedasi(HikayeYon yon)
+            HikayeOturumu ErenVedasi(HikayeYon yon)
             {
                 var sonuc = bolumBir.KayitAdayi(oturum => oturum.KararVer(oturum.Kimlik, yon));
                 var devam = sonuc.KayitAdayi(oturum => oturum.DevamEt(oturum.Kimlik));
                 Kosul(devam.Dugum.Id == "ch01_s08_03", "C018 sonucu I.08’in veda planına dönmeli.");
-                return devam.Sahne.Satirlar.Where(satir => satir.KonusanId == "eren").Select(satir => satir.Metin).ToArray();
+                return devam;
             }
+
+            static string[] EreninSozu(HikayeOturumu oturum) => oturum.Sahne.Satirlar
+                .Where(satir => satir.KonusanId == "eren").Select(satir => satir.Metin).ToArray();
 
             var bitis = bolumBir;
             Kosul(gorulenSahneler.SetEquals(planlar.Keys) &&
@@ -570,6 +752,14 @@ public partial class HikayeTesti
                 $"Normal hikâye arayüzü Bölüm II’yi açmalı. Son düğüm {bitis.Dugum.Id}, " +
                 $"sahneler {string.Join(", ", gorulenSahneler)}, kartlar {string.Join(", ", gorulenKartlar)}.");
             await GoruntuKaydet("bolum_iki_girisi");
+            Kosul(digerVeda != null, "Her iki C018 seçiminin veda çekimi alınmalı.");
+            HikayeKayitDeposu.Yaz(ekran.SenaryoKayitYolu, digerVeda);
+            await TekrarYukle(digerVeda);
+            var veda = Sinematik();
+            await PlanKareleri(veda, "ch01_s08_03-diger-karar", planlar[digerVeda.Dugum.Id], 1, () =>
+                Kosul(veda.GetNode<Label>("Replik").Text == EreninSozu(digerVeda)[0],
+                    "C018’in diğer kararı normal akışta kendi veda repliğini oynatmalı."));
+            HikayeKayitDeposu.Yaz(ekran.SenaryoKayitYolu, bitis);
 
             var bolumIki = await TekrarYukle(bitis);
             var bolumIkiPlanlari = new Dictionary<string, float[]>
@@ -579,12 +769,12 @@ public partial class HikayeTesti
                 ["ch02_s02"] = [7.3f, 15.5f, 36.5f],
                 ["ch02_s02_07"] = [9, 27.5f],
                 ["ch02_s03"] = [9, 22, 33],
-                ["ch02_s04"] = [7, 24, 37, 58, 86, 108.5f],
-                ["ch02_s05"] = [7, 28, 44, 50, 54, 57, 64],
+                ["ch02_s04"] = [7, 19, 24, 37, 47.8f, 49.6f, 58, 75, 85.9f, 86.65f, 88.3f, 101.5f, 105, 108.5f],
+                ["ch02_s05"] = [1.4f, 7, 28, 31.5f, 44, 50, 51.2f, 54, 57, 60.8f, 64],
                 ["ch02_s05_04"] = [7, 22],
-                ["ch02_s06"] = [9, 24, 36.5f, 50, 60],
+                ["ch02_s06"] = [3.75f, 4.5f, 9, 16.75f, 24, 33.25f, 34.7f, 36.5f, 50, 54, 55.5f, 60],
                 ["ch02_s07"] = [10.5f, 21, 31],
-                ["ch02_s08"] = [9.5f, 23, 33],
+                ["ch02_s08"] = [2.6f, 3.58f, 5.7f, 6.05f, 8f, 9.5f, 23, 33],
             };
             var bolumIkiSahneleri = new HashSet<string>();
             var bolumIkiKartlari = new List<string>();
@@ -655,6 +845,12 @@ public partial class HikayeTesti
                 "Bölüm II sonunda Bölüm I’in 18 karar kaydı, etkileri ve sıralarıyla aynı kalmalı.");
 
             var bolumUc = await TekrarYukle(bolumIki);
+            if (ilkIkiBolum)
+            {
+                Kosul(Sinematik().SahneId == "ch03_s01" && bolumUc.Kararlar.Count == 46,
+                    "III.01 normal kayıt listesinden 46 kararla ve kendi çekimiyle açılmalı.");
+                return;
+            }
             var goruntuAnlari = new Dictionary<string, float[]>
             {
                 ["ch03_s01"] = [5, 23, 47],
@@ -794,7 +990,8 @@ public partial class HikayeTesti
                 var kayitYolu = ekran.SenaryoKayitYolu;
                 string kayit = File.ReadAllText(kayitYolu);
                 var eskiEkran = ekran;
-                ekran = GD.Load<PackedScene>("res://Sahneler/Hikaye.tscn").Instantiate<HikayeEkrani>();
+                ekran = GD.Load<PackedScene>("res://Sahneler/BuyrukKayitlari.tscn").Instantiate<HikayeEkrani>();
+                ekran.ModelAdresi = "";
                 ekran.SenaryoKayitYolu = kayitYolu;
                 ekran.KayitYolu = eskiEkran.KayitYolu;
                 ekran.ProfilYolu = eskiEkran.ProfilYolu;
@@ -802,8 +999,7 @@ public partial class HikayeTesti
                 eskiEkran.QueueFree();
                 AddChild(ekran);
                 await Bekle();
-                Tikla("Hikâyeyi Oyna");
-                Tikla("Hikâyeye Devam Et");
+                Tikla($"Slot 1 · Bölüm {onceki.Chapter.Id} · {onceki.Kararlar.Count} karar");
                 await Bekle();
                 var yuklenen = HikayeKayitDeposu.Oku(kayitYolu, paket);
                 Kosul(yuklenen.KaydiAl() == onceki.KaydiAl() && File.ReadAllText(kayitYolu) == kayit,
@@ -818,19 +1014,26 @@ public partial class HikayeTesti
                 int kare = 0;
                 int replikAdedi = 0;
                 var replik = sahne.GetNode<Label>("Replik");
+                var konusan = sahne.GetNode<Label>("Konusan");
+                bool oyunculuk = sahne.HareketliPortreler.Any() &&
+                    (sahne.SahneId.StartsWith("ch01_") || sahne.SahneId.StartsWith("ch02_"));
                 while (sahne.IsInsideTree() && kare++ < 1000)
                 {
                     sahne._Process(.22);
                     if (!sahne.IsInsideTree()) break;
                     if (an < anlar.Length && sahne.Zaman >= anlar[an])
                     {
-                        if (replik.IsVisibleInTree() && replik.VisibleCharacters >= 0) sahne.Ilerle();
+                        if (!oyunculuk && replik.IsVisibleInTree() && replik.VisibleCharacters >= 0) sahne.Ilerle();
                         await GoruntuKaydet($"{ad}-{++an:00}");
                     }
                     if (replik.IsVisibleInTree())
                     {
                         replikAdedi++;
+                        if (replik.Text.StartsWith("Önce ülkeni dinle.", StringComparison.Ordinal))
+                            Kosul(konusan.Text == "Vezir Selim", $"{ad} sinematiği Vezir Selim’in unvanını göstermeli.");
                         replikKontrolu?.Invoke();
+                        if (oyunculuk)
+                            await MimikleriDogrula(sahne, $"{ad}-replik-{replikAdedi:00}");
                         RepligiGec(sahne);
                     }
                 }
@@ -840,16 +1043,536 @@ public partial class HikayeTesti
                 await Bekle();
             }
 
+            var dortKareleri = new Dictionary<string, float[]>
+            {
+                ["rota_divan"] = [5.2f], ["rota_kilic"] = [5.2f], ["rota_baris"] = [5.2f],
+                ["ch04_s01d"] = [3, 8.2f, 24], ["ch04_s01d_07"] = [6],
+                ["ch04_s02d"] = [4, 11, 18.2f, 36], ["ch04_s01k"] = [5.1f, 22],
+                ["ch04_s02k"] = [5, 14, 21, 31], ["ch04_s02k_05"] = [7],
+                ["ch04_s01b"] = [6, 18], ["ch04_s02b"] = [6, 12.2f, 20], ["ch04_s02b_04"] = [7],
+                ["ch04_s03"] = [3, 8.1f, 24, 31], ["ch04_s03_04"] = [8.2f, 21],
+                ["ch04_s04"] = [7.2f, 20, 35], ["ch04_s05"] = [7, 20, 36],
+                ["ch04_s06"] = [3, 7.2f, 15, 29], ["ch04_s07"] = [4, 9],
+                ["ch04_s07_04"] = [6, 16, 26, 38, 52]
+            };
+            var dortSahneleri = new HashSet<string>();
+            Kosul(_bolumDortRotaKayitlari.Count == 3, "Üç rotanın Bölüm III sonunda geçerli kaydı olmalı.");
+            var bolumBes = await BolumDortRotasiniOyna(bolumUc, bolumUc.Rota);
+            foreach (string rota in new[] { "divan", "kilic", "baris" }.Where(rota => rota != bolumUc.Rota))
+            {
+                var rotaOncesi = HikayeOturumu.Kayittan(paket, _bolumDortRotaKayitlari[rota]);
+                HikayeKayitDeposu.Yaz(ekran.SenaryoKayitYolu, rotaOncesi);
+                var dort = await TekrarYukle(rotaOncesi);
+                for (int i = 0; dort.Chapter.Id == 3 && i < 10; i++)
+                {
+                    if (dort.Asama == HikayeAsama.Kart) await KartSec(KartTarafi.Sol);
+                    else if (dort.Asama == HikayeAsama.Sonuc) await SonucuGec();
+                    else await PlanKareleri(Sinematik(), dort.Dugum.Id, []);
+                    dort = HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket);
+                }
+                Kosul(dort.Chapter.Id == 4 && dort.Rota == rota &&
+                    KararOzeti(dort, rotaOncesi.Kararlar.Count) == KararOzeti(rotaOncesi, rotaOncesi.Kararlar.Count),
+                    $"{rota}: normal Bölüm III geçişi önceki kararları koruyarak IV’ü açmalı.");
+                await BolumDortRotasiniOyna(dort, rota);
+            }
+            Kosul(dortSahneleri.SetEquals(dortKareleri.Keys), "Bölüm IV’ün 19 çekiminin hepsi en az bir rotada oynatılmalı.");
+            foreach (var (anahtar, kayit) in _bolumDortDalKayitlari)
+            {
+                var ayir = anahtar.Split('~');
+                var oturum = HikayeOturumu.Kayittan(paket, kayit);
+                HikayeKayitDeposu.Yaz(ekran.SenaryoKayitYolu, oturum);
+                await TekrarYukle(oturum);
+                await BolumDortCekiminiDogrula(oturum, ayir[0], $"IV-{ayir[0]}-{ayir[1]}");
+                if (anahtar == "ch04_s02k~ateskes")
+                    foreach (string kart in new[] { "C076", "C077", "C078" })
+                    {
+                        var etkin = HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket);
+                        string metin = ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu").TamMetin;
+                        Kosul(etkin.Dugum.KartId == kart &&
+                            (kart == "C077" || metin.Contains("Önceki sınır olayları", StringComparison.Ordinal)),
+                            $"{kart} ateşkes sonrası kaynak sırayı ve önceki olay bağlamını korumalı.");
+                        var beklenen = etkin.KayitAdayi(o => o.KararVer(o.Kimlik, HikayeYon.Sol));
+                        await KartSec(KartTarafi.Sol);
+                        Kosul(beklenen.KaydiAl() == HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket).KaydiAl(),
+                            $"{kart} ateşkes sonrası kayıt etkilerini korumalı.");
+                        await SonucuGec();
+                    }
+            }
+            GD.Print($"Bölüm IV dal çekimleri: {string.Join(", ", _bolumDortDalKayitlari.Keys.Order())}.");
+            HikayeKayitDeposu.Yaz(ekran.SenaryoKayitYolu, bolumBes);
+            var bolumAlti = await BolumBesiniOyna(await TekrarYukle(bolumBes));
+
+            string[] tutumlar = (from togan in new[] { "togan_talip", "togan_muzakere", "togan_ret" }
+                from timur in new[] { "timur_togan", "timur_tarafsiz", "timur_aras" }
+                select $"{togan}-{timur}").ToArray();
+            foreach (var (sahne, dallar) in new (string, string[])[]
+            {
+                ("ch05_s01", ["erken", "dusuk", "orta", "yuksek"]),
+                ("ch05_s02_03", ["dusuk", "orta", "yuksek"]),
+                ("ch05_s03", ["erken", "ima", "kabul", "inkar"]),
+                ("ch05_s04", ["guvence", "baski"]),
+                ("ch05_s06", [..tutumlar, "darbe_onlendi", "darbe_uzlasma_firsati", "darbe_aktif"]),
+                ("ch05_s07", ["elif_olum", "elif_guvende", "elif_cekildi", "elif_tehlikeyi_atlatti", "elif_korundu"]),
+                ("ch05_s08", ["sa", "sx", "xa", "xx"]),
+                ("ch05_s08_guvenlik", ["savunma", "onlendi", "uzlasma", "suruyor"]),
+                ("ch05_s09", ["dost-kayit", "mesafe-kayit", "mesafe-kalem"])
+            })
+                Kosul(dallar.All(dal => _bolumBesDalKayitlari.ContainsKey($"{sahne}~{dal}")),
+                    $"{sahne}: senaryo dallaşması için eksik kayıt {string.Join(", ", dallar.Where(dal => !_bolumBesDalKayitlari.ContainsKey($"{sahne}~{dal}")))}.");
+
+            foreach (var (anahtar, kayit) in _bolumBesDalKayitlari)
+            {
+                var oturum = HikayeOturumu.Kayittan(paket, kayit);
+                HikayeKayitDeposu.Yaz(ekran.SenaryoKayitYolu, oturum);
+                await TekrarYukle(oturum);
+                string sahneId = anahtar.Split('~')[0];
+                if (oturum.Asama == HikayeAsama.Sonuc) await SonucuGec();
+                await BolumBesCekiminiDogrula(oturum, sahneId, $"V-{anahtar.Replace('~', '-')}", false);
+            }
+            GD.Print($"Bölüm V dal çekimleri: {_bolumBesDalKayitlari.Count} gerçek kayıt, V.06 9/9 tutum, V.07 5/5 akıbet.");
+
+            async Task<HikayeOturumu> BolumBesiniOyna(HikayeOturumu giris)
+            {
+                var bes = giris;
+                var kartlar = new List<string>();
+                var havuzlar = new List<string>();
+                var sahneler = new HashSet<string>();
+                for (int i = 0; bes.Chapter.Id == 5 && i < 120; i++)
+                {
+                    string dugum = bes.Dugum.Id;
+                    if (bes.Asama == HikayeAsama.Kart)
+                    {
+                        if (bes.Dugum.KartId is { } kart)
+                        {
+                            kartlar.Add(kart);
+                            if (kart is "C094" or "C096" or "C111") bes = await TekrarYukle(bes);
+                        }
+                        else havuzlar.Add(dugum);
+                        var taraf = i % 2 == 0 ? KartTarafi.Sol : KartTarafi.Sag;
+                        var yon = taraf == KartTarafi.Sol ? HikayeYon.Sol : HikayeYon.Sag;
+                        var beklenen = bes.KayitAdayi(o => o.KararVer(o.Kimlik, yon));
+                        var gorunum = ekran.GetNode<SahneGorunumu>("%Gorunum");
+                        var kadraj = gorunum.CizimAlani;
+                        await KartSec(taraf);
+                        Kosul(beklenen.KaydiAl() == HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket).KaydiAl() &&
+                            kadraj == gorunum.CizimAlani, $"{dugum}: karar etkileri ve sabit kadraj korunmalı.");
+                    }
+                    else if (bes.Asama == HikayeAsama.Sonuc)
+                    {
+                        if (bes.Dugum.KartId is "C094" or "C096" or "C111")
+                        {
+                            bes = await TekrarYukle(bes);
+                            Kosul(ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu").TamMetin == bes.SonKarar.Sonuc,
+                                $"{dugum}: kararı yeniden seçtirmeden sonuç açılmalı.");
+                        }
+                        await SonucuGec();
+                        if (bes.Dugum.KartId == "C110" && !bes.OlayGerceklesti("darbe_aktif"))
+                        {
+                            const string guvenlik = "ch05_s08_guvenlik";
+                            Kosul(sahneler.Add(guvenlik), "V.08 güvenlik çekimi ikinci defa açıldı.");
+                            Kosul(bes.KaydiAl() == HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket).KaydiAl(),
+                                "Sessiz güvenlik çekimi sonuç kaydını korumalı.");
+                            await BolumBesCekiminiDogrula(bes, guvenlik, $"V-{guvenlik}", true);
+                        }
+                    }
+                    else
+                    {
+                        Kosul(sahneler.Add(bes.Sahne.Id), $"{dugum}: çekim ikinci defa açıldı.");
+                        if (bes.Sahne.Id is "ch05_s04" or "ch05_s07")
+                        {
+                            Sinematik()._Process(6);
+                            await TekrarYukle(bes);
+                            Kosul(Sinematik().Zaman < 1, $"{dugum}: yüklemede çekim başa dönmeli.");
+                        }
+                        await BolumBesCekiminiDogrula(bes, bes.Sahne.Id, $"V-{dugum}", true);
+                    }
+                    bes = HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket);
+                }
+
+                Kosul(sahneler.SetEquals(paket.Dugumler.Values.Where(d => d.Chapter == 5 && d.SahneId != null)
+                    .Select(d => d.SahneId)) && sahneler.Count == 13, "V. bölümün bütün 13 çekimi normal akışta oynamalı.");
+                Kosul(kartlar.SequenceEqual(Enumerable.Range(94, 18).Select(n => $"C{n:000}")) &&
+                    havuzlar.GroupBy(id => id).Select(grup => grup.Count()).SequenceEqual(new[] { 7, 9, 9 }),
+                    "C094–C111 ve üç havuzun 25 yuvası normal sırayla oynanmalı.");
+                Kosul(bes.Chapter.Id == 6 && bes.Dugum.Id == "ch06_s01" && bes.Rota == giris.Rota &&
+                    bes.Kararlar.Count == giris.Kararlar.Count + 43 &&
+                    KararOzeti(bes, giris.Kararlar.Count) == KararOzeti(giris, giris.Kararlar.Count),
+                    "VI.01’e geçiş 43 yeni kararı ve önceki bölümleri korumalı.");
+                Kosul(BulunanAltinciBolum(), "VI.01 var olan hikâye arayüzünde açılmalı.");
+                await TekrarYukle(bes);
+                Kosul(BulunanAltinciBolum(), "VI.01 kayıt listesinden tekrar açılmalı.");
+                GD.Print($"Bölüm V normal arayüz: {sahneler.Count} çekim, {kartlar.Count} özel kart, {havuzlar.Count} havuz yuvası, önceki {giris.Kararlar.Count} karar aynı, VI.01 açıldı.");
+                return bes;
+
+                bool BulunanAltinciBolum() => !ekran.GetNode<Control>("%Cerceve").IsVisibleInTree() &&
+                    Sinematik().SahneId == "ch06_s01";
+            }
+
+            async Task BolumBesCekiminiDogrula(HikayeOturumu oturum, string sahneId, string etiket, bool tumPlanlar)
+            {
+                var sinematik = Sinematik();
+                var kadraj = sinematik.FilmAlani();
+                var altyazilar = new List<(string Konusan, string Yazı)>();
+                float[] anlar = sahneId switch
+                {
+                    "ch05_s01" => [6, 15, 44],
+                    "ch05_s02" => [7],
+                    "ch05_s02_03" => [7, 28],
+                    "ch05_s03" => [7, 20, 30, 51],
+                    "ch05_s03_04" => [6],
+                    "ch05_s04" => [6, 32, 49, 79],
+                    "ch05_s05" => [5, 31],
+                    "ch05_s06" => [8, 22, 34, 40],
+                    "ch05_s07" => [6, 15.8f, 24, 41],
+                    "ch05_s08" => [5, 16],
+                    "ch05_s08_guvenlik" => [5, 11],
+                    "ch05_s09" => [6, 13, 26],
+                    "ch05_s09_03" => [5, 14],
+                    _ => throw new InvalidOperationException(sahneId)
+                };
+                await PlanKareleri(sinematik, etiket, tumPlanlar ? anlar : [anlar[^1]], replikKontrolu: () =>
+                {
+                    string yazi = sinematik.GetNode<Label>("Replik").Text;
+                    string konusan = sinematik.GetNode<Label>("Konusan").Text;
+                    altyazilar.Add((konusan, yazi));
+                    AltyaziyiDogrula(sinematik);
+                    Kosul(kadraj == sinematik.FilmAlani() &&
+                        sinematik.AltyaziAlani.Position.Y >= kadraj.Position.Y + kadraj.Size.Y * .69f &&
+                        !System.Text.RegularExpressions.Regex.IsMatch(yazi, @"(?:Aras|Ahu|Selcen|Selim|Selİm|Kutalmış|Elif|Elİf|Timur|Tİmur):",
+                            System.Text.RegularExpressions.RegexOptions.IgnoreCase),
+                        $"{etiket}: altyazı ve konuşmacı ayrımı korunmalı. {yazi}");
+                });
+                string metin = string.Join(" ", altyazilar.Select(a => a.Yazı));
+                bool Var(string parca) => metin.Contains(parca, StringComparison.Ordinal);
+                if (sahneId == "ch05_s01")
+                {
+                    Kosul(Var("Bu kâğıt birinin") && Var("Bütün mektuplar bunlar.") == oturum.OlayGerceklesti("ahu_erken") &&
+                        Var("O taşı on yıl taşıdım.") == oturum.OlayGerceklesti("ahu_karsilikli") &&
+                        !Var("Aras, dostluğunu kaybetmek"), $"{etiket}: Ahu açıklaması bilgi ve ilişki geçmişini izlemeli.");
+                }
+                if (sahneId == "ch05_s03")
+                    Kosul(altyazilar.Any(a => a.Konusan == "Vezir Selim") &&
+                        Var("Ne zaman ne yazdığımı") == oturum.OlayGerceklesti("selim_erken") &&
+                        Var("Sana önceki gün bir uyarıda") == oturum.OlayGerceklesti("selim_ima"),
+                        $"{etiket}: Selim’in unvanı ve önceki ifşanın etkisi korunmalı.");
+                if (sahneId == "ch05_s04")
+                    Kosul(Var("benim de geri çekilebileceğim") == (oturum.Iliskiler["kutalmis"] >= 65) &&
+                        Var("Korkuyorum diye hayatıma sen karar veremezsin."), $"{etiket}: Selcen’in yüzleşmesi ve Kutalmış’ın koşulu.");
+                if (sahneId == "ch05_s06")
+                    Kosul(Var("o tahta talibim.") == oturum.OlayGerceklesti("togan_talip") &&
+                        Var("Bir meclis ve güvence istiyorum.") == oturum.OlayGerceklesti("togan_muzakere") &&
+                        Var("Benden önce sana sormadıkları") == oturum.OlayGerceklesti("togan_ret") &&
+                        Var("geçmesini desteklerim.") == oturum.OlayGerceklesti("timur_togan") &&
+                        Var("birliklerimi tarafsız tutacağım.") == oturum.OlayGerceklesti("timur_tarafsiz") &&
+                        Var("buyruğundayım.") == oturum.OlayGerceklesti("timur_aras"), $"{etiket}: tutumlar bağımsız oynatılmalı.");
+                if (sahneId == "ch05_s07")
+                {
+                    Kosul(Var("Suretler... İdris'te.") == oturum.OlayGerceklesti("elif_olum") &&
+                        Var("Bu gece ilk kez") == oturum.OlayGerceklesti("elif_guvende") &&
+                        Var("Asılların tamamı burada kalabilir") == oturum.OlayGerceklesti("elif_cekildi") &&
+                        Var("Bir emir daha gecikseydi") == oturum.OlayGerceklesti("elif_tehlikeyi_atlatti") &&
+                        Var("Bugün yazılanlar") == oturum.OlayGerceklesti("elif_korundu"), $"{etiket}: Elif’in beş durumu birbirine karışmamalı.");
+                    var sonraki = HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket);
+                    Kosul(sonraki.Yasam["elif"] == (oturum.OlayGerceklesti("elif_olum") ? "olu" :
+                        oturum.OlayGerceklesti("elif_cekildi") ? "ayrilmis" : "canli") &&
+                        sonraki.OlayGerceklesti("arsiv_suretleri"), $"{etiket}: Elif’in durumu ve güvenli suretler kayda taşınmalı.");
+                }
+                if (sahneId == "ch05_s08")
+                    Kosul(Var("Onu bana da okut.") == (oturum.Iliskiler["selcen"] >= 65 && oturum.Iliskiler["ahu"] >= 65),
+                        $"{etiket}: Selcen ve Ahu yalnız iki geçmiş de uygunsa mektubu birlikte okumalı.");
+                if (sahneId == "ch05_s08_guvenlik")
+                    Kosul(Var("Bu gece iki ayrı emir gelmeyecek.") == oturum.OlayGerceklesti("v08_savunma"),
+                        $"{etiket}: güvenlik repliği uygulanan savunma kararını izlemeli.");
+                if (sahneId == "ch05_s09")
+                    Kosul(Var("Bugün bir şakam yok.") == (oturum.Iliskiler["cemal"] >= 60) &&
+                        Var("İhtiyacınız olursa") == (oturum.Iliskiler["cemal"] < 60), $"{etiket}: Cemal’in yakınlığı korunmalı.");
+            }
+
+            static string KararOzeti(HikayeOturumu oturum, int adet) =>
+                System.Text.Json.JsonSerializer.Serialize(oturum.Kararlar.Take(adet));
+
+            async Task KartSec(KartTarafi taraf)
+            {
+                var diyalog = ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu");
+                diyalog.Tamamla();
+                diyalog.KlavyeyleYonel(taraf);
+                Kosul(diyalog.KlavyeyleOnayla() == taraf, "Bölüm IV arayüzü kart kararını kabul etmeli.");
+                await ToSignal(GetTree().CreateTimer(.25), SceneTreeTimer.SignalName.Timeout);
+                await Bekle();
+            }
+
+            async Task SonucuGec()
+            {
+                ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu").Tamamla();
+                Tikla("Devam Et");
+                await Bekle();
+            }
+
+            async Task<HikayeOturumu> BolumDortRotasiniOyna(HikayeOturumu giris, string rota)
+            {
+                Kosul(giris.Dugum.Id == $"ch04_rota_{rota}_sahne", $"{rota}: doğru IV.01 açılışı bekleniyor.");
+                var dort = await TekrarYukle(giris);
+                var kartlar = new List<string>();
+                var havuzlar = new List<string>();
+                var toplamSahne = 0;
+                string ilkKart = rota switch { "divan" => "C064", "kilic" => "C071", _ => "C079" };
+                for (int i = 0; dort.Chapter.Id == 4 && i < 135; i++)
+                {
+                    string dugum = dort.Dugum.Id;
+                    if (dort.Asama == HikayeAsama.Kart)
+                    {
+                        if (dort.Dugum.KartId is { } kartId) kartlar.Add(kartId);
+                        else if (dort.Dugum.Tip == "card_block") havuzlar.Add(dugum);
+                        if (dort.Dugum.KartId == ilkKart || dort.Dugum.KartId == "C093")
+                            await TekrarYukle(dort);
+                        if (dort.Dugum.KartId != null)
+                        {
+                            ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu").Tamamla();
+                            await GoruntuKaydet($"IV-{rota}-{dort.Dugum.KartId}");
+                        }
+                        var beklenen = dort.KayitAdayi(o => o.KararVer(o.Kimlik, HikayeYon.Sol));
+                        await KartSec(KartTarafi.Sol);
+                        Kosul(beklenen.KaydiAl() == HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket).KaydiAl(),
+                            $"{dugum} sonucu ve etkileri senaryo oturumuyla bire bir eşleşmeli.");
+                    }
+                    else if (dort.Asama == HikayeAsama.Sonuc)
+                    {
+                        if (dort.Dugum.KartId == ilkKart || dort.Dugum.KartId == "C093")
+                        {
+                            await TekrarYukle(dort);
+                            Kosul(ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu").TamMetin == dort.SonKarar.Sonuc,
+                                $"{dugum} sonucu yeniden yüklemede görünmeli.");
+                        }
+                        await SonucuGec();
+                    }
+                    else
+                    {
+                        string sahneId = dort.Sahne.Id;
+                        dortSahneleri.Add(sahneId);
+                        toplamSahne++;
+                        if (sahneId is "ch04_s02d" or "ch04_s02k" or "ch04_s02b" or "ch04_s07_04")
+                        {
+                            Sinematik()._Process(3);
+                            await TekrarYukle(dort);
+                            Kosul(Sinematik().Zaman < 1, $"{dugum} yüklenince aynı çekimin başından açılmalı.");
+                        }
+                        await BolumDortCekiminiDogrula(dort, sahneId, $"IV-{rota}-{sahneId}");
+                    }
+                    dort = HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket);
+                }
+
+                var (ilk, adet, ikinciHavuz) = rota switch { "divan" => (64, 7, 9), "kilic" => (71, 8, 8), _ => (79, 7, 9) };
+                Kosul(kartlar.SequenceEqual(Enumerable.Range(ilk, adet).Concat(Enumerable.Range(86, 8))
+                    .Select(n => $"C{n:000}")), $"{rota}: rota ve ortak bölüm kartları kaynak sırasını korumalı.");
+                Kosul(havuzlar.GroupBy(id => id).Select(grup => grup.Count()).SequenceEqual(new[] { 16, ikinciHavuz, 8 }) &&
+                    dort.Kararlar.Count == giris.Kararlar.Count + 48, $"{rota}: üç havuz ve toplam 48 IV kararı bekleniyor.");
+                Kosul(dort.Chapter.Id == 5 && dort.Dugum.Id == "ch05_s01" && dort.Rota == rota &&
+                    KararOzeti(dort, giris.Kararlar.Count) == KararOzeti(giris, giris.Kararlar.Count),
+                    $"{rota}: oyun önceki kararları koruyarak V.01 kapısına ulaşmalı.");
+                GD.Print($"Bölüm IV {rota}: {toplamSahne} çekim, {kartlar.Count} senaryo kartı, {havuzlar.Count} havuz yuvası, önceki {giris.Kararlar.Count} karar aynı.");
+                return await TekrarYukle(dort);
+            }
+
+            async Task BolumDortCekiminiDogrula(HikayeOturumu oturum, string sahneId, string etiket)
+            {
+                var sinematik = Sinematik();
+                var kadraj = sinematik.FilmAlani();
+                var metinler = new List<string>();
+                await PlanKareleri(sinematik, etiket, dortKareleri[sahneId], replikKontrolu: () =>
+                {
+                    var yazi = sinematik.GetNode<Label>("Replik").Text;
+                    metinler.Add(yazi);
+                    AltyaziyiDogrula(sinematik);
+                    Kosul(kadraj == sinematik.FilmAlani() &&
+                        sinematik.AltyaziAlani.Position.Y >= kadraj.Position.Y + kadraj.Size.Y * .69f,
+                        $"{sahneId} altyazısı ana eylem alanına girdi: {yazi}.");
+                    Kosul(!new[] { "Kısa sinematik", "Kamera", "EREN:", "ARAS:", "AHU:", "SELİM:", "SELCEN:" }
+                        .Any(yazi.Contains), $"{sahneId} sahne yönergesini altyazı olarak göstermemeli.");
+                });
+                string metin = string.Join(" ", metinler);
+                var sonraki = HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket);
+                switch (sahneId)
+                {
+                    case "ch04_s02d":
+                        Kosul(metin.Contains("Kazınmamış") == oturum.OlayGerceklesti("iade_basladi") &&
+                            metin.Contains("Yine beklememiz") != oturum.OlayGerceklesti("iade_basladi"),
+                            "Eren'in iade ve bekleme sözleri aynı sahnede karışmamalı.");
+                        break;
+                    case "ch04_s02k":
+                        Kosul(metin.Contains("Yaralı listesinde") == oturum.OlayGerceklesti("sinir_catisma") &&
+                            metin.Contains("aynı defterdeydi"), "Geri çekilmede çatışma sonucu okunmamalı.");
+                        break;
+                    case "ch04_s02b":
+                        Kosul(metin.Contains("Tekerlek") == oturum.OlayGerceklesti("gecit_hazir") &&
+                            metin.Contains("Yükü bir kere daha") != oturum.OlayGerceklesti("gecit_hazir"),
+                            "Kervanın geçişi ve geri çevrilmesi farklı sözlerle görünmeli.");
+                        break;
+                    case "ch04_s05":
+                        Kosul(metin.Contains("Geçmişten fazlasını") == oturum.OlayGerceklesti("selcen_yakinligi_biliyor") &&
+                            metin.Contains("Evlenmek ilk başta değildi"), "Selcen ve Ahu sahnesi uygun bilgiyle açılmalı.");
+                        break;
+                    case "ch04_s06":
+                        Kosul(metin.Contains("Togan’ı destekleyen") &&
+                            metin.Contains("Bugün öğrendim", StringComparison.OrdinalIgnoreCase) == oturum.OlayGerceklesti("selcen_erken") &&
+                            metin.Contains("evimi yıkamazsın") == oturum.OlayGerceklesti("selcen_gec") &&
+                            sonraki.Gunluk.Any(bilgi => bilgi.Id == "darbe_mektup") &&
+                            sonraki.ArasBiliyor("darbe_mektup") == oturum.OlayGerceklesti("selcen_erken"),
+                            "Mektubun içeriği ve Selcen’in açıklama zamanı kayda uymalı.");
+                        break;
+                    case "ch04_s07_04":
+                        Kosul(metin.Contains("Kutalmış'a yıllar önce bilgi") == oturum.OlayGerceklesti("selim_erken") &&
+                            metin.Contains("Geç gelen uyarılara") == oturum.OlayGerceklesti("selim_ima") &&
+                            metin.Contains("Onu babam vermedi") == oturum.OlayGerceklesti("ahu_erken") &&
+                            sonraki.ArasBiliyor("selim_itiraf") == oturum.OlayGerceklesti("selim_erken") &&
+                            sonraki.ArasBiliyor("ahu_itiraf") == oturum.OlayGerceklesti("ahu_erken"),
+                            "İtiraf ve ima yalnız açık oldukları dallarda okunmalı.");
+                        break;
+                }
+            }
+
+            HikayeKayitDeposu.Yaz(ekran.SenaryoKayitYolu, bolumAlti);
+            await TekrarYukle(bolumAlti);
             // Profil oturumdan ayrıdır. Açılan tek siyasi son, tekrar kayıt çağrısında çoğalmaz.
             HikayeKayitDeposu.KesifKaydet(ekran.ProfilYolu, "iki_sancak");
             HikayeKayitDeposu.KesifKaydet(ekran.ProfilYolu, "iki_sancak");
             Kosul(HikayeKayitDeposu.KesifleriOku(ekran.ProfilYolu).SequenceEqual(new[] { "iki_sancak" }) &&
-                HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket).KaydiAl() == bolumUc.KaydiAl(),
+                HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket).KaydiAl() == bolumAlti.KaydiAl(),
                 "Keşif kaydı oturumu değiştirmemeli.");
+
+            var alti = bolumAlti;
+            var altiKartlari = new List<string>();
+            var altiHavuzlari = new List<string>();
+            for (int i = 0; alti.Asama != HikayeAsama.Bitti && i < 150; i++)
+            {
+                HikayeOturumu beklenen;
+                if (alti.Asama == HikayeAsama.Kart)
+                {
+                    if (alti.Dugum.KartId is { } id)
+                    {
+                        altiKartlari.Add(id);
+                        if (id is "C112" or "C125") await TekrarYukle(alti);
+                        if (id is "C123" or "C124") await DevirCekiminiDogrula(alti);
+                        ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu").Tamamla();
+                        await GoruntuKaydet($"VI-{id}");
+                    }
+                    else
+                    {
+                        Kosul(alti.SiyasiSon == null, "Siyasi sonuçtan sonra normal kart açılmamalı.");
+                        altiHavuzlari.Add(alti.Dugum.Id);
+                    }
+                    var taraf = i % 2 == 0 ? KartTarafi.Sol : KartTarafi.Sag;
+                    var yon = taraf == KartTarafi.Sol ? HikayeYon.Sol : HikayeYon.Sag;
+                    beklenen = alti.KayitAdayi(o => o.KararVer(o.Kimlik, yon));
+                    await KartSec(taraf);
+                }
+                else
+                {
+                    beklenen = alti.KayitAdayi(o => o.DevamEt(o.Kimlik));
+                    if (alti.Asama == HikayeAsama.Sonuc)
+                    {
+                        if (alti.AktifOzelKartId == "C112")
+                        {
+                            await TekrarYukle(alti);
+                            Kosul(ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu").TamMetin == alti.SonKarar.Sonuc,
+                                "C112’nin kararı ve sonuç metni yüklemede aynı kalmalı.");
+                        }
+                        await SonucuGec();
+                    }
+                    else
+                    {
+                        if (alti.Asama == HikayeAsama.SiyasiSon || alti.Sahne.Id == "karakter_albumu")
+                            await TekrarYukle(alti);
+                        await AltiCekiminiDogrula(alti, $"VI-oynanis-{alti.Sahne.Id}");
+                    }
+                }
+                alti = HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket);
+                Kosul(beklenen?.KaydiAl() == alti.KaydiAl(), $"{alti.Dugum.Id}: VI akışı kayıtla aynı sonucu vermeli.");
+            }
+            Kosul(alti.Asama == HikayeAsama.Bitti && alti.SiyasiSon != null &&
+                KararOzeti(alti, bolumAlti.Kararlar.Count) == KararOzeti(bolumAlti, bolumAlti.Kararlar.Count),
+                "Bölüm VI, Bölüm I–V kararlarını aynen taşıyarak hikâyeyi bitirmeli.");
+            Kosul(Enumerable.Range(112, 11).Select(n => $"C{n:000}").SequenceEqual(altiKartlari.Take(11)) &&
+                altiKartlari.Contains("C125") && altiHavuzlari.Distinct().Count() == 2,
+                $"VI. bölümde kartlar ve havuzlar kaynak sırayla açılmalı. Kartlar: {string.Join(", ", altiKartlari)} / havuzlar: {string.Join(", ", altiHavuzlari)}.");
+            await TekrarYukle(alti);
+            Kosul(GorunenMetinler().Contains("Hikâyenin Sonu") &&
+                HikayeKayitDeposu.KesifleriOku(ekran.ProfilYolu).ToHashSet().SetEquals(new[] { "iki_sancak", alti.SiyasiSon }),
+                "Bitmiş slot finali ve yalnız keşfedilmiş siyasi sonları göstermeli.");
+            Tikla("Son Hükümdarlık Kaydı");
+            await Bekle();
+            Kosul(GorunenMetinler().Contains("Son hükümdarlık kaydı") &&
+                GorunenMetinler().Any(m => m.StartsWith($"{alti.Kararlar.Count} karar", StringComparison.Ordinal)) &&
+                alti.KarakterEpiloglari.All(k => GorunenMetinler().Any(m => m.EndsWith(k.Metin, StringComparison.Ordinal))),
+                "Son hükümdarlık kaydında tüm karakter akıbetleri ve karar özeti görülmeli.");
+            await GoruntuKaydet("VI-son-hukumdarlik-kaydi");
+
+            var siyasiDallar = new[] { "altin_cag_ideal", "altin_cag_mutevazi", "demir_taht", "iki_sancak", "kirik_tac", "son_han", "sessiz_veda" };
+            Kosul(siyasiDallar.All(dal => _bolumAltiDalKayitlari.Keys.Any(k => k.StartsWith("ch06_s07", StringComparison.Ordinal) && k.EndsWith($"~{dal}", StringComparison.Ordinal))) &&
+                Enumerable.Range(1, 6).All(g => _bolumAltiDalKayitlari.ContainsKey($"ch06_s09g{g}")) &&
+                _bolumAltiDalKayitlari.ContainsKey("C123") && _bolumAltiDalKayitlari.ContainsKey("C124"),
+                "Yedi siyasi sonuç, altı kişisel epilog ve iki devir kartı için gerçek kayıt bulunmalı.");
+            foreach (var (anahtar, kayit) in _bolumAltiDalKayitlari)
+            {
+                var oturum = HikayeOturumu.Kayittan(paket, kayit);
+                HikayeKayitDeposu.Yaz(ekran.SenaryoKayitYolu, oturum);
+                await TekrarYukle(oturum);
+                if (anahtar is "C123" or "C124") await DevirCekiminiDogrula(oturum);
+                else await AltiCekiminiDogrula(oturum, $"VI-{anahtar.Replace('~', '-')}");
+            }
+            GD.Print($"Bölüm VI normal arayüz: {altiKartlari.Count} özel kart, {altiHavuzlari.Count} havuz yuvası, {bolumAlti.Kararlar.Count} önceki karar korundu. Dal kayıtları: {_bolumAltiDalKayitlari.Count}; 7/7 siyasi sonuç, 6/6 kişisel epilog.");
+
+            async Task DevirCekiminiDogrula(HikayeOturumu oturum)
+            {
+                bool zorunlu = oturum.AktifOzelKartId == "C123";
+                var sahne = Sinematik();
+                Kosul(sahne.SahneId == (zorunlu ? "ch06_s06_devir_zorunlu" : "ch06_s06_devir_gonullu"),
+                    "Gönüllü ve zorunlu devir görüşmeleri ayrı olmalı.");
+                string kayit = File.ReadAllText(ekran.SenaryoKayitYolu);
+                await PlanKareleri(sahne, $"VI-devir-{oturum.AktifOzelKartId}", [6]);
+                Kosul(File.ReadAllText(ekran.SenaryoKayitYolu) == kayit &&
+                    ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu").TamMetin == oturum.Kart.Metin,
+                    "Devir çekimi alttaki karar kartını ve kayıt dosyasını değiştirmemeli.");
+            }
+
+            async Task AltiCekiminiDogrula(HikayeOturumu oturum, string ad)
+            {
+                var sahne = Sinematik();
+                string id = oturum.Sahne.Id;
+                Kosul(sahne.SahneId == id && !ekran.GetNode<Control>("%Cerceve").IsVisibleInTree(),
+                    $"{id}: sahne normal hikâye girişinden sinematik olarak açılmalı.");
+                float[] anlar = id switch
+                {
+                    "ch06_s01" => [6, 18, 43],
+                    "ch06_s05" => [7, 12, 19, 35, 46],
+                    "ch06_s06_04" => [16, 34, 44],
+                    "ch06_s07a" => [12, 32],
+                    "ch06_s07d" => [9, 22, 38],
+                    "ch06_s07f" => [9, 22, 38, 47],
+                    "ch06_s10" => [10, 24, 34, 41, 47, 58],
+                    _ => [6]
+                };
+                var kadraj = sahne.FilmAlani();
+                var konusanlar = new HashSet<string>();
+                await PlanKareleri(sahne, ad, anlar, replikKontrolu: () =>
+                {
+                    AltyaziyiDogrula(sahne);
+                    string soz = sahne.GetNode<Label>("Replik").Text;
+                    konusanlar.Add(sahne.GetNode<Label>("Konusan").Text);
+                    Kosul(kadraj == sahne.FilmAlani() && sahne.AltyaziAlani.Position.Y >= kadraj.Position.Y + kadraj.Size.Y * .69f &&
+                        !soz.Contains("ARAS:") && !soz.Contains("ELİF:") && !soz.Contains("TOGAN:"),
+                        $"{id}: çekim kadrajı ve konuşmacı ayrımı korunmalı.");
+                });
+                if (id == "karakter_albumu")
+                    Kosul(konusanlar.Count == 8, "Jenerikte seçili sekiz karakterin akıbeti gösterilmeli.");
+                if (id == "ch06_s01" && oturum.Yasam["elif"] == "olu")
+                    Kosul(konusanlar.Contains(paket.Karakterler["idris"].Baslik) && !konusanlar.Contains(paket.Karakterler["elif"].Baslik),
+                        "Elif’in ölümünden sonra arşivde İdris konuşmalı.");
+            }
         }
         finally
         {
-            ekran.QueueFree();
+            if (GodotObject.IsInstanceValid(anaMenu)) anaMenu.QueueFree();
+            ekran?.QueueFree();
             await ToSignal(GetTree().CreateTimer(.15), SceneTreeTimer.SignalName.Timeout);
             Directory.Delete(klasor, recursive: true);
         }

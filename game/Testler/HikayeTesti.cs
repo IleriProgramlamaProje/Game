@@ -15,6 +15,23 @@ public partial class HikayeTesti : Node
     {
         try
         {
+            if (OS.GetCmdlineUserArgs().Contains("--ilk-iki-cekim"))
+            {
+                await TamSenaryoArayuzu(ilkIkiBolum: true);
+                await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                GD.Print($"BÖLÜM I–II ÇEKİMLERİ BAŞARILI ({_kontrol} kontrol)");
+                GetTree().Quit();
+                return;
+            }
+            if (OS.GetCmdlineUserArgs().Contains("--kart-arayuzu"))
+            {
+                await Arayuz();
+                await IlkBuyrukArayuzu();
+                await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                GD.Print($"HİKÂYE KART ARAYÜZÜ TESTLERİ BAŞARILI ({_kontrol} kontrol)");
+                GetTree().Quit();
+                return;
+            }
             var demo = HikayePaketi.GodotYukle(yayin: true);
             if (OS.GetCmdlineUserArgs().Contains("--senaryo"))
             {
@@ -723,6 +740,14 @@ public partial class HikayeTesti : Node
             .Single(b => b.IsVisibleInTree() && b.Text == metin);
         void Tikla(string metin) => Dugme(metin).EmitSignal(BaseButton.SignalName.Pressed);
         string Dugum() => JsonNode.Parse(File.ReadAllText(yol))["checkpoint"]["node_id"].GetValue<string>();
+        void EkranaTikla(Vector2 nokta)
+        {
+            foreach (bool basili in new[] { true, false })
+                GetViewport().PushInput(new InputEventMouseButton
+                {
+                    ButtonIndex = MouseButton.Left, Pressed = basili, Position = nokta
+                }, inLocalCoords: true);
+        }
         async System.Threading.Tasks.Task Kare()
         {
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
@@ -758,23 +783,68 @@ public partial class HikayeTesti : Node
             kutu.Tamamla();
             var animasyon = ekran.GetNode<AnimationPlayer>("%Sinematik/HikayeAcilis/AnimationPlayer");
             Kosul(animasyon.IsPlaying() && Dugum() == "demo_acilis", "S1 animasyonu başlamadı.");
-            Tikla("Duraklat");
+            var cubuk = ekran.GetNode<HBoxContainer>("%UstCubuk");
+            var duraklat = ekran.GetNode<Button>("%Duraklat");
+            var harita = ekran.GetNode<Button>("%Harita");
+            var gunluk = ekran.GetNode<Button>("%Gunluk");
+            var degerler = new[] { "yonetim", "halk", "para", "ordu" }
+                .Select(id => ekran.GetNode<Label>($"%Deger_{id}")).ToArray();
+            var cubukAlani = cubuk.GetGlobalRect();
+            Kosul(ekran.GetNodeOrNull<Control>("%Chapter") == null && cubukAlani.Size.Y <= 46 &&
+                degerler.All(d => int.TryParse(d.Text, out _) && d.GetParent().GetNode<TextureRect>("Simge").Texture != null &&
+                    Mathf.IsEqualApprox(d.GetGlobalRect().GetCenter().Y, cubukAlani.GetCenter().Y)) &&
+                degerler[^1].GetGlobalRect().End.X <= harita.GetGlobalRect().Position.X &&
+                new[] { harita, gunluk, duraklat }.All(d => d.GetParent() == cubuk && d.Icon != null &&
+                    d.Size.X >= 44 && d.Size.Y >= 44 && cubukAlani.Encloses(d.GetGlobalRect())) &&
+                cubukAlani.End.X <= GetViewport().GetVisibleRect().End.X &&
+                gunluk.Text == "Günlük" && harita.Text == "" && duraklat.Text == "",
+                $"Göstergeler ve araçlar aynı sıraya sığmalı. Üst çubuk: {cubukAlani}.");
+            duraklat.EmitSignal(BaseButton.SignalName.Pressed);
+            Kosul(ekran.FindChildren("*", "Label", true, false).OfType<Label>().Any(l =>
+                l.IsVisibleInTree() && l.Text.StartsWith("Bölüm ", StringComparison.Ordinal)),
+                "Bölüm bilgisi duraklatma menüsünde görülmeli.");
             Kosul(animasyon.SpeedScale == 0 && !kutu.Etkin, "Duraklatma S1 veya kart girişini durdurmadı.");
             Tikla("Oyuna Dön");
             Kosul(animasyon.SpeedScale == 1, "S1 devam etmedi.");
             await Goruntu("acilis");
+            duraklat.EmitSignal(BaseButton.SignalName.Pressed);
             Tikla("Sahneyi Atla");
             Kosul(Dugum() == "demo_diyalog", "S1 atlaması checkpoint ilerletmedi.");
             await Kare();
             string s2Kayit = File.ReadAllText(yol);
+            EkranaTikla(harita.GetGlobalRect().GetCenter());
+            await Kare();
+            KrallikHaritasi Harita() => ekran.FindChild("KrallikHaritasi", true, false) as KrallikHaritasi;
+            var gezinti = Harita();
+            Kosul(gezinti?.Isaretler.Count == 6 &&
+                gezinti.GetNode<TextureRect>("Cizim").Texture.ResourcePath == KarakterGorselleri.HaritaYolu,
+                "Üst sıradaki harita düğmesi altı hedefi olan krallık haritasını açmalı.");
+            await Goruntu("gezilebilir-harita");
+            EkranaTikla(gezinti.Isaretler["carsi"].GetGlobalRect().GetCenter());
+            await Kare();
+            var ziyaret = ekran.FindChild("ZiyaretGorunumu", true, false) as SahneGorunumu;
+            Kosul(ziyaret?.Zemin.ResourcePath == KarakterGorselleri.MekanCizimi("carsi") &&
+                ekran.FindChildren("*", "Label", true, false).OfType<Label>().Any(l =>
+                    l.IsVisibleInTree() && l.Text.Contains("esnaf", StringComparison.OrdinalIgnoreCase)),
+                "İşarete dokununca çarşı ve hazine durumuna göre konuşma açılmalı.");
+            await Goruntu("carsiya-ziyaret");
+            Tikla("Haritaya Dön");
+            await Kare();
+            Kosul(Harita().Secili?.Anahtar == "carsi", "Harita son ziyaret edilen mekânı hatırlamalı.");
+            EkranaTikla(Harita().Isaretler["taht_salonu"].GetGlobalRect().GetCenter());
+            await Kare();
+            Kosul(Harita() == null && File.ReadAllText(yol) == s2Kayit,
+                "Taht salonu ziyaretin ardından aynı hikâye kaydına dönmeli.");
             Tikla("Günlük");
             Kosul(File.ReadAllText(yol) == s2Kayit && !kutu.Etkin, "S2 günlüğü açılınca hikâye ilerledi.");
             await Goruntu("gunluk");
             Tikla("Oyuna Dön");
             kutu.Tamamla();
-            Tikla("Devam Et");
+            var sahneGorunumu = ekran.GetNode<SahneGorunumu>("%Gorunum");
+            Vector2 sahneNoktasi = sahneGorunumu.GlobalPosition + sahneGorunumu.GorunurAlan.GetCenter();
+            EkranaTikla(sahneNoktasi);
             await Kare();
-            Kosul(Dugum() == "demo_kartlar", "S2 bitişi normal karta geçmedi.");
+            Kosul(Dugum() == "demo_kartlar", "S2’de sahneye dokununca normal karta geçilmeli.");
             kutu.Tamamla();
             await Goruntu("kart");
             kutu.KlavyeyleYonel(KartTarafi.Sol);
@@ -800,6 +870,39 @@ public partial class HikayeTesti : Node
                 beklenenPortre == yuklenenGorunum.Ziyaretci.ResourcePath && kayit == File.ReadAllText(yol),
                 "Yüklenen sonuç ekranı kartın mekânını ve portresini korumalı.");
             yeniden.QueueFree();
+            await Kare();
+
+            kutu.Aninda = false;
+            kutu.Kaydirilabilir = true;
+            kutu.Goster("Vezir Selim", string.Join(" ", Enumerable.Repeat(
+                "Yeni çırakları sınamak için bir şenlik düzenleyelim. Ustalar mallarını getirecek.", 7)));
+            await Kare();
+            var yardim = ekran.GetNode<Label>("%SayfaYardimi");
+            Kosul(kutu.SayfaSayisi > 1 && !yardim.IsVisibleInTree() && !kutu.Etkin &&
+                ekran.GetNodeOrNull<Label>("%DevamIsareti") == null,
+                "Yazı akarken sayfalama yönergesi gizli kalmalı.");
+            var metin = ekran.GetNode<Label>("%DiyalogMetni");
+            string ilkSayfa = metin.Text;
+            metin.Text = $"{ilkSayfa} {kutu.Sayfalar[1].Split(' ')[0]}";
+            Kosul(metin.GetLineCount() > kutu.SatirSiniri, "Sonraki sayfaya yalnızca metin alanına sığmayan söz geçmeli.");
+            metin.Text = ilkSayfa;
+            Vector2 kutuBoyu = kutu.Size;
+            var kadraj = gorunum.CizimAlani;
+            EkranaTikla(metin.GetGlobalRect().GetCenter());
+            Kosul(kutu.Sayfa == 0 && !kutu.Yaziyor && yardim.Text.EndsWith("Devamı için karta dokun"),
+                "İlk dokunuş geçerli sayfayı tamamlayıp sayfa değiştirme yönergesini göstermeli.");
+            await Goruntu("sayfali-kart");
+            EkranaTikla(yardim.GetGlobalRect().GetCenter());
+            await Kare();
+            Kosul(kutu.Sayfa == 1 && kutu.Size == kutuBoyu && gorunum.CizimAlani == kadraj && !kutu.Etkin,
+                "Yönergeye dokununca sonraki sayfa açılmalı, kutu ve kadraj değişmemeli.");
+            kutu.Tamamla();
+            Kosul(!yardim.Visible && kutu.Etkin, "Son sayfa tamamlanınca yönerge kapanıp kaydırma açılmalı.");
+            foreach (var deger in degerler) deger.Text = "100";
+            await Kare();
+            Kosul(duraklat.GetGlobalRect().End.X <= GetViewport().GetVisibleRect().End.X &&
+                cubuk.GetGlobalRect().End.X <= GetViewport().GetVisibleRect().End.X,
+                $"Dört gösterge üç basamaklıyken üst sıra taşmamalı. Çubuk: {cubuk.GetGlobalRect()}.");
         }
         finally
         {
@@ -880,6 +983,9 @@ public partial class HikayeTesti : Node
             for (int i = 0; i < 5; i++)
             {
                 Kutu().Tamamla();
+                await Kare();
+                var gorunum = ekran.GetNode<SahneGorunumu>("%Gorunum");
+                Rect2 kararKadraj = gorunum.CizimAlani;
                 if (i == 0)
                 {
                     var baslangic = Kutu().GetGlobalRect().GetCenter();
@@ -899,6 +1005,10 @@ public partial class HikayeTesti : Node
                 var sonuc = Kayit();
                 Kosul(sonuc.Asama == HikayeAsama.Sonuc && sonuc.Kararlar.Count == i + 1 && !Kutu().Kaydirilabilir,
                     "Karar sonucu ekrandan bir kez kayda yazılmalı.");
+                Kutu().Tamamla();
+                await Kare();
+                Kosul(kararKadraj.HasArea() && gorunum.CizimAlani == kararKadraj,
+                    "Karar metni, kaydırma ve sonuç eylemleri arasında taht salonu ölçeği veya konumu değişti.");
                 if (i == 0)
                 {
                     string portre = ekran.GetNode<SahneGorunumu>("%Gorunum").Ziyaretci.ResourcePath;

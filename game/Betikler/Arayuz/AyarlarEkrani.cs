@@ -6,6 +6,8 @@ public partial class AyarlarEkrani : AltEkran
 	protected override void BaglantilariKur()
 	{
 		base.BaglantilariKur();
+		GetNode<Button>("%HikayesizOyna").Pressed += () => SahneyeGit("res://Sahneler/Oyun.tscn");
+		GetNode<Button>("%HikayesizKayitlar").Pressed += () => SahneyeGit("res://Sahneler/KayitliOyunlar.tscn");
 		var ses = GetNode<HSlider>("%Ses");
 		var sesEtiketi = GetNode<Label>("%SesBaslik");
 		ses.SetValueNoSignal(OyunAyarlari.SesDuzeyi);
