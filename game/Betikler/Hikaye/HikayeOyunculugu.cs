@@ -23,8 +23,9 @@ public partial class HikayeAcilisSinematigi
 
     private void OyunculuguKur()
     {
+        bool yeniCekimler = BolumUcDortMimikleri.TryGetValue(_sahneId, out var isaretler);
         if (!KurulusSahnesi && !BosEyerSahnesi && !BolumBirPlanlari.ContainsKey(_sahneId)
-            && !BolumIkiPlanlari.ContainsKey(_sahneId)) return;
+            && !BolumIkiPlanlari.ContainsKey(_sahneId) && !yeniCekimler) return;
 
         _govdeDokusu = GD.Load<Texture2D>(GovdeDosyasi);
         _sahnePortreleri ??= SahnePortreleriniOku(_govdeDokusu.GetWidth() / 6);
@@ -33,8 +34,10 @@ public partial class HikayeAcilisSinematigi
             : _bolumPlani.Kisiler;
 
         var plan = kisiler.ToDictionary(id => id, id => new MimikPlani(0, YuzIfadesi.Sakin));
-        foreach (var duygu in OyunculukPlanlari[_sahneId])
-            plan[duygu.Oyuncu] = new MimikPlani(duygu.Bakis, duygu.Replikler);
+        if (yeniCekimler) BolumUcDortMimikleriniEkle(plan, isaretler);
+        else
+            foreach (var duygu in OyunculukPlanlari[_sahneId])
+                plan[duygu.Oyuncu] = new MimikPlani(duygu.Bakis, duygu.Replikler);
         if (_erenRahatladi) plan["eren"] = new MimikPlani(1, Gulumse);
         MimikleriKur(plan, _mimikYakinPlani);
     }
@@ -55,14 +58,14 @@ public partial class HikayeAcilisSinematigi
             var dudak = new Color(id switch
             {
                 "selcen" or "selcen_genc" => "a03747",
-                "togan" or "orhan" or "kutalmis" or "timur" => "ad8066",
+                "togan" or "orhan" or "kutalmis" or "timur" or "batur" or "turgut" => "ad8066",
                 "selim" or "idris" => "5e514b",
                 "aylin" => "4b444a",
                 _ => "754337"
             });
             Vector2 agizOlcegi = id switch
             {
-                "aras" => new(.54f, .48f),
+                "aras" or "aras_yolcu" => new(.54f, .48f),
                 "selcen" => Vector2.One,
                 "aylin" => new(.75f, .44f),
                 "kardes" => new(.45f, .53f),
@@ -91,6 +94,7 @@ public partial class HikayeAcilisSinematigi
         };
         if (BosEyerSahnesi && satir.KonusanId is "aras" or "togan" or "selcen") return satir.KonusanId + "_genc";
         if (_sahneId == "ch02_s01" && satir.KonusanId == "aras") return "aras_genc";
+        if (_sahneId is "ch04_s03" or "ch04_s03_04" && satir.KonusanId == "aras") return "aras_yolcu";
         return satir.Portre ?? satir.KonusanId;
     }
 

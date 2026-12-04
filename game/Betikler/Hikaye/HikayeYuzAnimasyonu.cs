@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
@@ -6,9 +7,12 @@ namespace Krallik.Hikaye;
 
 public partial class HikayeAcilisSinematigi
 {
-    internal enum YuzIfadesi { Sakin, HafifGulumseme, Saskin, Endiseli, Kederli, Kararli, Sefkatli }
+    internal enum YuzIfadesi { Sakin, HafifGulumseme, Saskin, Endiseli, Kederli, Kararli, Sefkatli, GozlerKapali }
 
-    internal sealed record MimikPlani(int BakisYonu, params YuzIfadesi[] Ifadeler);
+    internal sealed record MimikPlani(int BakisYonu, params YuzIfadesi[] Ifadeler)
+    {
+        internal Func<YuzIfadesi> CekimIfadesi { get; init; }
+    }
 
     private sealed record YuzParcalari(float GozY, float AgizY, Color Ten, Color Dudak, Color? Sakal = null,
         Rect2? EskiAgiz = null, Vector2? AgizOlcegi = null, string AltYuz = null,
@@ -33,6 +37,7 @@ public partial class HikayeAcilisSinematigi
             YuzIfadesi.Kederli => new(-.28f, .94f, .66f, -.94f),
             YuzIfadesi.Kararli => new(-.35f, -.82f, .79f, -.20f),
             YuzIfadesi.Sefkatli => new(.05f, .54f, .83f, .61f),
+            YuzIfadesi.GozlerKapali => new(-.18f, .86f, .08f, -.73f),
             _ => new(0, 0, .94f, 0)
         };
 
@@ -56,7 +61,7 @@ public partial class HikayeAcilisSinematigi
 
         public void Guncelle(int satir, float an, bool bastan)
         {
-            var yeni = plan.Ifadeler[Mathf.Min(plan.Ifadeler.Length - 1, satir)];
+            var yeni = plan.CekimIfadesi?.Invoke() ?? plan.Ifadeler[Mathf.Min(plan.Ifadeler.Length - 1, satir)];
             if (!bastan && yeni == _ifade) return;
             _onceki = bastan ? YuzPozu.Olustur(yeni) : Poz(an);
             _ifade = yeni;
@@ -77,6 +82,7 @@ public partial class HikayeAcilisSinematigi
     private static readonly AgizPozu KapaliAgiz = new(4, 0);
     private Dictionary<string, MimikDurumu> _mimikler;
     private bool _mimikYakinPlani;
+    private bool _zamanaBagliMimikler;
 
     internal void MimikleriKur(IReadOnlyDictionary<string, MimikPlani> plan, bool yakinPlan = false)
     {
@@ -86,6 +92,7 @@ public partial class HikayeAcilisSinematigi
             if (YuzParcalariniBul(id).AltYuz is { } altYuz)
                 _dokular[altYuz] = GD.Load<Texture2D>($"res://Assets/hikaye/acilis/{altYuz}.svg");
         _mimikYakinPlani = yakinPlan;
+        _zamanaBagliMimikler = plan.Values.Any(mimik => mimik.CekimIfadesi != null);
     }
 
     private void MimikleriGuncelle(int satir, bool bastan = false)
@@ -164,8 +171,9 @@ public partial class HikayeAcilisSinematigi
         {
             if (yuz.Profil && yon == -1) continue;
             float x = yuz.Profil ? 12.7f : yon * 5.1f;
-            float sinir = id == "aras" ? 32.15f : goz - 5;
-            float kas = goz - (id == "aras" ? 2.2f : 3.05f) - poz.KasYuksekligi;
+            bool aras = id is "aras" or "aras_yolcu";
+            float sinir = aras ? 32.15f : goz - 5;
+            float kas = goz - (aras ? 2.2f : 3.05f) - poz.KasYuksekligi;
             DrawPolyline([Yer(x + yon * 2.55f, Mathf.Max(sinir, kas + .25f)), Yer(x, Mathf.Max(sinir, kas - .26f)),
                 Yer(x - yon * 2.55f, Mathf.Max(sinir, kas - poz.IcKas))], cizgi, 1.10f * olcek.Y, true);
             if (gozAcikligi < .28f)

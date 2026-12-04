@@ -320,6 +320,7 @@ public partial class HikayeAcilisSinematigi : Control
             }
         }
         else Zaman = sonraki;
+        if (_zamanaBagliMimikler) MimikleriGuncelle(0);
         SesliIsaretler(onceki);
         if (Zaman != onceki) OrtamSesiniAyarla();
         if (!repligiActi) YaziyiAkit((float)delta);

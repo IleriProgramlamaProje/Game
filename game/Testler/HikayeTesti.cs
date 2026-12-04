@@ -15,6 +15,15 @@ public partial class HikayeTesti : Node
     {
         try
         {
+            if (OS.GetCmdlineUserArgs().Contains("--uc-dort-cekim"))
+            {
+                TamSenaryo();
+                await TamSenaryoArayuzu(dorduncudeBitir: true);
+                await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                GD.Print($"BÖLÜM III–IV ÇEKİMLERİ BAŞARILI ({_kontrol} kontrol)");
+                GetTree().Quit();
+                return;
+            }
             if (OS.GetCmdlineUserArgs().Contains("--ilk-iki-cekim"))
             {
                 await TamSenaryoArayuzu(ilkIkiBolum: true);

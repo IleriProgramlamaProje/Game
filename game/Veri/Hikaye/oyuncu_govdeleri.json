@@ -319,8 +319,58 @@
     "PortreY": 17.12,
     "PortreOlcegi": 0.84
   },
-  "kardes": {
+  "turgut": {
     "Index": 32,
+    "Kumas": "#6B4A2A",
+    "Manset": "#D9C9A3",
+    "Ten": "#D9A67A",
+    "GozY": 37,
+    "AgizY": 46.2,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "batur": {
+    "Index": 33,
+    "Kumas": "#79583A",
+    "Manset": "#D2A256",
+    "Ten": "#BD8D66",
+    "GozY": 38,
+    "AgizY": 45.8,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "mahmud": {
+    "Index": 34,
+    "Kumas": "#7A5A3A",
+    "Manset": "#C9A66B",
+    "Ten": "#E8B98C",
+    "GozY": 38,
+    "AgizY": 45.7,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "leyla": {
+    "Index": 35,
+    "Kumas": "#2A7F62",
+    "Manset": "#D4AD63",
+    "Ten": "#D9A67A",
+    "GozY": 37,
+    "AgizY": 45.7,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "aras_yolcu": {
+    "Index": 36,
+    "Kumas": "#8A7460",
+    "Manset": "#AB927B",
+    "Ten": "#E8B98C",
+    "GozY": 35,
+    "AgizY": 43.75,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "kardes": {
+    "Index": 37,
     "Kumas": "#CFBEA4",
     "Manset": "#AB936E",
     "Ten": "#D3A581",

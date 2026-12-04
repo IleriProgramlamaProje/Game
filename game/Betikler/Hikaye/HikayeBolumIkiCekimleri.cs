@@ -425,10 +425,10 @@ public partial class HikayeAcilisSinematigi
         }
     }
 
-    private void Kolye(Vector2 yer)
+    private void Kolye(Vector2 yer, float olcek = 1)
     {
-        DrawArc(yer, 16, .08f, 3.06f, 20, new Color("e3b079"), 2, true);
-        DrawCircle(yer + new Vector2(0, 17), 4.5f, new Color("ae6670"));
+        DrawArc(yer, 16 * olcek, .08f, 3.06f, 20, new Color("e3b079"), 2 * olcek, true);
+        DrawCircle(yer + new Vector2(0, 17 * olcek), 4.5f * olcek, new Color("ae6670"));
     }
 
     private void Cicek(Vector2 yer, Color renk)

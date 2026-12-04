@@ -45,6 +45,11 @@ PORTRAIT_DETAILS = {
     "togan_cocuk": ("senaryo_togan_cocuk", "#586D50", "#C29353", "#D9A77C", 38, 45.7),
     "togan_genc": ("senaryo_togan_genc", "#435C54", "#C29353", "#D9A77C", 38, 45.7),
     "selcen_genc": ("senaryo_selcen_genc", "#9A4561", "#E6B422", "#EBC09A", 38, 45.7),
+    "turgut": ("sinir_beyi", "#6B4A2A", "#D9C9A3", "#D9A67A", 37, 46.2),
+    "batur": ("senaryo_batur", "#79583A", "#D2A256", "#BD8D66", 38, 45.8),
+    "mahmud": ("ahi_babasi", "#7A5A3A", "#C9A66B", "#E8B98C", 38, 45.7),
+    "leyla": ("tuccar", "#2A7F62", "#D4AD63", "#D9A67A", 37, 45.7),
+    "aras_yolcu": ("aras_yolcu", "#8A7460", "#AB927B", "#E8B98C", 35, 43.75),
 }
 
 # Element coordinates identify baked-in accessories within the original drawings.
@@ -54,10 +59,11 @@ ACCESSORIES = {
     "kaya": {"M33 108"}, "kemal": {"12", "16", "-18"},
     "demir": {"28", "22"}, "cicek": {"M19 72", "22", "M33 76"},
     "ahu_cocuk": {"M18 74"}, "togan_cocuk": {"m14 74"},
+    "turgut": {"M29 48", "29"}, "leyla": {"M-31 80", "-25"},
 }
 
-BEARDED = {"aras", "selim", "idris", "timur", "togan", "orhan", "kutalmis"}
-ARM_PATHS = ("M-19 52-28", "M-19 54 L-27", "M19 54 L27")
+BEARDED = {"aras", "aras_yolcu", "selim", "idris", "timur", "togan", "orhan", "kutalmis", "batur", "turgut"}
+ARM_PATHS = ("M-19 52-28", "M-19 54 L-27", "M19 54 L27", "M-19 53l-9 23")
 MOUTH_START = re.compile(r"^M-(?:4|6|7|8|9|10) (?:41|43|44|45)(?:[Qq ])")
 
 
@@ -85,15 +91,22 @@ def take_portrait(path, actor, eyes):
             accessory = any(d.startswith(a) if a[0].lower() == "m" else item_x == a
                             for a in ACCESSORIES.get(actor, ()))
             static_eye = item.tag == "circle" and x in ("-5", "5", "-4", "4") and y == str(eyes)
-            static_hand = item.tag == "circle" and x in ("-22", "22") and y == "81"
+            static_hand = item.tag == "circle" and ((x in ("-22", "22") and y == "81")
+                                                    or (actor == "aras_yolcu" and x in ("-23", "23") and y == "80"))
             static_mouth = MOUTH_START.match(d) and (actor not in BEARDED or item.get("fill") == "none")
             if item.tag == "title" or accessory or static_eye or static_hand or static_mouth or d.startswith(ARM_PATHS):
                 parent.remove(item)
 
-    if actor == "aras":
+    if actor in {"aras", "aras_yolcu"}:
         # The rehearsal's moustache and small mouth opening preserve Aras’s original silhouette.
         overlay = plain_svg(CINEMATICS / "aras_mimik_alt_yuz.svg")
-        root.extend(list(overlay))
+        if actor == "aras_yolcu":
+            # Keep the hood in front of the face overlay.
+            baslik = next((i for i, item in enumerate(root) if item.get("d", "").startswith("M-18 33")))
+            for i, item in enumerate(overlay):
+                root.insert(baslik + i, item)
+        else:
+            root.extend(list(overlay))
 
     return root, translation, scale
 
@@ -106,7 +119,8 @@ def main():
     records = {}
 
     for actor, (source, sleeve, cuff, skin, eyes, mouth) in PORTRAIT_DETAILS.items():
-        svg, translation, scale = take_portrait(PORTRAITS / f"{source}.svg", actor, eyes)
+        dizin = CINEMATICS if actor == "aras_yolcu" else PORTRAITS
+        svg, translation, scale = take_portrait(dizin / f"{source}.svg", actor, eyes)
         index = len(records)
         group = tile(sheet, index, actor)
         group.extend(list(svg))
