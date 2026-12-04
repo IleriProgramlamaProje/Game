@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="720" viewBox="0 0 480 720">
+ <defs>
+  <linearGradient id="safakDuvar" x2="0%" y2="100%"><stop stop-color="#514a55"/><stop offset="1" stop-color="#876960"/></linearGradient>
+  <linearGradient id="safakGok" x2="0%" y2="100%"><stop stop-color="#6a8194"/><stop offset="1" stop-color="#d4a284"/></linearGradient>
+  <linearGradient id="safakIsik" x2="0%" y2="100%"><stop stop-color="#e5b48a" stop-opacity=".52"/><stop offset="1" stop-color="#c9977b" stop-opacity=".04"/></linearGradient>
+ </defs>
+ <path fill="url(#safakDuvar)" d="M0 0h480v720H0z"/>
+ <path d="M186 369V214a102 102 0 0 1 204 0v155z" fill="#90766f" stroke="#403942" stroke-width="13"/>
+ <path d="M204 352V215a84 84 0 0 1 168 0v137z" fill="url(#safakGok)"/>
+ <path fill="#746d78" d="M204 289l39-25 20 8 37-27 32 20 12-8 28 11v85H204z"/>
+ <path fill="#947879" d="M204 311l25-17 27 6 23-15 25 14 29-15 39 16v52H204z"/>
+ <path fill="#635762" d="M204 350v-24h22v-13h23v18h20v-13h31v10h19v-17h27v22h26v17z"/>
+ <path d="M225 325h8v13h-8zm89 4h9v10h-9zm34 3h7v11h-7z" fill="#c69b79" opacity=".62"/>
+ <path fill="#846a64" d="M177 351h225v19H177z"/>
+ <path fill="#4b414a" d="M0 484h480v236H0z"/>
+ <path d="M0 484h480m-240 0L55 720m224-236-48 236m104-236 94 236M0 556h480M0 642h480" fill="none" stroke="#846b67" opacity=".52" stroke-width="3"/>
+ <path fill="url(#safakIsik)" d="M208 372h168l104 225v123H126z"/>
+ <path fill="#725862" d="M0 143h94v12H0zm0 306h130v17H0z"/>
+ <path fill="#493d46" d="M39 155h10v296H39zm388-28h14v345h-14z"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="720" viewBox="0 0 480 720">
+ <defs><linearGradient id="karakol-gok" x2="0" y2="1"><stop stop-color="#415764"/><stop offset=".58" stop-color="#cab49c"/><stop offset="1" stop-color="#89795d"/></linearGradient><pattern id="karakol-tas" width="49" height="28" patternUnits="userSpaceOnUse"><path d="M0 27h49M27 0v27" stroke="#4d413f" stroke-opacity=".55"/></pattern></defs>
+ <path fill="url(#karakol-gok)" d="M0 0h480v720H0z"/>
+ <path d="M0 340l94-101 44 56 74-30 33-66 61 67 66-22 108 53v172H0z" fill="#836956"/><path d="M0 430q119-56 222-25 126 35 258-38v353H0z" fill="#756b50"/>
+ <path d="M0 415V303h24v-23h28v19h27v-19h27v19h33v-24h37v23h31v117zM326 439v-89h28v-20h28v20h30v-22h29v21h39v90z" fill="#978276"/>
+ <path d="M0 302h207v113H0zm326 48h154v89H326z" fill="url(#karakol-tas)"/>
+ <path d="M480 511q-165-50-265-38L0 591v129h93z" fill="#a58b69"/><path d="M75 552q121-85 203-64m-122 65q110-51 177-40" fill="none" stroke="#5d594c" opacity=".55" stroke-width="3"/>
+</svg>

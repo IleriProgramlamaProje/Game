@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="720" viewBox="0 0 480 720">
+ <defs>
+  <linearGradient id="yamacGok" x2="0%" y2="100%"><stop stop-color="#323d4e"/><stop offset=".63" stop-color="#a89a8c"/><stop offset="1" stop-color="#646874"/></linearGradient>
+  <linearGradient id="islanmisYol" x2="12%" y2="100%"><stop stop-color="#8f7d71"/><stop offset="1" stop-color="#453d44"/></linearGradient>
+ </defs>
+ <path fill="url(#yamacGok)" d="M0 0h480v720H0z"/>
+ <path fill="#6c747d" d="M0 358l78-84 109 92 88-119 58 68 57-29 90 79v190H0z"/>
+ <path fill="#53625e" d="M0 406l98-82 85 59 103-49 89 72 105-27v194H0z"/>
+ <path fill="#44494e" d="M0 426q144-70 263-31 83 29 217 29v296H0z"/>
+ <path fill="url(#islanmisYol)" d="M0 434q100-47 216-31 85 30 264 20v297H0z"/>
+ <path fill="#51494b" d="M0 536q87-25 152-51 43-19 96-12 51 6 232-39v286H0z"/>
+ <path fill="#363640" d="M0 566l113-38 117-52 32 8 7 37 52 21 159-57v235H0z"/>
+ <path d="M0 542l118-37 81-25 38-9 43-2 30 10 170-34m-480 6 66-18 56 1m244 65 48-14 46-18m-311 28 42-14 22-4" stroke="#a99687" stroke-width="2" fill="none" opacity=".63"/>
+ <path d="M22 457l20-7m78 13 29-8m38-27 33 5m113 17 22-1m52-11 36-2m-160 86 26 13" stroke="#c0aa94" stroke-width="2" opacity=".5"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="720" viewBox="0 0 480 720">
+ <defs><linearGradient id="kale-duvar" x2="0" y2="1"><stop stop-color="#303c48"/><stop offset=".75" stop-color="#6d7076"/><stop offset="1" stop-color="#353747"/></linearGradient><pattern id="kale-tas" width="79" height="33" patternUnits="userSpaceOnUse"><path d="M0 32h79M39 0v32" stroke="#282a36" stroke-opacity=".38"/></pattern></defs>
+ <path d="M0 0h480v720H0z" fill="url(#kale-duvar)"/><path d="M0 0h480v510H0z" fill="url(#kale-tas)"/>
+ <path d="M151 481V224q0-81 89-141 89 60 89 141v257z" fill="#262e39"/><path d="M165 480V223q0-66 75-119 74 53 74 119v257z" fill="#9bafac"/>
+ <path d="M165 351l32-59 19 21 30-46 21 29 19-31 28 50v166H165z" fill="#657c83"/><path d="M222 110h8v371h-8zm33 1h8v370h-8zm-93 194h154v8H162z" fill="#454b5a"/>
+ <path d="M0 486h480v234H0z" fill="#484550"/><path d="M89 486l-71 234m153-234-22 234m80-234-2 234m86-234 31 234m43-234 73 234M0 530h480m-480 54h480m-480 66h480" stroke="#a39490" opacity=".24"/>
+ <path d="M25 149h72v156l-36-23-36 23zm358 0h72v156l-36-23-36 23z" fill="#754950" stroke="#b79777" stroke-width="2"/>
+</svg>

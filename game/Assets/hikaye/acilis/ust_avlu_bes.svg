@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="720" viewBox="0 0 480 720">
+ <defs>
+  <linearGradient id="ustGok" x2="0%" y2="100%"><stop stop-color="#6a7d89"/><stop offset="1" stop-color="#d9a177"/></linearGradient>
+  <linearGradient id="ustTas" x2="0%" y2="100%"><stop stop-color="#977d68"/><stop offset="1" stop-color="#524d50"/></linearGradient>
+ </defs>
+ <path fill="url(#ustGok)" d="M0 0h480v720H0z"/>
+ <circle cx="354" cy="219" r="56" fill="#f7cf99" opacity=".83"/>
+ <path fill="#69737a" d="M0 290l67-34 38 14 107-84 49 52 36-13 77 53 106-53v235H0z"/>
+ <path fill="#828477" d="M0 328l102-26 108 38 116-43 154 31v111H0z"/>
+ <path fill="#a98c72" d="M0 369q107-25 201-15t279-15v102H0z"/>
+ <path d="M190 386q99-32 186-27l76 4" fill="none" stroke="#d7b586" stroke-width="8" opacity=".75"/>
+ <path fill="#857166" d="M0 374h42v-16h42v16h59v-16h41v16h55v-16h43v16h55v-16h40v16h59v-16h44v138H0z"/>
+ <path fill="#bd9b7b" d="M0 380h480v9H0z"/>
+ <path d="M0 404h480M0 430h480m-432-33v32m52-5v27m55-54v32m61-6v28m51-55v35m63-7v25m46-53v37m58-10v26" stroke="#ad937e" stroke-width="2" fill="none"/>
+ <path fill="url(#ustTas)" d="M0 448h480v272H0z"/>
+ <path d="M0 477h480M0 523h480M0 591h480M0 674h480M171 450L90 720m146-270-13 270m86-270 73 270m-245-270L0 634m367-184 113 111" stroke="#a08778" stroke-width="1.5" fill="none" opacity=".46"/>
+ <path fill="#5f504e" d="M0 102h44v303H0zM431 82h49v323h-49z"/>
+ <path d="M0 123h59v14H0zm416-14h64v13h-64z" fill="#94796b"/>
+</svg>

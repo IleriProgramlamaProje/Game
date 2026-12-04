@@ -1,4 +1,4 @@
-"""Açılış provalarının seslerini 12 kHz mono WAV olarak üretir."""
+"""Sinematik seslerini 12 kHz mono WAV olarak üretir."""
 import math
 import random
 import struct
@@ -44,3 +44,7 @@ if __name__ == "__main__":
           + .09 * tone(t, 587) + .09 * n) * min(1, t / .004) * math.exp(-t * 9))
     write("tas", .13, False, lambda t, n: (.25 * tone(t, 302) + .32 * n)
           * min(1, t / .002) * math.exp(-t * 40))
+    write("kagit", .61, False, lambda t, n: n * .72 * (1 + .34 * tone(t, 35))
+          * math.sin(t / .61 * math.pi) * math.exp(-t * 2.5))
+    write("ayak", .28, False, lambda t, n: (.34 * tone(t, 66) + .32 * n)
+          * min(1, t / .008) * math.exp(-t * 18))

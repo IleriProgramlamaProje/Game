@@ -1,0 +1,332 @@
+{
+  "aras": {
+    "Index": 0,
+    "Kumas": "#8E2433",
+    "Manset": "#E6B422",
+    "Ten": "#E8B98C",
+    "GozY": 35,
+    "AgizY": 43.75,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "selcen": {
+    "Index": 1,
+    "Kumas": "#8E2F4E",
+    "Manset": "#C99F78",
+    "Ten": "#EBC09A",
+    "GozY": 38,
+    "AgizY": 45.7,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "narin": {
+    "Index": 2,
+    "Kumas": "#64705D",
+    "Manset": "#C9A661",
+    "Ten": "#CFA581",
+    "GozY": 38,
+    "AgizY": 45.6,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "togan": {
+    "Index": 3,
+    "Kumas": "#435C54",
+    "Manset": "#BB925C",
+    "Ten": "#D9A77C",
+    "GozY": 38,
+    "AgizY": 45.8,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "selim": {
+    "Index": 4,
+    "Kumas": "#2F4A7D",
+    "Manset": "#B6A884",
+    "Ten": "#E8B98C",
+    "GozY": 37,
+    "AgizY": 46.3,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "idris": {
+    "Index": 5,
+    "Kumas": "#E8E1CF",
+    "Manset": "#B49C79",
+    "Ten": "#E8B98C",
+    "GozY": 37,
+    "AgizY": 46.3,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "elif": {
+    "Index": 6,
+    "Kumas": "#3D5A80",
+    "Manset": "#A99064",
+    "Ten": "#E8B98C",
+    "GozY": 37,
+    "AgizY": 45.7,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "suna": {
+    "Index": 7,
+    "Kumas": "#3B4C9B",
+    "Manset": "#DBAF5D",
+    "Ten": "#E8B98C",
+    "GozY": 37,
+    "AgizY": 45.7,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "timur": {
+    "Index": 8,
+    "Kumas": "#2E6B4F",
+    "Manset": "#D4AF61",
+    "Ten": "#E0B088",
+    "GozY": 37,
+    "AgizY": 46.2,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "cemal": {
+    "Index": 9,
+    "Kumas": "#C0392B",
+    "Manset": "#DFB456",
+    "Ten": "#EBC09A",
+    "GozY": 37,
+    "AgizY": 45.5,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "alper": {
+    "Index": 10,
+    "Kumas": "#B3392F",
+    "Manset": "#A98357",
+    "Ten": "#E8B98C",
+    "GozY": 36,
+    "AgizY": 45.1,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "sungur": {
+    "Index": 11,
+    "Kumas": "#5B6770",
+    "Manset": "#8998AA",
+    "Ten": "#E0B088",
+    "GozY": 37,
+    "AgizY": 45.3,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "aylin": {
+    "Index": 12,
+    "Kumas": "#3A3F4B",
+    "Manset": "#68717F",
+    "Ten": "#E0B088",
+    "GozY": 38,
+    "AgizY": 45,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "gokce": {
+    "Index": 13,
+    "Kumas": "#4A6FA5",
+    "Manset": "#A9906A",
+    "Ten": "#D9A67A",
+    "GozY": 37,
+    "AgizY": 45.7,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "umay": {
+    "Index": 14,
+    "Kumas": "#2A8C8C",
+    "Manset": "#8EBBB0",
+    "Ten": "#E8B98C",
+    "GozY": 38,
+    "AgizY": 45.7,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "deniz": {
+    "Index": 15,
+    "Kumas": "#1F6F78",
+    "Manset": "#9BB3A4",
+    "Ten": "#E0B088",
+    "GozY": 37,
+    "AgizY": 45.7,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "kaya": {
+    "Index": 16,
+    "Kumas": "#8B6B4A",
+    "Manset": "#C9A66B",
+    "Ten": "#D9A67A",
+    "GozY": 37,
+    "AgizY": 45.7,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "kemal": {
+    "Index": 17,
+    "Kumas": "#3E7D4F",
+    "Manset": "#CCA562",
+    "Ten": "#E8B98C",
+    "GozY": 38,
+    "AgizY": 45.7,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "savci": {
+    "Index": 18,
+    "Kumas": "#D9822B",
+    "Manset": "#967150",
+    "Ten": "#D9A67A",
+    "GozY": 38,
+    "AgizY": 45.7,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "demir": {
+    "Index": 19,
+    "Kumas": "#4A4A4A",
+    "Manset": "#A38270",
+    "Ten": "#D9A67A",
+    "GozY": 37,
+    "AgizY": 45.2,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "cicek": {
+    "Index": 20,
+    "Kumas": "#9C4A2F",
+    "Manset": "#EAC4A0",
+    "Ten": "#E8B98C",
+    "GozY": 37,
+    "AgizY": 45.7,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "orhan": {
+    "Index": 21,
+    "Kumas": "#743132",
+    "Manset": "#C3A680",
+    "Ten": "#CA9870",
+    "GozY": 38,
+    "AgizY": 45.8,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "ahu": {
+    "Index": 22,
+    "Kumas": "#327470",
+    "Manset": "#D7A74C",
+    "Ten": "#DDA97E",
+    "GozY": 38,
+    "AgizY": 45.7,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "kutalmis": {
+    "Index": 23,
+    "Kumas": "#415B77",
+    "Manset": "#C3A680",
+    "Ten": "#CF9C70",
+    "GozY": 38,
+    "AgizY": 45.8,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "eren": {
+    "Index": 24,
+    "Kumas": "#394E6E",
+    "Manset": "#A8A7B2",
+    "Ten": "#DBB389",
+    "GozY": 38,
+    "AgizY": 45.7,
+    "PortreY": 13.91,
+    "PortreOlcegi": 0.87
+  },
+  "aras_cocuk": {
+    "Index": 25,
+    "Kumas": "#963B43",
+    "Manset": "#D7AB44",
+    "Ten": "#E8B98C",
+    "GozY": 38,
+    "AgizY": 45.7,
+    "PortreY": 33.17,
+    "PortreOlcegi": 0.69
+  },
+  "aras_genc": {
+    "Index": 26,
+    "Kumas": "#8E2433",
+    "Manset": "#E6B422",
+    "Ten": "#E8B98C",
+    "GozY": 38,
+    "AgizY": 45.7,
+    "PortreY": 11.77,
+    "PortreOlcegi": 0.89
+  },
+  "ahu_cocuk": {
+    "Index": 27,
+    "Kumas": "#42827A",
+    "Manset": "#D7A74C",
+    "Ten": "#DDA97E",
+    "GozY": 38,
+    "AgizY": 45.7,
+    "PortreY": 41.73,
+    "PortreOlcegi": 0.61
+  },
+  "ahu_genc": {
+    "Index": 28,
+    "Kumas": "#327470",
+    "Manset": "#D7A74C",
+    "Ten": "#DDA97E",
+    "GozY": 38,
+    "AgizY": 45.7,
+    "PortreY": 23.54,
+    "PortreOlcegi": 0.78
+  },
+  "togan_cocuk": {
+    "Index": 29,
+    "Kumas": "#586D50",
+    "Manset": "#C29353",
+    "Ten": "#D9A77C",
+    "GozY": 38,
+    "AgizY": 45.7,
+    "PortreY": 47.08,
+    "PortreOlcegi": 0.56
+  },
+  "togan_genc": {
+    "Index": 30,
+    "Kumas": "#435C54",
+    "Manset": "#C29353",
+    "Ten": "#D9A77C",
+    "GozY": 38,
+    "AgizY": 45.7,
+    "PortreY": 12.84,
+    "PortreOlcegi": 0.88
+  },
+  "selcen_genc": {
+    "Index": 31,
+    "Kumas": "#9A4561",
+    "Manset": "#E6B422",
+    "Ten": "#EBC09A",
+    "GozY": 38,
+    "AgizY": 45.7,
+    "PortreY": 17.12,
+    "PortreOlcegi": 0.84
+  },
+  "kardes": {
+    "Index": 32,
+    "Kumas": "#CFBEA4",
+    "Manset": "#AB936E",
+    "Ten": "#D3A581",
+    "GozY": 15.5,
+    "AgizY": 21.0,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  }
+}

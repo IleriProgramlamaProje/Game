@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="720" viewBox="0 0 480 720">
+ <defs><linearGradient id="han-gok" x2="0" y2="1"><stop stop-color="#59656b"/><stop offset=".65" stop-color="#dba481"/><stop offset="1" stop-color="#7d5b53"/></linearGradient><linearGradient id="han-duvar" x2="0" y2="1"><stop stop-color="#9d7659"/><stop offset="1" stop-color="#573833"/></linearGradient><radialGradient id="han-ates"><stop stop-color="#eb9b58" stop-opacity=".55"/><stop offset="1" stop-color="#eb9b58" stop-opacity="0"/></radialGradient></defs>
+ <path fill="url(#han-gok)" d="M0 0h480v720H0z"/><path d="M0 305l79-51 24 28 55-75 49 51 112 30 91-53 70 29v190H0z" fill="#686062"/>
+ <path d="M0 338h480v382H0z" fill="#64504a"/><path d="M0 449q225 33 480-4v275H0z" fill="#816653"/>
+ <path d="M0 287h480v64H0z" fill="#46383b"/><path d="M0 290l90-42 281 3 109 30v47H0z" fill="#754e47"/>
+ <path d="M0 324h147v187H0zm326 0h154v187H326z" fill="url(#han-duvar)"/><path d="M140 502V365l44-47h117l34 47v137z" fill="#382d34"/>
+ <ellipse cx="232" cy="440" rx="94" ry="92" fill="url(#han-ates)"/><path d="M189 466v-30q0-42 42-42t42 42v30z" fill="#483337" stroke="#916450" stroke-width="10"/><path d="M207 461l10-26 12 11 13-24 15 39z" fill="#d08257"/>
+ <path d="M0 543l480 6m-480 45 480 10m-350-95-46 211m270-211 68 211" stroke="#a48365" opacity=".43"/>
+</svg>

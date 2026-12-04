@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="720" viewBox="0 0 480 720">
+ <defs>
+  <linearGradient id="krizGok" x2="0%" y2="100%"><stop stop-color="#20283c"/><stop offset="1" stop-color="#946e72"/></linearGradient>
+  <linearGradient id="krizZemin" x2="0%" y2="100%"><stop stop-color="#62545a"/><stop offset="1" stop-color="#392f3d"/></linearGradient>
+ </defs>
+ <path fill="url(#krizGok)" d="M0 0h480v720H0z"/>
+ <path d="M0 191h95v-42h21v47h60v-65h15v66h139v-33h24v39h126v165H0z" fill="#403a48"/>
+ <path d="M0 253h480v176H0z" fill="#594e54"/>
+ <path d="M0 253h122v-32h30v32h167v-32h32v32h129v11H0z" fill="#786467"/>
+ <path d="M0 299h480M0 332h480m-404-65v28m328-31v33m-303 3v30m274-30v30M0 366h480" fill="none" stroke="#8b7373" opacity=".42"/>
+ <path d="M171 426V332a69 69 0 0 1 138 0v94z" fill="#483d48" stroke="#8c7774" stroke-width="9"/>
+ <path d="M193 427v-91a47 47 0 0 1 94 0v91z" fill="#332e3b"/>
+ <path d="M226 299h25v48h-25zM64 326h28v46H64zm324 0h28v46h-28z" fill="#d89a6d" opacity=".69"/>
+ <path d="M0 413h480v307H0z" fill="url(#krizZemin)"/>
+ <path d="M0 455h480M0 492h480M0 545h480M0 612h480M0 697h480m204-283L91 720m142-306-16 306m62-306 61 306m0-306 140 275m-345-275L0 615" stroke="#887379" stroke-width="1.4" opacity=".43" fill="none"/>
+ <path d="M0 228h46v223H0zm434 0h46v223h-46z" fill="#49414c"/>
+ <path d="M0 241h55v9H0zm425 0h55v9h-55z" fill="#82706e"/>
+</svg>
