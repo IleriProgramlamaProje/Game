@@ -14,7 +14,7 @@ public partial class HikayeAcilisSinematigi
         internal Func<YuzIfadesi> CekimIfadesi { get; init; }
     }
 
-    private sealed record YuzParcalari(float GozY, float AgizY, Color Ten, Color Dudak, Color? Sakal = null,
+    internal sealed record YuzParcalari(float GozY, float AgizY, Color Ten, Color Dudak, Color? Sakal = null,
         Rect2? EskiAgiz = null, Vector2? AgizOlcegi = null, string AltYuz = null,
         float PortreY = 0, float PortreOlcegi = 1, bool TemizGovde = false, bool Profil = false);
 
@@ -110,11 +110,16 @@ public partial class HikayeAcilisSinematigi
             return KapaliAgiz.Olcekle(olcek);
         var satir = _sozler[ZamanlananSozler[_siradakiSoz].Satir];
         if (KonusanOyuncu(satir) != id) return KapaliAgiz.Olcekle(olcek);
+        return HarfAgzi(_aktifReplik, _metin.VisibleCharacters, _harfKonumu, olcek);
+    }
 
-        int harf = Mathf.Min(_metin.VisibleCharacters - 1, _aktifReplik.Length - 1);
-        var poz = HarfinAgzi(_aktifReplik, harf);
-        if (harf + 1 < _aktifReplik.Length)
-            poz = poz.Gec(HarfinAgzi(_aktifReplik, harf + 1), .65f * Yumusat(_harfKonumu - harf - 1));
+    internal static AgizPozu HarfAgzi(string metin, int gorunen, float harfKonumu, Vector2 olcek)
+    {
+        if (string.IsNullOrEmpty(metin) || gorunen <= 0) return KapaliAgiz.Olcekle(olcek);
+        int harf = Mathf.Min(gorunen - 1, metin.Length - 1);
+        var poz = HarfinAgzi(metin, harf);
+        if (harf + 1 < metin.Length)
+            poz = poz.Gec(HarfinAgzi(metin, harf + 1), .65f * Yumusat(harfKonumu - harf - 1));
         return poz.Olcekle(olcek);
     }
 
@@ -148,7 +153,14 @@ public partial class HikayeAcilisSinematigi
         if (!_mimikler.TryGetValue(id, out var mimik)) return;
 
         var yuz = YuzParcalariniBul(id);
-        var poz = mimik.Poz(OrtamZamani);
+        if (yuz.AltYuz is { } altYuz)
+            DrawTextureRect(_dokular[altYuz], konum, false, ton);
+        YuzuCiz(this, id, konum, ton, yuz, mimik.Poz(OrtamZamani), DudakPozu(id), OrtamZamani, mimik.BakisYonu);
+    }
+
+    internal static void YuzuCiz(CanvasItem cizim, string id, Rect2 konum, Color ton, YuzParcalari yuz,
+        YuzPozu poz, AgizPozu agiz, float ortam, int bakisYonu)
+    {
         var olcek = konum.Size / new Vector2(80, 112);
         var portreOlcegi = olcek;
         Vector2 Yer(float x, float y) => konum.Position
@@ -158,13 +170,10 @@ public partial class HikayeAcilisSinematigi
         var koyu = new Color("352921") * ton;
         float goz = yuz.GozY;
 
-        if (yuz.AltYuz is { } altYuz)
-            DrawTextureRect(_dokular[altYuz], konum, false, ton);
-
         // SVG portresindeki sabit gözler aynı ten rengiyle örtülür.
         if (!yuz.TemizGovde)
-            DrawRect(new Rect2(Yer(-7.2f, goz - 2), new Vector2(14.4f, 4) * olcek), yuz.Ten * ton);
-        float kirpmaFazi = (OrtamZamani + mimik.BakisYonu * .77f + 4.4f) % 4.4f;
+            cizim.DrawRect(new Rect2(Yer(-7.2f, goz - 2), new Vector2(14.4f, 4) * olcek), yuz.Ten * ton);
+        float kirpmaFazi = (ortam + bakisYonu * .77f + 4.4f) % 4.4f;
         float kirpma = Yumusat(1 - Mathf.Abs(kirpmaFazi - 3.45f) / .12f);
         float gozAcikligi = poz.GozAcikligi * (1 - .98f * kirpma);
         for (int yon = -1; yon <= 1; yon += 2)
@@ -174,24 +183,23 @@ public partial class HikayeAcilisSinematigi
             bool aras = id is "aras" or "aras_yolcu";
             float sinir = aras ? 32.15f : goz - 5;
             float kas = goz - (aras ? 2.2f : 3.05f) - poz.KasYuksekligi;
-            DrawPolyline([Yer(x + yon * 2.55f, Mathf.Max(sinir, kas + .25f)), Yer(x, Mathf.Max(sinir, kas - .26f)),
+            cizim.DrawPolyline([Yer(x + yon * 2.55f, Mathf.Max(sinir, kas + .25f)), Yer(x, Mathf.Max(sinir, kas - .26f)),
                 Yer(x - yon * 2.55f, Mathf.Max(sinir, kas - poz.IcKas))], cizgi, 1.10f * olcek.Y, true);
             if (gozAcikligi < .28f)
             {
-                DrawLine(Yer(x - 1.65f, goz), Yer(x + 1.65f, goz + .16f), koyu, .88f * olcek.Y, true);
+                cizim.DrawLine(Yer(x - 1.65f, goz), Yer(x + 1.65f, goz + .16f), koyu, .88f * olcek.Y, true);
                 continue;
             }
 
-            float bakis = mimik.BakisYonu * .40f;
+            float bakis = bakisYonu * .40f;
             float yukariAsagi = Mathf.Max(0, -poz.AgizKivrimi) * .37f;
             var merkez = Yer(x + bakis, goz + yukariAsagi);
             var gozBoyutu = new Vector2(1.9f, 1.5f * gozAcikligi) * olcek;
-            GozuCiz(merkez, gozBoyutu, id == "aylin" ? new Color("e6d7c8") * ton : koyu);
+            GozuCiz(cizim, merkez, gozBoyutu, id == "aylin" ? new Color("e6d7c8") * ton : koyu);
         }
 
         if (yuz.EskiAgiz is { } eski)
-            DrawRect(new Rect2(Yer(eski.Position.X, eski.Position.Y), eski.Size * olcek), (yuz.Sakal ?? yuz.Ten) * ton);
-        var agiz = DudakPozu(id);
+            cizim.DrawRect(new Rect2(Yer(eski.Position.X, eski.Position.Y), eski.Size * olcek), (yuz.Sakal ?? yuz.Ten) * ton);
         float agizX = yuz.Profil ? 13.35f : 0;
         Vector2 DudakYeri(float x, float y) => Yer(agizX + x, y);
         float orta = yuz.AgizY;
@@ -202,7 +210,7 @@ public partial class HikayeAcilisSinematigi
         var dudak = yuz.Dudak * ton;
         if (agiz.Aciklik < .35f)
         {
-            DrawPolyline([DudakYeri(-en, kenar), DudakYeri(-en * .5f, Mathf.Lerp(kenar, orta, .8f)), DudakYeri(0, orta),
+            cizim.DrawPolyline([DudakYeri(-en, kenar), DudakYeri(-en * .5f, Mathf.Lerp(kenar, orta, .8f)), DudakYeri(0, orta),
                 DudakYeri(en * .5f, Mathf.Lerp(kenar, orta, .8f)), DudakYeri(en, kenar)], dudak, 1.04f * dudakKalinligi, true);
             return;
         }
@@ -211,18 +219,18 @@ public partial class HikayeAcilisSinematigi
         Vector2[] disHat = [DudakYeri(-en, kenar), DudakYeri(-en * .55f, orta - acik * .53f), DudakYeri(0, orta - acik * .59f),
             DudakYeri(en * .55f, orta - acik * .53f), DudakYeri(en, kenar), DudakYeri(en * .61f, orta + acik * .52f),
             DudakYeri(0, orta + acik * .71f), DudakYeri(-en * .61f, orta + acik * .52f)];
-        DrawColoredPolygon(disHat, new Color("4a2526") * ton);
+        cizim.DrawColoredPolygon(disHat, new Color("4a2526") * ton);
         if (agiz.Dis > .42f && id != "aylin")
-            DrawLine(DudakYeri(-en * .40f, orta - acik * .29f), DudakYeri(en * .40f, orta - acik * .29f),
+            cizim.DrawLine(DudakYeri(-en * .40f, orta - acik * .29f), DudakYeri(en * .40f, orta - acik * .29f),
                 new Color("ead9bf") * ton, Mathf.Min(.62f, acik * .35f) * olcek.Y, true);
-        DrawPolyline([disHat[4], disHat[5], disHat[6], disHat[7], disHat[0]], dudak, .82f * dudakKalinligi, true);
+        cizim.DrawPolyline([disHat[4], disHat[5], disHat[6], disHat[7], disHat[0]], dudak, .82f * dudakKalinligi, true);
     }
 
-    private void GozuCiz(Vector2 merkez, Vector2 yaricap, Color renk)
+    private static void GozuCiz(CanvasItem cizim, Vector2 merkez, Vector2 yaricap, Color renk)
     {
         const int adet = 16;
         var noktalar = new Vector2[adet];
         for (int i = 0; i < adet; i++) noktalar[i] = merkez + Vector2.FromAngle(i * Mathf.Tau / adet) * yaricap;
-        DrawColoredPolygon(noktalar, renk);
+        cizim.DrawColoredPolygon(noktalar, renk);
     }
 }

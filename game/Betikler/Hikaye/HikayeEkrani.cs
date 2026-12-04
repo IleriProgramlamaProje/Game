@@ -297,6 +297,7 @@ public partial class HikayeEkrani : Control
     {
         SinematigiKaldir();
         _oynatici.Temizle();
+        _gorunum.KartMimikleriniTemizle();
         _ekranDegisti = true;
         Callable.From(() => _ekranDegisti = false).CallDeferred();
         _gosterilenKimlik = _oturum.Kimlik;
@@ -342,6 +343,7 @@ public partial class HikayeEkrani : Control
             case HikayeAsama.Kart:
                 _devam.Hide();
                 KimligiGoster(kart.KonusanId, KartMetni(_oturum, kart.Metin), KartMekani(), null, true);
+                KartMimiginiGoster(kart.KonusanId);
                 Onizle(0);
                 _diyalog.GrabFocus(true);
                 break;
@@ -350,6 +352,7 @@ public partial class HikayeEkrani : Control
                 _etkiler.Show();
                 KonusaniGoster(_oturum.AktifKonusan, KartMekani(), null, false);
                 _diyalog.Goster("Kararın Sonucu", _oturum.SonKarar.Sonuc);
+                KartMimiginiGoster(_oturum.AktifKonusan);
                 break;
             case HikayeAsama.Bitti:
                 if (_paket.Manifest.Kesit)
@@ -507,6 +510,14 @@ public partial class HikayeEkrani : Control
     {
         KonusaniGoster(id, mekan, portre, hareket);
         _diyalog.Goster(konusanBasligi ?? (id == null ? "" : _paket.Karakterler[id].Baslik), metin);
+    }
+
+    private void KartMimiginiGoster(string konusan)
+    {
+        if (_secim != HikayeSecimi.Senaryo || HikayeKartMimikPlani.EtkinMimik(_oturum) is not { } mimik) return;
+        string oyuncu = _oturum.Oyuncu;
+        _gorunum.KartMimikleriniGoster(mimik, oyuncu, Doku(_paket.Karakterler[oyuncu].Portre), konusan,
+            konusan == null ? null : Doku(_paket.Karakterler[konusan].Portre), _diyalog);
     }
 
     private void KonusaniGoster(string id, string mekan, string portre, bool hareket)
@@ -808,6 +819,7 @@ public partial class HikayeEkrani : Control
         _diyalog.SuruklemeyiIptalEt();
         _diyalog.Etkin = false;
         _oynatici.Duraklat(true);
+        _gorunum.KartMimikleriniDuraklat(true);
         _acilisSinematigi?.Duraklat(true);
         if (_zemin != null)
         {
@@ -849,6 +861,7 @@ public partial class HikayeEkrani : Control
         }
         _katmanAcik = false;
         _oynatici.Duraklat(false);
+        _gorunum.KartMimikleriniDuraklat(false);
         _acilisSinematigi?.Duraklat(false);
         _diyalog.Etkin = _diyalog.Kaydirilabilir && _diyalog.Bitti;
         if (_modelSonucuBekliyor)

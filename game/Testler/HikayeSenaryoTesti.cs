@@ -21,6 +21,12 @@ public partial class HikayeTesti
         var krizKartlari = paket.OzelKartlar.Values.Count(c => c.Kind == "crisis");
         Kosul(paket.Chapterlar.Count == 6 && paket.OzelKartlar.Count == 134 && krizKartlari == 8,
             "Altı bölüm, 126 senaryo kartı ve sekiz kriz kartı bekleniyor.");
+        var mimikKartlari = paket.OzelKartlar.Keys.Concat(paket.Dugumler.Values
+            .Where(d => d.Tip == "story_card" && d.KartId == null).Select(d => d.Id)).ToHashSet();
+        Kosul(mimikKartlari.Count == 138 && mimikKartlari.SetEquals(HikayeKartMimikPlani.Kartlar),
+            "Tüm yazılı senaryo, rota eşitliği ve kriz kartlarının üç mimik anı olmalı.");
+        Kosul(paket.Sahneler.Keys.All(HikayeAcilisSinematigi.Destekler),
+            "Tek başına çekimsiz kalan bir senaryo diyalogu varsa mimik kapsamına alınmalı.");
         var sonlar = new HashSet<string>();
         var rotalar = new HashSet<string>();
         var kisiselSonlar = new HashSet<string>();
@@ -28,6 +34,7 @@ public partial class HikayeTesti
         var elifKaderleri = new HashSet<string>();
         var krizler = new HashSet<string>();
         var avansKosullari = new HashSet<bool>();
+        var muttefikKosullari = new HashSet<bool>();
         var darbeDurumlari = new HashSet<string>();
         var aciklikSonuclari = new HashSet<string>();
         var dalTohumlari = new SortedDictionary<string, ulong>(StringComparer.Ordinal);
@@ -129,27 +136,52 @@ public partial class HikayeTesti
                                 Kosul(avans?.SonKarar.IstenenDevletEtkisi["para"] == (savciDestekler ? 20 : 10) &&
                                     avans.SonKarar.Sonuc.Contains("avans vermedi", StringComparison.Ordinal) != savciDestekler,
                                     "C131 B, tüccar desteği ve ödeme planını doğru etki ve sonuçla göstermeli.");
+                                Kosul(HikayeKartMimikPlani.EtkinMimik(avans) is { Konusma: false } sonuc &&
+                                    sonuc.KartSahibi == (savciDestekler ? HikayeAcilisSinematigi.YuzIfadesi.Endiseli :
+                                    HikayeAcilisSinematigi.YuzIfadesi.Kederli),
+                                    "C131 B, gösterilen konuşma ve ödeme takvimine uygun ifadeye dönmeli.");
                             }
                         }
+                        if (ozelId == "C133" && muttefikKosullari.Count < 2)
+                        {
+                            var aday = oyun.KayitAdayi(o => o.KararVer(kart.Kimlik, HikayeYon.Sag));
+                            bool destekVar = !aday.SonKarar.Sonuc.StartsWith("Destek verebilecek", StringComparison.Ordinal);
+                            muttefikKosullari.Add(destekVar);
+                            Kosul(HikayeKartMimikPlani.EtkinMimik(aday) is { Konusma: false } tepki &&
+                                tepki.KartSahibi == (destekVar ? HikayeAcilisSinematigi.YuzIfadesi.Kararli :
+                                    HikayeAcilisSinematigi.YuzIfadesi.Sefkatli),
+                                "C133 B, askerî destek ve sivillerin korunması için kendi tepkilerini göstermeli.");
+                        }
+                        if (ozelId is "C076" or "C078" && !oyun.OlayGerceklesti("sinir_ateskes"))
+                            Kosul(HikayeKartMimikPlani.EtkinMimik(oyun)?.KartSahibi ==
+                                (ozelId == "C076" ? HikayeAcilisSinematigi.YuzIfadesi.Sefkatli :
+                                    HikayeAcilisSinematigi.YuzIfadesi.Kararli),
+                                $"{ozelId}: ateşkes yokken ana metnin ifadesi korunmalı.");
                         if (ozelId != null && dalTohumlari.TryAdd(ozelId, seed))
                         {
+                            Kosul(HikayeKartMimikPlani.EtkinMimik(oyun) is { Konusma: true },
+                                $"{ozelId} açılış metninin konuşma mimiği olmalı.");
                             foreach (var (taraf, secenek) in new[] { (HikayeYon.Sol, "A"), (HikayeYon.Sag, "B") })
                             {
                                 var dal = oyun.KayitAdayi(kopya => kopya.KararVer(kart.Kimlik, taraf));
                                 Kosul(dal?.SonKarar?.SourceOption == secenek && dal.SonKarar.KartId == ozelId &&
+                                    HikayeKartMimikPlani.EtkinMimik(dal) is { Konusma: false } &&
                                     dal.DevamEt(dal.Kimlik), $"{ozelId}/{secenek}: ulaşılmış durumdan kart dalı ilerlemedi.");
                             }
                         }
                         if (oyun.SiyasiSon != null)
                             Kosul(oyun.AktifOzelKartId is "C125" or "C126", "Siyasi finalden sonra genel veya kriz kartı açıldı.");
                         if (oyun.AktifNormalKart is { } normal)
-                            Kosul(normalGruplar.Add(HikayePlanlayici.Grup(normal)), "Normal kartın olay grubu tekrarlandı.");
+                            Kosul(normalGruplar.Add(HikayePlanlayici.Grup(normal)) && HikayeKartMimikPlani.EtkinMimik(oyun) == null,
+                                "Normal havuz kartı tekrarlandı veya senaryo mimiği aldı.");
                         if (seed < 3 && oyun.AktifOzelKartId is { } id && kaydaDeger.Add(id) &&
                             (id is "C001" or "C063" or "C092" or "C125" or "C126" or "C127"))
                         {
                             var kayitAnligi = oyun.KaydiAl();
+                            var mimik = HikayeKartMimikPlani.EtkinMimik(oyun);
                             oyun = HikayeOturumu.Kayittan(paket, kayitAnligi);
-                            Kosul(kayitAnligi == oyun.KaydiAl() && kart == oyun.Kart, "Aktif senaryo kartı kayıt sonrası değişti.");
+                            Kosul(kayitAnligi == oyun.KaydiAl() && kart == oyun.Kart && mimik == HikayeKartMimikPlani.EtkinMimik(oyun),
+                                "Aktif senaryo kartı veya mimiği kayıt sonrası değişti.");
                         }
                         if (kart.KonusanId != null)
                             Kosul(oyun.Yasam[kart.KonusanId] == "canli", "Erişilemez konuşan karar kartında açıldı.");
@@ -253,6 +285,36 @@ public partial class HikayeTesti
                 $"BUYRUK seed={seed}, rota={oyun.Rota}, son={oyun.SiyasiSon}, kişisel={romantik}, karar={oyun.Kararlar.Count}");
         }
         BolumDortAteskesKaydiniBul(paket);
+        var ateskes = HikayeOturumu.Kayittan(paket, _bolumDortDalKayitlari["ch04_s02k~ateskes"]);
+        var ateskesKartlari = new HashSet<string>();
+        for (int i = 0; i < 12 && ateskesKartlari.Count < 2; i++)
+        {
+            if (ateskes.Asama == HikayeAsama.Kart)
+            {
+                if (ateskes.AktifOzelKartId is "C076" or "C078" && ateskesKartlari.Add(ateskes.AktifOzelKartId))
+                    Kosul(HikayeKartMimikPlani.EtkinMimik(ateskes)?.KartSahibi == HikayeAcilisSinematigi.YuzIfadesi.Endiseli &&
+                        HikayeEkrani.KartMetni(ateskes, ateskes.Kart.Metin) != ateskes.Kart.Metin,
+                        "Geri çekilme metni ve koşullu konuşma mimiği birlikte açılmalı.");
+                Kosul(ateskes.KararVer(ateskes.Kimlik, HikayeYon.Sol), "Ateşkes kartı oynanabilmeli.");
+            }
+            else Kosul(ateskes.DevamEt(ateskes.Kimlik), "Ateşkes kartları normal akışta açılabilmeli.");
+        }
+        Kosul(ateskesKartlari.SetEquals(["C076", "C078"]) && muttefikKosullari.Count == 2,
+            "Geri çekilme girişleri ve askerî destek sonucunun iki biçimi sınanmalı.");
+        RotaGorusmesiKayitlariniBul(paket);
+        foreach (var dugum in paket.Dugumler.Values.Where(d => d.Tip == "story_card" && d.KartId == null))
+        {
+            var kayit = _bolumUcDalKayitlari[$"{dugum.Id}_gorusme~esitlik"];
+            var oyun = HikayeOturumu.Kayittan(paket, kayit);
+            Kosul(oyun.DevamEt(oyun.Kimlik) && oyun.Dugum.Id == dugum.Id &&
+                HikayeKartMimikPlani.EtkinMimik(oyun) is { Konusma: true }, $"{dugum.Id}: rota kartının konuşma mimiği eksik.");
+            foreach (var yon in new[] { HikayeYon.Sol, HikayeYon.Sag })
+            {
+                var dal = oyun.KayitAdayi(o => o.KararVer(o.Kimlik, yon));
+                Kosul(dal?.SonKarar?.KartId == dugum.Id && HikayeKartMimikPlani.EtkinMimik(dal) is { Konusma: false },
+                    $"{dugum.Id}: rota kartının {yon} sonucu mimik planına bağlanmalı.");
+            }
+        }
         Kosul(rotalar.Count == 3, "Simülasyonda üç rota açılmalı.");
         Kosul(dalTohumlari.Count == 134, $"134 özel kartın iki dalı da denetlenmeli. Açılan kart: {dalTohumlari.Count}.");
         Kosul(aciklikSonuclari.Count == 4,
@@ -441,6 +503,7 @@ public partial class HikayeTesti
         var rotaKapisi = paket.Dugumler["ch03_s07_rota"];
         foreach (var (tohum, hedef) in yollar)
         {
+            if (_bolumUcDalKayitlari.ContainsKey($"{hedef}~esitlik")) continue;
             var oturum = new HikayeOturumu(paket, tohum);
             var secim = new Random((int)tohum);
             int aday = -1;
@@ -833,7 +896,13 @@ public partial class HikayeTesti
                 var diyalog = ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu");
                 if (bolumBir.Asama == HikayeAsama.Kart)
                 {
+                    KartCiziminiDogrula(bolumBir);
                     gorulenKartlar.Add(bolumBir.Dugum.KartId);
+                    if (bolumBir.Dugum.KartId == "C001")
+                    {
+                        await KartMimiginiDogrula(bolumBir, diyalog);
+                        diyalog = ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu");
+                    }
                     if (bolumBir.Dugum.KartId == "C018")
                     {
                         digerVeda = ErenVedasi(HikayeYon.Sag);
@@ -859,6 +928,7 @@ public partial class HikayeTesti
                 }
                 else if (bolumBir.Asama == HikayeAsama.Sonuc)
                 {
+                    KartCiziminiDogrula(bolumBir);
                     diyalog.Tamamla();
                     Tikla("Devam Et");
                     await Bekle();
@@ -872,6 +942,41 @@ public partial class HikayeTesti
                     await PlanKareleri(Sinematik(), dugum, planlar[dugum], replikAdedi);
                 }
                 bolumBir = HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket);
+            }
+
+            async Task KartMimiginiDogrula(HikayeOturumu oyun, DiyalogKutusu diyalog)
+            {
+                HikayeKartPortresi Yuz(string id) => ekran.GetNode<SahneGorunumu>("%Gorunum")
+                    .FindChildren("KartMimigi", owned: false).OfType<HikayeKartPortresi>()
+                    .Single(yuz => yuz.Kisi == id && yuz.IsVisibleInTree());
+                await Bekle();
+                var narin = Yuz("narin");
+                var aras = Yuz("aras");
+                for (int i = 0; i < 18 && narin.Dudak.Aciklik < 2.2f; i++) diyalog._Process(.022);
+                Kosul(narin.Konusuyor && !aras.Konusuyor && narin.Dudak.Aciklik >= 2.2f && aras.Dudak.Aciklik == 0 &&
+                    narin.Ifade == HikayeAcilisSinematigi.YuzIfadesi.Endiseli &&
+                    aras.Ifade == HikayeAcilisSinematigi.YuzIfadesi.Kederli,
+                    "C001 metni Narin’in dudaklarını ve Aras’ın sessiz yüz tepkisini yönetmeli.");
+                diyalog.YaziyiDuraklat(true);
+                await GoruntuKaydet("C001-mimik-konusma");
+                diyalog.Tamamla();
+                Kosul(narin.Dudak.Aciklik == 0 && aras.Dudak.Aciklik == 0,
+                    "Yazı tamamlanınca ağızlar dinlenme pozuna dönmeli.");
+                await GoruntuKaydet("C001-mimik-dinlenme");
+                foreach (var (yon, ad) in new[] { (HikayeYon.Sol, "A"), (HikayeYon.Sag, "B") })
+                {
+                    var sonuc = oyun.KayitAdayi(o => o.KararVer(o.Kimlik, yon));
+                    HikayeKayitDeposu.Yaz(ekran.SenaryoKayitYolu, sonuc);
+                    await TekrarYukle(sonuc);
+                    var tepki = Yuz("narin");
+                    Kosul(!tepki.Konusuyor && tepki.Dudak.Aciklik == 0 &&
+                        tepki.Ifade == HikayeKartMimikPlani.EtkinMimik(sonuc)?.KartSahibi,
+                        $"C001 {ad} sonucu yüklenince anlatım, kapalı ağız ve doğru tepki geri gelmeli.");
+                    ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu").Tamamla();
+                    await GoruntuKaydet($"C001-mimik-sonuc-{ad}");
+                }
+                HikayeKayitDeposu.Yaz(ekran.SenaryoKayitYolu, oyun);
+                await TekrarYukle(oyun);
             }
 
             HikayeOturumu ErenVedasi(HikayeYon yon)
@@ -927,6 +1032,7 @@ public partial class HikayeTesti
                 var diyalog = ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu");
                 if (bolumIki.Asama == HikayeAsama.Kart)
                 {
+                    KartCiziminiDogrula(bolumIki);
                     if (bolumIki.Dugum.KartId is { } kartId) bolumIkiKartlari.Add(kartId);
                     else if (bolumIki.Dugum.Tip == "card_block")
                         havuzKotalari[dugum] = havuzKotalari.GetValueOrDefault(dugum) + 1;
@@ -939,6 +1045,7 @@ public partial class HikayeTesti
                 }
                 else if (bolumIki.Asama == HikayeAsama.Sonuc)
                 {
+                    KartCiziminiDogrula(bolumIki);
                     if (!sonucYuklendi)
                     {
                         string sonuc = bolumIki.SonKarar.Sonuc;
@@ -1020,6 +1127,7 @@ public partial class HikayeTesti
                 var diyalog = ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu");
                 if (bolumUc.Asama == HikayeAsama.Kart)
                 {
+                    KartCiziminiDogrula(bolumUc);
                     if (bolumUc.Dugum.KartId is { } kartId) bolumUcKartlari.Add(kartId);
                     else if (bolumUc.Dugum.Tip == "card_block")
                         bolumUcHavuzlari[dugum] = bolumUcHavuzlari.GetValueOrDefault(dugum) + 1;
@@ -1043,6 +1151,7 @@ public partial class HikayeTesti
                 }
                 else if (bolumUc.Asama == HikayeAsama.Sonuc)
                 {
+                    KartCiziminiDogrula(bolumUc);
                     if (bolumUc.Dugum.KartId == "C060")
                     {
                         await TekrarYukle(bolumUc);
@@ -1149,7 +1258,29 @@ public partial class HikayeTesti
                 var yuklenen = HikayeKayitDeposu.Oku(kayitYolu, paket);
                 Kosul(yuklenen.KaydiAl() == onceki.KaydiAl() && File.ReadAllText(kayitYolu) == kayit,
                     $"{onceki.Dugum.Id} için normal yükleme kararları veya kayıt dosyasını değiştirmemeli.");
+                if (yuklenen.Asama != HikayeAsama.Kart || yuklenen.AktifOzelKartId is not ("C123" or "C124"))
+                    KartCiziminiDogrula(yuklenen);
                 return yuklenen;
+            }
+
+            void KartCiziminiDogrula(HikayeOturumu oturum)
+            {
+                if (oturum.Asama is not (HikayeAsama.Kart or HikayeAsama.Sonuc)) return;
+                var yuzler = ekran.GetNode<SahneGorunumu>("%Gorunum").FindChildren("KartMimigi", owned: false)
+                    .OfType<HikayeKartPortresi>().Where(yuz => yuz.Kisi != null).ToArray();
+                if (HikayeKartMimikPlani.EtkinMimik(oturum) is not { } mimik)
+                {
+                    Kosul(yuzler.Length == 0, "Normal havuz kartında önceki kartın mimiği kalmamalı.");
+                    return;
+                }
+                string konusan = oturum.Asama == HikayeAsama.Kart ? oturum.Kart.KonusanId : oturum.AktifKonusan;
+                bool ikiKisi = konusan != null && konusan != oturum.Oyuncu;
+                Kosul(yuzler.Length == (ikiKisi ? 2 : 1) && yuzler.All(yuz =>
+                    yuz.Ifade == (yuz.Kisi == konusan ? mimik.KartSahibi : mimik.Aras) &&
+                    yuz.Konusuyor == (yuz.Kisi == konusan && mimik.Konusma) &&
+                    (yuz.Konusuyor || yuz.Dudak.Aciklik == 0)) &&
+                    yuzler.Any(yuz => yuz.Kisi == oturum.Oyuncu) && (!ikiKisi || yuzler.Any(yuz => yuz.Kisi == konusan)),
+                    $"{oturum.Dugum.Id}: etkin konuşmacı ve dinleyenin kart mimiği yanlış.");
             }
 
             async Task PlanKareleri(HikayeAcilisSinematigi sahne, string ad, float[] anlar, int? beklenenReplik = null,
@@ -1311,6 +1442,7 @@ public partial class HikayeTesti
                     string dugum = bes.Dugum.Id;
                     if (bes.Asama == HikayeAsama.Kart)
                     {
+                        KartCiziminiDogrula(bes);
                         if (bes.Dugum.KartId is { } kart)
                         {
                             kartlar.Add(kart);
@@ -1328,6 +1460,7 @@ public partial class HikayeTesti
                     }
                     else if (bes.Asama == HikayeAsama.Sonuc)
                     {
+                        KartCiziminiDogrula(bes);
                         if (bes.Dugum.KartId is "C094" or "C096" or "C111")
                         {
                             bes = await TekrarYukle(bes);
@@ -1490,6 +1623,7 @@ public partial class HikayeTesti
                     string dugum = dort.Dugum.Id;
                     if (dort.Asama == HikayeAsama.Kart)
                     {
+                        KartCiziminiDogrula(dort);
                         if (dort.Dugum.KartId is { } kartId) kartlar.Add(kartId);
                         else if (dort.Dugum.Tip == "card_block") havuzlar.Add(dugum);
                         if (dort.Dugum.KartId == ilkKart || dort.Dugum.KartId == "C093")
@@ -1506,6 +1640,7 @@ public partial class HikayeTesti
                     }
                     else if (dort.Asama == HikayeAsama.Sonuc)
                     {
+                        KartCiziminiDogrula(dort);
                         if (dort.Dugum.KartId == ilkKart || dort.Dugum.KartId == "C093")
                         {
                             await TekrarYukle(dort);
@@ -1632,6 +1767,7 @@ public partial class HikayeTesti
                         Kosul(alti.SiyasiSon == null, "Siyasi sonuçtan sonra normal kart açılmamalı.");
                         altiHavuzlari.Add(alti.Dugum.Id);
                     }
+                    KartCiziminiDogrula(alti);
                     var taraf = i % 2 == 0 ? KartTarafi.Sol : KartTarafi.Sag;
                     var yon = taraf == KartTarafi.Sol ? HikayeYon.Sol : HikayeYon.Sag;
                     beklenen = alti.KayitAdayi(o => o.KararVer(o.Kimlik, yon));
@@ -1642,6 +1778,7 @@ public partial class HikayeTesti
                     beklenen = alti.KayitAdayi(o => o.DevamEt(o.Kimlik));
                     if (alti.Asama == HikayeAsama.Sonuc)
                     {
+                        KartCiziminiDogrula(alti);
                         if (alti.AktifOzelKartId == "C112")
                         {
                             await TekrarYukle(alti);

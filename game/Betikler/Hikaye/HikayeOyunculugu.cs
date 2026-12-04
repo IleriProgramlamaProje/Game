@@ -82,6 +82,13 @@ public partial class HikayeAcilisSinematigi
 
     private static string GovdeId(string oyuncu) => oyuncu is "kardes_bir" or "kardes_iki" or "kardes_uc" ? "kardes" : oyuncu;
 
+    internal static (Rect2 Bolge, YuzParcalari Yuz) KartPortresi(string id, float karoEni)
+    {
+        _sahnePortreleri ??= SahnePortreleriniOku(karoEni);
+        var portre = _sahnePortreleri[id];
+        return (portre.Bolge, portre.Yuz);
+    }
+
     private YuzParcalari YuzParcalariniBul(string id) => _govdeDokusu == null
         ? Yuzler.GetValueOrDefault(id) : _sahnePortreleri.GetValueOrDefault(GovdeId(id))?.Yuz;
 

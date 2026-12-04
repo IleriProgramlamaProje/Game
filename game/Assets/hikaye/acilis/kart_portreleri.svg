@@ -1,0 +1,424 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2352" viewBox="0 0 480 784">
+  <g id="aras" transform="translate(40 0)">
+    <path d="M-25 104 L-23 88 L23 88 L25 104 Z" fill="#5E1520" />
+    <ellipse cx="-11" cy="106" rx="8" ry="3.5" fill="#3B2A18" />
+    <ellipse cx="11" cy="106" rx="8" ry="3.5" fill="#3B2A18" />
+    <rect x="-29" y="76" width="58" height="16" rx="7" fill="#7A1F2B" />
+    <path d="M-22 82 L-19 52 Q0 46 19 52 L22 82 Z" fill="#8E2433" />
+    <rect x="-2.5" y="52" width="5" height="40" fill="#E6B422" />
+    <circle cx="0" cy="62" r="2" fill="#B3392F" />
+    <circle cx="0" cy="72" r="2" fill="#B3392F" />
+    <path d="M-19 52 Q0 63 19 52 Q0 57 -19 52 Z" fill="#F5F1E6" />
+    <path d="M-19 54 L-27 78 L-18 81 L-13 60 Z" fill="#8E2433" />
+    <path d="M19 54 L27 78 L18 81 L13 60 Z" fill="#8E2433" />
+    <circle cx="-22" cy="81" r="4" fill="#E8B98C" />
+    <circle cx="22" cy="81" r="4" fill="#E8B98C" />
+    <circle cx="0" cy="36" r="14" fill="#E8B98C" />
+    <ellipse cx="0" cy="21" rx="19" ry="11" fill="#FFFFFF" stroke="#C9C2B0" stroke-width="1" />
+    <path d="M-12 18 Q0 26 12 18" fill="none" stroke="#E0D8C4" stroke-width="1.5" />
+    <circle cx="0" cy="15" r="3.5" fill="#B3392F" stroke="#E6B422" stroke-width="1.2" />
+    <path d="M-2.5 13 L0 2 L2.5 13 Z" fill="#E6B422" />
+    <path d="M-13.94 37.3H13.94A14 14 0 0 1 -13.94 37.3Z" fill="#E8B98C" />
+    <path d="M-6.9 43.4Q-6.8 47.9-4.3 49.1Q-2.2 50.2 0 50.45Q2.2 50.2 4.3 49.1Q6.8 47.9 6.9 43.4            Q5.5 44.2 5.15 45.5Q4.5 47.75 2.7 48Q0 48.6-2.7 48Q-4.5 47.75-5.15 45.5Q-5.5 44.2-6.9 43.4Z" fill="#674734" />
+    <path d="M-5 41.25Q-2.7 39.2 0 40.15Q2.7 39.2 5 41.25Q2.6 40.8 0 40.95Q-2.6 40.8-5 41.25Z" fill="#513624" />
+  </g>
+  <g id="selcen" transform="translate(120 0)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#8E2F4E" />
+    <path d="M-21 66 Q-23 22 0 20 Q23 22 21 66 Z" fill="#F3E6EE" />
+    <circle cx="0" cy="38" r="15" fill="#EBC09A" />
+    <path d="M-11 27 L-7 15 L0 23 L7 15 L11 27 Z" fill="#E6B422" />
+    <circle cx="0" cy="58" r="3" fill="#E6B422" />
+  </g>
+  <g id="narin" transform="translate(200 0)">
+    <g transform="translate(0 0.00) scale(1)">
+      <g fill="#3B2A24">
+        <ellipse cx="-12" cy="104" rx="8" ry="3" />
+        <ellipse cx="12" cy="104" rx="8" ry="3" />
+      </g>
+      <g fill="#64705D">
+        <path d="M-28 104-21 49Q0 44 21 49L28 104Z" />
+      </g>
+      <g fill="#C9A661">
+        <path d="M-26 97H26L27 101H-27Z" />
+      </g>
+      <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#64705D" />
+      <g fill="#CFA581">
+        <circle cx="-22" cy="81" r="4" />
+        <circle cx="22" cy="81" r="4" />
+        <rect x="-5" y="45" width="10" height="9" rx="3" />
+      </g>
+      <path d="M-24 64Q-25 19 0 20q25-1 24 44L0 58Z" fill="#C9A661" />
+      <path d="M-21 63Q-22 20 0 17q22 3 21 46L0 56Z" fill="#EFE4D5" />
+      <circle cy="38" r="15" fill="#CFA581" />
+      <g fill="#332821" />
+      <path d="M-17 31q2-8 8-10H9q6 2 8 10l-17-4Z" fill="#C9A661" />
+      <circle cy="23" r="2" fill="#64705D" />
+      <path d="M-10 70 0 61l10 9-10 9Z" fill="#CAA661" />
+    </g>
+  </g>
+  <g id="togan" transform="translate(280 0)">
+    <g transform="translate(0 0.00) scale(1)">
+      <g fill="#3B2A24">
+        <ellipse cx="-12" cy="104" rx="8" ry="3" />
+        <ellipse cx="12" cy="104" rx="8" ry="3" />
+      </g>
+      <g fill="#435C54">
+        <path d="M-26 94-21 53Q0 43 21 53L26 94 19 102H-19Z" />
+      </g>
+      <g fill="#C29353">
+        <path d="M-24 87H24L25 91H-25Z" />
+      </g>
+      <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#435C54" />
+      <g fill="#D9A77C">
+        <circle cx="-22" cy="81" r="4" />
+        <circle cx="22" cy="81" r="4" />
+        <rect x="-5" y="45" width="10" height="9" rx="3" />
+      </g>
+      <circle cy="38" r="15" fill="#D9A77C" />
+      <path d="M-12 41 Q-9 45-5.2 46 Q-3.4 49 0 49.2 Q3.4 49 5.2 46 Q9 45 12 41Q10 53 0 55q-10-2-12-14Z" fill="#44362B" />
+      <g fill="#332821" />
+      <path d="M-18 29-14 17Q0 9 14 17l4 12Z" fill="#435C54" />
+      <path d="M-19 28Q0 25 19 28v5q-19-3-38 0Z" fill="#C29353" />
+      <path d="M-9 52 0 59l9-7" fill="none" stroke="#C29353" stroke-width="1.6" />
+      <circle cy="61" r="2" fill="#C29353" />
+    </g>
+  </g>
+  <g id="selim" transform="translate(360 0)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#2F4A7D" />
+    <circle cx="0" cy="38" r="15" fill="#E8B98C" />
+    <path d="M-9 44 Q-6 48.7 0 48.9 Q6 48.7 9 44 Q0 64 -9 44 Z" fill="#A8A8A8" />
+    <ellipse cx="0" cy="24" rx="18" ry="9" fill="#F5F1E6" />
+    <rect x="-10" y="8" width="20" height="14" rx="6" fill="#F5F1E6" />
+  </g>
+  <g id="idris" transform="translate(440 0)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#E8E1CF" stroke="#B8AE95" stroke-width="1" />
+    <circle cx="0" cy="38" r="15" fill="#E8B98C" />
+    <path d="M-9 44 Q-6 48.7 0 48.9 Q6 48.7 9 44 Q0 60 -9 44 Z" fill="#B5B5B5" />
+    <ellipse cx="0" cy="24" rx="21" ry="11" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1" />
+    <rect x="14" y="74" width="18" height="11" rx="5" fill="#F2D9A0" stroke="#B8934A" stroke-width="1" />
+  </g>
+  <g id="elif" transform="translate(40 112)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#3D5A80" />
+    <path d="M-3 50 L0 104 L3 50 Z" fill="#2C4360" />
+    <circle cx="0" cy="38" r="15" fill="#E8B98C" />
+    <rect x="-11" y="6" width="22" height="20" rx="5" fill="#F0E6D2" stroke="#C9B994" stroke-width="1" />
+    <rect x="-13" y="22" width="26" height="6" rx="2" fill="#8A6A3A" />
+    <rect x="10" y="68" width="22" height="28" rx="2" fill="#F5EBD3" stroke="#B8934A" stroke-width="1" />
+    <line x1="14" y1="75" x2="28" y2="75" stroke="#8A7A5A" stroke-width="1" />
+    <line x1="14" y1="80" x2="28" y2="80" stroke="#8A7A5A" stroke-width="1" />
+    <line x1="14" y1="85" x2="24" y2="85" stroke="#8A7A5A" stroke-width="1" />
+    <line x1="33" y1="56" x2="27" y2="76" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+  </g>
+  <g id="suna" transform="translate(120 112)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#3B4C9B" />
+    <rect x="-3" y="52" width="6" height="52" fill="#E6B422" />
+    <circle cx="0" cy="38" r="15" fill="#E8B98C" />
+    <path d="M-13 28 L-9 4 L9 4 L13 28 Z" fill="#5A2E82" />
+    <rect x="-13" y="24" width="26" height="4" fill="#E6B422" />
+    <rect x="-34" y="76" width="22" height="9" rx="4.5" fill="#F2D9A0" stroke="#B8934A" stroke-width="1" />
+  </g>
+  <g id="timur" transform="translate(200 112)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#2E6B4F" />
+    <ellipse cx="0" cy="53" rx="21" ry="6" fill="#8B6B4A" />
+    <rect x="-2.5" y="58" width="5" height="46" fill="#E6B422" />
+    <circle cx="0" cy="38" r="15" fill="#E0B088" />
+    <path d="M-9 44 Q-6 48.7 0 48.9 Q6 48.7 9 44 Q0 58 -9 44 Z" fill="#3B2A1A" />
+    <ellipse cx="0" cy="21" rx="21" ry="12" fill="#F5F1E6" stroke="#C9C2B0" stroke-width="1" />
+    <ellipse cx="0" cy="13" rx="7" ry="6" fill="#B3392F" />
+    <path d="M0 9 Q6 2 3 12" fill="none" stroke="#E6B422" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+  <g id="cemal" transform="translate(280 112)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#C0392B" />
+    <path d="M0 47 L21 52 L27 104 L0 104 Z" fill="#E6B422" />
+    <circle cx="-10" cy="70" r="3" fill="#E6B422" />
+    <circle cx="10" cy="84" r="3" fill="#C0392B" />
+    <circle cx="0" cy="38" r="15" fill="#EBC09A" />
+    <path d="M-15 30 L-26 12 L-7 22 L0 5 L7 22 L26 12 L15 30 Z" fill="#6A4C93" />
+    <circle cx="-26" cy="12" r="3.5" fill="#E6B422" />
+    <circle cx="0" cy="5" r="3.5" fill="#E6B422" />
+    <circle cx="26" cy="12" r="3.5" fill="#E6B422" />
+  </g>
+  <g id="alper" transform="translate(360 112)">
+    <line x1="30" y1="62" x2="36" y2="106" stroke="#9AA5AE" stroke-width="3" />
+    <line x1="26" y1="64" x2="36" y2="62" stroke="#6B4A2A" stroke-width="3" />
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#B3392F" />
+    <circle cx="0" cy="38" r="15" fill="#E8B98C" />
+    <path d="M-9 44 Q0 39 9 44" fill="none" stroke="#2B1B10" stroke-width="2.5" stroke-linecap="round" />
+    <ellipse cx="0" cy="24" rx="17" ry="10" fill="#4A3322" />
+    <rect x="-17" y="22" width="34" height="5" rx="2" fill="#2E1F14" />
+  </g>
+  <g id="sungur" transform="translate(440 112)">
+    <circle cx="-25" cy="80" r="13" fill="#B3392F" stroke="#E6B422" stroke-width="2" />
+    <circle cx="-25" cy="80" r="3" fill="#E6B422" />
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#5B6770" />
+    <path d="M-14 57 L14 57 L12 84 L-12 84 Z" fill="#9AA5AE" />
+    <rect x="-24" y="84" width="48" height="4" fill="#3B2A18" />
+    <circle cx="0" cy="38" r="15" fill="#E0B088" />
+    <path d="M-9 44 Q0 39 9 44" fill="none" stroke="#2B1B10" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M-16 32 Q-16 13 0 12 Q16 13 16 32 Z" fill="#7F8C8D" />
+    <rect x="-17" y="29" width="34" height="4" rx="2" fill="#5F6B6D" />
+    <path d="M-2 12 L0 3 L2 12 Z" fill="#7F8C8D" />
+  </g>
+  <g id="aylin" transform="translate(40 224)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#3A3F4B" />
+    <circle cx="0" cy="38" r="19" fill="#2B2F38" />
+    <ellipse cx="0" cy="40" rx="10" ry="11" fill="#1E2128" />
+  </g>
+  <g id="gokce" transform="translate(120 224)">
+    <path d="M29 72 Q40 62 33 47" fill="none" stroke="#C8D0D6" stroke-width="4.5" stroke-linecap="round" />
+    <line x1="30" y1="72" x2="30" y2="90" stroke="#7A5A3A" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#4A6FA5" />
+    <path d="M-15 56 L-12 104 L-6 104 L-8 56 Z" fill="#8A6A3A" />
+    <path d="M15 56 L12 104 L6 104 L8 56 Z" fill="#8A6A3A" />
+    <circle cx="0" cy="38" r="15" fill="#D9A67A" />
+    <ellipse cx="0" cy="26" rx="25" ry="5" fill="#E3C16F" stroke="#B89A4A" stroke-width="1" />
+    <path d="M-11 26 Q-10 11 0 11 Q10 11 11 26 Z" fill="#E3C16F" stroke="#B89A4A" stroke-width="1" />
+    <rect x="-11" y="20" width="22" height="3" fill="#B3392F" />
+  </g>
+  <g id="umay" transform="translate(200 224)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#2A8C8C" />
+    <circle cx="0" cy="38" r="15" fill="#E8B98C" />
+    <path d="M-14 30 Q0 8 14 30 Z" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1" />
+    <rect x="19" y="68" width="5" height="6" fill="#9FD8A8" />
+    <rect x="15" y="74" width="13" height="16" rx="3" fill="#6BCB77" />
+  </g>
+  <g id="deniz" transform="translate(280 224)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#1F6F78" />
+    <circle cx="0" cy="38" r="15" fill="#E0B088" />
+    <path d="M-14 28 Q-4 4 14 28 Z" fill="#B3392F" />
+    <path d="M10 18 Q20 14 22 24" fill="none" stroke="#B3392F" stroke-width="3" stroke-linecap="round" />
+    <line x1="-8" y1="78" x2="20" y2="44" stroke="#5A3A1E" stroke-width="3" stroke-linecap="round" />
+    <ellipse cx="-13" cy="85" rx="10" ry="13" fill="#A0652F" stroke="#5A3A1E" stroke-width="1.5" />
+    <circle cx="-13" cy="84" r="2.5" fill="#3B2A18" />
+  </g>
+  <g id="kaya" transform="translate(360 224)">
+    <path d="M33 108 L33 50 Q33 41 26 44" fill="none" stroke="#7A5A3A" stroke-width="3" stroke-linecap="round" />
+    <path d="M-31 104 L-27 52 Q0 47 27 52 L31 104 Z" fill="#8B6B4A" />
+    <path d="M-9 52 L-6 104 L6 104 L9 52 Z" fill="#C9A66B" />
+    <circle cx="0" cy="38" r="15" fill="#D9A67A" />
+    <path d="M-15 29 Q-15 13 0 13 Q15 13 15 29 Z" fill="#5A4632" />
+    <rect x="-17" y="26" width="34" height="4" rx="2" fill="#4A3826" />
+  </g>
+  <g id="kemal" transform="translate(440 224)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#3E7D4F" />
+    <circle cx="0" cy="38" r="15" fill="#E8B98C" />
+    <path d="M-14 30 Q0 8 14 30 Z" fill="#7A4B2A" />
+    <rect x="12" y="70" width="15" height="19" rx="2" fill="#8B5A2B" />
+    <line x1="16" y1="76" x2="23" y2="76" stroke="#F2D9A0" stroke-width="1.5" />
+    <line x1="16" y1="81" x2="23" y2="81" stroke="#F2D9A0" stroke-width="1.5" />
+    <circle cx="-18" cy="80" r="7" fill="#E6B422" />
+  </g>
+  <g id="savci" transform="translate(40 336)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#D9822B" />
+    <circle cx="0" cy="38" r="15" fill="#D9A67A" />
+    <ellipse cx="0" cy="25" rx="17" ry="9" fill="#2A9D8F" />
+    <path d="M10 30 L22 50 L12 46 Z" fill="#2A9D8F" />
+    <circle cx="-20" cy="90" r="9" fill="#8A6A3A" />
+    <rect x="-24" y="78" width="8" height="5" fill="#8A6A3A" />
+    <circle cx="-20" cy="90" r="3.5" fill="#E6B422" />
+  </g>
+  <g id="demir" transform="translate(120 336)">
+    <rect x="28" y="60" width="4" height="32" rx="1" fill="#7A5A3A" />
+    <rect x="22" y="54" width="16" height="10" rx="1.5" fill="#6C7A89" />
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#4A4A4A" />
+    <path d="M-15 60 L15 60 L18 104 L-18 104 Z" fill="#8B5A2B" />
+    <line x1="-15" y1="60" x2="-9" y2="52" stroke="#8B5A2B" stroke-width="2" />
+    <line x1="15" y1="60" x2="9" y2="52" stroke="#8B5A2B" stroke-width="2" />
+    <circle cx="0" cy="38" r="15" fill="#D9A67A" />
+    <path d="M-10 44 Q0 38 10 44" fill="none" stroke="#2B1B10" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M-15 31 Q-15 18 0 18 Q15 18 15 31 Z" fill="#B3392F" />
+    <path d="M13 26 L21 30 L14 32 Z" fill="#B3392F" />
+  </g>
+  <g id="cicek" transform="translate(200 336)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#9C4A2F" />
+    <path d="M-13 62 L13 62 L15 104 L-15 104 Z" fill="#F2EAD8" />
+    <circle cx="0" cy="38" r="15" fill="#E8B98C" />
+    <path d="M-13 29 Q-13 16 0 16 Q13 16 13 29 Z" fill="#5A7D9A" />
+    <rect x="-14" y="26" width="28" height="4" rx="2" fill="#3F5A72" />
+    <path d="M19 72 Q16 93 26 95 Q36 93 33 72 Z" fill="#C46A3A" />
+    <rect x="22" y="64" width="8" height="9" fill="#C46A3A" />
+    <path d="M33 76 Q40 80 33 87" fill="none" stroke="#8A4A2A" stroke-width="2" />
+  </g>
+  <g id="orhan" transform="translate(280 336)">
+    <g transform="translate(0 0.00) scale(1)">
+      <g fill="#3B2A24">
+        <ellipse cx="-12" cy="104" rx="8" ry="3" />
+        <ellipse cx="12" cy="104" rx="8" ry="3" />
+      </g>
+      <g fill="#743132">
+        <path d="M-26 94-21 53Q0 43 21 53L26 94 19 102H-19Z" />
+      </g>
+      <g fill="#BA863B">
+        <path d="M-24 87H24L25 91H-25Z" />
+      </g>
+      <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#743132" />
+      <g fill="#CA9870">
+        <circle cx="-22" cy="81" r="4" />
+        <circle cx="22" cy="81" r="4" />
+        <rect x="-5" y="45" width="10" height="9" rx="3" />
+      </g>
+      <circle cy="38" r="15" fill="#CA9870" />
+      <path d="M-12 41 Q-9 45-5.2 46 Q-3.4 49 0 49.2 Q3.4 49 5.2 46 Q9 45 12 41Q10 60 0 62q-10-2-12-21Z" fill="#706660" />
+      <g fill="#332821" />
+      <path d="M-19 32-22 15-10 22 0 8l10 14 12-7-3 17Z" fill="#BA863B" />
+      <path d="M-19 28H19v5H-19Z" fill="#8B4A2B" />
+      <circle cy="24" r="3" fill="#C14742" />
+      <path d="M-15 51 0 63l15-12" fill="none" stroke="#D8A958" stroke-width="2" />
+      <circle cy="63" r="3.5" fill="#D8A958" />
+    </g>
+  </g>
+  <g id="ahu" transform="translate(360 336)">
+    <g transform="translate(0 0.00) scale(1)">
+      <g fill="#3B2A24">
+        <ellipse cx="-12" cy="104" rx="8" ry="3" />
+        <ellipse cx="12" cy="104" rx="8" ry="3" />
+      </g>
+      <g fill="#327470">
+        <path d="M-26 94-21 53Q0 43 21 53L26 94 19 102H-19Z" />
+      </g>
+      <g fill="#D7A74C">
+        <path d="M-24 87H24L25 91H-25Z" />
+      </g>
+      <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#327470" />
+      <g fill="#DDA97E">
+        <circle cx="-22" cy="81" r="4" />
+        <circle cx="22" cy="81" r="4" />
+        <rect x="-5" y="45" width="10" height="9" rx="3" />
+      </g>
+      <path d="M-12 25Q-19 27-18 44l5 15-4 12 5 6 5-8-5-14 3-17m21-13q7 2 6 19l-5 15 4 12-5 6-5-8 5-14-3-17" fill="#393027" />
+      <circle cy="38" r="15" fill="#DDA97E" />
+      <g fill="#332821" />
+      <path d="M-15 36Q-20 20 0 19q18 0 16 17Q7 30 3 26q-7 7-18 10Z" fill="#393027" />
+      <path d="M-14 30Q0 19 14 30" stroke="#D7A74C" stroke-width="2" fill="none" />
+      <path d="M-7 53 0 65l7-12" fill="none" stroke="#D7A74C" stroke-width="1.3" />
+      <ellipse cy="66" rx="3" ry="4" fill="#A9A298" />
+    </g>
+  </g>
+  <g id="kutalmis" transform="translate(440 336)">
+    <g transform="translate(0 0.00) scale(1)">
+      <g fill="#3B2A24">
+        <ellipse cx="-12" cy="104" rx="8" ry="3" />
+        <ellipse cx="12" cy="104" rx="8" ry="3" />
+      </g>
+      <g fill="#415B77">
+        <path d="M-26 94-21 53Q0 43 21 53L26 94 19 102H-19Z" />
+      </g>
+      <g fill="#B79465">
+        <path d="M-24 87H24L25 91H-25Z" />
+      </g>
+      <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#415B77" />
+      <g fill="#CF9C70">
+        <circle cx="-22" cy="81" r="4" />
+        <circle cx="22" cy="81" r="4" />
+        <rect x="-5" y="45" width="10" height="9" rx="3" />
+      </g>
+      <circle cy="38" r="15" fill="#CF9C70" />
+      <path d="M-12 41 Q-9 45-5.2 46 Q-3.4 49 0 49.2 Q3.4 49 5.2 46 Q9 45 12 41Q10 60 0 62q-10-2-12-21Z" fill="#504C49" />
+      <g fill="#332821" />
+      <ellipse cy="25" rx="19" ry="9" fill="#F4EBD9" />
+      <path d="M-15 26Q0 20 15 26" fill="none" stroke="#B79465" stroke-width="2" />
+      <circle cy="20" r="3" fill="#415B77" />
+      <ellipse cx="1" cy="69" rx="6" ry="8" fill="#B79465" />
+      <path d="M-2 69h6" stroke="#415B77" stroke-width="2" />
+    </g>
+  </g>
+  <g id="eren" transform="translate(40 448)">
+    <g transform="translate(0 13.91) scale(0.87)">
+      <g fill="#3B2A24">
+        <ellipse cx="-12" cy="104" rx="8" ry="3" />
+        <ellipse cx="12" cy="104" rx="8" ry="3" />
+      </g>
+      <g fill="#394E6E">
+        <path d="M-26 94-21 53Q0 43 21 53L26 94 19 102H-19Z" />
+      </g>
+      <g fill="#ADB5C0">
+        <path d="M-24 87H24L25 91H-25Z" />
+      </g>
+      <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#394E6E" />
+      <g fill="#DBB389">
+        <circle cx="-22" cy="81" r="4" />
+        <circle cx="22" cy="81" r="4" />
+        <rect x="-5" y="45" width="10" height="9" rx="3" />
+      </g>
+      <circle cy="38" r="15" fill="#DBB389" />
+      <g fill="#332821" />
+      <path d="M-17 31Q-14 14 0 16q14-2 17 15Z" fill="#394E6E" />
+      <path d="M-17 30H17v3H-17Z" fill="#ADB5C0" />
+      <circle cy="19" r="2" fill="#ADB5C0" />
+      <path d="M-16 56 16 83l3-4-34-28Z" fill="#5E4532" />
+    </g>
+  </g>
+  <g id="turgut" transform="translate(200 560)">
+    <path d="M29 48 Q41 78 29 108" fill="none" stroke="#8B5A2B" stroke-width="4" stroke-linecap="round" />
+    <line x1="29" y1="48" x2="29" y2="108" stroke="#E8E8E8" stroke-width="1" />
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#6B4A2A" />
+    <rect x="-24" y="76" width="48" height="4" fill="#3B2A18" />
+    <rect x="-4" y="75" width="8" height="6" fill="#E6B422" />
+    <circle cx="0" cy="38" r="15" fill="#D9A67A" />
+    <path d="M-9 44 Q-6 48.7 0 48.9 Q6 48.7 9 44 Q0 56 -9 44 Z" fill="#4A3322" />
+    <path d="M-13 28 L-10 6 Q0 2 10 6 L13 28 Z" fill="#8B5A2B" />
+    <rect x="-16" y="23" width="32" height="8" rx="4" fill="#D9C9A3" />
+  </g>
+  <g id="batur" transform="translate(280 560)">
+    <g transform="translate(0 0.00) scale(1)">
+      <g fill="#3B2A24">
+        <ellipse cx="-12" cy="104" rx="8" ry="3" />
+        <ellipse cx="12" cy="104" rx="8" ry="3" />
+      </g>
+      <g fill="#79583A">
+        <path d="M-26 94-21 53Q0 43 21 53L26 94 19 102H-19Z" />
+      </g>
+      <g fill="#D2A256">
+        <path d="M-24 87H24L25 91H-25Z" />
+      </g>
+      <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#79583A" />
+      <g fill="#BD8D66">
+        <circle cx="-22" cy="81" r="4" />
+        <circle cx="22" cy="81" r="4" />
+        <rect x="-5" y="45" width="10" height="9" rx="3" />
+      </g>
+      <circle cy="38" r="15" fill="#BD8D66" />
+      <path d="M-12 41 Q-9 45-5.2 46 Q-3.4 49 0 49.2 Q3.4 49 5.2 46 Q9 45 12 41Q10 53 0 55q-10-2-12-14Z" fill="#493022" />
+      <g fill="#332821" />
+      <path d="M-19 30Q-19 13 0 12q19 1 19 18l-6 3 1 11-6-7-1-6H-7l-1 6-6 7 1-11Z" fill="#483527" />
+      <path d="M-13 25Q0 17 13 25" fill="none" stroke="#D2A256" stroke-width="3" />
+      <path d="M-20 50-26 64-8 69 0 60l8 9 18-5-6-14-20 6Z" fill="#583E2A" />
+      <circle cy="62" r="3" fill="#D2A256" />
+    </g>
+  </g>
+  <g id="mahmud" transform="translate(360 560)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#7A5A3A" />
+    <rect x="-15" y="64" width="30" height="40" fill="#C9A66B" />
+    <rect x="-27" y="62" width="54" height="4" fill="#3B2A18" />
+    <circle cx="0" cy="38" r="15" fill="#E8B98C" />
+    <path d="M-12 28 L-8 6 L8 6 L12 28 Z" fill="#C0392B" />
+  </g>
+  <g id="leyla" transform="translate(440 560)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#2A7F62" />
+    <line x1="-9" y1="50" x2="-12" y2="104" stroke="#E6B422" stroke-width="2" />
+    <line x1="0" y1="48" x2="0" y2="104" stroke="#E6B422" stroke-width="2" />
+    <line x1="9" y1="50" x2="12" y2="104" stroke="#E6B422" stroke-width="2" />
+    <path d="M-31 80 Q-33 97 -21 97 Q-9 97 -11 80 Z" fill="#8E2F4E" />
+    <rect x="-25" y="76" width="8" height="5" fill="#E6B422" />
+    <circle cx="0" cy="38" r="15" fill="#D9A67A" />
+    <ellipse cx="0" cy="24" rx="18" ry="10" fill="#E9D8A6" stroke="#C9B47E" stroke-width="1" />
+    <circle cx="0" cy="21" r="2.5" fill="#B3392F" />
+  </g>
+  <g id="korkut" transform="translate(200 672)">
+    <line x1="32" y1="52" x2="32" y2="108" stroke="#7A5A3A" stroke-width="3" stroke-linecap="round" />
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#B08D57" />
+    <circle cx="0" cy="38" r="15" fill="#E0B088" />
+    <path d="M-15 32 Q-16 20 0 20 Q16 20 15 32 Q10 24 0 24 Q-10 24 -15 32 Z" fill="#EDEDED" />
+    <path d="M-9 44 Q-6 48.7 0 48.9 Q6 48.7 9 44 Q0 60 -9 44 Z" fill="#EDEDED" />
+  </g>
+  <g id="yunus" transform="translate(280 672)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#6A4C93" />
+    <ellipse cx="0" cy="42" rx="20" ry="20" fill="#E6E6E6" />
+    <circle cx="0" cy="38" r="15" fill="#E0B088" />
+    <rect x="-15" y="26" width="30" height="4" fill="#C0392B" />
+    <line x1="-8" y1="26" x2="-11" y2="12" stroke="#E6B422" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="0" y1="26" x2="0" y2="9" stroke="#E6B422" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="8" y1="26" x2="11" y2="12" stroke="#E6B422" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="-22" cy="88" r="10" fill="#B9783A" stroke="#6B3E1D" stroke-width="2" />
+  </g>
+</svg>

@@ -38,6 +38,8 @@ public partial class DiyalogKutusu : KaydirmaKontrolu
     public IReadOnlyList<string> Sayfalar => _sayfalar;
     public bool Bitti { get; private set; }
     public bool Yaziyor => !_sayfaTamam;
+    internal (string Metin, int Gorunen, float Konum) KonusmaAkisi =>
+        Yaziyor ? (_metin.Text, _metin.VisibleCharacters, _gorunen) : default;
     /// <summary>Metin bitince kart sağa/sola kaydırılabilir (karar kartı). Sonuç ve mekân kartında kapalıdır.</summary>
     public bool Kaydirilabilir { get; set; }
     protected override bool HemenOnayla => Aninda;

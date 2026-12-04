@@ -403,6 +403,31 @@ Yüz animasyonu, çekimi tamamlanan ve bundan sonra hazırlanacak **her sinemati
 - [ ] Konuşmalı planlarda açık ve kapalı ağızdan, sessiz planlarda görünür yüz tepkilerinden oyun içi kare alındı. Varsa görsel kusur düzeltilip aynı anlar yeniden kontrol edildi.
 - [ ] Sahne zemini ekranı kenardan kenara dolduruyor. Konuşma kutusu alt kenarda, menü düğmesi sağ üst güvenli bölgede. Uzun telefon, 9:16 ve geniş pencerede odaktaki yüz ve eylem açıkta kalıyor.
 
+### Çekimsiz hikâye sahnelerinde mimik ve dudak animasyonu
+
+Normal hikâye akışında 138 çekimsiz karar kartının metni, A sonucu ve B sonucu [mimik planında](../game/Veri/Hikaye/senaryo_kart_mimikleri.json) kart veya düğüm kimliğiyle eşlenir. Her aşamadaki iki ifade sırasıyla kart sahibinin ve Aras’ın yüzünü tarif eder. C001’de Narin yaradan söz ederken endişeli, Aras ise yaslıdır. A sonucu ikisinin ifadesini yumuşatır. B sonucu yas duygusunu korur.
+
+Kartın gösterilen konuşmacısını senaryo oturumu belirler. Kriz kartında asıl kişi yoksa gelen İdris aynı konuşmayı devralır. Konuşmacı yoksa Aras yazıyı sessizce karşılar. A/B sonucu bir olayı anlatıyorsa görünür kişiler kapalı ağızla tepki verir. C076 ve C078’in geri çekilme girişleri ile C131 ve C133’ün B sonuçları kendi ifade çiftlerini seçer. Bölüm III rota görüşmelerinin replikleri mevcut sinematik planlarını kullanır. Görüşmeleri takip eden dört seçim kartı çekimsiz mimik planındadır.
+
+Konuşmacılar, replikler ve karar sonuçları [senaryo kartları](../game/Veri/Hikaye/Senaryo/ozel_kartlar.json) ve [Bölüm III karar düğümlerinde](../game/Veri/Hikaye/Senaryo/dugumler/ch03.json) yer alır.
+
+#### Kabul kontrolleri
+
+- [x] 138 kartın konuşma ve A/B mimikleri gerçek karar geçmişlerinden açıldı. Geri çekilme, tüccar desteği ve geçici koruma metinleri kendi ifadelerini seçti.
+- [x] Yazı akarken konuşanın açık ağzı ve dinleyenin kapalı ağzı gözlendi. Yazı tamamlanınca iki ağız dinlenme pozuna döndü.
+- [x] Normal hikâye, kart sonucu ve kayıt listesi üzerinden geçişler denendi. Narin’in kartındaki iki sonuç kendi yüz ifadesiyle yeniden açıldı. 96 tam oyundaki kararlara ve sonuçlara ait rapor önceki sürümle eşleşti.
+- [x] 31 portrede yedi ifadeyi açık ve kapalı ağızla gösteren 434 poz incelendi. Normal hikâyede Bölüm I–II kartlarının küçük ve uzun dikey ekranları kontrol edildi.
+
+#### Mimik eşlemesi tamamlanan kartlar
+
+- [x] Bölüm I · C001–C018
+- [x] Bölüm II · C019–C037
+- [x] Bölüm III · C038–C063 ve dört rota eşitliği kartı
+- [x] Bölüm IV · C064–C093 · Barış, Divan ve Kılıç rotaları
+- [x] Bölüm V · C094–C111
+- [x] Bölüm VI · C112–C126 · Siyasi ve kişisel sonuçlara bağlanan kartlar
+- [x] Ortak senaryo krizleri · C127–C134
+
 ### Sinematik sahnelerde el ve kol animasyonu
 
 Bölüm I–VI’daki mevcut ve yeni her çekimde karakterlerin el ve kol hareketleri plan plan incelenir. Repliğin, duygunun veya eylemin gerektirdiği jestler eklenir, mevcut hareketlerdeki görsel kusurlar düzeltilir. Sessiz planlar, koşullu dallar ve farklı portreler de incelenir. Jest gerekmeyen anlarda karakterin doğal dinlenme duruşu korunur.

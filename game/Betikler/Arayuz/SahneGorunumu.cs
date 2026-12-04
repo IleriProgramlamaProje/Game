@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using Krallik.Hikaye;
 
 /// <summary>
 /// Tam ekran sahne: mekân çizimi ve önündeki karakterler bütün ekranın arkasında durur; istatistik çubuğu
@@ -48,6 +49,7 @@ public partial class SahneGorunumu : Control
     private TextureRect _zemin, _hukumdar, _ziyaretci;
     private readonly List<TextureRect> _sakinler = new();
     private readonly List<Texture2D> _sakinDokulari = new();
+    private readonly Dictionary<TextureRect, HikayeKartPortresi> _kartPortreleri = new();
     private static readonly Dictionary<Texture2D, (Color ust, Color alt)> KenarRenkleri = new();
     private Tween _yuruyus;
     private float _olcek = 1;
@@ -85,6 +87,37 @@ public partial class SahneGorunumu : Control
         };
         _cizim.AddChild(resim);
         return resim;
+    }
+
+    internal void KartMimikleriniGoster(HikayeKartMimigi mimik, string oyuncu, Texture2D oyuncuDokusu,
+        string konusan, Texture2D konusanDokusu, DiyalogKutusu diyalog)
+    {
+        Func<(string Metin, int Gorunen, float Konum)> akis = mimik.Konusma ? () => diyalog.KonusmaAkisi : null;
+        bool oyuncuKonusuyor = oyuncu == konusan;
+        KartYuzu(_mekanModu ? _sakinler[0] : _hukumdar)
+            .Kur(oyuncu, oyuncuDokusu, oyuncuKonusuyor ? mimik.KartSahibi : mimik.Aras, 1,
+                oyuncuKonusuyor ? akis : null);
+        if (konusan != null && !oyuncuKonusuyor)
+            KartYuzu(_mekanModu ? _sakinler[1] : _ziyaretci).Kur(konusan, konusanDokusu, mimik.KartSahibi, -1, akis);
+    }
+
+    private HikayeKartPortresi KartYuzu(TextureRect portre)
+    {
+        if (_kartPortreleri.TryGetValue(portre, out var yuz)) return yuz;
+        yuz = new HikayeKartPortresi { Name = "KartMimigi" };
+        portre.AddChild(yuz);
+        _kartPortreleri.Add(portre, yuz);
+        return yuz;
+    }
+
+    internal void KartMimikleriniTemizle()
+    {
+        foreach (var yuz in _kartPortreleri.Values) yuz.Temizle();
+    }
+
+    internal void KartMimikleriniDuraklat(bool duraklat)
+    {
+        foreach (var yuz in _kartPortreleri.Values) yuz.Duraklat(duraklat);
     }
 
     private Func<Rect2> _alan;

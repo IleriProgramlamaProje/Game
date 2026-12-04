@@ -1,4 +1,4 @@
-"""Build the cinematic body atlas from the game's existing vector portraits."""
+"""Build the cinematic bodies and the card portraits from the existing vector art."""
 
 import json
 import re
@@ -70,6 +70,8 @@ ACCESSORIES = {
 BEARDED = {"aras", "aras_yolcu", "selim", "idris", "timur", "togan", "orhan", "kutalmis", "batur", "turgut", "korkut"}
 ARM_PATHS = ("M-19 52-28", "M-19 54 L-27", "M19 54 L27", "M-19 53l-9 23")
 MOUTH_START = re.compile(r"^M-(?:4|6|7|8|9|10) (?:41|43|44|45)(?:[Qq ])")
+ROUND_BEARD = re.compile(r"^M-9 44 Q0 (\d+) 9 44 Z$")
+ANGULAR_BEARD = "M-12 41q12 5 24 0"
 
 
 def plain_svg(path):
@@ -117,11 +119,43 @@ def take_portrait(path, actor, eyes):
     return root, translation, scale
 
 
+def take_card_portrait(path, actor):
+    root = plain_svg(path)
+    moustache = actor in {"alper", "sungur", "demir"}
+    eyes_removed = 0
+    for parent in root.iter():
+        for item in list(parent):
+            path_start = item.get("d", "")
+            eye = (item.tag == "circle" and item.get("cx") in ("-5", "5", "-4", "4")
+                   and item.get("cy") in ("35", "36", "37", "38"))
+            eyes_removed += eye
+            mouth = MOUTH_START.match(path_start) and not moustache and (
+                actor not in BEARDED or item.get("fill") == "none")
+            aras_face = actor == "aras" and path_start.startswith(("M-9 41", "M-8 41"))
+            if item.tag == "title" or eye or mouth or aras_face:
+                parent.remove(item)
+            elif actor in BEARDED and (beard := ROUND_BEARD.fullmatch(path_start)):
+                item.set("d", f"M-9 44 Q-6 48.7 0 48.9 Q6 48.7 9 44 Q0 {beard[1]} -9 44 Z")
+            elif actor in BEARDED and path_start.startswith(ANGULAR_BEARD):
+                item.set("d", "M-12 41 Q-9 45-5.2 46 Q-3.4 49 0 49.2 Q3.4 49 5.2 46 Q9 45 12 41"
+                         + path_start[len(ANGULAR_BEARD):])
+    if eyes_removed != 2:
+        raise ValueError(f"{actor} portresinde kaldırılacak iki sabit göz bulunmalı.")
+    if actor == "aras":
+        root.extend(list(plain_svg(CINEMATICS / "aras_mimik_alt_yuz.svg")))
+    return root
+
+
 def main():
     count = len(PORTRAIT_DETAILS) + 1
     height = ((count + COLUMNS - 1) // COLUMNS) * TILE_H
     sheet = ET.Element("svg", xmlns=NS, width=str(TILE_W * COLUMNS * 3), height=str(height * 3),
                        viewBox=f"0 0 {TILE_W * COLUMNS} {height}")
+    cards = ET.Element("svg", sheet.attrib)
+    card_actors = {person["id"] for person in json.loads(
+        (GAME / "Veri/Hikaye/Senaryo/karakterler.json").read_text(encoding="utf-8"))}
+    if missing := card_actors - PORTRAIT_DETAILS.keys():
+        raise ValueError(f"Kart portresi eksik: {sorted(missing)}")
     records = {}
 
     for actor, (source, sleeve, cuff, skin, eyes, mouth) in PORTRAIT_DETAILS.items():
@@ -130,6 +164,9 @@ def main():
         index = len(records)
         group = tile(sheet, index, actor)
         group.extend(list(svg))
+        if actor in card_actors:
+            portrait = take_card_portrait(PORTRAITS / f"{source}.svg", actor)
+            tile(cards, index, actor).extend(list(portrait))
         records[actor] = {"Index": index, "Kumas": sleeve, "Manset": cuff, "Ten": skin,
                           "GozY": eyes, "AgizY": mouth, "PortreY": translation, "PortreOlcegi": scale}
 
@@ -143,7 +180,9 @@ def main():
                         "GozY": 15.5, "AgizY": 21., "PortreY": 0., "PortreOlcegi": 1.}
 
     ET.indent(sheet, "  ")
+    ET.indent(cards, "  ")
     (CINEMATICS / "oyuncu_govdeleri.svg").write_text(ET.tostring(sheet, encoding="unicode") + "\n")
+    (CINEMATICS / "kart_portreleri.svg").write_text(ET.tostring(cards, encoding="unicode") + "\n")
     (GAME / "Veri/Hikaye/oyuncu_govdeleri.json").write_text(json.dumps(records, indent=2) + "\n")
 
 

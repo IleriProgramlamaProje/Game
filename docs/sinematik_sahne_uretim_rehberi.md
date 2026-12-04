@@ -222,6 +222,10 @@ Konuşan kimliği veya açık konuşan başlığı olan senaryo satırları alty
 
 Karar ekranında kamera alanını ekran boyutu ve güvenli alan belirler. Kaydırma, sonuç metni ve etki satırı bu alanı değiştirmez. Uzun kart metni, karakterlere ayrılan görüntüyü küçültmeden sayfalara bölünür. Sayfalama, kartın ölçülen metin alanını doldurur. Bir sayfa tamamlandığında devamı varsa sayfa sayacı ve dokunma yönergesi görünür. Son sayfa bitince aynı alan kaydırma ipucunu veya sonuç eylemini gösterir.
 
+Çekimsiz senaryo kartları [138 kartlık mimik planını](../game/Veri/Hikaye/senaryo_kart_mimikleri.json) kullanır. Her satırda konuşma, A sonucu ve B sonucu için kart sahibinin ardından Aras’ın yüz ifadesi verilir. Kriz kartının konuşmacısını etkin oturum belirler. Kart yazısı akarken yalnız görünür konuşmacının dudakları hareket eder. Sayfa tamamlandığında dudaklar dinlenme pozuna döner. Üçüncü kişi anlatımıyla yazılmış karar sonucu aynı portrelerde sessiz tepki kullanır.
+
+Mimikli kart portreleri, özgün çizimlerdeki kıyafet ve aksesuarlar korunarak sinematiklerle aynı göz, kaş ve ağız çizimiyle canlandırılır. Portre değişince `python3 araclar/sinematik/oyuncu_govdelerini_aktar.py` ile kart portrelerini yeniden üret. Bölüm kapsamı ve oyun içi kabul kontrolleri [geliştirme planında](oyun_gelistirme_plani.md#çekimsiz-hikâye-sahnelerinde-mimik-ve-dudak-animasyonu) yer alır.
+
 Hikâye kartlarının üst çubuğunda dört gösterge solda, Harita, Günlük ve Duraklat sağda aynı satırdadır. Bölüm bilgisi duraklatma menüsünde görülür. Harita, ortak krallık çizimindeki altı etkileşimli hedefi kullanır. Mekân ziyareti, göstergenin durumuna göre konuşma ve sahne tonu gösterir. Taht Salonu seçildiğinde açık kart ve okuma konumu geri gelir.
 
 Godot .NET kurulumu ve `GODOT` değişkeni için [Game README](../README.md) kullanılabilir. Aşağıdaki komutları Game deposunun kökünden çalıştır. Çizimleri oyunda görmek için editörde **F5** ile başlatıp normal hikâyeye gir. Grafik testleri, ulaşılması uzun süren çekimlerin karelerini de kaydeder.
