@@ -174,6 +174,16 @@ IV.01 ve IV.02’de Divan’ın başvuru kâğıdını, Kılıç rotasında çoc
 
 Normal hikâye testine `-- --uc-dort-cekim` eklendiğinde oyun Bölüm IV’ün üç rotasından geçip V.01’i kayıttan açar. Grafik çalıştırmalar Bölüm III ve IV için `game/.godot/testler/bolum_iii/` ve `game/.godot/testler/bolum_iv/` altında çekim karelerini, koşullu dalları ve konuşma pozlarını kaydeder.
 
+## Bölüm V ve VI’da mimik ve el-kol animasyonu
+
+[Bölüm V ve VI’nın mimik planı](../game/Betikler/Hikaye/HikayeBolumBesAltiOyunculugu.cs) ifadeleri çekim anına ve etkin hikâye koşullarına bağlar. Togan’ın teklife tepkisi, Elif’in arşivdeki akıbeti, Selim’in hükmü ve Selcen ile Ahu’nun kişisel kapanışları kendi yüz ifadeleriyle oynar. V.03’te çocuk Aras ile yetişkin Selim, VI.05’te bugünkü kardeşlerle genç portreleri, VI.10’da yaşlı Deniz kullanılır. G3’teki Deniz anlatımı ve VI.10’daki çınar, arşiv, pazar ve ev montajının anlatımı kadraj dışından gelir. Jenerik portreleri kendi kayıt cümleleriyle sırayla açılır.
+
+V.02’de Selcen’in kolyesini çıkarırken, masada bırakırken ve tekrar alırken elini ve dirseğini karşılaştır. Kolyenin kullanıldığı çekimlerde Selcen’in gövdesindeki sabit kolye çıkarılır. Tek kolye boyunda, elde veya masada çizilir. V.03’te Selim’in çocuk Aras’ın yazan bileğini yönlendirmesini, Elif’in su tasını bırakmasını ve V.04’te Selcen’in Kutalmış’ın uzanan elinden geri çekilmesini izle. V.07’de kayıp dalında Aras’ın Elif’in elini tutuşu ile güvenli dalda Elif’in yazan elini ayrı kontrol et. V.08’de mektubu yalnız etkin paylaşım dalında iki oyuncu arasında el değiştirirken izle. V.09 sonunda Aras yüzüğü takar ve pencereye yürür.
+
+VI.05’te bugünkü planda Aras’ın, anıda genç Togan’ın avucu diğerinin bileğini izler. Teması iki planda ayrı doğrula. VI.06–VI.07’de anlaşma belgelerini, mühürleri ve gönüllü devirde el değiştiren yüzüğü izle. VI.08’de aynadaki el, gerçek elin karşı tarafında aynı hareketi yapar. VI.09’da kolyenin veya taşın aktarımı, masaya bırakılması ve geri çekilmesi kişisel sona göre izlenir. VI.10’da kopuzun sapını ve telleri tutan elleri, son arşiv kaydını ve Narin’in sandığını kontrol et. Sancak, çınar ve başlık planlarında olay karakter kadrajı dışında oynar.
+
+Normal hikâye testine `-- --bes-alti-cekim` eklendiğinde oyun V.01’e önceki 134 kararla, VI.01’e 177 kararla ulaşır. Test, son iki bölümün çekimlerini normal hikâye arayüzünde ve gerçek karar geçmişlerinden yüklenen dallarda oynatır. Grafik çalıştırmada çekim kareleri `game/.godot/testler/bolum_v/` ve `game/.godot/testler/bolum_vi/` altında ekran boyutuna göre bulunur.
+
 ## Çizimden oyuna
 
 | Düzenlenecek şey | Kaynak |

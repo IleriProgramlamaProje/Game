@@ -1,0 +1,190 @@
+{
+  "content_version": "buyruk-senaryo-0.3.0",
+  "content_hash": "9afb5f2c814614c7f0f1ed67612a9ffec1364e41edab6b56a822c54b02cfd8de",
+  "onceki_gorsel_hash": "f541f1d3e5b96c030ae4c21ff67b68ff0c14970710b78aad681aad0d413a48ed",
+  "siyasi": {
+    "ic_toplam": 195,
+    "askeri_toplam": 195,
+    "asgari_yonetim": 35,
+    "asgari_ordu": 35,
+    "asgari_para": 25,
+    "anlasma_guveni": 65,
+    "ideal_ortak": 80,
+    "duzenli_devir_yonetimi": 15
+  },
+  "kriz_secenekleri": {
+    "C127": [
+      {
+        "id": "A",
+        "label": "Ortak kayıt kur",
+        "result": "İdris ve mevcut kâtipler tek karar defteri düzenler.",
+        "relation": {
+          "idris": 5
+        },
+        "gauge": {
+          "yonetim": 10
+        }
+      },
+      {
+        "id": "B",
+        "label": "Acil yetki ver",
+        "result": "Geçici olağanüstü meclis kurulur; yetkinin kimde olduğu açıkça belirtilir.",
+        "relation": {
+          "idris": -5
+        },
+        "gauge": {
+          "yonetim": 5
+        }
+      }
+    ],
+    "C128": [
+      {
+        "id": "A",
+        "label": "İtirazları kayda al",
+        "result": "Meclis düzenli itiraz oturumu başlatır.",
+        "relation": {},
+        "gauge": {
+          "yonetim": -10
+        }
+      },
+      {
+        "id": "B",
+        "label": "Sıkı düzeni sürdür",
+        "result": "İtirazlar resmî kanalda azalır, muhalefetin nedeni görünür kalır.",
+        "relation": {},
+        "gauge": {
+          "yonetim": -5
+        }
+      }
+    ],
+    "C129": [
+      {
+        "id": "A",
+        "label": "Geçici vergi kolaylığı",
+        "result": "Korkut köylülerle yeni ödeme günü belirler.",
+        "relation": {},
+        "gauge": {
+          "halk": 5,
+          "para": -5
+        }
+      },
+      {
+        "id": "B",
+        "label": "Erzak yardımı sağla",
+        "result": "Yiyecek dağıtılır, eski vergi yükünün çözümü daha sonra görüşülür.",
+        "relation": {},
+        "gauge": {
+          "halk": 10,
+          "para": -10
+        }
+      }
+    ],
+    "C130": [
+      {
+        "id": "A",
+        "label": "Beklentiyi açık konuş",
+        "result": "Mahmud teslimat sırasını duyurur.",
+        "relation": {},
+        "gauge": {
+          "halk": -5
+        }
+      },
+      {
+        "id": "B",
+        "label": "Ortak gönüllü iş kur",
+        "result": "Ustalar ve köylüler belirli işleri üstlenir; hazine başka kalemlerden pay ayırır.",
+        "relation": {},
+        "gauge": {
+          "halk": -5,
+          "para": -5
+        }
+      }
+    ],
+    "C131": [
+      {
+        "id": "A",
+        "label": "Ödemeyi planla",
+        "result": "Kemal vadesi gelen borçları açıkça sıralar.",
+        "relation": {},
+        "gauge": {
+          "para": 5,
+          "ordu": -5
+        }
+      },
+      {
+        "id": "B",
+        "label": "Ticaret avansı iste",
+        "result": "Savcı ve tüccarlar şartlı destek sunar.",
+        "relation": {},
+        "gauge": {
+          "para": 10,
+          "yonetim": -5
+        }
+      }
+    ],
+    "C132": [
+      {
+        "id": "A",
+        "label": "Üretime yatırım yap",
+        "result": "Ustalar ve köylüler yeni sipariş alır.",
+        "relation": {},
+        "gauge": {
+          "para": -10,
+          "halk": 5
+        }
+      },
+      {
+        "id": "B",
+        "label": "Yedek oluştur",
+        "result": "Hazine güvenli kalır; artan taleplerin bir kısmı bekler.",
+        "relation": {},
+        "gauge": {
+          "para": -5
+        }
+      }
+    ],
+    "C133": [
+      {
+        "id": "A",
+        "label": "Savunmayı yoğunlaştır",
+        "result": "Azalan birlikler kritik görevlerde korunur.",
+        "relation": {},
+        "gauge": {
+          "ordu": 5,
+          "para": -5
+        }
+      },
+      {
+        "id": "B",
+        "label": "Ortak destek iste",
+        "result": "Mevcut müttefiklerden geçici koruma talep edilir.",
+        "relation": {},
+        "gauge": {
+          "ordu": 5,
+          "halk": -5
+        }
+      }
+    ],
+    "C134": [
+      {
+        "id": "A",
+        "label": "Görevleri sınırla",
+        "result": "Komuta askerî alana döner.",
+        "relation": {},
+        "gauge": {
+          "ordu": -10,
+          "yonetim": 5
+        }
+      },
+      {
+        "id": "B",
+        "label": "Meclisle ortak çalış",
+        "result": "Yetkiler açık yazılır; askerî nüfuz sürer.",
+        "relation": {},
+        "gauge": {
+          "ordu": -5
+        }
+      }
+    ]
+  }
+}

@@ -13,11 +13,13 @@ public sealed record HikayeManifest(
     int SchemaVersion, string ContentVersion, string Baslangic, string Oyuncu,
     string KrizPolitikasi, string Deste, string[] DugumDosyalari, int CardSchemaVersion,
     string ContentHash, string OzelKartlar, bool Kesit = false, string[] OrtakDosyalar = null, string EpilogAlbumu = null,
-    string VarlikEnvanteri = null, string OncekiGorselHash = null);
+    string VarlikEnvanteri = null, string OncekiGorselHash = null, string OncekiDenge = null);
 public sealed record HikayeDenge(int Min, int Max, int Varsayilan, int Istenen, int Diger, int Belirsiz,
     HikayeSiyasiDenge Siyasi = null);
 public sealed record HikayeSiyasiDenge(int IcToplam, int AskeriToplam, int AsgariYonetim, int AsgariOrdu,
-    int AsgariPara, int AnlasmaGuveni, int IdealOrtak, int DuzenliDevirYonetimi);
+    int AsgariPara, int AnlasmaGuveni, int IdealOrtak, int DuzenliDevirYonetimi, int? CekismeliDevirYonetimi = null);
+internal sealed record HikayeOncekiDenge(string ContentVersion, string ContentHash, string OncekiGorselHash,
+    HikayeSiyasiDenge Siyasi, Dictionary<string, HikayeOzelSecenek[]> KrizSecenekleri);
 public sealed record HikayeKarakter(
     string Id, string Rol, string Isim, string Unvan, string Cinsiyet, string Portre,
     int? BaslangicIliskisi, string BaslangicDurumu, string[] BiyografiKayitlari, bool UnvanSonda)
@@ -130,6 +132,7 @@ public sealed partial class HikayePaketi
     public HikayeManifest Manifest { get; private init; }
     public string ContentHash { get; private set; }
     public HikayeDenge Denge { get; private init; }
+    internal HikayeOncekiDenge OncekiDenge { get; private init; }
     public Dictionary<string, HikayeKarakter> Karakterler { get; private init; }
     public Dictionary<string, HikayeKarakter> Roller { get; private init; }
     public Dictionary<int, HikayeChapter> Chapterlar { get; private init; }
@@ -205,6 +208,7 @@ public sealed partial class HikayePaketi
         {
             Manifest = manifest,
             Denge = Dosya<HikayeDenge>("denge.json"),
+            OncekiDenge = manifest.OncekiDenge == null ? null : Dosya<HikayeOncekiDenge>(YerelYol(manifest.OncekiDenge)),
             Karakterler = Indeks(katalog, k => k.Id, "karakter"),
             Roller = Indeks(katalog.Where(k => k.Rol != null), k => k.Rol, "rol"),
             Chapterlar = Indeks(Dosya<HikayeChapter[]>("chapterlar.json"), c => c.Id, "chapter"),

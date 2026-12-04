@@ -369,8 +369,48 @@
     "PortreY": 0.0,
     "PortreOlcegi": 1.0
   },
-  "kardes": {
+  "deniz_yasli": {
     "Index": 37,
+    "Kumas": "#1F6F78",
+    "Manset": "#9BB3A4",
+    "Ten": "#E0B088",
+    "GozY": 38,
+    "AgizY": 45.7,
+    "PortreY": 4.28,
+    "PortreOlcegi": 0.96
+  },
+  "korkut": {
+    "Index": 38,
+    "Kumas": "#B08D57",
+    "Manset": "#8E6B4D",
+    "Ten": "#E0B088",
+    "GozY": 37,
+    "AgizY": 46.2,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "yunus": {
+    "Index": 39,
+    "Kumas": "#6A4C93",
+    "Manset": "#AF8C66",
+    "Ten": "#E0B088",
+    "GozY": 38,
+    "AgizY": 45.4,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "selcen_kolyesiz": {
+    "Index": 40,
+    "Kumas": "#8E2F4E",
+    "Manset": "#C99F78",
+    "Ten": "#EBC09A",
+    "GozY": 38,
+    "AgizY": 45.7,
+    "PortreY": 0.0,
+    "PortreOlcegi": 1.0
+  },
+  "kardes": {
+    "Index": 41,
     "Kumas": "#CFBEA4",
     "Manset": "#AB936E",
     "Ten": "#D3A581",

@@ -2,6 +2,47 @@
 
 2 Aralık 2026 tarihli ilk beta ölçümü. Ders teslimi için mobil kabul emülatörde yapıldı. Güncel imzalı APK ve son ölçümler [M5 ders sürümü raporunda](m5_yayin.md) yer alır. [Geliştirici dokümanı](senaryo/Buyruk-Gelistirici-Dokumani.pdf), s. 23–26.
 
+## Son denge ayarı
+
+`buyruk-senaryo-0.3.1` paketi C127–C134 kriz etkilerini ve VI.06 siyasi eşiklerini günceller. Halk ve Para sıfıra düştüğünde toparlanma artar. Erzak yardımı daha hızlı toparlanma karşılığında hazineye ve yönetime yük bindirir. C131 B’de Savcı’nın güveni 45 ve üzerindeyse ticaret avansı Para’yı 20 artırır. Güven düşükse Kemal ödeme takvimi yapar ve Para 10 artar. C133 B’de güçlü askerî destek mevcut müttefik koşuluna bağlı kalır. Kaynağa bağlı A/B etiketleri ve temel sonuç cümleleri korunur. [Kriz kartları](../game/Veri/Hikaye/Senaryo/ozel_kartlar.json)
+
+VI.06’da iç destek için Divan toplamı 190 ve Yönetim 40, askerî destek için Kılıç toplamı 195 ve Ordu 40, reform için Para 30 gerekir. Düzenli devir Yönetim 15’te mümkün kalır. C123 B’de yetki boşluğuna rağmen zorunlu devrin gerçekleşebilmesi için Yönetim 30 aranır. Darbe etkinse C122’nin meclis güvencesine giden yolu başarılı savunma veya sahnede kabul edilmiş çekilme açar. Destek puanı tek başına olumlu siyasi sonuç doğurmaz. [Siyasi denge verisi](../game/Veri/Hikaye/Senaryo/denge.json)
+
+Aynı 96 tohum ve karar politikasıyla öncesi ve sonrası karşılaştırıldı. Karar politikası belirli dallara ulaşmayı hedefler.
+
+| Kontrol | Önce | Sonra |
+| --- | ---: | ---: |
+| Oyun başına kriz, medyan | 16 | 14 |
+| Oyun başına kriz, aralık | 8–23 | 5–20 |
+| 96 oyundaki toplam kriz | 1.523 | 1.326 |
+| C129 vakaları | 541 | 502 |
+| C131 vakaları | 640 | 495 |
+| Oyun başına karar, aralık | 199–201 | 199–201 |
+
+Testlerde üç rota, yedi siyasi final varyantı, altı kişisel kapanış, V.06’daki dokuz tutum birleşimi ve Elif’in beş akıbeti açıldı. Yeni dengeyle tam karar izi örnekleri Altın Çağ ideal için 41, mütevazı için 4, Demir Taht için 2, İki Sancak için 12, Kırık Taç için 0, Sessiz Veda için 24 ve Son Han için 1 numaralı tohumlardır. Meclis güvencesi tek başına sonuç kabul edildiğinde aktif krizi çözmeden mütevazı Altın Çağ’a ulaşan üç iz vardı. Güncel koşulla bu üç iz Son Han’a gider.
+
+Tempo raporu etkin çekim sürelerini, oyunun gösterdiği altyazı ve kart metinlerini, 55 harf/saniye yazı akışını ve 180 kelime/dakika okuma varsayımını kullanır. Tablo, kart başına ek düşünme süreleriyle hesaplanan tahminleri gösterir.
+
+| Kart başına düşünme | Tam hikâye medyanı |
+| --- | ---: |
+| 0 saniye | 1 sa 29 dk |
+| 30 saniye | 3 sa 9 dk |
+| 60 saniye | 4 sa 49 dk |
+| 90 saniye | 6 sa 29 dk |
+
+60 saniyelik senaryoda bölüm medyanları sırasıyla 28, 43, 55, 65, 62 ve 38 dakikadır. Oyuncunun 5–7 saat hedefindeki fiilî yeri, ağırlıklı olarak ne kadar karar düşünme süresi kullandığına bağlıdır.
+
+Önceki içeriğin başlangıç, 190. karar ve siyasi final kayıtları tam olay geçmişiyle açıldı. İlerletilen eski kayıtlar `0.3.0` eşiklerini ve kriz etkilerini korur. Yeni oturum `0.3.1` kurallarıyla başlar. [Önceki denge verisi](../game/Veri/Hikaye/Senaryo/denge_030.json)
+
+Tam hikâye ve normal arayüz testi 92.831 kontrolden geçti. Oyun paketlerinin içerik özetleri, senaryo kaynakları ve model bağlantısı testi doğrulandı. Godot başsız testin kapanışında ses kaynaklarıyla ilgili uyarıyı yine verdi.
+
+Game kökünde `GODOT` yolunu belirleyip karşılaştırmalı konfigürasyon raporunun güncel kısmını yeniden üretebilirsin.
+
+```sh
+dotnet build game/Game.csproj
+"$GODOT" --headless --path game res://Testler/HikayeTesti.tscn -- --senaryo --beta-raporu=/tmp/buyruk-denge-0.3.1.json
+```
+
 ## Doğrulama
 
 Godot .NET 4.7.2 ile 13 test sahnesi ve 3 hikâye paketi doğrulandı. Hikâye sahnesinde 81.914 kontrol, ortak kart sözleşmesiyle kardeş AI deposunda 113 test geçti. Dört içerik mührü doğrulandı. İmzalı ders içi Android APK’sında `game/Veri` altındaki JSON dosyalarının baytları ve senaryonun 43 varlık eşlemesinin derlenmiş hedefleri kontrol edildi. Görsel eşlemeler mevcut portreleri ve geçici çizimleri içeriyor.

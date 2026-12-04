@@ -34,7 +34,7 @@ def main():
     ortak_dosyalar = manifest.get("ortak_dosyalar")
     if ortak_dosyalar is not None and (args.ortak is None or not set(ortak_dosyalar) <= set(dosyalar)):
         parser.error("Manifestteki ortak dosyalar için geçerli --ortak dizini gerekli.")
-    for secimli in ("ozel_kartlar", "epilog_albumu", "varlik_envanteri"):
+    for secimli in ("ozel_kartlar", "epilog_albumu", "varlik_envanteri", "onceki_denge"):
         if manifest.get(secimli) is not None:
             dosyalar.append(manifest[secimli])
     ozetler = {"manifest.json": hashlib.sha256(HASH_ALANI.sub(rb'\g<1>' + b"0" * 64 + rb'\g<3>', manifest_bytes)).hexdigest()}

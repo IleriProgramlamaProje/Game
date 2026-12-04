@@ -24,8 +24,9 @@ public partial class HikayeAcilisSinematigi
     private void OyunculuguKur()
     {
         bool yeniCekimler = BolumUcDortMimikleri.TryGetValue(_sahneId, out var isaretler);
+        bool sonCekimler = BolumBesAltiMimikleri.TryGetValue(_sahneId, out var sonIsaretler);
         if (!KurulusSahnesi && !BosEyerSahnesi && !BolumBirPlanlari.ContainsKey(_sahneId)
-            && !BolumIkiPlanlari.ContainsKey(_sahneId) && !yeniCekimler) return;
+            && !BolumIkiPlanlari.ContainsKey(_sahneId) && !yeniCekimler && !sonCekimler) return;
 
         _govdeDokusu = GD.Load<Texture2D>(GovdeDosyasi);
         _sahnePortreleri ??= SahnePortreleriniOku(_govdeDokusu.GetWidth() / 6);
@@ -34,11 +35,12 @@ public partial class HikayeAcilisSinematigi
             : _bolumPlani.Kisiler;
 
         var plan = kisiler.ToDictionary(id => id, id => new MimikPlani(0, YuzIfadesi.Sakin));
-        if (yeniCekimler) BolumUcDortMimikleriniEkle(plan, isaretler);
+        if (sonCekimler) CekimMimikleriniEkle(plan, sonIsaretler, SonCekimIfadesi);
+        else if (yeniCekimler) CekimMimikleriniEkle(plan, isaretler, KosulluCekimIfadesi);
         else
             foreach (var duygu in OyunculukPlanlari[_sahneId])
                 plan[duygu.Oyuncu] = new MimikPlani(duygu.Bakis, duygu.Replikler);
-        if (_erenRahatladi) plan["eren"] = new MimikPlani(1, Gulumse);
+        if (_erenRahatladi && !sonCekimler) plan["eren"] = new MimikPlani(1, Gulumse);
         MimikleriKur(plan, _mimikYakinPlani);
     }
 
@@ -95,6 +97,8 @@ public partial class HikayeAcilisSinematigi
         if (BosEyerSahnesi && satir.KonusanId is "aras" or "togan" or "selcen") return satir.KonusanId + "_genc";
         if (_sahneId == "ch02_s01" && satir.KonusanId == "aras") return "aras_genc";
         if (_sahneId is "ch04_s03" or "ch04_s03_04" && satir.KonusanId == "aras") return "aras_yolcu";
+        if (_sahneId == "ch06_s07f" && satir.KonusanId == "aras" && Zaman >= 32) return "aras_yolcu";
+        if (_sahneId == "ch06_s10" && satir.KonusanId == "deniz") return "deniz_yasli";
         return satir.Portre ?? satir.KonusanId;
     }
 
@@ -148,7 +152,11 @@ public partial class HikayeAcilisSinematigi
         var solUst = donuk ? -oyuncu.GovdeBoyut / 2
             : oyuncu.Taban - new Vector2(oyuncu.GovdeBoyut.X * .5f, oyuncu.Boy);
         Rect2 alan = new(solUst, oyuncu.GovdeBoyut);
-        var kaynak = _sahnePortreleri[GovdeId(oyuncu.Id)].Bolge;
+        string atlasId = GovdeId(oyuncu.Id);
+        if (atlasId == "selcen" && _sahneId is "ch05_s02_03" or "ch05_s04" or "ch06_s09" or "ch06_s09_evlilik"
+            or "ch06_s09g1" or "ch06_s09g4" or "ch06_s09g6")
+            atlasId = "selcen_kolyesiz";
+        var kaynak = _sahnePortreleri[atlasId].Bolge;
         var hedef = new Rect2(alan.Position, new Vector2(alan.Size.X, alan.Size.Y * gorunenOran));
         kaynak.Size = new Vector2(kaynak.Size.X, kaynak.Size.Y * gorunenOran);
         DrawTextureRectRegion(_govdeDokusu, hedef, kaynak, oyuncu.Ton);

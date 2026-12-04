@@ -59,9 +59,11 @@ public sealed partial class HikayeOturumu
     {
         ["divan"] = Divan, ["kilic"] = Kilic, ["baris"] = R("suna") + R("savci") + R("batur")
     };
-    private HikayeSiyasiDenge SiyasiDenge => _paket.Denge.Siyasi;
+    private HikayeSiyasiDenge SiyasiDenge => _oncekiDenge?.Siyasi ?? _paket.Denge.Siyasi;
     private bool IcDestek => Divan >= SiyasiDenge.IcToplam && _devlet["yonetim"] >= SiyasiDenge.AsgariYonetim;
     private bool AskeriDestek => Kilic >= SiyasiDenge.AskeriToplam && _devlet["ordu"] >= SiyasiDenge.AsgariOrdu;
+    private bool MeclisGuvenceyiSaglayabilir => _oncekiDenge != null || !Oldu("darbe_aktif") ||
+        Oldu("v08_savunma") || Oldu("dis_cekilme_hazir");
     public HikayeIktidar? Iktidar => SiyasiSon switch
     {
         "kirik_tac" => HikayeIktidar.ZorunluTogan,
@@ -168,9 +170,9 @@ public sealed partial class HikayeOturumu
                 break;
             case "zorunlu_devir":
                 if (Oldu("c123_a") || Oldu("c123_b") && !IcDestek && !AskeriDestek &&
-                    _devlet["yonetim"] >= SiyasiDenge.DuzenliDevirYonetimi)
+                    _devlet["yonetim"] >= (SiyasiDenge.CekismeliDevirYonetimi ?? SiyasiDenge.DuzenliDevirYonetimi))
                     Olay("zorunlu_devir_oldu");
-                else if (IcDestek || AskeriDestek) Olay("iktidar_guvende");
+                else if (MeclisGuvenceyiSaglayabilir && (IcDestek || AskeriDestek)) Olay("iktidar_guvende");
                 break;
             case "gonullu_devir":
                 if (Oldu("c124_a")) Olay("gonullu_devir_oldu");
@@ -246,7 +248,7 @@ public sealed partial class HikayeOturumu
             Olay("dis_cekilme_hazir");
         }
         if (Oldu("darbe_onlendi") || Oldu("darbe_uzlasildi") || Oldu("savunma_rapor_hazir") ||
-            Oldu("c122_a") && (IcDestek || AskeriDestek))
+            Oldu("c122_a") && MeclisGuvenceyiSaglayabilir && (IcDestek || AskeriDestek))
             Olay("iktidar_guvence_hazir");
     }
 

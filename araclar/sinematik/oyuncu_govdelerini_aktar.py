@@ -50,11 +50,16 @@ PORTRAIT_DETAILS = {
     "mahmud": ("ahi_babasi", "#7A5A3A", "#C9A66B", "#E8B98C", 38, 45.7),
     "leyla": ("tuccar", "#2A7F62", "#D4AD63", "#D9A67A", 37, 45.7),
     "aras_yolcu": ("aras_yolcu", "#8A7460", "#AB927B", "#E8B98C", 35, 43.75),
+    "deniz_yasli": ("senaryo_deniz_yasli", "#1F6F78", "#9BB3A4", "#E0B088", 38, 45.7),
+    "korkut": ("koy_yaslisi", "#B08D57", "#8E6B4D", "#E0B088", 37, 46.2),
+    "yunus": ("kam_ata", "#6A4C93", "#AF8C66", "#E0B088", 38, 45.4),
+    "selcen_kolyesiz": ("valide_hatun", "#8E2F4E", "#C99F78", "#EBC09A", 38, 45.7),
 }
 
 # Element coordinates identify baked-in accessories within the original drawings.
 ACCESSORIES = {
     "idris": {"14"}, "elif": {"10", "14", "33"},
+    "deniz_yasli": {"M-8 79", "-13"}, "korkut": {"32"}, "yunus": {"-22"},
     "suna": {"-34"}, "gokce": {"M29 72", "30"}, "deniz": {"-8", "-13"},
     "kaya": {"M33 108"}, "kemal": {"12", "16", "-18"},
     "demir": {"28", "22"}, "cicek": {"M19 72", "22", "M33 76"},
@@ -62,7 +67,7 @@ ACCESSORIES = {
     "turgut": {"M29 48", "29"}, "leyla": {"M-31 80", "-25"},
 }
 
-BEARDED = {"aras", "aras_yolcu", "selim", "idris", "timur", "togan", "orhan", "kutalmis", "batur", "turgut"}
+BEARDED = {"aras", "aras_yolcu", "selim", "idris", "timur", "togan", "orhan", "kutalmis", "batur", "turgut", "korkut"}
 ARM_PATHS = ("M-19 52-28", "M-19 54 L-27", "M19 54 L27", "M-19 53l-9 23")
 MOUTH_START = re.compile(r"^M-(?:4|6|7|8|9|10) (?:41|43|44|45)(?:[Qq ])")
 
@@ -93,8 +98,9 @@ def take_portrait(path, actor, eyes):
             static_eye = item.tag == "circle" and x in ("-5", "5", "-4", "4") and y == str(eyes)
             static_hand = item.tag == "circle" and ((x in ("-22", "22") and y == "81")
                                                     or (actor == "aras_yolcu" and x in ("-23", "23") and y == "80"))
+            sabit_kolye = actor == "selcen_kolyesiz" and item.tag == "circle" and x == "0" and y == "58"
             static_mouth = MOUTH_START.match(d) and (actor not in BEARDED or item.get("fill") == "none")
-            if item.tag == "title" or accessory or static_eye or static_hand or static_mouth or d.startswith(ARM_PATHS):
+            if item.tag == "title" or accessory or static_eye or static_hand or static_mouth or sabit_kolye or d.startswith(ARM_PATHS):
                 parent.remove(item)
 
     if actor in {"aras", "aras_yolcu"}:

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Godot;
 
@@ -16,12 +17,13 @@ public partial class HikayeAcilisSinematigi
         }
     }
 
-    private void BolumUcDortMimikleriniEkle(Dictionary<string, MimikPlani> plan, CekimDuygusu[] isaretler)
+    private static void CekimMimikleriniEkle(Dictionary<string, MimikPlani> plan, CekimDuygusu[] isaretler,
+        Func<CekimDuygusu, YuzIfadesi> ifade)
     {
         foreach (var oyuncu in isaretler)
             plan[oyuncu.Oyuncu] = new MimikPlani(oyuncu.Bakis, oyuncu.Ilk)
             {
-                CekimIfadesi = () => KosulluCekimIfadesi(oyuncu)
+                CekimIfadesi = () => ifade(oyuncu)
             };
     }
 

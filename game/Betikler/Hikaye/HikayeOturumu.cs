@@ -24,6 +24,8 @@ public sealed record HikayeKartGosterimi(
 public sealed partial class HikayeOturumu
 {
     private readonly HikayePaketi _paket;
+    private readonly HikayeOncekiDenge _oncekiDenge;
+    private string IcerikSurumu => _oncekiDenge?.ContentVersion ?? _paket.Manifest.ContentVersion;
     private readonly Dictionary<string, int> _devlet = Gostergeler.Siralama.ToDictionary(k => k, _ => 50);
     private readonly Dictionary<string, int> _iliski;
     private readonly Dictionary<string, string> _yasam;
@@ -103,9 +105,10 @@ public sealed partial class HikayeOturumu
 
     public HikayeOturumu(HikayePaketi paket, ulong seed) : this(paket, seed, Guid.NewGuid()) { }
 
-    private HikayeOturumu(HikayePaketi paket, ulong seed, Guid runId)
+    private HikayeOturumu(HikayePaketi paket, ulong seed, Guid runId, HikayeOncekiDenge oncekiDenge = null)
     {
         _paket = paket;
+        _oncekiDenge = oncekiDenge;
         Seed = _rastgele = seed;
         RunId = runId;
         _iliski = paket.Karakterler.Values.Where(k => HikayePaketi.IliskiTutulur(k.Id))
@@ -118,6 +121,7 @@ public sealed partial class HikayeOturumu
     private HikayeOturumu(HikayeOturumu kaynak)
     {
         _paket = kaynak._paket;
+        _oncekiDenge = kaynak._oncekiDenge;
         RunId = kaynak.RunId;
         Seed = kaynak.Seed;
         _devlet = new(kaynak._devlet);
@@ -272,8 +276,8 @@ public sealed partial class HikayeOturumu
         var kaynakYon = _ters ? (yon == HikayeYon.Sol ? HikayeYon.Sag : HikayeYon.Sol) : yon;
         var krizler = SonKontrolu.Bul(_devlet).ToArray();
         _kararlar.Add(new(_kararlar.Count + 1, Dugum.Id, kartId, kaynakYon, yon,
-            normal == null ? _paket.Manifest.ContentVersion :
-                $"{_paket.Manifest.ContentVersion}/kart-v{_paket.Manifest.CardSchemaVersion}" +
+            normal == null ? IcerikSurumu :
+                $"{IcerikSurumu}/kart-v{_paket.Manifest.CardSchemaVersion}" +
                 (_modelKarti == null ? "" : "/model"),
             devletFarki, iliskiFarki, Yerlestir(secenek.Sonuc), krizler, kimlik,
             _girdiler.Count + 1, kaynakYon == HikayeYon.Sol ? "A" : "B", new(secenek.DevletEtkisi), iliski));

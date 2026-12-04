@@ -493,52 +493,52 @@ Her kutu bir sinematik düğümü gösterir. Sahnenin kutusu, mimik ve dudak ani
 
 #### Bölüm V
 
-- [ ] V.01 · `ch05_s01`
-- [ ] V.02 · `ch05_s02`
-- [ ] V.02 · `ch05_s02_03`
-- [ ] V.03 · `ch05_s03`
-- [ ] V.03 · `ch05_s03_04`
-- [ ] V.04 · `ch05_s04`
-- [ ] V.05 · `ch05_s05`
-- [ ] V.06 · `ch05_s06`
-- [ ] V.07 · `ch05_s07`
-- [ ] V.08 · `ch05_s08`
-- [ ] V.08 · Güvenlik çekimi · `ch05_s08_guvenlik`
-- [ ] V.09 · `ch05_s09`
-- [ ] V.09 · `ch05_s09_03`
+- [x] V.01 · `ch05_s01`
+- [x] V.02 · `ch05_s02`
+- [x] V.02 · `ch05_s02_03`
+- [x] V.03 · `ch05_s03`
+- [x] V.03 · `ch05_s03_04`
+- [x] V.04 · `ch05_s04`
+- [x] V.05 · `ch05_s05`
+- [x] V.06 · `ch05_s06`
+- [x] V.07 · `ch05_s07`
+- [x] V.08 · `ch05_s08`
+- [x] V.08 · Güvenlik çekimi · `ch05_s08_guvenlik`
+- [x] V.09 · `ch05_s09`
+- [x] V.09 · `ch05_s09_03`
 
 #### Bölüm VI
 
-- [ ] VI.01 · `ch06_s01`
-- [ ] VI.02 · `ch06_s02`
-- [ ] VI.03 · `ch06_s03`
-- [ ] VI.03 · `ch06_s03_03`
-- [ ] VI.04 · `ch06_s04`
-- [ ] VI.05 · `ch06_s05`
-- [ ] VI.06 · `ch06_s06`
-- [ ] VI.06 · `ch06_s06_04`
-- [ ] VI.06 · `ch06_s06_son_meclis`
-- [ ] VI.06 · Zorunlu devir görüşmesi · `ch06_s06_devir_zorunlu`
-- [ ] VI.06 · Gönüllü devir görüşmesi · `ch06_s06_devir_gonullu`
-- [ ] VI.07A · `ch06_s07a`
-- [ ] VI.07B · `ch06_s07b`
-- [ ] VI.07C · `ch06_s07c`
-- [ ] VI.07D · `ch06_s07d`
-- [ ] VI.07E · `ch06_s07e`
-- [ ] VI.07F · `ch06_s07f`
-- [ ] VI.08 · `ch06_s08`
-- [ ] VI.09 · `ch06_s09`
-- [ ] VI.09 · `ch06_s09_evlilik`
-- [ ] VI.09 · `ch06_s09_03`
-- [ ] VI.09 · `ch06_s09_ahu`
-- [ ] VI.09G1 · `ch06_s09g1`
-- [ ] VI.09G2 · `ch06_s09g2`
-- [ ] VI.09G3 · `ch06_s09g3`
-- [ ] VI.09G4 · `ch06_s09g4`
-- [ ] VI.09G5 · `ch06_s09g5`
-- [ ] VI.09G6 · `ch06_s09g6`
-- [ ] VI.10 · `ch06_s10`
-- [ ] Karakter albümü · `karakter_albumu`
+- [x] VI.01 · `ch06_s01`
+- [x] VI.02 · `ch06_s02`
+- [x] VI.03 · `ch06_s03`
+- [x] VI.03 · `ch06_s03_03`
+- [x] VI.04 · `ch06_s04`
+- [x] VI.05 · `ch06_s05`
+- [x] VI.06 · `ch06_s06`
+- [x] VI.06 · `ch06_s06_04`
+- [x] VI.06 · `ch06_s06_son_meclis`
+- [x] VI.06 · Zorunlu devir görüşmesi · `ch06_s06_devir_zorunlu`
+- [x] VI.06 · Gönüllü devir görüşmesi · `ch06_s06_devir_gonullu`
+- [x] VI.07A · `ch06_s07a`
+- [x] VI.07B · `ch06_s07b`
+- [x] VI.07C · `ch06_s07c`
+- [x] VI.07D · `ch06_s07d`
+- [x] VI.07E · `ch06_s07e`
+- [x] VI.07F · `ch06_s07f`
+- [x] VI.08 · `ch06_s08`
+- [x] VI.09 · `ch06_s09`
+- [x] VI.09 · `ch06_s09_evlilik`
+- [x] VI.09 · `ch06_s09_03`
+- [x] VI.09 · `ch06_s09_ahu`
+- [x] VI.09G1 · `ch06_s09g1`
+- [x] VI.09G2 · `ch06_s09g2`
+- [x] VI.09G3 · `ch06_s09g3`
+- [x] VI.09G4 · `ch06_s09g4`
+- [x] VI.09G5 · `ch06_s09g5`
+- [x] VI.09G6 · `ch06_s09g6`
+- [x] VI.10 · `ch06_s10`
+- [x] Karakter albümü · `karakter_albumu`
 
 ## 9. Git, iş takibi ve dönem teslimi
 
@@ -574,6 +574,10 @@ Aşağıdakiler bu planla kendiliğinden kesinleşmez:
 - İki ekibin onaylayacağı `api.md` — H5.
 
 Bu kararlar toplantıda netleştiğinde ilgili görev, test ve merkezî karar günlüğü birlikte güncellenir.
+
+### Son denge uygulama kaydı
+
+`buyruk-senaryo-0.3.1` ile sekiz kriz kartının dengesi ve VI.06 siyasi eşikleri gözden geçirildi. Eski oturumlar kendi denge sürümleriyle açılır. 96 tam oynanışın karşılaştırması, siyasi son izleri ve süre tahminleri [M4 son denge raporunda](m4_beta.md#son-denge-ayarı) yer alır.
 
 ### M6 uygulama kaydı
 

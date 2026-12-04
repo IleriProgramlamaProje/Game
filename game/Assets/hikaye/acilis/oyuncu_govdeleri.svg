@@ -532,7 +532,50 @@
     <path d="M-14 27q12-8 24-6m-19 8q9-6 18-5" stroke="#a5988a" stroke-width="1.2" opacity=".45" fill="none" />
     <path d="M-18 49q17 10 36 2l-11 11-14-4z" fill="#9a856e" />
   </g>
-  <g id="kardes" transform="translate(120 672)">
+  <g id="deniz_yasli" transform="translate(120 672)">
+    <g transform="translate(0 4.28) scale(0.96)">
+      <g fill="#3B2A24">
+        <ellipse cx="-12" cy="104" rx="8" ry="3" />
+        <ellipse cx="12" cy="104" rx="8" ry="3" />
+      </g>
+      <g fill="#1F6F78">
+        <path d="M-26 94-21 53Q0 43 21 53L26 94 19 102H-19Z" />
+      </g>
+      <g fill="#B3392F">
+        <path d="M-24 87H24L25 91H-25Z" />
+      </g>
+      <g fill="#E0B088">
+        <rect x="-5" y="45" width="10" height="9" rx="3" />
+      </g>
+      <circle cy="38" r="15" fill="#E0B088" />
+      <path d="M-12 41q12 5 24 0Q10 60 0 62q-10-2-12-21Z" fill="#D5CEC0" />
+      <g fill="#332821" />
+      <path d="M-16 29Q-4 7 16 29Z" fill="#B3392F" />
+      <path d="M10 20q12-6 14 3" fill="none" stroke="#B3392F" stroke-width="3" stroke-linecap="round" />
+    </g>
+  </g>
+  <g id="korkut" transform="translate(200 672)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#B08D57" />
+    <circle cx="0" cy="38" r="15" fill="#E0B088" />
+    <path d="M-15 32 Q-16 20 0 20 Q16 20 15 32 Q10 24 0 24 Q-10 24 -15 32 Z" fill="#EDEDED" />
+    <path d="M-9 44 Q0 60 9 44 Z" fill="#EDEDED" />
+  </g>
+  <g id="yunus" transform="translate(280 672)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#6A4C93" />
+    <ellipse cx="0" cy="42" rx="20" ry="20" fill="#E6E6E6" />
+    <circle cx="0" cy="38" r="15" fill="#E0B088" />
+    <rect x="-15" y="26" width="30" height="4" fill="#C0392B" />
+    <line x1="-8" y1="26" x2="-11" y2="12" stroke="#E6B422" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="0" y1="26" x2="0" y2="9" stroke="#E6B422" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="8" y1="26" x2="11" y2="12" stroke="#E6B422" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+  <g id="selcen_kolyesiz" transform="translate(360 672)">
+    <path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#8E2F4E" />
+    <path d="M-21 66 Q-23 22 0 20 Q23 22 21 66 Z" fill="#F3E6EE" />
+    <circle cx="0" cy="38" r="15" fill="#EBC09A" />
+    <path d="M-11 27 L-7 15 L0 23 L7 15 L11 27 Z" fill="#E6B422" />
+  </g>
+  <g id="kardes" transform="translate(440 672)">
     <g transform="translate(-40 0) scale(.701754 .516129)">
       <defs>
         <linearGradient id="cloth">

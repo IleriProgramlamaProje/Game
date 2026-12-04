@@ -341,7 +341,7 @@ public partial class HikayeEkrani : Control
         {
             case HikayeAsama.Kart:
                 _devam.Hide();
-                KimligiGoster(kart.KonusanId, KartMetni(kart.Metin), KartMekani(), null, true);
+                KimligiGoster(kart.KonusanId, KartMetni(_oturum, kart.Metin), KartMekani(), null, true);
                 Onizle(0);
                 _diyalog.GrabFocus(true);
                 break;
@@ -386,7 +386,7 @@ public partial class HikayeEkrani : Control
         IlerlemeDugmesi();
     }
 
-    private static HikayeSahne DevirGorusmesi(string kart) => kart switch
+    internal static HikayeSahne DevirGorusmesi(string kart) => kart switch
     {
         "C123" => new("ch06_s06_devir_zorunlu", null,
         [
@@ -425,10 +425,10 @@ public partial class HikayeEkrani : Control
         MetinYerlestirici.Yerlestir(satir.Metin, "Beyim"), satir.Mekan ?? "taht_salonu", satir.Portre,
         satir.Hareket != "sabit" && !_ziyaretciHareketiniAtla, satir.KonusanBasligi);
 
-    private string KartMetni(string metin)
+    internal static string KartMetni(HikayeOturumu oturum, string metin)
     {
-        if (!_oturum.OlayGerceklesti("sinir_ateskes")) return metin;
-        return _oturum.AktifOzelKartId switch
+        if (!oturum.OlayGerceklesti("sinir_ateskes")) return metin;
+        return oturum.AktifOzelKartId switch
         {
             "C076" => "Birlikler geri çekildi. Önceki sınır olaylarından kalan yaralılara dönelim. " + metin,
             "C078" => "Geri çekilme tamamlandı. Önceki sınır olaylarının hesabı hâlâ açık. " + metin,
@@ -545,18 +545,20 @@ public partial class HikayeEkrani : Control
         else
         {
             string kimlik = _gosterilenKimlik;
-            if (_secim == HikayeSecimi.Senaryo && _oturum is { Asama: HikayeAsama.Sonuc, AktifOzelKartId: "C110" } &&
-                !_oturum.OlayGerceklesti("darbe_aktif"))
+            if (_secim == HikayeSecimi.Senaryo && SessizGuvenlikCekimi(_oturum) is { } guvenlik)
             {
                 // Kriz önlendiyse koşullu güvenlik düğümü atlanır. Sessiz çekim aynı sonuç kaydı üzerinden oynar.
-                var guvenlik = _paket.Sahneler["ch05_s08_guvenlik"];
-                SinematigiOynat(guvenlik with { Satirlar = [] }, () => Isle(oturum => oturum.DevamEt(kimlik)));
+                SinematigiOynat(guvenlik, () => Isle(oturum => oturum.DevamEt(kimlik)));
                 return;
             }
             Isle(oturum => oturum.DevamEt(kimlik));
         }
         IlerlemeDugmesi();
     }
+
+    internal static HikayeSahne SessizGuvenlikCekimi(HikayeOturumu oturum) =>
+        oturum is { Asama: HikayeAsama.Sonuc, AktifOzelKartId: "C110" } && !oturum.OlayGerceklesti("darbe_aktif")
+            ? oturum.Paket.Sahneler["ch05_s08_guvenlik"] with { Satirlar = [] } : null;
 
     private void IlerlemeDugmesi()
     {

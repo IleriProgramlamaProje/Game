@@ -15,6 +15,15 @@ public partial class HikayeTesti : Node
     {
         try
         {
+            if (OS.GetCmdlineUserArgs().Contains("--bes-alti-cekim"))
+            {
+                TamSenaryo();
+                await TamSenaryoArayuzu(sonIkiCekim: true);
+                await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                GD.Print($"BÖLÜM V–VI ÇEKİMLERİ BAŞARILI ({_kontrol} kontrol)");
+                GetTree().Quit();
+                return;
+            }
             if (OS.GetCmdlineUserArgs().Contains("--uc-dort-cekim"))
             {
                 TamSenaryo();

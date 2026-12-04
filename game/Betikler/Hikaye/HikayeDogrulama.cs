@@ -13,11 +13,7 @@ public sealed partial class HikayePaketi
             Denge.Istenen > 0 && Denge.Diger < 0 && Denge.Belirsiz == 0, "İlişki dengesi geçersiz.");
         if (Manifest.KrizPolitikasi == "kuyrukla")
         {
-            var siyasi = Denge.Siyasi;
-            Sart(siyasi != null && siyasi.IcToplam is >= 0 and <= 300 && siyasi.AskeriToplam is >= 0 and <= 300 &&
-                new[] { siyasi.AsgariYonetim, siyasi.AsgariOrdu, siyasi.AsgariPara, siyasi.AnlasmaGuveni,
-                    siyasi.IdealOrtak, siyasi.DuzenliDevirYonetimi }.All(n => n is >= 0 and <= 100),
-                "Siyasi denge ve prototip eşikleri geçersiz.");
+            SiyasiDengeyiDogrula(Denge.Siyasi);
         }
         Sart(roller.SetEquals(Roller.Keys), "Karakter kataloğu mevcut rollerin her birini kapsamalı.");
         Sart(Roller.Count == 23 && (!yayin || Karakterler.Count == 31) &&
@@ -126,6 +122,22 @@ public sealed partial class HikayePaketi
         }
         if (Manifest.KrizPolitikasi == "kuyrukla")
             Sart(Enumerable.Range(127, 8).All(n => OzelKartlar.ContainsKey($"C{n}")), "Kriz kuyruğu sekiz kart gerektirir.");
+        if (OncekiDenge is { } onceki)
+        {
+            bool GecerliOzet(string ozet) => ozet is { Length: 64 } && ozet != Manifest.ContentHash &&
+                ozet.All(c => c is >= '0' and <= '9' or >= 'a' and <= 'f');
+            var krizKimlikleri = OzelKartlar.Values.Where(k => k.Kind == "crisis").Select(k => k.Id).ToHashSet();
+            Sart(tamAnlati && Kart.GecerliKimlik(onceki.ContentVersion) && onceki.ContentVersion != Manifest.ContentVersion &&
+                GecerliOzet(onceki.ContentHash) && GecerliOzet(onceki.OncekiGorselHash) &&
+                onceki.ContentHash != onceki.OncekiGorselHash && onceki.KrizSecenekleri != null &&
+                krizKimlikleri.SetEquals(onceki.KrizSecenekleri.Keys), "Önceki denge paketinin sürümü, özeti veya kriz kartları geçersiz.");
+            SiyasiDengeyiDogrula(onceki.Siyasi);
+            foreach (var (id, secenekler) in onceki.KrizSecenekleri)
+            {
+                Sart(secenekler is [{ Id: "A" }, { Id: "B" }], $"{id}: önceki kriz seçenekleri geçersiz.");
+                foreach (var secenek in secenekler) SecenegiDogrula(secenek.Etki, id);
+            }
+        }
         foreach (var d in Dugumler.Values)
         {
             Sart(d.SourceRef == null || Kart.GecerliKimlik(d.SourceRef), $"{d.Id}: kaynak referansı geçersiz.");
@@ -350,6 +362,13 @@ public sealed partial class HikayePaketi
     }
 
     internal static int Seviye(string seviye) => seviye switch { "soylenti" => 1, "taniklik" => 2, "dogrulanmis" => 3, _ => 0 };
+
+    private static void SiyasiDengeyiDogrula(HikayeSiyasiDenge siyasi) =>
+        Sart(siyasi != null && siyasi.IcToplam is >= 0 and <= 300 && siyasi.AskeriToplam is >= 0 and <= 300 &&
+            new[] { siyasi.AsgariYonetim, siyasi.AsgariOrdu, siyasi.AsgariPara, siyasi.AnlasmaGuveni,
+                siyasi.IdealOrtak, siyasi.DuzenliDevirYonetimi }.All(n => n is >= 0 and <= 100) &&
+            (siyasi.CekismeliDevirYonetimi == null || siyasi.CekismeliDevirYonetimi >= siyasi.DuzenliDevirYonetimi &&
+                siyasi.CekismeliDevirYonetimi <= 100), "Siyasi denge eşikleri geçersiz.");
 
     private void Varlik(string id, string sahip, bool bosOlabilir = false) =>
         Sart(id == null ? bosOlabilir : Varliklar.ContainsKey(id), $"{sahip}: bilinmeyen varlık {id}");

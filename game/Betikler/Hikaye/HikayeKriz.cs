@@ -58,13 +58,20 @@ public sealed partial class HikayeOturumu
 
     private HikayeSecenek KrizSecenegi(HikayeOzelKart kart, HikayeYon yon)
     {
-        var secim = kart.Options[(int)yon].Etki;
+        var secimler = _oncekiDenge?.KrizSecenekleri[kart.Id] ?? kart.Options;
+        var secim = secimler[(int)yon].Etki;
+        if (_oncekiDenge == null && kart.Id == "C131" && yon == HikayeYon.Sag && R("savci") < 45)
+            return secim with
+            {
+                DevletEtkisi = new() { ["para"] = 10, ["yonetim"] = -5 },
+                Sonuc = "Savcı yeterli güvence bulamadığı için avans vermedi. Kemal, tüccarlarla ödemeleri takside bağladı."
+            };
         if (kart.Id == "C133" && yon == HikayeYon.Sag)
         {
             bool muttefik = Oldu("c108_a") && R("batur") >= 65 ||
                 Oldu("darbe_uzlasildi") && R("kutalmis") >= 65 && _yasam["kutalmis"] == "canli";
             return muttefik
-                ? secim with { DevletEtkisi = new() { ["ordu"] = 10, ["yonetim"] = -5 } }
+                ? secim with { DevletEtkisi = new() { ["ordu"] = _oncekiDenge == null ? 20 : 10, ["yonetim"] = -5 } }
                 : secim with { Sonuc = "Destek verebilecek bir müttefik yok. Sungur sivilleri güvenli bölgeye çeker." };
         }
         return secim;

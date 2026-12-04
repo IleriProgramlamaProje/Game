@@ -197,12 +197,12 @@ public partial class HikayeAcilisSinematigi
             sol: SelamJesti(395, 534, 174, Jest(30.3f, 31.3f, 32.4f, 34.2f) * .72f, -1));
     }
 
-    private void KopuzluDeniz(float x, float zemin, float boy, float calis)
+    private void KopuzluDeniz(float x, float zemin, float boy, float calis, string id = "deniz")
     {
         var govde = new Vector2(x + 7, zemin - boy * .34f + 9 * (1 - calis));
         var sap = govde + new Vector2(36, -32);
         var tel = govde + new Vector2(1, -5 + Mathf.Sin(OrtamZamani * 23) * 4 * calis);
-        var deniz = Oyuncu("deniz", x, zemin, boy, sol: new(tel, Yon: Vector2.Right), sag: new(sap, Yon: Vector2.Up));
+        var deniz = Oyuncu(id, x, zemin, boy, sol: new(tel, Yon: Vector2.Right), sag: new(sap, Yon: Vector2.Up));
         Kopuz(govde, calis, avucta: true);
         EliCiz(deniz.Govde, deniz.Sol);
         EliCiz(deniz.Govde, deniz.Sag);

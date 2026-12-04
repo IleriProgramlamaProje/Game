@@ -60,6 +60,19 @@ public partial class HikayeAcilisSinematigi : Control
     internal string SahneId => _sahneId;
     public event Action Tamamlandi;
 
+    internal (float Cekim, double OkumaBeklemesi) OynatmaSuresi(Func<string, double> okumaSuresi)
+    {
+        double bekleme = 0;
+        foreach (var replik in ZamanlananSozler)
+        {
+            if (replik.Satir >= _altyaziMetinleri.Length || replik.Bas >= Sure) continue;
+            var parcalar = _altyaziMetinleri[replik.Satir];
+            string metin = parcalar[Mathf.Min(replik.Parca, parcalar.Length - 1)];
+            bekleme += Math.Max(0, okumaSuresi(metin) - (Math.Min(replik.Son, Sure) - replik.Bas));
+        }
+        return (Sure, bekleme);
+    }
+
     public static bool Destekler(string id) => id is "ch01_s01" or "ch01_s02" ||
         BolumBirPlanlari.ContainsKey(id) || BolumIkiPlanlari.ContainsKey(id) || BolumUcPlanlari.ContainsKey(id)
         || BolumDortPlanlari.ContainsKey(id) || BolumBesPlanlari.ContainsKey(id) || BolumAltiPlanlari.ContainsKey(id);
@@ -120,10 +133,14 @@ public partial class HikayeAcilisSinematigi : Control
         foreach (string ad in ortak.Concat(sahne))
             _dokular[ad] = GD.Load<Texture2D>($"res://Assets/hikaye/acilis/{ad}.svg");
         OyunculuguKur();
-        if (_govdeDokusu == null && _bolumPlani != null)
+        if (_bolumPlani != null && (_govdeDokusu == null || BolumBesAltiMimikleri.ContainsKey(_sahneId)))
             foreach (string id in _bolumPlani.Kisiler)
+            {
+                if (_dokular.ContainsKey(id)) continue;
+                if (_govdeDokusu != null && _mimikler.ContainsKey(id) && id != "orhan") continue;
                 _dokular[id] = BolumIkiPortreleri.TryGetValue(id, out string dosya)
                     ? GD.Load<Texture2D>($"res://Assets/karakterler/senaryo_{dosya}.svg") : _portre(id);
+            }
 
         _konusan = new Label { Name = "Konusan", MouseFilter = MouseFilterEnum.Ignore };
         _konusan.AddThemeFontSizeOverride("font_size", 12);

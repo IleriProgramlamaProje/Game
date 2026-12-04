@@ -6,13 +6,14 @@
   "diger": -2,
   "belirsiz": 0,
   "siyasi": {
-    "ic_toplam": 195,
+    "ic_toplam": 190,
     "askeri_toplam": 195,
-    "asgari_yonetim": 35,
-    "asgari_ordu": 35,
-    "asgari_para": 25,
+    "asgari_yonetim": 40,
+    "asgari_ordu": 40,
+    "asgari_para": 30,
     "anlasma_guveni": 65,
     "ideal_ortak": 80,
-    "duzenli_devir_yonetimi": 15
+    "duzenli_devir_yonetimi": 15,
+    "cekismeli_devir_yonetimi": 30
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "content_version": "buyruk-senaryo-0.3.0",
+  "content_version": "buyruk-senaryo-0.3.1",
   "baslangic": "ch01_s01",
   "oyuncu": "aras",
   "kriz_politikasi": "kuyrukla",
@@ -14,7 +14,7 @@
     "dugumler/ch06.json"
   ],
   "card_schema_version": 2,
-  "content_hash": "9afb5f2c814614c7f0f1ed67612a9ffec1364e41edab6b56a822c54b02cfd8de",
+  "content_hash": "6b7c79a177be02ac4e9e2567eeac63f7d88133ccc6c2286a4576a5cd8847dc8c",
   "ozel_kartlar": "ozel_kartlar.json",
   "ortak_dosyalar": [
     "devletler.json",
@@ -22,5 +22,5 @@
   ],
   "epilog_albumu": "epiloglar.json",
   "varlik_envanteri": "varlik_envanteri.json",
-  "onceki_gorsel_hash": "f541f1d3e5b96c030ae4c21ff67b68ff0c14970710b78aad681aad0d413a48ed"
+  "onceki_denge": "denge_030.json"
 }
