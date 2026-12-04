@@ -164,6 +164,16 @@ Portre kaynağı değiştiğinde [oyuncu gövdelerini aktaran komutu](../araclar
 
 Her iki bölümün replik ve sahne kareleri normal girişten çalışan [hikâye testinde](../game/Testler/HikayeSenaryoTesti.cs) kaydedilir. Komuta `-- --ilk-iki-cekim` eklendiğinde test, III.01’i 46 kararla yeniden yükleyince biter. Grafik çalıştırmanın çıktıları `game/.godot/testler/bolum_i/` ve `game/.godot/testler/bolum_ii/` altında ekran boyutuna göre bulunur. `replik-…-acik` ve `replik-…-kapali` kareleri konuşma sırası ile okuma duruşunu karşılaştırmak içindir.
 
+## Bölüm III ve IV’te mimik ve el-kol animasyonu
+
+[Bölüm III ve IV’ün mimik planı](../game/Betikler/Hikaye/HikayeBolumUcDortOyunculugu.cs) ifadeleri çekim saatine bağlar. Koşullu bir replik atlandığında sonraki konuşmacının ifadesi aynı çekime bağlı kalır. Gökçe’nin hasat ve susuzluk tepkisi, Selcen ve Ahu’nun yakınlık dalları, Kemal’in tutumu ve Selim’in itirafı ayrı ifadeler kullanır. Genç Aras ile Togan kendi portrelerinde konuşur. IV.03’te Aras’ın başlığı ve sade giysisi yolcu portresinde kalır. IV.06’da Kutalmış’ın mektubu okunurken tepki veren yüz Selcen’indir.
+
+III.01’de mühürlü kâğıtların ve III.02’de Batur’un suretinin uzanma, tutuş ve masaya bırakma karelerini karşılaştır. III.05’te Togan’ın avucu çekiş boyunca genç Aras’ın bileğini izler. III.06’da kolye, çiçek ve bahçedeki el tutuşu koşullu çekime bağlıdır. III.07’de Aras mührü masaya bırakır ve dört eşitlik görüşmesinde temsilcilerin jestleri aynı masada ayrı ellerle oynar.
+
+IV.01 ve IV.02’de Divan’ın başvuru kâğıdını, Kılıç rotasında çocuğun su tasını ve Barış rotasındaki geçiş belgesini teslimden önce ve sonra kontrol et. IV.03’te yolcunun kâsesini, Deniz’in kopuzunu ve çocukların el değiştiren sancağını izle. IV.04–IV.07’de dalı, fincanı, aile mektubunu, kalemi ve itiraf belgelerini tutan ellerle birlikte kontrol et. Harita, belge ve bez üzerindeki işaretleri okuma sırasında altyazının üstünde tut.
+
+Normal hikâye testine `-- --uc-dort-cekim` eklendiğinde oyun Bölüm IV’ün üç rotasından geçip V.01’i kayıttan açar. Grafik çalıştırmalar Bölüm III ve IV için `game/.godot/testler/bolum_iii/` ve `game/.godot/testler/bolum_iv/` altında çekim karelerini, koşullu dalları ve konuşma pozlarını kaydeder.
+
 ## Çizimden oyuna
 
 | Düzenlenecek şey | Kaynak |

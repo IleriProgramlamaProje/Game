@@ -452,44 +452,44 @@ Her kutu bir sinematik düğümü gösterir. Sahnenin kutusu, mimik ve dudak ani
 
 #### Bölüm III
 
-- [ ] III.01 · `ch03_s01`
-- [ ] III.02 · `ch03_s02`
-- [ ] III.03 · `ch03_s03`
-- [ ] III.04 · `ch03_s04`
-- [ ] III.05 · `ch03_s05`
-- [ ] III.05 · `ch03_s05_03`
-- [ ] III.06 · `ch03_s06`
-- [ ] III.06 · `ch03_s06_03`
-- [ ] III.06 · `ch03_s06_06`
-- [ ] III.06 · `ch03_s06_aciklik`
-- [ ] III.07 · `ch03_s07`
-- [ ] III.07 · `ch03_s07_05`
-- [ ] III.07 · Divan ile Kılıç ilk görüşmesi · `ch03_s07_rota_divan_kilic_ilk_gorusme`
-- [ ] III.07 · Divan ile Barış görüşmesi · `ch03_s07_rota_divan_baris_gorusme`
-- [ ] III.07 · Kılıç ile Barış görüşmesi · `ch03_s07_rota_kilic_baris_gorusme`
-- [ ] III.07 · Divan ile Kılıç görüşmesi · `ch03_s07_rota_divan_kilic_gorusme`
+- [x] III.01 · `ch03_s01`
+- [x] III.02 · `ch03_s02`
+- [x] III.03 · `ch03_s03`
+- [x] III.04 · `ch03_s04`
+- [x] III.05 · `ch03_s05`
+- [x] III.05 · `ch03_s05_03`
+- [x] III.06 · `ch03_s06`
+- [x] III.06 · `ch03_s06_03`
+- [x] III.06 · `ch03_s06_06`
+- [x] III.06 · `ch03_s06_aciklik`
+- [x] III.07 · `ch03_s07`
+- [x] III.07 · `ch03_s07_05`
+- [x] III.07 · Divan ile Kılıç ilk görüşmesi · `ch03_s07_rota_divan_kilic_ilk_gorusme`
+- [x] III.07 · Divan ile Barış görüşmesi · `ch03_s07_rota_divan_baris_gorusme`
+- [x] III.07 · Kılıç ile Barış görüşmesi · `ch03_s07_rota_kilic_baris_gorusme`
+- [x] III.07 · Divan ile Kılıç görüşmesi · `ch03_s07_rota_divan_kilic_gorusme`
 
 #### Bölüm IV
 
-- [ ] III.07 · Divan rotası açılışı · `rota_divan`
-- [ ] III.07 · Kılıç rotası açılışı · `rota_kilic`
-- [ ] III.07 · Barış rotası açılışı · `rota_baris`
-- [ ] IV.01D · `ch04_s01d`
-- [ ] IV.01D · `ch04_s01d_07`
-- [ ] IV.02D · `ch04_s02d`
-- [ ] IV.01K · `ch04_s01k`
-- [ ] IV.02K · `ch04_s02k`
-- [ ] IV.02K · `ch04_s02k_05`
-- [ ] IV.01B · `ch04_s01b`
-- [ ] IV.02B · `ch04_s02b`
-- [ ] IV.02B · `ch04_s02b_04`
-- [ ] IV.03 · `ch04_s03`
-- [ ] IV.03 · `ch04_s03_04`
-- [ ] IV.04 · `ch04_s04`
-- [ ] IV.05 · `ch04_s05`
-- [ ] IV.06 · `ch04_s06`
-- [ ] IV.07 · `ch04_s07`
-- [ ] IV.07 · `ch04_s07_04`
+- [x] III.07 · Divan rotası açılışı · `rota_divan`
+- [x] III.07 · Kılıç rotası açılışı · `rota_kilic`
+- [x] III.07 · Barış rotası açılışı · `rota_baris`
+- [x] IV.01D · `ch04_s01d`
+- [x] IV.01D · `ch04_s01d_07`
+- [x] IV.02D · `ch04_s02d`
+- [x] IV.01K · `ch04_s01k`
+- [x] IV.02K · `ch04_s02k`
+- [x] IV.02K · `ch04_s02k_05`
+- [x] IV.01B · `ch04_s01b`
+- [x] IV.02B · `ch04_s02b`
+- [x] IV.02B · `ch04_s02b_04`
+- [x] IV.03 · `ch04_s03`
+- [x] IV.03 · `ch04_s03_04`
+- [x] IV.04 · `ch04_s04`
+- [x] IV.05 · `ch04_s05`
+- [x] IV.06 · `ch04_s06`
+- [x] IV.07 · `ch04_s07`
+- [x] IV.07 · `ch04_s07_04`
 
 #### Bölüm V
 
