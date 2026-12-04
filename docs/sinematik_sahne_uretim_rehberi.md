@@ -1,6 +1,6 @@
 # BUYRUK sinematik sahne üretim rehberi
 
-Bu rehber, BUYRUK’un Bölüm I–III’te normal hikâye akışına bağlı 2D sahnelerini ve yeni bir çekim veya revizyon için hangi dosyaların değişeceğini kaydeder. Oyuncu bu sahnelere **Hikâye → Hikâyeyi Oyna → Yeni Hikâye** yoluyla girer. Mevcut seferler aynı menüde **Hikâyeye Devam Et** ile açılır.
+Bu rehber, BUYRUK’un Bölüm I–VI’da normal hikâye akışına bağlı 2D sahnelerini ve yeni bir çekim veya revizyon için hangi dosyaların değişeceğini kaydeder. Oyuncu bu sahnelere **Yeni Oyuna Başla** ile girer. Mevcut seferler **Oyuna Devam Et** listesindeki kayıt slotlarından açılır.
 
 ## Senaryo ve kapsam
 
@@ -80,6 +80,90 @@ II.05’in çiçek ve harita sahnesinde konuşmalar kaynak verinin tek bir satı
 
 Bölüm III’teki çekim işaretleri kaynak repliklerine bağlanır. Koşul sağlanmadığı için çıkarılan bir replik sonraki çekimi öne çekmez. III.06’da kaynak satırına gömülü karşılıklı konuşmalar ayrıştırılır. Dikey ekranda belge, mühür ve yüzleri açıkta tutmak için uzun sözler doğal cümle sonlarından bölünür. III.02, III.05 ve III.06’da rüzgâr, nallar, kuşlar ve gece ışıkları oyun sırasında işler. Replik beklerken ortam saati ilerler ve plan değişimlerini ortak kararma eğrisi yumuşatır.
 
+### IV.01–IV.07 · Üç Yol
+
+[Güncel senaryonun IV. bölümü](senaryo/Buyruk-Senaryo.pdf#page=34) ve [geliştirici çekim çizelgesi](senaryo/Buyruk-Gelistirici-Dokumani.pdf#page=29) esas alınır. Üç rota açılışı, rotalara özgü çekimler ve ortak omurga toplam 19 sahne düğümü eder. Her oyuncu kendi rotasında 11 çekim, toplam 48 karar ve ardından mevcut V.01 girişini görür.
+
+| Sahne | Çekim ve görsel kontrol | Kartlar |
+| --- | --- | --- |
+| IV.01 · Rota açılışları | Önce III.07’nin ardından çıkan rota gösterilir. Divan’da Elif’in dosyası, Kılıç’ta Sungur’un haritası, Barış’ta Suna’nın iki mührü ile geçiş yapılır. | — |
+| IV.01D · Divanın kapıları | Açık kapıda yurttaşların kayıt sırası görünür. Divan’da üç dosya ayrı durur. Kemal’in desteği, sınırlı ödeme planı veya yavaşlatması kararlar sonrasında ayrı mizansenle gösterilir. | C064–C068 ve 16 yuva |
+| IV.02D · Bir ismin dönüşü | Ölçülen sınır taşlarından Elif’in Eren’e uzattığı açık kâğıda geçilir. İade başladıysa Eren babasının adını okur. Gecikme dalında duruşma kâğıdı hazırlanır. | C069–C070 ve 9 yuva |
+| IV.01K · Kalkan ve sancak | Kale meclisinde harita ve iki tarafın işaretleri aynı masa üzerindedir. Togan konuşurken tek emir belgesi açılır. | C071–C075 ve 16 yuva |
+| IV.02K · Kışlanın dışı | Çatışmada kapı kapanır, kervan durur ve kırık tekerlek ile yaralı listesi görünür. Güvence sonucu geri çekilmede Suna belgeyle araya girer. Çatışmaya ait zafer ve yaralı replikleri bu dalda okunmaz. C076 ve C078, kalan yaralı ve esirlerin önceki sınır olaylarından geldiğini belirtir. Kartlardan sonra Togan su tasını çocuğa uzatır. | C076–C078 ve 8 yuva |
+| IV.01B · İki tarafın sözleri | İki hükümdarın belgeleri simetrik yerleştirilir. Savcı’nın getirdiği örnekler masadadır. Mühürler ve taraflar altyazının üstünde kalır. | C079–C083 ve 16 yuva |
+| IV.02B · Bir yolun açılması | Kervan ve yazılı izinler aynı kadrajda görünür. Hazırlık kaydına göre kapı açılır veya araba geri döner. C084’ten sonraki sınır taşı planında resmî onay ayrıca belgeyle gösterilir. | C084–C085 ve 9 yuva |
+| IV.03 · Han’ın adı olmadan | Aras sade yolcu kıyafetiyle Cemal’in yanında Çiçek’in hanına girer. Pazar kendi rotasının sonucunu gösterir. Kapanışta Deniz’in ezgisi, bakır kâse, hasat ve çocukların kurdelesi görünür. | C086–C088 ve 8 yuva |
+| IV.04 · Aynı ağacın altında | Açılıştaki çınar ve eski çizgiler geri gelir. Kılıç parçası ve kırılmayan dal aynı konuşmanın iki ayrı planındadır. | C089 |
+| IV.05 · İki kadın, bir ev | Selcen ve Ahu odada yalnız konuşur. Duygusal yakınlaşmanın açıklanmış olup olmaması sözleri değiştirir. Narin geldiğinde Ahu ayrılır ve açılmamış mektup görünür. | C090–C091 |
+| IV.06 · Babadan gelen mektup | Oyuncu mührü ve mektubun içeriğini Selcen’le görür. Mektup altyazıları kaynakta tarif edilen içeriğin sahneye uyarlamasıdır. Aras yalnız erken açıklama dalında kadraja girer. Diğer dallar cevap yazılması veya teklifi reddetmesiyle görülür. | — |
+| IV.07 · Bir defter, iki itiraf | Elif önce kayıtları karşılaştırır ve sureti ayırır. Kartlardan sonra Selim’in resmî ayrılışı, iması veya itirafı oynar. Ahu’nun itirafı ayrı bahçe planında, yalnız ilgili geçmiş oluştuysa gelir. | C092–C093 |
+
+Kale meclisi, kervan hanı ve sınır karakolu yeni HTML katmanlarıdır. Aras’ın yolcu kıyafeti aynı kaynak dosyada çizilir. III’ten gelen olaylar, rota kaydı ve ilişkiler çekimi belirler. Hikâye verisindeki düğüm kimlikleri, karar koşulları ve kayıt biçimi korunur. İç içe yazılmış konuşmalar ayrı altyazıya açılır ve uzun replikler bölünür. Ortam hareketleri oyuncu metni bekletirken de devam eder.
+
+### V.01–V.09 · Parçalanan Hanedan
+
+[Güncel senaryonun V. bölümü](senaryo/Buyruk-Senaryo.pdf#page=46) ve [geliştirici çekim çizelgesi](senaryo/Buyruk-Gelistirici-Dokumani.pdf#page=30) dokuz sahne başlığını kapsar. Normal akışta 13 çekim, C094–C111 ve 7 + 9 + 9 yuvalı üç havuz vardır. Bölüm IV’ün üç rotası V.01’de aynı omurgaya bağlanır. Geçmiş ilişkiler, açıklamalar ve kararlar konuşmaları ve sahne eylemlerini belirler.
+
+| Sahne | Çekim ve görsel kontrol | Kartlar |
+| --- | --- | --- |
+| V.01 · Mühür ve taş | Elif arşivde mühürlü sureti Aras’a kaydırır. Bahçede Ahu bankın yanında, raporlar masada kalır. Erken itirafta Ahu tarihleri işaretler. Düşük güvenle mesafe açılır. Taşın geçmişi yalnız karşılıklı yakınlaşma kaydında konuşulur. | C094–C095 |
+| V.02 · Evdeki yabancı | Selcen’in odasında açılmış mektuba bakılır. C096’dan sonra ilişki aralığı konuşmayı belirler. Kolye masaya iner ve yeniden takılır. | C096 ve 7 yuvalı havuz |
+| V.03 · Vezirin eli | İdris suretleri mühürler. Selim’in geldiği gece planı, küçük Aras’ın bileğini düzelttiği sıcak anıya bağlanır. Erken itiraf, ima, kabul ve inkâr ayrı konuşmalardır. Kartlardan sonra Elif kalemin yanına su bırakır. | C097–C098 |
+| V.04 · Babanın planı | Konuk salonunda boş minderler ve Selcen’in ayakta kalışı görünür. Kutalmış kolyeye el uzatır, Selcen mesafeyi korur. Aras’ın gelişiyle mektuplar açılır. Yazılı güvence ile baskı, ilişkiye göre ayrılır. | C099–C102 |
+| V.05 · Kardeşin yükü | Üst avludan eski at yolu görünür. Togan’ın kemeri ve teklif kâğıdı ayrı nesnelerdir. Narin ancak kardeşler konuştuktan sonra gelir. | C103–C106 ve 9 yuvalı havuz |
+| V.06 · Tahtın teklifi | Togan’ın ve Timur’un tutumu iki ayrı kayıttan oynanır. Togan teklifi reddederse belge Aras’a kayar. Önleme ve uzlaşma divanda, aktif kriz avluda görülür. | — |
+| V.07 · Kayıtların gecesi | Güvenli gece arşivde defter ve suretle sürer. Aktif krizde koridor tahliye edilir. Elif’in kaybında düşen kandil ve kâğıtlar gösterilir, ardından Aras ve Umay gelir. Çekilme, tehlikeli geçiş ve koruma farklı kişilerle oynar. | — |
+| V.08 · Evi ayakta tutmak | Selcen ve Ahu güvene göre mektup paylaşır veya kendi sorumluluklarını üstlenir. C110’dan sonra önleme, uzlaşma, koruma ve süren kargaşa ayrı avlu/divan planlarında görülür. | C107–C110 ve 9 yuvalı havuz |
+| V.09 · Gecenin sonu | Masada Elif’in kalemi veya son kaydı durur. Cemal’in kapıdan içeri girmesi dostluk geçmişine bağlıdır. C111’den sonra kamera yüzüğü takan Aras’ı şafakta pencereye kadar izler ve VI.01 açılır. | C111 |
+
+Üst avlu, gece avlusu ve şafak odası HTML kaynak dosyasındaki yeni SVG katmanlarından aktarılır. Kandil, kâğıt, yüzük, kolye ve sancak hareketleri Godot’ta hesaplanır. İç içe yazılmış konuşmalar ayrı konuşmacılara ayrılır. Arşiv gecesindeki kâğıt ve ayak sesleri, Elif’in akıbetinin gerektirdiği planlarda çalar.
+
+### VI.01–VI.10 · Final
+
+Çekimler [güncel senaryonun VI. bölümünü](senaryo/Buyruk-Senaryo.pdf#page=57) ve [geliştirici çekim çizelgesini](senaryo/Buyruk-Gelistirici-Dokumani.pdf#page=31) izler. Önceki beş bölümün kararları, ilişkileri ve karakterlerin durumu hangi planların açılacağını belirler.
+
+| Sahne | Çekim ve görsel kontrol | Kartlar |
+| --- | --- | --- |
+| VI.01 · Fırtınadan sonra | Gökçe ile Demir pazarda. Aktif çatışma ve korunmuş şehir ayrı görünür. Arşivde Elif konuşur veya boş sandalye önünde İdris suretleri açar. | C112–C114 ve toparlanma havuzu |
+| VI.02 · Borcun adı | Eren kazınmış sınır taşının yanında konuşur. İttifak, bağımsızlık ve muhalefet replikleri önceki dava kararına göre açılır. | C115 |
+| VI.03 · Öğretmenin hükmü | Mahkemede İdris defteri açar. Selim sade renklerle çizilir. Telafi için denetimli görev belgesi, yargılama için nöbetçi, sürgün için salondan ayrılış görünür. | C116 |
+| VI.04 · Kimin hayatı | Narin çocukluk eşyalarının bulunduğu sandığı kapatır. Aras odaya tek başına girer. | C117–C118 ve ikinci havuz |
+| VI.05 · Bir daha düşme | Bugünkü tutuş çamurlu yamaçta başlar. II. bölümdeki aynı hareket bu kez genç Togan’ın genç Aras’ı kurtardığı anıya bağlanır. Kardeşlerin replikleri Togan’ın tutumunu izler. | — |
+| VI.06 · Üç sancağın hesabı | Ortak geçiş, reform, çekilme ve savunma belgeleri ilgili koşullarla açılır. Tahtın iki devri ayrı görüşmelerle gösterilir. Görüşme oynarken kayıt, açılmış olan karar kartında kalır. | C119–C124 |
+| VI.07A–F · Siyasi sonuç | Altın Çağ’da ortak mühürler ve sancağın kabul durumu, Demir Taht’ta zaferin bedeli, İki Sancak’ta açık geçit görülür. Kırık Taç’ta Aras ayakta kalır, Sessiz Veda’da yüzüğü kendi eliyle uzatır. Son Han’da sancak iner. | — |
+| VI.08–VI.09 · Ayna ve kişisel kararlar | Yüzük, kaftan, Selcen’in kolyesi ve Ahu’nun taşı ilgili sonucu gösterir. G1–G6 çekimleri evlilik, ayrılık, dostluk ve güvenlik koşullarına bağlıdır. | C125–C126 |
+| VI.10 · Yıllar sonra | Yaşlı Deniz’in kopuzu, siyasi sonun sancakları, arşivdeki kayıt ve Narin’in sandığı veya mektupları Ulu Çınar’a bağlanır. BUYRUK başlığından sonra jenerikte sekiz portre, son hükümdarlık kaydında bütün karakter akıbetleri görünür. | — |
+
+Mahkeme ve ıslak yamaç HTML’den SVG olarak aktarılır. Godot kamera, rüzgâr, sancak, tutuş, at ve nesne hareketlerini oynatma sırasında çizer. Anlatım, görünür eylem ve ayrı konuşmacı altyazılarıyla verilir. Kart kimlikleri, etkileri, koşulları ve kayıt biçimi mevcut senaryo verisini kullanır.
+
+## Yüz animasyonu provası
+
+Mimik ve dudak animasyonunu her çekime uygula. Konuşma ve dinleme anlarını oyunda izleyip [geliştirme planındaki kontrol kutularını](oyun_gelistirme_plani.md#sinematik-sahnelerde-mimik-ve-dudak-animasyonu) ilgili sahne için doldur.
+
+Godot’ta [HikayeMimikProvasi.tscn](../game/Testler/HikayeMimikProvasi.tscn) sahnesini açıp **F6** ile çalıştır. **Sofra** ve **Yas Odası** Bölüm I’in özgün repliklerini kullanır. Prova yakın planla açılır ve sahneleri üstteki düğmelerden seçebilirsin.
+
+- [HikayeYuzAnimasyonu.cs](../game/Betikler/Hikaye/HikayeYuzAnimasyonu.cs) portreyle birlikte göz, kaş ve ağız çizgilerini Godot’ta çizer. Aras, Selcen, Narin ve Togan için çizgiler portreye ayrı hizalanmıştır.
+- Yazı akarken ağız, Türkçedeki açık, geniş ve yuvarlak ünlüleri, dudakların birleştiği ünsüzleri ve dişin göründüğü sesleri izler. Okuma bekleyişinde ağız kapanır, göz kırpma sürer. Duraklatınca mimik ve dudak hareketi de durur.
+- İfadeyi repliğin anlamına göre hem konuşan hem dinleyen için seç. Sofra’da Aras, Selcen’in takılmasına önce şaşkınlıkla sonra gülümseyerek karşılık verir. Yas odasında Narin’in kederi ve Aras’ın endişesi ayrı pozlardır. Replik değişince geçiş yaklaşık 280 ms sürer.
+- Bir sahneyi oyuna eklerken, mimik planını ekrana gelen replik sırasına göre yaz. Konuşmacı veya portre değiştiğinde dudak hareketinin doğru kişide kaldığını ve alt yazının yüzü kapatmadığını kontrol et. Mimik planı prova sahnesinden çağrılır. Hikâye kayıt yapısı ve kaynak replikler korunur.
+
+## El ve kol hareketi provası
+
+Godot’ta [HikayeElHareketiProvasi.tscn](../game/Testler/HikayeElHareketiProvasi.tscn) sahnesini **F6** ile çalıştır. **Mektup** I.06’dan Aras ve Selcen’in mektup alışverişini, **Yamaç** VI.05’ten Aras ve Togan’ın bilek tutuşunu örnek alır. **Uzanma**, **Temas** ve **Bırakma** düğmeleri seçilen anı durdurur.
+
+- Gövde çiziminden sabit kolları ve elleri ayır. Her kolu omuzdan dirseğe, dirsekten bileğe ve bilekten avuca bağla. Hareket sırasında iki kol parçasının boyu sabit kalır.
+- Nesneyi avuçtaki tutma noktasına bağla. Mektup iki karakterin de elindeyken iki avuç aynı mektubun ayrı kenarlarını tutar. Bırakıldığında nesnenin konumu alan kişinin avucundan devam eder.
+- Bir karakter diğerini yakalıyorsa tutan eli gerçekten tutulacak bileğe bağla. Çekme ve bırakma boyunca bilek ile manşonun birleşimini, parmakların nesnenin önünde kalışını ve kolun gövdeden ayrılmadığını oyunda izle.
+
+## Bölüm I ve II’de mimik ve el-kol animasyonu
+
+Bölüm I ve II, [HikayeOyunculugu.cs](../game/Betikler/Hikaye/HikayeOyunculugu.cs) içindeki replik sırasına bağlı mimikleri ve çekimlerde belirlenen el hedeflerini kullanır. Genç ve çocuk portrelerinde yüzün, omzun ve kolun oranı çizime göre değişir. Kuruluşta üç kardeş kendi repliğinde konuşur. Deniz’in anlatımı kadraj dışından gelir. Arşivde belgeye, satrançta tahtaya ve bölüm sonunda haritaya kesilen yakın planlarda yüzler kadraj dışındadır.
+
+Portre kaynağı değiştiğinde [oyuncu gövdelerini aktaran komutu](../araclar/sinematik/oyuncu_govdelerini_aktar.py) çalıştır. Bu komut, mevcut karakter SVG’lerinden hareketli parçaları ayıran gövde atlasını ve hizalama verisini günceller. Kol ile parmakların nesneye göre çizim sırası çekimin içinde belirlenir. I.06, Selcen’in dirseğini gövdesinin yanında tutarak mektubu indirdiği prova pozlarını kullanır. II.04’te taş ve armut, II.05’te bardak, II.06’da satranç taşı için tutuşu ve bırakmayı ayrı karelerde incele.
+
+Her iki bölümün replik ve sahne kareleri normal girişten çalışan [hikâye testinde](../game/Testler/HikayeSenaryoTesti.cs) kaydedilir. Komuta `-- --ilk-iki-cekim` eklendiğinde test, III.01’i 46 kararla yeniden yükleyince biter. Grafik çalıştırmanın çıktıları `game/.godot/testler/bolum_i/` ve `game/.godot/testler/bolum_ii/` altında ekran boyutuna göre bulunur. `replik-…-acik` ve `replik-…-kapali` kareleri konuşma sırası ile okuma duruşunu karşılaştırmak içindir.
+
 ## Çizimden oyuna
 
 | Düzenlenecek şey | Kaynak |
@@ -92,6 +176,9 @@ Bölüm III’teki çekim işaretleri kaynak repliklerine bağlanır. Koşul sa�
 | Bölüm I’in sonraki çekimleri ve mizanseni | [HikayeBolumBirCekimleri.cs](../game/Betikler/Hikaye/HikayeBolumBirCekimleri.cs) |
 | Bölüm II’nin çekimleri, portre varyantları ve altyazı işaretleri | [HikayeBolumIkiCekimleri.cs](../game/Betikler/Hikaye/HikayeBolumIkiCekimleri.cs) |
 | Bölüm III’ün çekimleri, koşullu replikleri ve rota görüşmeleri | [HikayeBolumUcCekimleri.cs](../game/Betikler/Hikaye/HikayeBolumUcCekimleri.cs) |
+| Bölüm IV’ün üç rota çekimi, mektubu ve itirafları | [HikayeBolumDortCekimleri.cs](../game/Betikler/Hikaye/HikayeBolumDortCekimleri.cs) |
+| Bölüm V’in çekimleri, tutumları ve arşiv gecesi | [HikayeBolumBesCekimleri.cs](../game/Betikler/Hikaye/HikayeBolumBesCekimleri.cs) |
+| Bölüm VI’nın çekimleri ve siyasi/kişisel sonları | [HikayeBolumAltiCekimleri.cs](../game/Betikler/Hikaye/HikayeBolumAltiCekimleri.cs), [HikayeBolumAltiSonlari.cs](../game/Betikler/Hikaye/HikayeBolumAltiSonlari.cs) |
 | Senaryonun yayımlanan replikleri ve sahne kimlikleri | [sahneler.json](../game/Veri/Hikaye/Senaryo/sahneler.json) |
 | Normal hikâyenin ve karar kartlarının oynatıcıyla bağlantısı | [HikayeEkrani.cs](../game/Betikler/Hikaye/HikayeEkrani.cs) |
 
@@ -99,19 +186,23 @@ Mekân çizimlerini HTML’de düzenle ve SVG katmanlarını yeniden aktar. Godo
 
 - **Kadraj.** Kompozisyon 480 × 720 çizim alanına göre hazırlandı. `FilmAlani` görüntüyü en boy oranını koruyarak pencereye sığdırır. Yalnız pencere boyutu kadrajın alanını değiştirir. `Kamera` odağı ve ölçeği belirler. `Akis` kameranın ve nesnelerin hızını başlangıç ve bitişlerinde yumuşatır.
 - **Kurgu ve animasyon.** `Kurulus` ve `BosEyer` zaman aralıklarına göre planları çizer. Bir planın süresi değişirse `KurulusSozleri`, `BosEyerSozleri` ve `SesliIsaretler` içindeki ilgili saniyeleri de güncelle.
-- **Oyun bağlantısı.** **Hikâye → Hikâyeyi Oyna → Yeni Hikâye** bölümün girişini açar. Sahne bitince sonraki hikâye düğümüne geçilir. Doğal bitiş ve **Sahneyi Atla** aynı ilerletme yolunu bir kez çağırır. Karar düğümlerinde oyuncu seçimi ve sonuç ekranı korunur.
+- **Oyun bağlantısı.** **Yeni Oyuna Başla** bölümün girişini yeni bir slotta açar. Sahne bitince sonraki hikâye düğümüne geçilir. Doğal bitiş ve **Sahneyi Atla** aynı ilerletme yolunu bir kez çağırır. Karar düğümlerinde oyuncu seçimi ve sonuç ekranı korunur.
 
 ## Konuşma kutusu ve etkileşim kuralları
 
 1. **Sabit kadraj.** Konuşma kutusunu sahnenin altına bindir. Kırık beyaz, yarı saydam bir dikdörtgen kullan ve yazıyı koyu tonda tut. Kutu kenarları sahnenin kenarlarıyla hizalansın. Ekran güvenli alanı gerekiyorsa içeride boşluk bırak. Kutunun açılması, kapanması ve yüksekliği kamera ölçeğini veya konumunu değiştirmesin.
 2. **Yerleşim.** Kutu, konuşan adı, sarılmış replik ve küçük iç boşluklar kadar yüksek olsun. Tam repliği başta ölçerek harfler açılırken yerleşimi sabit tut. Alt sağda küçük **Devam Et** düğmesi için yer ayır. Düğme, yazı doğal olarak tamamlandığında veya oyuncu ekrana dokunup repliği tamamladığında görünür. Görünür olması metni yeniden sardırmasın.
-3. **Yazı ve oyuncu kontrolü.** Repliği karakter karakter aç. Harf ve rakam gruplarına kısa yazı sesi eşlik etsin. Sahneye veya konuşma kutusuna ilk dokunuş yazıyı tamamlar. İkinci dokunuş ya da **Devam Et**, akışı bir sonraki repliğe bırakır. Sessiz planlar bu girişten sonra oynar. Yazı kendi kendine sonraki repliğe geçmez.
+3. **Yazı ve oyuncu kontrolü.** Repliği karakter karakter aç. Harf ve rakam gruplarına kısa yazı sesi eşlik etsin. Sahneye veya konuşma kutusuna ilk dokunuş yazıyı tamamlar. İkinci dokunuş ya da **Devam Et**, akışı bir sonraki repliğe bırakır. Sessiz planlar bu girişten sonra oynar. Bu sırada ekrana dokunulursa kurgu saati sıradaki repliğe sıçrar ve görüntü o andaki animasyon pozuna geçer. Yazı kendi kendine sonraki repliğe geçmez.
 4. **Okuma sırasında hareket.** Plan süresi oyuncuyu beklediğinde yağmur, yapraklar, kuşlar, sancaklar, atın hafif salınımı ve karakterlerin nefes hareketi sürsün. Bunları `OrtamZamani` ile çiz. Kılıcın parçalanması veya yüzüğün el değiştirmesi gibi olaylar kurgu saatinde kalır ve tek kez olur.
 5. **Plan geçişi.** Kamera içi hareketleri `Akis` ile yumuşat. I.01’in plan kesimleri ve I.02’nin oda-avlu geçişi, iki tarafta yaklaşık 0,38 saniyelik bir kararma ile bağlanır. Sahne sonu ve bir sonraki sahnenin açılışı kademelidir. Rüzgâr ve yağmurun ses düzeyleri saray kapısına geçerken birbirine karışır.
 6. **Sahne menüsü.** Üç çizgili düğme ekranın sağ üst güvenli alanındadır. Menü açıksa iki saat, yazı ve ses duraklar. Yazı hızı, ses düzeyi, sahneyi atlama ve kaydedip çıkma bu menüdedir.
 7. **Her planı kontrol et.** Kutu kapalıyken, kısa replikle ve en uzun replikle aynı kadrajı karşılaştır. Dikey ve geniş ekranda önemli hareketi, yüzü, eli ve nesneyi kutunun üstünde tut. Gerekiyorsa sahnenin kamera odağını ya da nesnenin konumunu değiştir. I.01’de kılıç ve kabzayı, I.02’de boş eyeri, sargıyı ve yüzüğü kontrol et. Oyuncu beklerken aynı repliği iki farklı anda görüntüle ve ortam hareketinin sürdüğünü doğrula.
 
-Konuşan kimliği veya açık konuşan başlığı olan senaryo satırları altyazıya girer. Deniz’in uzun sözleri cümle sınırlarından bölünür. Replik sırası değiştiğinde zaman tablosundaki satır indekslerini ve Deniz’in metnini bölen ifadeleri gözden geçir. Sesler 12 kHz mono WAV olarak önceden üretilir. Rüzgâr ve yağmur döngüde çalar, yazı sesi kademeli açılma boyunca kısa aralıklarla tetiklenir.
+Konuşan kimliği veya açık konuşan başlığı olan senaryo satırları altyazıya girer. Karakter kimliğinden gelen ad, kartlardaki unvanıyla birlikte yazılır. Deniz’in uzun sözleri cümle sınırlarından bölünür. Replik sırası değiştiğinde zaman tablosundaki satır indekslerini ve Deniz’in metnini bölen ifadeleri gözden geçir. Sesler 12 kHz mono WAV olarak önceden üretilir. Rüzgâr ve yağmur döngüde çalar, yazı sesi kademeli açılma boyunca kısa aralıklarla tetiklenir.
+
+Karar ekranında kamera alanını ekran boyutu ve güvenli alan belirler. Kaydırma, sonuç metni ve etki satırı bu alanı değiştirmez. Uzun kart metni, karakterlere ayrılan görüntüyü küçültmeden sayfalara bölünür. Sayfalama, kartın ölçülen metin alanını doldurur. Bir sayfa tamamlandığında devamı varsa sayfa sayacı ve dokunma yönergesi görünür. Son sayfa bitince aynı alan kaydırma ipucunu veya sonuç eylemini gösterir.
+
+Hikâye kartlarının üst çubuğunda dört gösterge solda, Harita, Günlük ve Duraklat sağda aynı satırdadır. Bölüm bilgisi duraklatma menüsünde görülür. Harita, ortak krallık çizimindeki altı etkileşimli hedefi kullanır. Mekân ziyareti, göstergenin durumuna göre konuşma ve sahne tonu gösterir. Taht Salonu seçildiğinde açık kart ve okuma konumu geri gelir.
 
 Godot .NET kurulumu ve `GODOT` değişkeni için [Game README](../README.md) kullanılabilir. Aşağıdaki komutları Game deposunun kökünden çalıştır. Çizimleri oyunda görmek için editörde **F5** ile başlatıp normal hikâyeye gir. Grafik testleri, ulaşılması uzun süren çekimlerin karelerini de kaydeder.
 
@@ -121,6 +212,9 @@ python3 araclar/sinematik/ortamlari_aktar.py
 
 # Efekt üretimi değiştiğinde
 python3 araclar/sinematik/sesleri_uret.py
+
+# Karakterlerin kaynak portreleri değiştiğinde
+python3 araclar/sinematik/oyuncu_govdelerini_aktar.py
 
 dotnet build game/Game.csproj
 "$GODOT" --headless --editor --path game --import
@@ -198,3 +292,33 @@ Normal hikâye testi I. bölümün 18 ve II. bölümün 28 kararını biriktirir
 Başsız oyun testi ve 360 × 640 ile 1000 × 760 grafik testleri geçti. Grafik çalıştırmalar Bölüm III test klasörüne boyut başına 107 kare yazdı. Ana oyun sahnesinden de II.08 açılıp III.01’e geçildi ve **Kaydet ve Çık → Hikâyeye Devam Et** ile aynı kayıt geri geldi.
 
 Android 36.1 emülatöründe aynı II.08 kaydıyla ana menüden III.01’e geçildi. **Kaydet ve Çık → Hikâyeye Devam Et** sonrasında III.01 kaydı değişmedi. C038 dokunmatik hareketle seçildi. Yeniden yüklemede kart sonucu ve önceki 46 karar korundu. Bölümün tamamı masaüstü oyun testinde oynandı. Kalan üç eşitlik görüşmesinin yönlendirmesi test edildi. Bu görüşmelerin sahne akışı menüden ayrı ayrı oynatılmadı.
+
+## Bölüm IV kayıt ve görsel kontrolü
+
+Ana menünün Hikâye düğmesiyle başlayan oyun testi Bölüm I–III’ü oynar. IV.01’e ulaşan 86 kararın kaydını yeniden yükler ve Bölüm IV’ün sonundan mevcut V.01 girişine geçer. Diğer iki rota, III.07’deki ayrı gerçek karar geçmişleriyle açılır. Divan ve Barış’ta 15 senaryo kartı ile 33 havuz yuvası, Kılıç’ta 16 senaryo kartı ile 32 havuz yuvası kaynak sırasıyla oynanır. Her rotada 11 çekim ve 48 IV kararı vardır. Önceki 86 kararın sırası, sonuçları ve etkileri değişmez.
+
+Rota girişleri, her rotanın ilk kartı ve sonucu, ana sinematikler, C093 ve sonucu, IV.07 kapanışı ve V.01 menüden yeniden yüklenir. Oturum geçmişlerinden Kemal’in üç tutumu, iade ve gecikme, çatışma ve ateşkes, açık ve kapalı geçit, Selcen’in bilgi ve mektup dalları ile Selim ve Ahu’nun itiraf birleşimleri ayrıca oynatılır. Mektubun oyuncu günlüğünde görünmesi ile Aras’ın mektuptan haberdar olması ve itirafların Aras’a ayrı ayrı ulaşması kontrol edilir.
+
+Başsız test 84.531, 360 × 640 ve 1000 × 760 çalıştırmaları ayrı ayrı 84.539 kontrolden geçti. Grafik testleri Bölüm IV sahne ve kart karelerini oyun projesinin yerel test klasörüne yazdı.
+
+Android 36.1 emülatöründe 86 kararlı III.07 kaydı ana menüden açıldı. Barış rotasının IV.01 açılışına geçildi ve güncellenen test paketinde aynı kayıt yeniden oynatıldı. Kaydet ve Çık sonrasında dosya baytları aynı kaldı. IV.07 kapanışı ayrıca menüden açıldı ve Kılıç rotasının 134 kararı korunarak mevcut V.01 girişine ulaşıldı. Bölümün tamamı Android’de veya fiziksel telefonda oynanmadı.
+
+## Bölüm V kayıt ve görsel kontrolü
+
+Ana menüden başlayan tam hikâye testi IV. bölümün üç rotasından V.01’e ulaşır. Bir rotayı V boyunca oynayıp 13 çekim, C094–C111 ve 7 + 9 + 9 havuz yuvasını doğrular. VI.01’e geçişte önceki 134 karar ve V’teki 43 karar doğru sırada kalır. V.04 ve V.07’nin ortasındaki kayıtlar yeniden yüklenince aynı çekimin başı açılır. C094, C096 ve C111’in karar ve sonuç kayıtları ayrı ayrı geri yüklenir.
+
+Gerçek oynanışlardan alınan 42 kayıt, dokuz V.06 tutum birleşimi ve beş V.07 akıbeti dahil koşullu çekimleri çalıştırır. Önleme ve uzlaşmada C110’un sonucu üzerinden sessiz güvenlik çekimi oynatılır. Karar kaydı, çekim bitene kadar C110 sonucunda kalır. Bu ek gösterim için senaryo verisine yeni düğüm veya kayıt alanı eklenmedi.
+
+Android 36.1 x86_64 emülatöründe Bölüm IV’ten gelen 134 kararlı V.01 kaydı normal kayıt listesinde açıldı. Sahne ortasında kaydedip çıkma, yeniden yükleme, C094’e geçiş, dokunarak kaydırma ve 135 kararlı sonuç ekranına geri dönüş doğrulandı. V’in tamamı Godot masaüstü testinde oynandı.
+
+Godot testi başsız çalıştırmada 85.290, 360 × 640 ve 1000 × 760 grafik çalıştırmalarının her birinde 85.298 kontrolden geçti. Düzenlenen sahnelerin kareleri `game/.godot/testler/bolum_v/` altında yer alır.
+
+## Bölüm VI kayıt ve görsel kontrolü
+
+Tam hikâye testi ana menüden Bölüm VI’ya ulaşır ve Bölüm I–V’in 177 kararını aynen taşır. VI.01, C112, C112’nin sonucu, siyasi final, C125, karakter albümü ve bitmiş hikâye kayıt listesinden yeniden açılır. İki havuzun toplam 10 yuvası ve zorunlu kararların sırası, kayda yazılan etkilerle birlikte kontrol edilir.
+
+Oynanmış 48 dal kaydı V’ten taşınan koşulları, yedi siyasi sonucu, altı kişisel epilogu ve iki devir görüşmesini denetler. Devir görüşmesi kendi karar kartına dönerken kayıt baytları karşılaştırılır. Siyasi kilitten sonra yalnız kişisel kartlar açılır. Jenerik ve son hükümdarlık kaydı, aynı karakterin geçerli akıbetini kullanır.
+
+Başsız Godot çalıştırması 85.937 kontrolden geçti. 360 × 640 ve 1000 × 760 grafik çalıştırmalarının her biri 85.951 kontrolden geçti. Çekim ve kart kareleri `game/.godot/testler/bolum_vi/` altında tutulur.
+
+Android 36.1 x86_64 emülatöründe 177 kararlı V.09 kaydı normal menüden açıldı ve kendiliğinden VI.01’e geçti. Önceki 177 karar ve etkileri kayıtta aynı kaldı. VI.01 sahnesi kaydedilip yeniden açıldı. C112 dokunarak kaydırıldı ve 178 kararlı sonuç ekranı yeniden yüklendi. Hem sahne hem sonuç için kaydetme ve yeniden yükleme öncesi ile sonrası dosya baytları eşleşti.

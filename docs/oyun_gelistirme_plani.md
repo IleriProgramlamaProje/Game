@@ -1,6 +1,6 @@
 # Oyun Geliştirme Planı · Godot + C#
 
-**Takvim:** 26 Ekim – 20 Aralık 2026 · **Son güncelleme:** 2 Kasım 2026
+**Takvim:** 26 Ekim – 20 Aralık 2026 · **Son güncelleme:** 4 Aralık 2026
 
 Bu belge, oyun ekibinin sırayla uygulayacağı çalışma planıdır. Merkezî `Docs` deposundaki oyun kapsamını, görev numaralarını, tarihleri ve rotasyonu korur; Unity'ye özgü uygulama adımlarını **Godot + C#** karşılıklarına uyarlar. Bir görev burada yazıyor diye uygulanmış sayılmaz.
 
@@ -387,6 +387,158 @@ Her ilgili PR'da şu senaryoların sonucu yazılır:
 - [ ] Export edilmiş oyunda JSON ve görseller var; APK gerçek cihazda offline çalışıyor.
 
 **Bir görevin bitmesi için:** derleme başarılı, kabul ölçütü denenmiş, ilgili test eklenmiş/sonucu yazılmış, yeni hata yok, çalıştırma belgesi güncel ve PR en az bir kişi tarafından incelenmiş olmalı. Göreve göre otomatik test veya manuel kanıt seçilir; yapılmayan doğrulama açık yazılır.
+
+### Sinematik sahnelerde mimik ve dudak animasyonu
+
+Yüz animasyonu, çekimi tamamlanan ve bundan sonra hazırlanacak **her sinematik sahneye** bölüm bölüm uygulanır. Karar dalları ve farklı portreler, sahnenin kendi kutusu altında ayrı ayrı denenir. Sessiz planlarda görünen karakterlerin bakışı, göz kırpması ve yüz tepkileri sahnedeki olaya göre ayarlanır. Yüzün görünmediği planlar sahne kontrol notuna yazılır. Uygulama örnekleri [sahne üretim rehberindeki provadadır](sinematik_sahne_uretim_rehberi.md#yüz-animasyonu-provası).
+
+#### Her çekim için kontrol kutuları
+
+- [ ] Konuşanın ve dinleyenlerin yüz ifadeleri repliğin ve sahnedeki olayın duygusuna göre ayarlandı.
+- [ ] Replikli planlarda dudaklar altyazıyla eşzamanlı hareket ediyor. Konuşmacı değişince dudak hareketi doğru kişiye geçiyor.
+- [ ] Dinlerken ve replik bittikten sonra ağız kapalı kalıyor. Bakış, göz kırpma ve yüz ifadesi sürüyor.
+- [ ] Ağız ölçeği, açıklığı ve kapalı pozu her portrede kontrol edildi. Bıyık, sakal ve dudak ayrı okunuyor.
+- [ ] Metni tek dokunuşla tamamlama, sonraki repliğe geçme, duraklatma ve devam etme sırasında yüz animasyonu doğru durumda kalıyor.
+- [ ] Konuşma ve dinleme anları Godot’ta normal hikâye akışından oynatıldı. Dikey ve geniş kadrajda, kısa ve uzun altyazı açıkken yüzün görünürlüğü kontrol edildi.
+- [ ] Konuşmalı planlarda açık ve kapalı ağızdan, sessiz planlarda görünür yüz tepkilerinden oyun içi kare alındı. Varsa görsel kusur düzeltilip aynı anlar yeniden kontrol edildi.
+
+### Sinematik sahnelerde el ve kol animasyonu
+
+Bölüm I–VI’daki mevcut ve yeni her çekimde karakterlerin el ve kol hareketleri plan plan incelenir. Repliğin, duygunun veya eylemin gerektirdiği jestler eklenir, mevcut hareketlerdeki görsel kusurlar düzeltilir. Sessiz planlar, koşullu dallar ve farklı portreler de incelenir. Jest gerekmeyen anlarda karakterin doğal dinlenme duruşu korunur.
+
+Elin hedefiyle birlikte omuz, dirsek ve bileğin hareket yolu da planlanır. Selcen’in mektubu aldığı provada dirsek geri çekiş boyunca gövdenin yanında kalır, önkol dışarıdan aşağı iner ve mektup avuçla birlikte bel hizasına gelir. Nesne devri ve bilek tutuşu için [sahne üretim rehberindeki el ve kol provası](sinematik_sahne_uretim_rehberi.md#el-ve-kol-hareketi-provası) örnek alınır.
+
+#### Her çekim için el ve kol kontrol kutuları
+
+- [ ] Her planda elin ne yaptığı belirlendi. Uzanma, işaret etme, nesne alma veya verme, tutma ve bırakma sahnedeki eylemle doğru zamanda gerçekleşiyor.
+- [ ] Hareketli kol, portredeki mevcut kolun yerini alıyor. Omuz, dirsek, bilek ve avuç bağlı görünüyor. Her karakterde tek çift kol ve el okunuyor, kol parçalarının boyu hareket boyunca tutarlı kalıyor.
+- [ ] Uzanma, temas, geri çekme ve bırakma arasında pozlar doğal akıyor. Kol yana dönerken dirsek gövdenin yanında kalıyor. Dirseğin ve elin yolu ara karelerde de gözden geçirildi.
+- [ ] Nesne aktarım boyunca ilgili avuca bağlı kalıyor. Karakterler birbirini tuttuğunda avuç ve bilek teması hareket boyunca yerinde kalıyor. Katman sırası, parmaklar ve giysi teması kontrol edildi.
+- [ ] Çekim Godot’ta normal hikâye akışından baştan sona izlendi. İlgili dallar ve portreler dikey ve geniş kadrajda denendi. Kısa ve uzun altyazı açıkken olayın odağı olan el, temas ve nesne görünür kaldı.
+- [ ] Başlangıç, temas, geri çekiş ve bırakma gibi ilgili anlardan oyun içi kareler alındı. Görsel kusurlar sahne kimliği, plan ve yaklaşık saniyeyle kaydedildi. Düzeltmeden sonra aynı anlar ve aralarındaki hareket yeniden izlendi.
+
+### Çekimlerin entegrasyon takibi
+
+Her kutu bir sinematik düğümü gösterir. Sahnenin kutusu, mimik ve dudak animasyonu ile el ve kol animasyonunun ilgili kontrolleri oyunda tamamlanınca işaretlenir. Yüzün, ellerin veya kolların kadraj dışında kaldığı planlar sahne kontrol notuna yazılır. Yeni çekimler ilgili bölümün listesine eklenir.
+
+#### Bölüm I
+
+- [x] I.01 · Üç kardeş, bir gölge · `ch01_s01`
+- [x] I.02 · Boş eyer · `ch01_s02`
+- [x] I.03 · Yas odası · `ch01_s03`
+- [x] I.03 · Divan kapısı · `ch01_s03_03`
+- [x] I.04 · `ch01_s04`
+- [x] I.04 · `ch01_s04_07`
+- [x] I.05 · Sofra · `ch01_s05`
+- [x] I.06 · `ch01_s06`
+- [x] I.07 · `ch01_s07`
+- [x] I.08 · `ch01_s08`
+- [x] I.08 · `ch01_s08_03`
+- [x] I.09 · `ch01_s09`
+
+#### Bölüm II
+
+- [x] II.01 · `ch02_s01`
+- [x] II.01 · `ch02_s01_04`
+- [x] II.02 · `ch02_s02`
+- [x] II.02 · `ch02_s02_07`
+- [x] II.03 · `ch02_s03`
+- [x] II.04 · `ch02_s04`
+- [x] II.05 · `ch02_s05`
+- [x] II.05 · `ch02_s05_04`
+- [x] II.06 · `ch02_s06`
+- [x] II.07 · `ch02_s07`
+- [x] II.08 · `ch02_s08`
+
+#### Bölüm III
+
+- [ ] III.01 · `ch03_s01`
+- [ ] III.02 · `ch03_s02`
+- [ ] III.03 · `ch03_s03`
+- [ ] III.04 · `ch03_s04`
+- [ ] III.05 · `ch03_s05`
+- [ ] III.05 · `ch03_s05_03`
+- [ ] III.06 · `ch03_s06`
+- [ ] III.06 · `ch03_s06_03`
+- [ ] III.06 · `ch03_s06_06`
+- [ ] III.06 · `ch03_s06_aciklik`
+- [ ] III.07 · `ch03_s07`
+- [ ] III.07 · `ch03_s07_05`
+- [ ] III.07 · Divan ile Kılıç ilk görüşmesi · `ch03_s07_rota_divan_kilic_ilk_gorusme`
+- [ ] III.07 · Divan ile Barış görüşmesi · `ch03_s07_rota_divan_baris_gorusme`
+- [ ] III.07 · Kılıç ile Barış görüşmesi · `ch03_s07_rota_kilic_baris_gorusme`
+- [ ] III.07 · Divan ile Kılıç görüşmesi · `ch03_s07_rota_divan_kilic_gorusme`
+
+#### Bölüm IV
+
+- [ ] III.07 · Divan rotası açılışı · `rota_divan`
+- [ ] III.07 · Kılıç rotası açılışı · `rota_kilic`
+- [ ] III.07 · Barış rotası açılışı · `rota_baris`
+- [ ] IV.01D · `ch04_s01d`
+- [ ] IV.01D · `ch04_s01d_07`
+- [ ] IV.02D · `ch04_s02d`
+- [ ] IV.01K · `ch04_s01k`
+- [ ] IV.02K · `ch04_s02k`
+- [ ] IV.02K · `ch04_s02k_05`
+- [ ] IV.01B · `ch04_s01b`
+- [ ] IV.02B · `ch04_s02b`
+- [ ] IV.02B · `ch04_s02b_04`
+- [ ] IV.03 · `ch04_s03`
+- [ ] IV.03 · `ch04_s03_04`
+- [ ] IV.04 · `ch04_s04`
+- [ ] IV.05 · `ch04_s05`
+- [ ] IV.06 · `ch04_s06`
+- [ ] IV.07 · `ch04_s07`
+- [ ] IV.07 · `ch04_s07_04`
+
+#### Bölüm V
+
+- [ ] V.01 · `ch05_s01`
+- [ ] V.02 · `ch05_s02`
+- [ ] V.02 · `ch05_s02_03`
+- [ ] V.03 · `ch05_s03`
+- [ ] V.03 · `ch05_s03_04`
+- [ ] V.04 · `ch05_s04`
+- [ ] V.05 · `ch05_s05`
+- [ ] V.06 · `ch05_s06`
+- [ ] V.07 · `ch05_s07`
+- [ ] V.08 · `ch05_s08`
+- [ ] V.08 · Güvenlik çekimi · `ch05_s08_guvenlik`
+- [ ] V.09 · `ch05_s09`
+- [ ] V.09 · `ch05_s09_03`
+
+#### Bölüm VI
+
+- [ ] VI.01 · `ch06_s01`
+- [ ] VI.02 · `ch06_s02`
+- [ ] VI.03 · `ch06_s03`
+- [ ] VI.03 · `ch06_s03_03`
+- [ ] VI.04 · `ch06_s04`
+- [ ] VI.05 · `ch06_s05`
+- [ ] VI.06 · `ch06_s06`
+- [ ] VI.06 · `ch06_s06_04`
+- [ ] VI.06 · `ch06_s06_son_meclis`
+- [ ] VI.06 · Zorunlu devir görüşmesi · `ch06_s06_devir_zorunlu`
+- [ ] VI.06 · Gönüllü devir görüşmesi · `ch06_s06_devir_gonullu`
+- [ ] VI.07A · `ch06_s07a`
+- [ ] VI.07B · `ch06_s07b`
+- [ ] VI.07C · `ch06_s07c`
+- [ ] VI.07D · `ch06_s07d`
+- [ ] VI.07E · `ch06_s07e`
+- [ ] VI.07F · `ch06_s07f`
+- [ ] VI.08 · `ch06_s08`
+- [ ] VI.09 · `ch06_s09`
+- [ ] VI.09 · `ch06_s09_evlilik`
+- [ ] VI.09 · `ch06_s09_03`
+- [ ] VI.09 · `ch06_s09_ahu`
+- [ ] VI.09G1 · `ch06_s09g1`
+- [ ] VI.09G2 · `ch06_s09g2`
+- [ ] VI.09G3 · `ch06_s09g3`
+- [ ] VI.09G4 · `ch06_s09g4`
+- [ ] VI.09G5 · `ch06_s09g5`
+- [ ] VI.09G6 · `ch06_s09g6`
+- [ ] VI.10 · `ch06_s10`
+- [ ] Karakter albümü · `karakter_albumu`
 
 ## 9. Git, iş takibi ve dönem teslimi
 

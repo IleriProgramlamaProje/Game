@@ -107,7 +107,9 @@ for t in game/Testler/*.tscn; do ../.tools/Godot_v4.7.2-stable_mono_linux_x86_64
 
 ## Hikâye
 
-Ana menüden **Hikâye → Hikâyeyi Oyna → Yeni Hikâye** ile altı bölümlük BUYRUK senaryosunu aç. Aynı ekrandaki **Hikâyeye Devam Et** senaryo kaydını yükler. **Keşifler** oynayarak ulaştığın siyasi sonları gösterir. **İlk buyruk** kesiti ve iki bölümlük demo Hikâye ekranından ayrıca açılır. Ana menüdeki **Yeni Oyun** ve **Kayıtlı Oyun** serbest oyun içindir.
+Ana menüde **Yeni Oyuna Başla** BUYRUK senaryosunu yeni bir kayıt slotunda açar. **Oyuna Devam Et** kayıt slotlarını ve ulaşılan bölümü gösterir. Eski tam senaryo kaydı ilk slot olarak görünür. **Keşifler** oynayarak ulaştığın siyasi sonları gösterir. **Ayarlar → Hikâyesiz Mod Oyna** geliştiricinin serbest oyuna hızlıca girmesini sağlar. Eski serbest oyun kayıtlarına da Ayarlar’dan ulaşılır.
+
+Masaüstünde yerel model servisi açıksa hikâye içindeki genel havuz kartı mevcut göstergeler, rol ve konu üzerinden üretilir. Özel senaryo kararları ve kriz kartları kendi düğümlerinde oynanır. Servis yoksa aynı hikâye paketindeki çevrimdışı kart sırası kullanılır.
 
 Game repo kökünden çalıştır. `GODOT` değişkenine Godot .NET çalıştırılabilir dosyasının yolunu ver.
 

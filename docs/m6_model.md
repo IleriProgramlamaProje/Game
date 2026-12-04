@@ -1,10 +1,10 @@
 # BUYRUK M6 yerel model entegrasyonu
 
-Klasik **Yeni Oyun** masaüstünde Python kart servisine bağlanır. Başka bir iş parçacığını beklemek oyunun görüntüsünü durdurmaz. Bekleme sırasında yeni karar kabul edilmez. Üç saniye dolarsa, servis kapalıysa veya yanıt doğrulanamazsa sıradaki Gemma yedek kartı açılır.
+Ana menüdeki **Yeni Oyuna Başla** hikâyeyi açar. Masaüstündeki genel kart yuvalarında oyun yerel Python model servisine dört devlet göstergesini ve hikâye planlayıcısının seçtiği rol ile konuyu gönderir. Varsayılan adres `http://127.0.0.1:8000/kart`. Farklı bir yerel adres için `BUYRUK_MODEL_URL` kullanılır.
 
-- Canlı kart geldiğinde yerel deste konumu ilerlemez. Servis daha sonra kapanırsa son karar, göstergeler ve yerel sıra korunur.
-- Yeni klasik oyunlar S1 filtresinden ve Godot doğrulamasından geçen 600 Gemma 4 12B öğretmen kartını kullanır. 23 rolün her birinde 26 veya 27 kart vardır. Deste SHA-256 özeti `73c79787bf1a016a5c6f1f4a4ad95758a6528e9f7d398086f3d2eb3bee24d186`.
-- Önceki klasik kayıtların bekleyen kartı ve deste sırası eski kaynaktan korunur. Hikâye modu kendi sürümlü veri paketiyle, Android kendi çevrimdışı destesiyle çalışır.
+- Özel senaryo kararları ve kriz kartları doğrudan senaryo paketinden gelir. Model cevabı rol ve konuya uymalı, yuvadaki gerekli ilişki tercihini karşılamalı ve kart biçiminden geçmelidir.
+- Model kartı oyuncuya gösterilmeden önce kayıt geçmişine yazılır. Aynı kart, yön ve sonuç servis kapalıyken de geri yüklenir. Servis kapalı, yavaş veya geçersiz yanıt veriyorsa hikâyenin 687 kartlık çevrimdışı havuzundaki planlı kart gösterilir. Android hikâyede bu havuzu kullanır.
+- **Ayarlar → Hikâyesiz Mod Oyna** ayrı bir geliştirici girişidir. Kendi 600 Gemma öğretmen kartına ve eski serbest oyun kayıtlarına sahiptir.
 
 ## Yerel modelle deneme
 
@@ -41,3 +41,11 @@ dotnet build game/Game.csproj
 "$GODOT" --headless --path game res://Testler/ModelBaglantisiTesti.tscn
 "$GODOT" --headless --path game res://Testler/ModelBaglantisiTesti.tscn -- --gercek-model=http://127.0.0.1:8000/kart
 ```
+
+Birleşik akışın gerçek model testi için aynı kart servisi açıkken:
+
+```sh
+"$GODOT" --headless --path game res://Testler/ModelBaglantisiTesti.tscn -- --gercek-hikaye-model=http://127.0.0.1:8000/kart
+```
+
+Bu testte Bölüm II’nin normal havuzunda yerel Gemma bir Sınır Beyi kartı üretti. Kart kaydedildi, yüklendi ve normal hikâye arayüzünde karara bağlandı. Denetimli HTTP testi ayrıca model servisi kapatıldığında aynı kartın yüklenmesini ve sonraki yuvada çevrimdışı kartın açılmasını doğrular.
