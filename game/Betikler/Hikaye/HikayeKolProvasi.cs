@@ -47,10 +47,7 @@ public partial class HikayeAcilisSinematigi
     private void KolProvasiniCiz(Vector2 kok, float oran, KolProvaSahnesi prova)
     {
         bool mektup = prova == KolProvaSahnesi.Mektup;
-        float yakinlik = 1.1f;
-        var kokNoktasi = kok + (Kadraj / 2 - new Vector2(240, 365) * yakinlik) * oran;
-        var kamera = new Transform2D(Vector2.Right * (oran * yakinlik), Vector2.Down * (oran * yakinlik), kokNoktasi);
-        DrawSetTransformMatrix(kamera);
+        Kamera(kok, oran, new Vector2(240, 365), 1.1f);
         Dekor(mektup ? "kabul" : "yamac_alti");
         if (!mektup)
         {
@@ -65,8 +62,8 @@ public partial class HikayeAcilisSinematigi
         EliCiz(kare.Aras.Oyuncu, kare.Aras.DisKol);
         KolKumasiniCiz(kare.Karsi.Oyuncu, kare.Karsi.DisKol);
         EliCiz(kare.Karsi.Oyuncu, kare.Karsi.DisKol);
-        GovdeyiCiz(kare.Aras.Oyuncu, kamera);
-        GovdeyiCiz(kare.Karsi.Oyuncu, kamera);
+        GovdeyiCiz(kare.Aras.Oyuncu, _sahneKamerasi);
+        GovdeyiCiz(kare.Karsi.Oyuncu, _sahneKamerasi);
         if (mektup)
         {
             Masa(new Rect2(70, 494, 341, 58));

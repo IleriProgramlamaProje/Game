@@ -59,8 +59,6 @@ public partial class HikayeAcilisSinematigi
         }
     }
 
-    private void Dekor(string id) => Doku(id, 0, 0, 480, 720);
-
     private void Kisi(string id, float x, float zemin, float boy, Color? ton = null)
     {
         if (_govdeDokusu != null && _mimikler.ContainsKey(id))
@@ -299,7 +297,7 @@ public partial class HikayeAcilisSinematigi
         Oyuncu("cemal", 384, 513, 149, sol: new(new Vector2(332, 454), Jest(7, 8.1f, 9.4f, 10.5f), Vector2.Left, .22f));
         Oyuncu("gokce", 85, 548, 133, sag: SelamJesti(85, 548, 133, Jest(8.2f, 9.1f, 10, 10.9f), 1));
         Kisi("kaya", 162, 549, 138);
-        DrawRect(new Rect2(0, 0, 480, 720), new Color("b45f56", .17f * Akis(8, 12)));
+        DrawRect(GorunenDekorAlani(), new Color("b45f56", .17f * Akis(8, 12)));
     }
 
     private void Ekmek(Vector2 kok, float oran)
@@ -382,7 +380,7 @@ public partial class HikayeAcilisSinematigi
         if (baslik > 0)
         {
             Kamera(kok, oran, new Vector2(240, 360), 1);
-            DrawRect(new Rect2(Vector2.Zero, Kadraj), new Color(Karanlik, .82f * baslik));
+            DrawRect(GorunenDekorAlani(), new Color(Karanlik, .82f * baslik));
             Font font = _metin.GetThemeFont("font");
             DrawString(font, new Vector2(0, 293), "BÖLÜM II", HorizontalAlignment.Center, 480, 20, new Color("cba66b", baslik));
             DrawString(font, new Vector2(0, 340), "Tahtın Gölgesinde", HorizontalAlignment.Center, 480, 35, new Color(Krem, baslik));

@@ -401,6 +401,7 @@ Yüz animasyonu, çekimi tamamlanan ve bundan sonra hazırlanacak **her sinemati
 - [ ] Metni tek dokunuşla tamamlama, sonraki repliğe geçme, duraklatma ve devam etme sırasında yüz animasyonu doğru durumda kalıyor.
 - [ ] Konuşma ve dinleme anları Godot’ta normal hikâye akışından oynatıldı. Dikey ve geniş kadrajda, kısa ve uzun altyazı açıkken yüzün görünürlüğü kontrol edildi.
 - [ ] Konuşmalı planlarda açık ve kapalı ağızdan, sessiz planlarda görünür yüz tepkilerinden oyun içi kare alındı. Varsa görsel kusur düzeltilip aynı anlar yeniden kontrol edildi.
+- [ ] Sahne zemini ekranı kenardan kenara dolduruyor. Konuşma kutusu alt kenarda, menü düğmesi sağ üst güvenli bölgede. Uzun telefon, 9:16 ve geniş pencerede odaktaki yüz ve eylem açıkta kalıyor.
 
 ### Sinematik sahnelerde el ve kol animasyonu
 

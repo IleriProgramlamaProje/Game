@@ -456,7 +456,7 @@ public partial class HikayeAcilisSinematigi
             if (Zaman < 8)
             {
                 Kamera(kok, oran, new Vector2(172, 366), 1.3f);
-                DrawRect(new Rect2(Vector2.Zero, Kadraj), new Color("9a6561", mevsim * .27f));
+                DrawRect(GorunenDekorAlani(), new Color("9a6561", mevsim * .27f));
                 for (int i = 0; i < 3; i++)
                     DrawLine(new Vector2(99 + i * 6, 365 - i * 9), new Vector2(123 + i * 6, 369 - i * 9),
                         new Color("a98b6b"), 1.5f, true);
@@ -526,7 +526,7 @@ public partial class HikayeAcilisSinematigi
 
         AltiCinar();
         float karar = Akis(54, 57);
-        DrawRect(new Rect2(Vector2.Zero, Kadraj), new Color(Karanlik, .78f * karar));
+        DrawRect(GorunenDekorAlani(), new Color(Karanlik, .78f * karar));
         DrawString(_metin.GetThemeFont("font"), new Vector2(0, 343), "BUYRUK",
             HorizontalAlignment.Center, 480, 58, new Color(Krem, karar));
     }

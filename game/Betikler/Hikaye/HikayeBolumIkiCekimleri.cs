@@ -254,7 +254,7 @@ public partial class HikayeAcilisSinematigi
         else if (Zaman < 41)
         {
             Dekor("saray_bahcesi");
-            DrawRect(new Rect2(Vector2.Zero, Kadraj), new Color("e7ba71", .12f));
+            DrawRect(GorunenDekorAlani(), new Color("e7ba71", .12f));
             float tirman = Akis(13, 23);
             float ahuX = 115 + 45 * Akis(27, 38);
             float ahuY = 521 - 136 * tirman + 136 * Akis(28, 37);
@@ -480,7 +480,7 @@ public partial class HikayeAcilisSinematigi
         if (Zaman is >= 31 and < 45)
         {
             Dekor("misafir_odasi");
-            DrawRect(new Rect2(Vector2.Zero, Kadraj), new Color(Karanlik, .55f));
+            DrawRect(GorunenDekorAlani(), new Color(Karanlik, .55f));
             SatrancTahtasi(new Vector2(106, 221), new Vector2(34, 34), yakindan: true);
             return;
         }
@@ -605,7 +605,7 @@ public partial class HikayeAcilisSinematigi
         if (Zaman >= 29.4f)
         {
             Dekor("elcilik_odasi");
-            DrawRect(new Rect2(Vector2.Zero, Kadraj), new Color(Karanlik, .5f));
+            DrawRect(GorunenDekorAlani(), new Color(Karanlik, .5f));
             Masa(new Rect2(56, 252, 370, 273));
             Defter(new Vector2(80, 266), 315, 201);
             HaritaCizgileri(new Vector2(87, 281), 1);

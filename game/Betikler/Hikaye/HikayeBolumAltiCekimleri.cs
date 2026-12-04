@@ -396,7 +396,7 @@ public partial class HikayeAcilisSinematigi
         bool yakin = Zaman is >= 9 and < 27 || Zaman >= 44;
         if (yakin) Kamera(kok, oran, new Vector2(243, 423), 1.30f);
         Dekor(ani ? "akcay_ovasi" : "yamac_alti");
-        if (ani) DrawRect(new Rect2(0, 0, 480, 720), new Color("ab8c65", .18f));
+        if (ani) DrawRect(GorunenDekorAlani(), new Color("ab8c65", .18f));
         if (Zaman < 9)
         {
             if (_altiEtkin.Contains(0))

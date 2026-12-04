@@ -650,7 +650,8 @@ public partial class HikayeTesti
                 var devam = sahne.GetNode<Button>("ReplikDevam");
                 var menu = sahne.GetNode<Button>("SahneMenusu");
                 Rect2 kadraj = sahne.FilmAlani();
-                Kosul(kutu.HasArea() && Mathf.IsEqualApprox(kutu.End.Y, kadraj.End.Y) &&
+                Kosul(kadraj == new Rect2(Vector2.Zero, sahne.Size) &&
+                    kutu.HasArea() && Mathf.IsEqualApprox(kutu.End.Y, kadraj.End.Y) &&
                     kutu.Size.X == kadraj.Size.X && kutu.Position.X == kadraj.Position.X &&
                     altyazi.IsVisibleInTree() && devam.IsVisibleInTree() == (altyazi.VisibleCharacters < 0) &&
                     kutu.Encloses(new Rect2(altyazi.Position, altyazi.Size)) &&
@@ -689,7 +690,7 @@ public partial class HikayeTesti
                 }
                 Kosul(hareket || replik.VisibleCharacters < 0 && replik.Text.All(c => !char.IsLetter(c)),
                     $"{ad}: {oyuncu} yazı akarken ağzını oynatmalı.");
-                sahne.Ilerle();
+                if (replik.VisibleCharacters >= 0) sahne.Ilerle();
                 Kosul(replik.IsVisibleInTree() && replik.VisibleCharacters == -1 && sahne.DudakPozu(oyuncu).Aciklik == 0,
                     $"{ad}: dokunarak tamamlanan replikte {oyuncu} bekleme pozuna dönmeli.");
                 if (kareKaydet) await GoruntuKaydet($"{ad}-kapali");
@@ -720,6 +721,14 @@ public partial class HikayeTesti
             Kosul(denizAltyazisi.IsVisibleInTree() && denizAltyazisi.Text == ilkReplik && kurulus.Zaman < 10,
                 "Tam yazı oyuncu devam edene kadar ekranda kalmalı.");
             await GoruntuKaydet("02-cinar");
+            if (DisplayServer.GetName() != "headless")
+            {
+                using var kare = GetViewport().GetTexture().GetImage();
+                var ust = kare.GetPixel(kare.GetWidth() / 2, 2);
+                var alt = kare.GetPixel(kare.GetWidth() / 2, kare.GetHeight() - 3);
+                Kosul(ust.B > .10f && alt.R > .6f && alt.G > .6f,
+                    "Kuruluşta gökyüzü üst kenara, yarı saydam altyazı alt kenara kadar ulaşmalı.");
+            }
             float bekleyenPlan = kurulus.Zaman;
             float ortamOnce = kurulus.OrtamZamani;
             kurulus._Process(.8);

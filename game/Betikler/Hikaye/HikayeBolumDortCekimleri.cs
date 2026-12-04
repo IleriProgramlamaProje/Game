@@ -726,7 +726,7 @@ public partial class HikayeAcilisSinematigi
         if (Zaman >= 17) Kamera(kok, oran, new Vector2(245, 380), 1.15f);
         Dekor("vadi");
         float ruzgar = Mathf.Sin(OrtamZamani * .65f);
-        Doku("cinar", -9 + ruzgar * 2, -2, 480, 720);
+        Dekor("cinar", new Vector2(-9 + ruzgar * 2, -2));
         Yapraklar();
         Kisi("alper", 68, 440, 107);
         Kisi("sungur", 431, 437, 100);

@@ -126,6 +126,7 @@ public partial class HikayeAcilisSinematigi : Control
     public override void _Ready()
     {
         MouseFilter = MouseFilterEnum.Stop;
+        TextureRepeat = TextureRepeatEnum.Disabled;
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         string[] ortak = { "avlu", "at" };
         string[] sahne = KurulusSahnesi ? new[] { "vadi", "cinar", "kaleler", "gecit", "koy" } :
@@ -188,7 +189,9 @@ public partial class HikayeAcilisSinematigi : Control
         return dugme;
     }
 
-    internal Rect2 FilmAlani()
+    internal Rect2 FilmAlani() => new(Vector2.Zero, Size);
+
+    private Rect2 CekimKadraj()
     {
         float oran = Mathf.Max(0, Mathf.Min(Size.X / Kadraj.X, Size.Y / Kadraj.Y));
         Vector2 boyut = Kadraj * oran;
@@ -206,10 +209,8 @@ public partial class HikayeAcilisSinematigi : Control
         if (goster)
         {
             const float bosluk = 7;
-            Rect2 alan = FilmAlani();
-            float sol = Mathf.Max(alan.Position.X, kenar.X) + 10;
-            float sag = Mathf.Min(alan.End.X, Size.X - kenar.Z) - 10;
-            float altBosluk = Mathf.Max(0, alan.End.Y - (Size.Y - kenar.W));
+            float sol = kenar.X + 10;
+            float sag = Size.X - kenar.Z - 10;
             _devamDugmesi.ResetSize();
             float metinGenisligi = Mathf.Max(1, sag - sol - _devamDugmesi.Size.X - bosluk);
             _metin.Size = new Vector2(metinGenisligi, _metin.Size.Y);
@@ -221,13 +222,13 @@ public partial class HikayeAcilisSinematigi : Control
             _metin.Size = new Vector2(metinGenisligi, metinBoyu);
             _konusan.Size = new Vector2(metinGenisligi, konusanBoyu);
             float icerikBoyu = Mathf.Max(konusanBoyu + metinBoyu + 1, _devamDugmesi.Size.Y);
-            float toplam = icerikBoyu + bosluk * 2 + altBosluk;
-            _altyaziAlani = new Rect2(alan.Position.X, alan.End.Y - toplam, alan.Size.X, toplam);
+            float toplam = icerikBoyu + bosluk * 2 + kenar.W;
+            _altyaziAlani = new Rect2(0, Size.Y - toplam, Size.X, toplam);
             float ust = _altyaziAlani.Position.Y + bosluk;
             _konusan.Position = new Vector2(sol, ust);
             _metin.Position = new Vector2(sol, ust + konusanBoyu + 1);
             _devamDugmesi.Position = new Vector2(sag - _devamDugmesi.Size.X,
-                _altyaziAlani.End.Y - altBosluk - bosluk - _devamDugmesi.Size.Y);
+                Size.Y - kenar.W - bosluk - _devamDugmesi.Size.Y);
         }
         else _altyaziAlani = default;
         QueueRedraw();
@@ -379,31 +380,28 @@ public partial class HikayeAcilisSinematigi : Control
 
     public override void _Draw()
     {
-        Rect2 alan = FilmAlani();
-        float oran = alan.Size.X / Kadraj.X;
+        Rect2 kadraj = CekimKadraj();
+        float oran = kadraj.Size.X / Kadraj.X;
         if (oran <= 0) return;
-        DrawRect(new Rect2(Vector2.Zero, Size), Karanlik);
-        if (_kolProvasi is { } prova) KolProvasiniCiz(alan.Position, oran, prova);
-        else if (KurulusSahnesi) Kurulus(alan.Position, oran);
-        else if (BosEyerSahnesi) BosEyer(alan.Position, oran);
-        else if (BolumIkiPlanlari.ContainsKey(_sahneId)) BolumIkisiniCiz(alan.Position, oran);
-        else if (BolumUcPlanlari.ContainsKey(_sahneId)) BolumUcunuCiz(alan.Position, oran);
-        else if (BolumDortPlanlari.ContainsKey(_sahneId)) BolumDordunuCiz(alan.Position, oran);
-        else if (BolumBesPlanlari.ContainsKey(_sahneId)) BolumBesiniCiz(alan.Position, oran);
-        else if (BolumAltiPlanlari.ContainsKey(_sahneId)) BolumAltisiniCiz(alan.Position, oran);
-        else BolumBirSahnesiniCiz(alan.Position, oran);
-        DrawSetTransform(alan.Position, 0, Vector2.One * oran);
-        DrawRect(new Rect2(Vector2.Zero, Kadraj), new Color(Karanlik, GecisKararmasi(Zaman)));
+        DrawRect(FilmAlani(), Karanlik);
+        if (_kolProvasi is { } prova) KolProvasiniCiz(kadraj.Position, oran, prova);
+        else if (KurulusSahnesi) Kurulus(kadraj.Position, oran);
+        else if (BosEyerSahnesi) BosEyer(kadraj.Position, oran);
+        else if (BolumIkiPlanlari.ContainsKey(_sahneId)) BolumIkisiniCiz(kadraj.Position, oran);
+        else if (BolumUcPlanlari.ContainsKey(_sahneId)) BolumUcunuCiz(kadraj.Position, oran);
+        else if (BolumDortPlanlari.ContainsKey(_sahneId)) BolumDordunuCiz(kadraj.Position, oran);
+        else if (BolumBesPlanlari.ContainsKey(_sahneId)) BolumBesiniCiz(kadraj.Position, oran);
+        else if (BolumAltiPlanlari.ContainsKey(_sahneId)) BolumAltisiniCiz(kadraj.Position, oran);
+        else BolumBirSahnesiniCiz(kadraj.Position, oran);
+        DrawSetTransform(Vector2.Zero);
+        DrawRect(FilmAlani(), new Color(Karanlik, GecisKararmasi(Zaman)));
+        float ustGolge = 5 * oran, altGolge = 9 * oran;
         for (int i = 0; i < 22; i++)
         {
-            DrawRect(new Rect2(0, i * 5, 480, 5), new Color(Karanlik, .19f * (1 - i / 22f)));
-            DrawRect(new Rect2(0, 720 - (i + 1) * 9, 480, 9), new Color(Karanlik, .48f * (1 - i / 22f)));
+            DrawRect(new Rect2(0, i * ustGolge, Size.X, ustGolge), new Color(Karanlik, .19f * (1 - i / 22f)));
+            DrawRect(new Rect2(0, Size.Y - (i + 1) * altGolge, Size.X, altGolge),
+                new Color(Karanlik, .48f * (1 - i / 22f)));
         }
-        DrawSetTransform(Vector2.Zero);
-        DrawRect(new Rect2(0, 0, Size.X, alan.Position.Y), Karanlik);
-        DrawRect(new Rect2(0, alan.End.Y, Size.X, Size.Y - alan.End.Y), Karanlik);
-        DrawRect(new Rect2(0, alan.Position.Y, alan.Position.X, alan.Size.Y), Karanlik);
-        DrawRect(new Rect2(alan.End.X, alan.Position.Y, Size.X - alan.End.X, alan.Size.Y), Karanlik);
         if (_aktifReplik != null) DrawRect(_altyaziAlani, AltyaziZemini);
     }
 
@@ -439,6 +437,18 @@ public partial class HikayeAcilisSinematigi : Control
     private void Doku(string ad, float x, float y, float w, float h, Color? ton = null)
         => DrawTextureRect(_dokular[ad], new Rect2(x, y, w, h), false, ton ?? Colors.White);
 
+    private Rect2 GorunenDekorAlani() => _sahneKamerasi.AffineInverse() * FilmAlani();
+
+    private void Dekor(string id, Vector2 konum = default)
+    {
+        // Doku örneklemesi, çizimin dışını aynı kenar renkleriyle sürdürür. Sahnedeki nesnelerin ölçeği sabit kalır.
+        var doku = _dokular[id];
+        var gorunen = GorunenDekorAlani();
+        var dokuOlcegi = doku.GetSize() / Kadraj;
+        DrawTextureRectRegion(doku, gorunen, new Rect2((gorunen.Position - konum) * dokuOlcegi, gorunen.Size * dokuOlcegi),
+            clipUV: false);
+    }
+
     private void Kurulus(Vector2 kok, float oran)
     {
         if (Zaman < KurulusKesimleri[0])
@@ -447,9 +457,9 @@ public partial class HikayeAcilisSinematigi : Control
             Vector2 odak = new Vector2(269, 548).Lerp(new Vector2(240, 362), yuksel);
             float zoom = Mathf.Lerp(3.24f, 1.04f, yuksel);
             Kamera(kok, oran, odak + new Vector2(Mathf.Sin(OrtamZamani * .19f) * 3 * yuksel, 0), zoom);
-            Doku("vadi", 0, 0, 480, 720);
+            Dekor("vadi");
             float ruzgar = Mathf.Sin(OrtamZamani * .67f);
-            Doku("cinar", -10 + ruzgar * 3, -4, 480, 720);
+            Dekor("cinar", new Vector2(-10 + ruzgar * 3, -4));
             Kuslar();
             float adim = Akis(14, 17) * 2;
             float kilicY = 537 - (1 - Akis(.9f, 1.9f)) * 42;
@@ -482,7 +492,7 @@ public partial class HikayeAcilisSinematigi : Control
         {
             Vector2 odak = new(240, 542);
             Kamera(kok, oran, odak, 2.03f);
-            Doku("vadi", 0, 0, 480, 720);
+            Dekor("vadi");
             DrawRect(new Rect2(100, 375, 280, 346), new Color("3c3431"));
             for (int i = 0; i < 9; i++)
                 DrawLine(new Vector2(110, 410 + i * 35), new Vector2(378, 431 + i * 34), new Color("514239"), 1, true);
@@ -505,8 +515,8 @@ public partial class HikayeAcilisSinematigi : Control
         if (Zaman < KurulusKesimleri[2])
         {
             Kamera(kok, oran, new Vector2(195, 418), 2.1f);
-            Doku("vadi", 0, 0, 480, 720);
-            Doku("cinar", 0, 0, 480, 720);
+            Dekor("vadi");
+            Dekor("cinar");
             for (int i = 0; i < 3; i++)
             {
                 float kesik = Akis(32.2f + i * .58f, 32.7f + i * .58f);
@@ -527,7 +537,7 @@ public partial class HikayeAcilisSinematigi : Control
         if (Zaman < KurulusKesimleri[3])
         {
             Kamera(kok, oran, new Vector2(240, 360), 1);
-            Doku("kaleler", 0, 0, 480, 720);
+            Dekor("kaleler");
             Sancak(54, 340, Kumas[1]);
             Sancak(268, 399, Kumas[0]);
             Sancak(435, 361, Kumas[2]);
@@ -536,7 +546,7 @@ public partial class HikayeAcilisSinematigi : Control
         if (Zaman < KurulusKesimleri[4])
         {
             Kamera(kok, oran, new Vector2(240, 360), 1);
-            Doku("gecit", 0, 0, 480, 720);
+            Dekor("gecit");
             for (int i = 0; i < 5; i++)
             {
                 float x = 57 + 34 * i + 104 * Akis(40.1f, 45);
@@ -549,7 +559,7 @@ public partial class HikayeAcilisSinematigi : Control
         if (Zaman < KurulusKesimleri[5])
         {
             Kamera(kok, oran, new Vector2(240, 385), 1.08f);
-            Doku("koy", 0, 0, 480, 720);
+            Dekor("koy");
             float su = Akis(44.5f, 46);
             var kova = new Vector2(128, 529 - 31 * su);
             var sucu = Oyuncu("kardes_bir", 151, 561, 118, new(kova - new Vector2(2, 7), Yon: Vector2.Down),
@@ -568,11 +578,11 @@ public partial class HikayeAcilisSinematigi : Control
                 var p = new Vector2(362 + (i % 8 - 4) * 7 * faz, 535 - faz * (28 + i % 17));
                 DrawCircle(p, 1.1f, new Color("f5ac66", 1 - faz));
             }
-            DrawRect(new Rect2(Vector2.Zero, Kadraj), new Color(Karanlik, Akis(45.8f, 47.7f) * .86f));
+            DrawRect(GorunenDekorAlani(), new Color(Karanlik, Akis(45.8f, 47.7f) * .86f));
             return;
         }
         Kamera(kok, oran, new Vector2(240, 360), 1);
-        Doku("avlu", 0, 0, 480, 720);
+        Dekor("avlu");
         AvluAti(144, 455, 1);
         Yagmur();
     }
@@ -583,7 +593,7 @@ public partial class HikayeAcilisSinematigi : Control
         {
             float pencere = Akis(4, 7.4f);
             Kamera(kok, oran, new Vector2(240, 360).Lerp(new Vector2(316, 319), pencere), 1 + .63f * pencere);
-            Doku("oda", 0, 0, 480, 720);
+            Dekor("oda");
             float uyan = Akis(2.15f, 4.25f);
             float arasX = 204 + 137 * pencere;
             float arasY = 558 - 54 * uyan;
@@ -615,7 +625,7 @@ public partial class HikayeAcilisSinematigi : Control
         float sik = Akis(27, 30) * (1 - Akis(39, 45));
         var odak = new Vector2(240 + sik * 4, 385 + 73 * sik);
         Kamera(kok, oran, odak, 1.08f + .4f * sik);
-        Doku("avlu", 0, 0, 480, 720);
+        Dekor("avlu");
         AvluAti(154, 404, 1 + .02f * Mathf.Sin(OrtamZamani * 2.5f));
         float arasYer = Mathf.Lerp(110, 196, Akis(8, 11)) + yaklas * 7 - 24 * Akis(41, 44);
         float toganYer = Mathf.Lerp(358, 302, Akis(12.4f, 15.4f)) + 26 * Akis(41, 44);
