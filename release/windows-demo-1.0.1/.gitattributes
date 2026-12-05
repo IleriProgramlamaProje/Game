@@ -1,0 +1,5 @@
+* text=auto eol=lf
+source/exports/**/*.pt filter=lfs diff=lfs merge=lfs -text
+dist/*.zip filter=lfs diff=lfs merge=lfs -text
+source/AI-github/data/uretilen/egitim/duz/tokenizer.json -text
+source/docs/Docs/tema.json -text

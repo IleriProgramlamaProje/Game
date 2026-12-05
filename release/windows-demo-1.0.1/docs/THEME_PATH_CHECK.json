@@ -1,0 +1,7 @@
+{
+  "paket_python": true,
+  "cwd_paket_disinda": true,
+  "ortak_ayar_gercek_sunucu_test_sunucusu_filtre": "Aynı docs/Docs/tema.json",
+  "goreli_ayar_paket_kokunden": "geçti",
+  "tema_icerigi_filtreye_aktarildi": true
+}

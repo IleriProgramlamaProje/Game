@@ -1,0 +1,9 @@
+build/
+__pycache__/
+.pytest_cache/
+*.log
+.env
+.env.*
+*.pfx
+*.key
+*.pem

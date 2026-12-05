@@ -1,0 +1,36 @@
+{
+  "kosullar": "BUYRUK.exe otomatik sunucu, iki ayrı başlatma, CWD paket dışında",
+  "kanit": [
+    {
+      "kart_id": "model-6dbad9d78a6e972b755c42fcc7e7bc4efad28f3f379b4e034e95494b7965809a",
+      "kaynak": "model",
+      "konusan": "soytari",
+      "metin_sha256": "97e76068ebafbff80c5daf5388e7dc1a412e4a82fc4fd29f44ba14416b9741dd",
+      "http_havuz_isabet_sayisi": 1,
+      "teslim_ms": [
+        13.77
+      ],
+      "checkpoint_sha256": "677405c545358df827338cc517353d332dd6a648bfbaf92325442a872bf06369",
+      "parametre": 29410304,
+      "cihaz": "cpu",
+      "bekci": true,
+      "gorunur_exe_kontrolu": "Kartın metni ekranda görüldü."
+    },
+    {
+      "kart_id": "model-b7f20817cefb415ce0a22e111390558d7eae44f0efacdc6e2a7a0c711f15aaa5",
+      "kaynak": "model",
+      "konusan": "kale_kumandani",
+      "metin_sha256": "a8faf08f30c0581920e9e32e6a49dccadb78ef078aa35ce7f9df67132001d2d1",
+      "http_havuz_isabet_sayisi": 1,
+      "teslim_ms": [
+        18.45
+      ],
+      "checkpoint_sha256": "677405c545358df827338cc517353d332dd6a648bfbaf92325442a872bf06369",
+      "parametre": 29410304,
+      "cihaz": "cpu",
+      "bekci": true,
+      "gorunur_exe_kontrolu": "Kartın metni ekranda görüldü."
+    }
+  ],
+  "gizlilik": "Ham test kaydı, oturum kimliği ve günlük dosyaları dağıtılmaz."
+}

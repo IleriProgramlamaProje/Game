@@ -1,0 +1,16 @@
+{
+  "python_regresyon": "73 geçti",
+  "paket_onkosul": "2 geçti; eksik/geçersiz tema reddedildi",
+  "headless_gercek_escape": "3 gerçek sahne geçişi geçti; editör penceresi yok",
+  "exe_escape": "3 Ayarlar/Escape dönüşü geçti; iki koşunun Godot hata günlükleri temiz",
+  "model": "İki ayrı EXE başlatmasında kaynak=model kart ekranda görüldü",
+  "sunucu_kapali": "Sunucu/işçisi kapatıldı; yedek kart geldi ve karar işlendi",
+  "kayit_yukleme": "3 karar / 45,45,45,45 aynı kart, karakterler ve oturum; ardından 4 karar",
+  "kapanis": "İki koşu çıkış 0; başlatıcı kapandı",
+  "yapilmayan": [
+    "Temiz ikinci Windows cihazı",
+    "Android",
+    "Bu revizyonda 20 normal + 20 hızlı karar tam prova"
+  ],
+  "ham_kayitlar_dagitima_dahil": false
+}

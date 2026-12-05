@@ -1,0 +1,21 @@
+{
+  "surum": "1.0.1",
+  "dogrulama_tarihi": "2026-12-06",
+  "yayin_tabani": "25799eb2d3fb7c336c3f340702c27dbc4481fe29",
+  "donmus_oyun_kaynagi": "source/game",
+  "dist": {
+    "dosya": "dist/BUYRUK-Windows-x64-20261206.zip",
+    "bayt": 634860657,
+    "sha256": "6793232e27b143232aab4825e9ef10b73d3446ed21308919c6e2a82f50ca0613"
+  },
+  "model": {
+    "dosya": "source/exports/BUYRUK/30m-v3-karsilastirma/egitim/en_iyi.pt",
+    "sha256": "677405c545358df827338cc517353d332dd6a648bfbaf92325442a872bf06369"
+  },
+  "tokenizer": {
+    "dosya": "source/AI-github/data/uretilen/egitim/duz/tokenizer.json",
+    "sha256": "cf8aa8076ed61b35c7a130b829910b150c98bd51f6e5a213ca8b6130e9585078"
+  },
+  "paketleme": "dist ZIP doğrulanan orijinal 1.0.1 dağıtımıdır; C# proje kaynağı ayrıca source/game altındadır.",
+  "guncel_main_korundu": "Yeni hikâye/sinematik kaynakları değiştirilmeden, ayrı sürüm klasörü eklendi."
+}

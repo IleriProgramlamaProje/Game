@@ -1,0 +1,108 @@
+{
+  "python": "3.14.0 Windows x64",
+  "torch_runtime": "2.12.0+cpu",
+  "godot": "4.7.2 Mono Windows x64",
+  "dotnet_runtime": "10.0.15",
+  "python_dagitimlari": [
+    {
+      "ad": "PyYAML",
+      "surum": "6.0.3"
+    },
+    {
+      "ad": "numpy",
+      "surum": "2.4.6"
+    },
+    {
+      "ad": "tokenizers",
+      "surum": "0.22.2"
+    },
+    {
+      "ad": "huggingface_hub",
+      "surum": "1.23.0"
+    },
+    {
+      "ad": "typing_extensions",
+      "surum": "4.15.0"
+    },
+    {
+      "ad": "tqdm",
+      "surum": "4.68.4"
+    },
+    {
+      "ad": "colorama",
+      "surum": "0.4.6"
+    },
+    {
+      "ad": "packaging",
+      "surum": "25.0"
+    },
+    {
+      "ad": "httpx",
+      "surum": "0.28.1"
+    },
+    {
+      "ad": "idna",
+      "surum": "3.11"
+    },
+    {
+      "ad": "httpcore",
+      "surum": "1.0.9"
+    },
+    {
+      "ad": "h11",
+      "surum": "0.16.0"
+    },
+    {
+      "ad": "certifi",
+      "surum": "2025.11.12"
+    },
+    {
+      "ad": "anyio",
+      "surum": "4.14.1"
+    },
+    {
+      "ad": "hf-xet",
+      "surum": "1.5.1"
+    },
+    {
+      "ad": "fsspec",
+      "surum": "2026.4.0"
+    },
+    {
+      "ad": "filelock",
+      "surum": "3.29.4"
+    },
+    {
+      "ad": "click",
+      "surum": "8.4.2"
+    },
+    {
+      "ad": "torch",
+      "surum": "2.12.0"
+    },
+    {
+      "ad": "Jinja2",
+      "surum": "3.1.6"
+    },
+    {
+      "ad": "MarkupSafe",
+      "surum": "3.0.3"
+    },
+    {
+      "ad": "networkx",
+      "surum": "3.6.1"
+    },
+    {
+      "ad": "sympy",
+      "surum": "1.14.0"
+    },
+    {
+      "ad": "mpmath",
+      "surum": "1.3.0"
+    },
+    {
+      "ad": "setuptools",
+      "surum": "81.0.0"
+    }
+  ]
+}

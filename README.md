@@ -1,5 +1,11 @@
 # Game · BUYRUK · Godot + C#
 
+## Doğrulanan Windows EXE 1.0.1
+
+[Oynanabilir Windows ZIP ve tam sürüm kaynakları](release/windows-demo-1.0.1/README.md) bu dalda ayrı klasördedir. ZIP, ön eğitimli 30M model ve görseller Git LFS kullanır. ZIP'in tamamını çıkarıp içindeki BUYRUK.exe'yi açın; model sunucusu otomatik başlar.
+
+Bu EXE'nin donmuş kaynakları release/windows-demo-1.0.1/source/game altındadır. Aşağıda anlatılan kök game projesi daha yeni hikâye/sinematik geliştirmelerini korur; 1.0.1 ile aynı sürüm değildir. CPU hızlı seçimlerde yedeğe ihtiyaç duyar; anlamsal doğruluk garanti değildir. Temiz ikinci Windows/Android ve bu revizyonda 20+20 karar provası yapılmadı. Ayrıntılar ve son kabul raporu sürüm README'sindedir.
+
 İleri Programlama okul projesinin oyun istemcisi. Oyunun adı **BUYRUK**. Önceki Unity iskeleti yerine Godot kullanılır. Python/AI ve belgeler kardeş depolardadır.
 
 **Geliştirmeye başlamadan:** [Oyun geliştirme planı](docs/oyun_gelistirme_plani.md) — haftalık görevler, Godot yapısı, kabul testleri ve devir kontrol listeleri.
