@@ -80,7 +80,7 @@ theme_override_constants/separation = 14
 [node name="SesBaslik" type="Label" parent="Kaydirma/Merkez/Icerik/Pano/Duzen"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Ses düzeyi: %70"
+text = "Ana ses: %70"
 theme_override_font_sizes/font_size = 18
 
 [node name="Ses" type="HSlider" parent="Kaydirma/Merkez/Icerik/Pano/Duzen"]
@@ -91,6 +91,58 @@ max_value = 100.0
 step = 5.0
 value = 70.0
 
+[node name="MuzikBaslik" type="Label" parent="Kaydirma/Merkez/Icerik/Pano/Duzen"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="MuzikDuzeyi" type="HSlider" parent="Kaydirma/Merkez/Icerik/Pano/Duzen"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 28)
+max_value = 100.0
+step = 5.0
+value = 100.0
+
+[node name="OrtamBaslik" type="Label" parent="Kaydirma/Merkez/Icerik/Pano/Duzen"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="OrtamDuzeyi" type="HSlider" parent="Kaydirma/Merkez/Icerik/Pano/Duzen"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 28)
+max_value = 100.0
+step = 5.0
+value = 100.0
+
+[node name="YaziBaslik" type="Label" parent="Kaydirma/Merkez/Icerik/Pano/Duzen"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="YaziDuzeyi" type="HSlider" parent="Kaydirma/Merkez/Icerik/Pano/Duzen"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 28)
+max_value = 100.0
+step = 5.0
+value = 100.0
+
+[node name="EfektBaslik" type="Label" parent="Kaydirma/Merkez/Icerik/Pano/Duzen"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="EfektDuzeyi" type="HSlider" parent="Kaydirma/Merkez/Icerik/Pano/Duzen"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 28)
+max_value = 100.0
+step = 5.0
+value = 100.0
+
 [node name="TamEkran" type="Button" parent="Kaydirma/Merkez/Icerik/Pano/Duzen"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -98,17 +150,21 @@ custom_minimum_size = Vector2(0, 52)
 toggle_mode = true
 text = "TAM EKRAN: KAPALI"
 
-[node name="HikayesizOyna" type="Button" parent="Kaydirma/Merkez/Icerik"]
+[node name="Muzik" type="Button" parent="Kaydirma/Merkez/Icerik/Pano/Duzen"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
-text = "Hikâyesiz Mod Oyna"
+custom_minimum_size = Vector2(0, 52)
+toggle_mode = true
+button_pressed = true
+text = "MÜZİK: AÇIK"
 
-[node name="HikayesizKayitlar" type="Button" parent="Kaydirma/Merkez/Icerik"]
+[node name="Titresim" type="Button" parent="Kaydirma/Merkez/Icerik/Pano/Duzen"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
-text = "Hikâyesiz Mod Kayıtları"
+custom_minimum_size = Vector2(0, 52)
+toggle_mode = true
+button_pressed = true
+text = "TİTREŞİM: AÇIK"
 
 [node name="Geri" type="Button" parent="Kaydirma/Merkez/Icerik"]
 unique_name_in_owner = true

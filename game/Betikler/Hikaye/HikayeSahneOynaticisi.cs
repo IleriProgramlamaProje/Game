@@ -28,7 +28,7 @@ public sealed class HikayeSahneOynaticisi
     {
         _yuva = yuva;
         _diyalog = diyalog;
-        _ses = new AudioStreamPlayer();
+        _ses = new AudioStreamPlayer { Bus = OyunAyarlari.EfektKanali };
         _yuva.AddChild(_ses);
     }
 

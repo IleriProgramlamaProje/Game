@@ -126,6 +126,7 @@ public partial class MenuTesti : Node
         {
             ["YeniOyun"] = "res://Sahneler/BuyrukYeniOyun.tscn",
             ["KayitliOyun"] = "res://Sahneler/BuyrukKayitlari.tscn",
+            ["SonsuzMod"] = "res://Sahneler/YeniOyun.tscn",
             ["Ayarlar"] = "res://Sahneler/Ayarlar.tscn",
             ["Credits"] = "res://Sahneler/Credits.tscn",
         };
@@ -137,8 +138,8 @@ public partial class MenuTesti : Node
             Dogrula(ResourceLoader.Exists(yol), $"{yol} bulunmalı.");
         }
         Dogrula(ana.GetNodeOrNull<Button>("%Hikaye") == null &&
-            ana.GetNode<Button>("%YeniOyun").Text == "Yeni Oyuna Başla" &&
-            ana.GetNode<Button>("%KayitliOyun").Text == "Oyuna Devam Et",
+            ana.GetNode<Button>("%YeniOyun").Text == "Hikâyeye Başla" &&
+            ana.GetNode<Button>("%KayitliOyun").Text == "Hikâyeye Devam Et",
             "Ana menü tek oyun akışı sunmalı.");
         int cikis = 0;
         ana.CikisGecisi = () => cikis++;
@@ -151,32 +152,29 @@ public partial class MenuTesti : Node
 
         foreach (string ad in new[] { "YeniOyun", "KayitliOyunlar", "Ayarlar", "Credits" })
         {
+            // Sonsuz modun kayıt ekranı, Sonsuz Mod ekranına geri döner.
+            string geriYolu = ad == "KayitliOyunlar" ? "res://Sahneler/YeniOyun.tscn" : AnaMenuYolu;
             var alt = Ac(ad, gecisler);
             await Bekle();
             gecisler.Clear();
             Bas(alt, "Geri");
-            Dogrula(gecisler.Count == 1 && gecisler[0] == AnaMenuYolu, $"{ad}: geri düğmesi ana menüye dönmeli.");
+            Dogrula(gecisler.Count == 1 && gecisler[0] == geriYolu, $"{ad}: geri düğmesi doğru ekrana dönmeli.");
             gecisler.Clear();
             GetViewport().PushInput(new InputEventKey { Keycode = Key.Escape, Pressed = true }, true);
             GetViewport().PushInput(new InputEventKey { Keycode = Key.Escape, Pressed = false }, true);
             await Bekle();
-            Dogrula(gecisler.Count == 1 && gecisler[0] == AnaMenuYolu, $"{ad}: Escape ana menüye dönmeli.");
+            Dogrula(gecisler.Count == 1 && gecisler[0] == geriYolu, $"{ad}: Escape doğru ekrana dönmeli.");
             gecisler.Clear();
             GeriTusu(alt);
-            Dogrula(gecisler.Count == 1 && gecisler[0] == AnaMenuYolu, $"{ad}: Android geri tuşu ana menüye dönmeli.");
+            Dogrula(gecisler.Count == 1 && gecisler[0] == geriYolu, $"{ad}: Android geri tuşu doğru ekrana dönmeli.");
             if (ad == "YeniOyun")
             {
                 gecisler.Clear();
                 Bas(alt, "Devam");
                 Dogrula(gecisler.Count == 1 && gecisler[0] == "res://Sahneler/Oyun.tscn", "Yeni Oyun, oyun sahnesini açmalı.");
-            }
-            if (ad == "Ayarlar")
-            {
                 gecisler.Clear();
-                Bas(alt, "HikayesizOyna");
-                Bas(alt, "HikayesizKayitlar");
-                Dogrula(gecisler.SequenceEqual(new[] { "res://Sahneler/Oyun.tscn", "res://Sahneler/KayitliOyunlar.tscn" }),
-                    "Hikâyesiz deneme akışı ve eski klasik kayıtlar ayarlardan açılmalı.");
+                Bas(alt, "Kayitlar");
+                Dogrula(gecisler.Count == 1 && gecisler[0] == "res://Sahneler/KayitliOyunlar.tscn", "Sonsuz modda Devam Et kayıtları açmalı.");
             }
             alt.Free();
         }
@@ -195,15 +193,52 @@ public partial class MenuTesti : Node
             "Tam ekran seçeneği yalnız desteklenen ortamda görünmeli.");
         int ana = AudioServer.GetBusIndex("Master");
         ses.Value = 30;
-        Dogrula(OyunAyarlari.SesDuzeyi == 30 && etiket.Text == "Ses düzeyi: %30", "Ses ayarı etikete yansımalı.");
+        Dogrula(OyunAyarlari.SesDuzeyi == 30 && etiket.Text == "Ana ses: %30", "Ses ayarı etikete yansımalı.");
         Dogrula(Mathf.IsEqualApprox(AudioServer.GetBusVolumeDb(ana), Mathf.LinearToDb(0.3f)) && !AudioServer.IsBusMute(ana),
             "Ses ayarı ana kanala uygulanmalı.");
         var dosya = new ConfigFile();
         Dogrula(dosya.Load(OyunAyarlari.Dosya) == Error.Ok && (int)dosya.GetValue("ayarlar", "ses", -1) == 30, "Ses ayarı kaydedilmeli.");
         ses.Value = 0;
-        Dogrula(AudioServer.IsBusMute(ana) && etiket.Text == "Ses düzeyi: kapalı", "Sıfır ses kanalı susturmalı.");
+        Dogrula(AudioServer.IsBusMute(ana) && etiket.Text == "Ana ses: kapalı", "Sıfır ses kanalı susturmalı.");
         ses.Value = 70;
         Dogrula(!AudioServer.IsBusMute(ana), "Ses geri açılmalı.");
+        foreach (string kanal in OyunAyarlari.Kanallar)
+        {
+            int indeks = AudioServer.GetBusIndex(kanal);
+            Dogrula(indeks > 0 && AudioServer.GetBusSend(indeks) == "Master", $"{kanal} kanalı Master'a bağlı olmalı.");
+            var kaydirici = ekran.GetNode<HSlider>($"%{kanal}Duzeyi");
+            int eski = OyunAyarlari.KanalDuzeyi(kanal);
+            kaydirici.Value = 40;
+            var kayit = new ConfigFile();
+            Dogrula(OyunAyarlari.KanalDuzeyi(kanal) == 40 &&
+                Mathf.IsEqualApprox(AudioServer.GetBusVolumeDb(indeks), Mathf.LinearToDb(0.4f)) &&
+                ekran.GetNode<Label>($"%{kanal}Baslik").Text.EndsWith("%40") &&
+                kayit.Load(OyunAyarlari.Dosya) == Error.Ok && (int)kayit.GetValue("ayarlar", "kanal_" + kanal.ToLowerInvariant(), -1) == 40,
+                $"{kanal} düzeyi kanala, etikete ve kayda yansımalı.");
+            kaydirici.Value = 0;
+            Dogrula(AudioServer.IsBusMute(indeks) && ekran.GetNode<Label>($"%{kanal}Baslik").Text.EndsWith("kapalı"),
+                $"{kanal} sıfırda susmalı.");
+            kaydirici.Value = eski;
+            Dogrula(!AudioServer.IsBusMute(indeks) || eski == 0, $"{kanal} geri açılmalı.");
+        }
+        var muzik = ekran.GetNode<Button>("%Muzik");
+        Dogrula(muzik.ButtonPressed == OyunAyarlari.Muzik, "Müzik düğmesi kayıtlı tercihi göstermeli.");
+        muzik.ButtonPressed = false;
+        Dogrula(!OyunAyarlari.Muzik && muzik.Text == "MÜZİK: KAPALI" && MuzikCalar.Ornek?.Caliyor != true,
+            "Müzik kapatılınca susmalı.");
+        muzik.ButtonPressed = true;
+        Dogrula(OyunAyarlari.Muzik && muzik.Text == "MÜZİK: AÇIK" && MuzikCalar.Ornek?.Caliyor == true,
+            "Müzik açılınca çalmalı.");
+        var titresim = ekran.GetNode<Button>("%Titresim");
+        Dogrula(titresim.Visible == OyunAyarlari.TitresimDesteklenir, "Titreşim seçeneği yalnız telefonda görünmeli.");
+        titresim.ButtonPressed = false;
+        dosya = new ConfigFile();
+        Dogrula(!OyunAyarlari.Titresim && dosya.Load(OyunAyarlari.Dosya) == Error.Ok &&
+            !(bool)dosya.GetValue("ayarlar", "titresim", true), "Titreşim tercihi kaydedilmeli.");
+        titresim.ButtonPressed = true;
+        Dogrula(OyunAyarlari.Titresim, "Titreşim geri açılmalı.");
+        Dogrula(MuzikCalar.HikayeSahnesi("res://Sahneler/HikayeAcilis.tscn") &&
+            !MuzikCalar.HikayeSahnesi("res://Sahneler/Oyun.tscn"), "Müzik hikâye sahnelerinde kısılmalı.");
         ekran.Free();
     }
 }

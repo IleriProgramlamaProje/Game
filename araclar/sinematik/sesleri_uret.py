@@ -38,8 +38,8 @@ if __name__ == "__main__":
     write("metal", .38, False, lambda t, n: (.21 * tone(t, 820) + .13 * tone(t, 1349) + n * .27) * math.exp(-t * 13))
     write("kisneme", .95, False, lambda t, n: (.23 * tone(t, 390 - 210 * t + 15 * tone(t, 6)) + n * .27)
           * math.sin(t / .95 * math.pi))
-    write("yazi", .043, False, lambda t, n: (.46 * tone(t, 465 - 640 * t) + .17 * tone(t, 915) + .08 * n)
-          * min(1, t / .003) * math.exp(-t * 115))
+    # Parşömen fısıltısı: harf akarken çok hafif, boğuk kâğıt sesi.
+    write("yazi", .05, False, lambda t, n: n * .9 * math.sin(t / .05 * math.pi))
     write("kopuz", .58, False, lambda t, n: (.44 * tone(t, 196) + .19 * tone(t, 392)
           + .09 * tone(t, 587) + .09 * n) * min(1, t / .004) * math.exp(-t * 9))
     write("tas", .13, False, lambda t, n: (.25 * tone(t, 302) + .32 * n)
