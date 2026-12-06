@@ -11,7 +11,7 @@ public partial class OyunAkisiTesti : Node
             oyun.DesteYolu = "res://Testler/Veri/ornek_deste.json"; // İlk kartın sol kararı Para −10 olan örnek deste.
             oyun.Animasyonlar = false;
             AddChild(oyun);
-            oyun.GetNode<Button>("%Beyim").EmitSignal(BaseButton.SignalName.Pressed);
+            oyun.GetNode<Button>("%TahtaCik").EmitSignal(BaseButton.SignalName.Pressed);
             for (int i = 0; i < 4; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             long kimlik = oyun.Oyun.KartKimligi;
             var kart = oyun.GetNode<DiyalogKutusu>("%DiyalogKutusu");

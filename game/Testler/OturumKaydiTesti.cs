@@ -44,9 +44,9 @@ public partial class OturumKaydiTesti : Node
         ekran.KayitDeposu = depo;
         AddChild(ekran);
         await Bekle();
-        Bas(ekran, "%Hatunum");
+        Bas(ekran, "%TahtaCik");
         var ilk = depo.Listele(tema).Kayitlar.Single();
-        Dogrula(ilk.Oyun.Asama == Asama.Kart && ilk.Oyun.KararSayisi == 0 && ilk.Oyun.Hukumdar == Hukumdar.Hatun,
+        Dogrula(ilk.Oyun.Asama == Asama.Kart && ilk.Oyun.KararSayisi == 0 && ilk.Oyun.Hukumdar == Hukumdar.Bey,
             "İlk karar öncesi otomatik kayıt eksik.");
         string ilkBaslik = ekran.GetNode<Label>("%KonusanAdi").Text;
         ekran.Free();
@@ -117,7 +117,7 @@ public partial class OturumKaydiTesti : Node
         yeni.DesteYolu = "res://Testler/Veri/ornek_deste.json";
         AddChild(yeni);
         await Bekle();
-        Bas(yeni, "%Beyim");
+        Bas(yeni, "%TahtaCik");
         Dogrula(depo.Listele(tema).Kayitlar.Count == 2 && depo.Yukle(ilk.Id, tema).Oyun.KararSayisi == 1,
             "Yeni oyun önceki hükümdarlığı korumalı.");
         Dogrula(!Directory.EnumerateFiles(dizin, "*.tmp").Any(), "Geçici kayıt dosyası kalmamalı.");
@@ -169,7 +169,7 @@ public partial class OturumKaydiTesti : Node
         ekran.BaslangicRastgele = new Random(5);
         AddChild(ekran);
         await Bekle();
-        Bas(ekran, "%Beyim");
+        Bas(ekran, "%TahtaCik");
         var kayit = depo.Listele(tema).Kayitlar[0];
         Dogrula(beklenen != 0 && ekran.Oyun.AktifKart.OlayKimligi == deste[beklenen].OlayKimligi &&
             kayit.Oyun.AktifOlay.OlayKimligi == deste[beklenen].OlayKimligi && kayit.Oyun.KaynakKonumu == beklenen + 1,

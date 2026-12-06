@@ -4,6 +4,7 @@ public partial class AnaMenu : MenuSahnesi
 {
     private const string YeniOyunSahnesi = "res://Sahneler/BuyrukYeniOyun.tscn";
     private const string KayitliOyunlarSahnesi = "res://Sahneler/BuyrukKayitlari.tscn";
+    private const string SonsuzModSahnesi = "res://Sahneler/YeniOyun.tscn";
     private const string AyarlarSahnesi = "res://Sahneler/Ayarlar.tscn";
     private const string CreditsSahnesi = "res://Sahneler/Credits.tscn";
 
@@ -13,6 +14,7 @@ public partial class AnaMenu : MenuSahnesi
     {
         SahneGecisiBagla("YeniOyun", YeniOyunSahnesi);
         SahneGecisiBagla("KayitliOyun", KayitliOyunlarSahnesi);
+        SahneGecisiBagla("SonsuzMod", SonsuzModSahnesi);
         SahneGecisiBagla("Ayarlar", AyarlarSahnesi);
         SahneGecisiBagla("Credits", CreditsSahnesi);
         var cikis = DugmeBul("Cikis");

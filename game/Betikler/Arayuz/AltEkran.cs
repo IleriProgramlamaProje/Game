@@ -4,6 +4,7 @@ public partial class AltEkran : MenuSahnesi
 {
 	[Export] public string GeriDonusSahnesi = "res://Sahneler/AnaMenu.tscn";
 	[Export] public string DevamSahnesi = "";
+	[Export] public string KayitlarSahnesi = "";
 
 	protected override string VarsayilanOdak => "Geri";
 
@@ -14,6 +15,9 @@ public partial class AltEkran : MenuSahnesi
 		var devam = DugmeBul("Devam");
 		if (devam != null && !string.IsNullOrWhiteSpace(DevamSahnesi))
 			devam.Pressed += DevamEt;
+		var kayitlar = DugmeBul("Kayitlar");
+		if (kayitlar != null && !string.IsNullOrWhiteSpace(KayitlarSahnesi))
+			kayitlar.Pressed += () => SahneyeGit(KayitlarSahnesi);
 	}
 
 	public override void _UnhandledKeyInput(InputEvent @event)
