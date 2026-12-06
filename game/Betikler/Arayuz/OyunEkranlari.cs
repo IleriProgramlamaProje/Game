@@ -231,6 +231,8 @@ public partial class OyunEkranlari : Control
 		void Ilerle()
 		{
 			if (!Oyun.DevamEt()) return;
+			// Hükümdarlık, sonucu okuyup Devam Et'e basınca biter; uzun titreşim burada.
+			if (Oyun.Asama == Asama.Son) OyunAyarlari.Titret(450);
 			Kaydet();
 			Guncelle();
 		}
@@ -278,7 +280,10 @@ public partial class OyunEkranlari : Control
 	private void KararVer(bool sag)
 	{
 		if (AktifEkran != Ekran.Oyun || Oyun == null) return;
-		if (Oyun.KararVer(sag, _gosterilenKart)) { Kaydet(); Guncelle(); }
+		if (!Oyun.KararVer(sag, _gosterilenKart)) return;
+		OyunAyarlari.Titret(35);
+		Kaydet();
+		Guncelle();
 	}
 	public const string AnaMenuYolu = "res://Sahneler/AnaMenu.tscn";
 	/// <summary>Atanırsa sahne değiştirmek yerine çağrılır; testler için.</summary>
@@ -577,7 +582,7 @@ public partial class OyunEkranlari : Control
 		kaydirma.ScrollVertical = 0;
 		Control odak = ekran switch
 		{
-			Ekran.Acilis => Bul<Control>("Beyim"),
+			Ekran.Acilis => Bul<Control>("TahtaCik"),
 			Ekran.Son => Bul<Control>("Yeniden"),
 			Ekran.Harita => null,
 			_ => _diyalog,

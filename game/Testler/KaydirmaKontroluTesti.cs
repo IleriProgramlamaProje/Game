@@ -11,7 +11,7 @@ public partial class KaydirmaKontroluTesti : Node
             ekranlar.DesteYolu = "res://Testler/Veri/ornek_deste.json"; // Etkileri bilinen örnek deste.
             ekranlar.Animasyonlar = false;
             AddChild(ekranlar);
-            ekranlar.GetNode<Button>("%Beyim").EmitSignal(BaseButton.SignalName.Pressed);
+            ekranlar.GetNode<Button>("%TahtaCik").EmitSignal(BaseButton.SignalName.Pressed);
             for (int i = 0; i < 4; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             var kart = ekranlar.GetNode<DiyalogKutusu>("%DiyalogKutusu");
             if (!kart.Bitti || !kart.Etkin) throw new Exception("Söz bitince kart kaydırılabilmeli.");

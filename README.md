@@ -20,13 +20,15 @@ Godot .NET editörü ve dışa aktarma şablonları resmî sürüm arşivinden a
 1. .NET SDK'yı kurun: https://dotnet.microsoft.com/download/dotnet/10.0
 2. Godot **.NET** sürümünü indirip arşivden çıkarın; beraberindeki `GodotSharp` klasörünü koruyun.
 3. Godot proje yöneticisinde `game/project.godot` dosyasını içe aktarın.
-4. Projeyi derleyip **F5** ile oyunu çalıştırın; ana sahne `Sahneler/AnaMenu.tscn`'dir. Oyun **dikeydir**: telefonda dikeye kilitlenir, masaüstünde 450×800 pencereyle açılır (temel boyut 360×640, pencere büyütülebilir). **Yeni Oyun → Başla** ile oyun ekranı açılır. **Beyim** ya da **Hatunum** ile tahta çıkın.
+4. Projeyi derleyip **F5** ile oyunu çalıştırın; ana sahne `Sahneler/AnaMenu.tscn`'dir. Oyun **dikeydir**: telefonda dikeye kilitlenir, masaüstünde 450×800 pencereyle açılır (temel boyut 360×640, pencere büyütülebilir). Ana menüde **Sonsuz Mod → Yeni Hükümdarlık** serbest oyunu açar; **Tahta Çık** ile hükümdar (her zaman Bey) tahta çıkar. **Sonsuz Mod → Devam Et** kayıtlı serbest oyunları listeler.
 5. Taht salonu bütün ekranı kaplar: hükümdar tahtta oturur, kartın konuşanı yürüyerek gelir ve sözü alttaki kartta harf harf akar. Karta dokunmak, tıklamak ya da **Enter** yazıyı tamamlar, uzun sözde sonraki sayfaya geçer. Söz bitince kartı fare veya parmakla **sağa/sola kaydırın**; kart yattıkça o yöndeki seçenek ve etkilediği göstergeler (▲ ▼) görünür, eşik geçilince **bırakın**, vazgeçmek için ortaya geri getirin. Klavyede **← / →** kartı o yöne yatırıp önizler; **Enter** ya da aynı ok onaylar, ters ok vazgeçer. Üstteki istatistik çubuğu dört göstergeyi ve yılı özetler; dokununca ayrıntılı çubuklar açılır, yine dokununca kapanır.
-6. Sonuç aynı kartta anlatılır; **Devam Et** ile sıradaki konuşan gelir. Sahnenin köşesindeki **Harita** üstten bakışlı krallık haritasını açar: ok tuşları mekândan mekâna atlar, **Enter** ya da dokunma içeri girer. Çarşı, kale, köy, kervansaray ve hazine odasında o yerin sözcüsü krallığın o alandaki durumunu anlatır (göstergesi uçtaysa haritada adı kırmızıdır); kartlar yalnız taht salonunda gelir. **Esc** ya da geri tuşu mekândan haritaya, haritadan taht salonuna döner. Bir gösterge 0/100 olduğunda ilgili son açılır; **Tekrar Oyna** yeni hükümdar seçimine, **Ana Menüye Dön** menüye döner. Her beş kabul edilmiş karar bir yıldır. Telefonda **geri tuşu** ekrandaki düğmelerle aynı işi yapar: alt ekranlarda ve hükümdar seçiminde ana menüye döner, taht salonunda **Kaydet ve Çık** gibi ilerlemeyi kaydedip menüye döner, sonda ana menüye döner, ana menüde uygulamadan çıkar.
+6. Sonuç aynı kartta anlatılır; **Devam Et** ile sıradaki konuşan gelir. Sahnenin köşesindeki **Harita** üstten bakışlı krallık haritasını açar: ok tuşları mekândan mekâna atlar, **Enter** ya da dokunma içeri girer. Çarşı, kale, köy, kervansaray ve hazine odasında o yerin sözcüsü krallığın o alandaki durumunu anlatır (göstergesi uçtaysa haritada adı kırmızıdır); kartlar yalnız taht salonunda gelir. **Esc** ya da geri tuşu mekândan haritaya, haritadan taht salonuna döner. Bir gösterge 0/100 olduğunda ilgili son açılır; **Tekrar Oyna** yeni hükümdarlığın açılışına, **Ana Menüye Dön** menüye döner. Her beş kabul edilmiş karar bir yıldır. Telefonda **geri tuşu** ekrandaki düğmelerle aynı işi yapar: alt ekranlarda ve hükümdarlık açılışında ana menüye döner (sonsuz modun kayıt ekranı Sonsuz Mod ekranına döner), taht salonunda **Kaydet ve Çık** gibi ilerlemeyi kaydedip menüye döner, sonda ana menüye döner, ana menüde uygulamadan çıkar.
 
-İlerleme otomatik kaydedilir. **Kayıtlı Oyun** ekranından bekleyen karta veya karar sonucuna dönülebilir. Yeni hükümdarlık önceki kayıtları korur ve destenin rastgele bir olayından başlar; her oyun aynı kartla açılmaz. Tamamlanan oyunlar aynı ekrandaki geçmiş ve rekor bölümüne eklenir; son ekranı yeni rekoru ya da en iyi hükümdarlığı gösterir.
+İlerleme otomatik kaydedilir. **Sonsuz Mod → Devam Et** ekranından bekleyen karta veya karar sonucuna dönülebilir. Yeni hükümdarlık önceki kayıtları korur ve destenin rastgele bir olayından başlar; her oyun aynı kartla açılmaz. Tamamlanan oyunlar aynı ekrandaki geçmiş ve rekor bölümüne eklenir; son ekranı yeni rekoru ya da en iyi hükümdarlığı gösterir.
 
-**F6 yalnız açık sahneyi çalıştırır**: `Oyun.tscn` açıkken menüsüz doğrudan oyun, eski `Baslangic.tscn` açıksa boş pencere ve `C# ortamı hazır` mesajı beklenir. Ayarlar (ses düzeyi, masaüstünde tam ekran) `user://ayarlar.cfg` dosyasında saklanır.
+**F6 yalnız açık sahneyi çalıştırır**: `Oyun.tscn` açıkken menüsüz doğrudan oyun, eski `Baslangic.tscn` açıksa boş pencere ve `C# ortamı hazır` mesajı beklenir. Ayarlar `user://ayarlar.cfg` dosyasında saklanır: ana ses; müzik, rüzgâr/yağmur, yazı sesi ve efektler için ayrı düzeyler (`Muzik`, `Ortam`, `Yazi`, `Efekt` ses kanalları); müzik aç/kapa; telefonda titreşim; masaüstünde tam ekran.
+
+Arka plan müziği `game/Assets/muzik/tema.ogg` dosyasıdır (Suno ile üretilen "The Tavern's Buantest", döngüye uygun kırpıldı). `MuzikCalar` autoload'u sahneler arasında kesintisiz çalar, hikâye sahnelerinde kısar. Telefonda kart kararında kısa, oyun sonunda uzun titreşim olur.
 
 Oyun, altın setten seçilmiş 600 kartlık yerel desteyle ağ bağlantısı olmadan oynanır. Deste `python3 araclar/deste_olustur.py` ile kardeş AI deposundaki altın setten yeniden üretilir. [H2 durum ve devir notu](docs/h2_durum.md), kalan ekip/veri işlerini; [veri notu](game/Veri/README.md), deste biçimini ve tema kaynağını açıklar.
 
@@ -71,9 +73,9 @@ git lfs pull
 - `game/Betikler/Kartlar/`: Kart doğrulama, yerel deste, tema ve oturum boyunca sabit karakter adları/hitap.
 - `game/Testler/SahneIskeletiTesti.tscn`: H1 çekirdek; tam ekran taht salonu, harf harf akan ve sayfalanan konuşma, kart kaydırma, açılır kapanır istatistikler, yürüyerek gelen konuşan, harita ve mekânlar; fare/dokunma/klavye, telefondaki dokunma sırası, geri tuşu ve beş boyutta (dikey telefon 360×800 dahil) yerleşim kontrolleri.
 - `game/Testler/H2OyunTesti.tscn`: Sekiz son, sonuç ekranı, yıl sayacı, yeniden oyun ve bozuk desteden toparlanma.
-- `game/Testler/MenuTesti.tscn`: Menülerin teması, dört boyutta yerleşimi, düğme geçişleri, Escape, Android geri tuşu, dikey telefon ayarları, güvenli alan ve ses ayarı.
+- `game/Testler/MenuTesti.tscn`: Menülerin teması, dört boyutta yerleşimi, düğme geçişleri, Escape, Android geri tuşu, dikey telefon ayarları, güvenli alan, ana ses ve kanal düzeyleri, müzik ve titreşim ayarları.
 - `game/Testler/KartCevirmeTesti.tscn`, `KaydirmaKontroluTesti.tscn`: Kartın iki yöne kaydırılması, eğimi, iptali, önizlemesi ve tek karar.
-- `game/Testler/GorselVeriTesti.tscn`: Her rolün portresi ve mekânı, iki hükümdar çizimi, harita verisi, durum aralıkları ve bozuk mekân verisinin reddi.
+- `game/Testler/GorselVeriTesti.tscn`: Her rolün portresi ve mekânı, iki hükümdar çizimi (oyunda yalnız Bey kullanılır; eski Hatun kayıtları açılır), harita verisi, durum aralıkları ve bozuk mekân verisinin reddi.
 
 ## Sahne iskeleti testi
 
@@ -107,7 +109,7 @@ for t in game/Testler/*.tscn; do ../.tools/Godot_v4.7.2-stable_mono_linux_x86_64
 
 ## Hikâye
 
-Ana menüde **Yeni Oyuna Başla** BUYRUK senaryosunu yeni bir kayıt slotunda açar. **Oyuna Devam Et** kayıt slotlarını ve ulaşılan bölümü gösterir. Eski tam senaryo kaydı ilk slot olarak görünür. **Keşifler** oynayarak ulaştığın siyasi sonları gösterir. **Ayarlar → Hikâyesiz Mod Oyna** geliştiricinin serbest oyuna hızlıca girmesini sağlar. Eski serbest oyun kayıtlarına da Ayarlar’dan ulaşılır.
+Ana menüde **Hikâyeye Başla** BUYRUK senaryosunu yeni bir kayıt slotunda açar. **Hikâyeye Devam Et** kayıt slotlarını ve ulaşılan bölümü gösterir. Eski tam senaryo kaydı ilk slot olarak görünür. **Keşifler** oynayarak ulaştığın siyasi sonları gösterir. Serbest oyun ve kayıtları ana menüdeki **Sonsuz Mod** ekranındadır.
 
 Masaüstünde yerel model servisi açıksa hikâye içindeki genel havuz kartı mevcut göstergeler, rol ve konu üzerinden üretilir. Özel senaryo kararları ve kriz kartları kendi düğümlerinde oynanır. Servis yoksa aynı hikâye paketindeki çevrimdışı kart sırası kullanılır.
 

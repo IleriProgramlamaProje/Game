@@ -155,7 +155,7 @@ public partial class ModelBaglantisiTesti : Node
             var slotlar = HikayeKayitDeposu.SlotlariBul(yol).ToDictionary(s => s.No, s => s.Yol);
             Dogrula(slotlar.Count == 2 && File.ReadAllText(yol) == eski &&
                 HikayeKayitDeposu.Oku(slotlar[2], paket).Dugum.Id == "ch01_s01",
-                "Yeni Oyuna Başla yeni slot oluşturmalı ve mevcut kaydı olduğu gibi korumalı.");
+                "Hikâyeye Başla yeni slot oluşturmalı ve mevcut kaydı olduğu gibi korumalı.");
 
             Ac("res://Sahneler/BuyrukKayitlari.tscn", adres);
             DugmeyeBas("Slot 2 · Bölüm 1 · 0 karar");
@@ -245,13 +245,13 @@ public partial class ModelBaglantisiTesti : Node
         ekran.BaslangicRastgele = baslangic;
         ekran.Animasyonlar = false;
         AddChild(ekran);
-        ekran.GetNode<Button>("%Beyim").EmitSignal(BaseButton.SignalName.Pressed);
+        ekran.GetNode<Button>("%TahtaCik").EmitSignal(BaseButton.SignalName.Pressed);
         Dogrula(ekran.AktifEkran == OyunEkranlari.Ekran.KartBekliyor && ekran.Oyun.Durum == null,
             "Sunucu isteğinde giriş kilitlenmeli.");
-        ekran.GetNode<Button>("%Hatunum").EmitSignal(BaseButton.SignalName.Pressed);
+        ekran.GetNode<Button>("%TahtaCik").EmitSignal(BaseButton.SignalName.Pressed);
         ekran.HaritayiAc();
         Dogrula(ekran.Oyun.Durum == null && ekran.AktifEkran == OyunEkranlari.Ekran.KartBekliyor,
-            "İstek sürerken ikinci hükümdar seçimi veya harita oyunu değiştirmemeli.");
+            "İstek sürerken ikinci Tahta Çık basışı veya harita oyunu değiştirmemeli.");
         return ekran;
     }
 

@@ -822,7 +822,11 @@ public partial class HikayeAcilisSinematigi : Control
                 akis.LoopEnd = (int)Math.Round(akis.GetLength() * akis.MixRate);
                 akis.LoopMode = AudioStreamWav.LoopModeEnum.Forward;
             }
-            var ses = new AudioStreamPlayer { Stream = akis, VolumeDb = ortam ? -14 : ad == "yazi" ? -20 : -10 };
+            var ses = new AudioStreamPlayer
+            {
+                Stream = akis, VolumeDb = ortam ? -14 : ad == "yazi" ? -16 : -10,
+                Bus = ortam ? OyunAyarlari.OrtamKanali : ad == "yazi" ? OyunAyarlari.YaziKanali : OyunAyarlari.EfektKanali,
+            };
             _sesler.Add(ad, ses);
             AddChild(ses);
         }

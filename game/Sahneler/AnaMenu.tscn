@@ -110,31 +110,42 @@ unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 56)
 theme_type_variation = &"PrimaryButton"
-text = "Yeni Oyuna Başla"
+text = "Hikâyeye Başla"
 
 [node name="KayitliOyun" type="Button" parent="Kaydirma/Merkez/Icerik"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 52)
-text = "Oyuna Devam Et"
+text = "Hikâyeye Devam Et"
+
+[node name="SonsuzMod" type="Button" parent="Kaydirma/Merkez/Icerik"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+text = "Sonsuz Mod"
+
+[node name="ModAyraci" type="Control" parent="Kaydirma/Merkez/Icerik"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 14)
+mouse_filter = 2
 
 [node name="Ayarlar" type="Button" parent="Kaydirma/Merkez/Icerik"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 52)
-text = "AYARLAR"
+text = "Ayarlar"
 
 [node name="Credits" type="Button" parent="Kaydirma/Merkez/Icerik"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 52)
-text = "EMEĞİ GEÇENLER"
+text = "Emeği Geçenler"
 
 [node name="Cikis" type="Button" parent="Kaydirma/Merkez/Icerik"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 52)
-text = "ÇIKIŞ"
+text = "Çıkış"
 
 [node name="AltBosluk" type="Control" parent="Kaydirma/Merkez/Icerik"]
 layout_mode = 2

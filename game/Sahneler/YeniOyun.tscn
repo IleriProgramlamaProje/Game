@@ -14,6 +14,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
 DevamSahnesi = "res://Sahneler/Oyun.tscn"
+KayitlarSahnesi = "res://Sahneler/KayitliOyunlar.tscn"
 
 [node name="ZeminRengi" type="ColorRect" parent="."]
 layout_mode = 1
@@ -65,7 +66,7 @@ mouse_filter = 2
 [node name="Baslik" type="Label" parent="Kaydirma/Merkez/Icerik"]
 layout_mode = 2
 theme_type_variation = &"Banner"
-text = "YENİ HÜKÜMDARLIK"
+text = "SONSUZ MOD"
 horizontal_alignment = 1
 autowrap_mode = 3
 theme_override_font_sizes/font_size = 24
@@ -88,13 +89,19 @@ unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 56)
 theme_type_variation = &"PrimaryButton"
-text = "BAŞLA"
+text = "Yeni Hükümdarlık"
+
+[node name="Kayitlar" type="Button" parent="Kaydirma/Merkez/Icerik"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+text = "Devam Et"
 
 [node name="Geri" type="Button" parent="Kaydirma/Merkez/Icerik"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 52)
-text = "GERİ DÖN"
+text = "Geri Dön"
 
 [node name="AltBosluk" type="Control" parent="Kaydirma/Merkez/Icerik"]
 layout_mode = 2

@@ -540,7 +540,7 @@ public partial class HikayeEkrani : Control
     private void Karar(HikayeYon yon)
     {
         string kimlik = _gosterilenKimlik;
-        Isle(oturum => oturum.KararVer(kimlik, yon));
+        if (Isle(oturum => oturum.KararVer(kimlik, yon))) OyunAyarlari.Titret(35);
     }
 
     private void Devam()
@@ -577,17 +577,21 @@ public partial class HikayeEkrani : Control
         _devam.Disabled = _katmanAcik || !_diyalog.Bitti || _dugmeyleIlerle && !_oynatici.Ilerleyebilir;
     }
 
-    private void Isle(Func<HikayeOturumu, bool> islem)
+    /// <summary>İşlem oturumu değiştirdiyse kaydeder, ekranı yeniler ve true döner.</summary>
+    private bool Isle(Func<HikayeOturumu, bool> islem)
     {
-        if (_katmanAcik || _ekranDegisti || _oturum == null || _modelIstek != null) return;
+        if (_katmanAcik || _ekranDegisti || _oturum == null || _modelIstek != null) return false;
         try
         {
             var aday = HikayeKayitDeposu.Isle(AktifKayitYolu, _oturum, islem);
-            if (ReferenceEquals(aday, _oturum)) return;
+            if (ReferenceEquals(aday, _oturum)) return false;
+            // Hikâye yalnız bu geçişte biter; ekran sonradan yeniden çizilince titreşim tekrarlanmaz.
+            if (aday.Asama == HikayeAsama.Bitti && _oturum.Asama != HikayeAsama.Bitti) OyunAyarlari.Titret(450);
             _oturum = aday;
             Goster();
+            return true;
         }
-        catch (Exception hata) when (Gosterilebilir(hata)) { HataGoster(hata, MenuyeDon); }
+        catch (Exception hata) when (Gosterilebilir(hata)) { HataGoster(hata, MenuyeDon); return false; }
     }
 
     private static bool Gosterilebilir(Exception hata) => hata is FormatException or IOException or UnauthorizedAccessException;
