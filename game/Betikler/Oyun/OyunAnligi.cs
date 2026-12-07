@@ -17,7 +17,10 @@ public sealed record OyunAnligi
     internal const string GemmaDesteSurumu = "gemma-1";
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string DesteSurumu { get; init; }
-    public required Hukumdar Hukumdar { get; init; }
+    /// <summary>Eski kayıtlarda Bey ya da Hatun seçimi tutuluyordu. Oyunun tek hükümdarı Aras olduğundan
+    /// alan yalnız okunur ve yok sayılır; yeni kayıtlara yazılmaz.</summary>
+    [JsonPropertyName("hukumdar"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string EskiHukumdar { get; init; }
     public required Asama Asama { get; init; }
     public required int KararSayisi { get; init; }
     public required int Yil { get; init; }
@@ -30,14 +33,14 @@ public sealed record OyunAnligi
     internal OyunDurumu Dogrula(IReadOnlySet<string> roller)
     {
         if (DesteSurumu is not (null or GemmaDesteSurumu) ||
-            !Enum.IsDefined(Hukumdar) || Asama is not (Asama.Kart or Asama.Sonuc or Asama.Son) ||
+            EskiHukumdar is not (null or "Bey" or "Hatun") || Asama is not (Asama.Kart or Asama.Sonuc or Asama.Son) ||
             Kararlar == null || Kararlar.Length != KararSayisi || YilOrani <= 0 ||
             Yil != KararSayisi / YilOrani || KaynakKonumu < 0 || AktifOlay == null ||
             Gostergeler == null || Gostergeler.Count != Krallik.Gostergeler.Siralama.Count)
             throw new FormatException("Oturum kaydı eksik veya tutarsız.");
 
         AktifOlay.Dogrula(roller);
-        var durum = new OyunDurumu(Hukumdar, YilOrani);
+        var durum = new OyunDurumu(YilOrani);
         foreach (var karar in Kararlar)
         {
             if (karar == null || !Kart.GecerliKimlik(karar.OlayId) || durum.Gostergeler.Sinirda)

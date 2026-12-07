@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112">
+  <title>Eren · I.08</title>
+  <g transform="translate(0 13.91) scale(0.87)">
+    <g fill="#DBB389"><ellipse cx="-12" cy="104" rx="7" ry="2.6"/><ellipse cx="12" cy="104" rx="7" ry="2.6"/><path d="M-15 94h6v10h-6ZM9 94h6v10H9Z"/></g><path d="M9 103.4l4 .5" stroke="#9E3B32" stroke-width="1.3" stroke-linecap="round"/><g fill="#B9A486" opacity=".55"><ellipse cx="-12" cy="105" rx="6" ry="1.6"/><ellipse cx="12" cy="105" rx="6" ry="1.6"/></g><path d="M-20 80H20L18 95l-2-1.5-2 1.5-2-1.5L10 95H3L0 89-3 95h-7l-2-1.5-2 1.5-2-1.5-2 1.5Z" fill="#6A5A48"/><path d="M-24 86-21 53Q0 43 21 53L24 86L20 83.5 16 86 12 83.5 8 86 4 83.5 0 86 -4 83.5 -8 86 -12 83.5 -16 86 -20 83.5Z" fill="#7C6A55"/><path d="M-16 62h7v7h-7Z" fill="#9A8566"/><path d="M8 72h7v6h-7Z" fill="#5E5040"/><path d="M-16 62h7v7h-7ZM8 72h7v6h-7Z" fill="none" stroke="#4A3D30" stroke-width=".6" stroke-dasharray="1 1"/><g fill="#C2AE8C" opacity=".45"><ellipse cx="-10" cy="80" rx="6" ry="3"/><ellipse cx="12" cy="60" rx="4" ry="2.4"/><ellipse cx="-14" cy="93" rx="3" ry="2"/></g><path d="M-22.5 70H22.5" stroke="#5E5040" stroke-width="2.2"/>
+    <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#7C6A55"/>
+    <g fill="#DBB389"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
+    <circle cy="38" r="15" fill="#DBB389"/>
+    <path d="M-15 35Q-18 19 0 19q18 0 15 16l-2-7-3 2-2-3-3 2-3-3-3 3-3-3-3 3-2-3-3 4ZM-7 20l-4-3 6 1ZM4 19.4l3-4 0 4.6Z" fill="#3B2A24"/>
+    <ellipse cx="9" cy="42" rx="2.6" ry="1.4" fill="#A88B6A" opacity=".5"/>
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+    <g class="aksesuar"><ellipse cx="-22.5" cy="76.5" rx="3.4" ry="2.1" fill="#6E5A8A" opacity=".75"/></g>
+    <g class="aksesuar"><path d="M16 81a6 4.6 0 0 1 12 0Z" fill="#C8924A"/><path d="M16 81h12" stroke="#E8C48E" stroke-width="1.2"/></g>
+  </g>
+</svg>

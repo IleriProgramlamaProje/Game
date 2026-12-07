@@ -1,0 +1,903 @@
+{
+  "katmanlar": {
+    "bakirci": {
+      "sure": 24.0,
+      "tepe_db": -0.0,
+      "rms_db": -22.02,
+      "dikis": 0.0,
+      "boyut_kb": 208.5
+    },
+    "bayrak": {
+      "sure": 22.0,
+      "tepe_db": -0.0,
+      "rms_db": -23.09,
+      "dikis": 2.48,
+      "boyut_kb": 274.1
+    },
+    "carsi": {
+      "sure": 38.75,
+      "tepe_db": -0.02,
+      "rms_db": -20.01,
+      "dikis": 0.056,
+      "boyut_kb": 353.3
+    },
+    "cesme": {
+      "sure": 20.0,
+      "tepe_db": -4.78,
+      "rms_db": -21.0,
+      "dikis": 0.121,
+      "boyut_kb": 179.2
+    },
+    "cirlak": {
+      "sure": 24.0,
+      "tepe_db": -4.31,
+      "rms_db": -24.0,
+      "dikis": 0.304,
+      "boyut_kb": 361.4
+    },
+    "damla": {
+      "sure": 26.0,
+      "tepe_db": -0.0,
+      "rms_db": -26.3,
+      "dikis": 0.032,
+      "boyut_kb": 278.5
+    },
+    "dere": {
+      "sure": 24.0,
+      "tepe_db": -8.07,
+      "rms_db": -22.0,
+      "dikis": 0.355,
+      "boyut_kb": 214.2
+    },
+    "dugun": {
+      "sure": 35.14,
+      "tepe_db": -2.89,
+      "rms_db": -20.0,
+      "dikis": 0.2,
+      "boyut_kb": 308.0
+    },
+    "fisilti": {
+      "sure": 26.0,
+      "tepe_db": -6.86,
+      "rms_db": -24.0,
+      "dikis": 0.048,
+      "boyut_kb": 201.0
+    },
+    "han": {
+      "sure": 26.0,
+      "tepe_db": -0.35,
+      "rms_db": -21.0,
+      "dikis": 0.522,
+      "boyut_kb": 196.6
+    },
+    "kalabalik_gergin": {
+      "sure": 24.0,
+      "tepe_db": -3.04,
+      "rms_db": -19.0,
+      "dikis": 0.49,
+      "boyut_kb": 227.9
+    },
+    "kervan": {
+      "sure": 30.0,
+      "tepe_db": -3.24,
+      "rms_db": -22.0,
+      "dikis": 0.143,
+      "boyut_kb": 270.9
+    },
+    "kopuz_ezgi": {
+      "sure": 32.0,
+      "tepe_db": -2.42,
+      "rms_db": -21.0,
+      "dikis": 0.017,
+      "boyut_kb": 225.2
+    },
+    "koyun_canlari": {
+      "sure": 28.0,
+      "tepe_db": -5.6,
+      "rms_db": -25.0,
+      "dikis": 0.107,
+      "boyut_kb": 223.4
+    },
+    "kurbaga": {
+      "sure": 26.0,
+      "tepe_db": -1.23,
+      "rms_db": -26.0,
+      "dikis": 0.165,
+      "boyut_kb": 228.0
+    },
+    "kus_gun": {
+      "sure": 32.0,
+      "tepe_db": -3.36,
+      "rms_db": -24.0,
+      "dikis": 0.392,
+      "boyut_kb": 431.6
+    },
+    "kus_safak": {
+      "sure": 32.0,
+      "tepe_db": -6.11,
+      "rms_db": -24.0,
+      "dikis": 0.399,
+      "boyut_kb": 239.5
+    },
+    "mesale": {
+      "sure": 22.0,
+      "tepe_db": -0.0,
+      "rms_db": -21.0,
+      "dikis": 0.643,
+      "boyut_kb": 212.3
+    },
+    "ocak": {
+      "sure": 28.0,
+      "tepe_db": 0.0,
+      "rms_db": -21.2,
+      "dikis": 0.311,
+      "boyut_kb": 299.9
+    },
+    "oda_tonu": {
+      "sure": 24.0,
+      "tepe_db": -9.66,
+      "rms_db": -24.0,
+      "dikis": 0.29,
+      "boyut_kb": 136.4
+    },
+    "ordu": {
+      "sure": 28.0,
+      "tepe_db": -1.79,
+      "rms_db": -24.0,
+      "dikis": 0.274,
+      "boyut_kb": 130.1
+    },
+    "pencere_gece": {
+      "sure": 30.0,
+      "tepe_db": -1.83,
+      "rms_db": -27.0,
+      "dikis": 0.772,
+      "boyut_kb": 109.9
+    },
+    "pencere_gun": {
+      "sure": 30.0,
+      "tepe_db": -7.92,
+      "rms_db": -26.0,
+      "dikis": 0.008,
+      "boyut_kb": 142.5
+    },
+    "ruzgar_hafif": {
+      "sure": 30.0,
+      "tepe_db": -0.0,
+      "rms_db": -22.01,
+      "dikis": 0.089,
+      "boyut_kb": 455.7
+    },
+    "ruzgar_ic": {
+      "sure": 28.0,
+      "tepe_db": -0.0,
+      "rms_db": -24.1,
+      "dikis": 0.155,
+      "boyut_kb": 94.2
+    },
+    "ruzgar_sert": {
+      "sure": 30.0,
+      "tepe_db": -0.31,
+      "rms_db": -20.0,
+      "dikis": 0.03,
+      "boyut_kb": 397.3
+    },
+    "salon_tonu": {
+      "sure": 26.0,
+      "tepe_db": -6.39,
+      "rms_db": -23.0,
+      "dikis": 0.219,
+      "boyut_kb": 112.3
+    },
+    "sehir_uzak": {
+      "sure": 30.0,
+      "tepe_db": -7.98,
+      "rms_db": -24.0,
+      "dikis": 0.06,
+      "boyut_kb": 226.9
+    },
+    "tarla": {
+      "sure": 30.0,
+      "tepe_db": 0.0,
+      "rms_db": -24.02,
+      "dikis": 0.012,
+      "boyut_kb": 371.3
+    },
+    "uzak_kargasa": {
+      "sure": 24.0,
+      "tepe_db": -9.35,
+      "rms_db": -25.0,
+      "dikis": 0.16,
+      "boyut_kb": 87.5
+    },
+    "yagmur": {
+      "sure": 24.0,
+      "tepe_db": 0.0,
+      "rms_db": -19.98,
+      "dikis": 0.073,
+      "boyut_kb": 292.5
+    },
+    "yagmur_ic": {
+      "sure": 24.0,
+      "tepe_db": 0.0,
+      "rms_db": -22.28,
+      "dikis": 0.55,
+      "boyut_kb": 193.5
+    },
+    "yaprak": {
+      "sure": 28.0,
+      "tepe_db": 0.0,
+      "rms_db": -24.24,
+      "dikis": 0.104,
+      "boyut_kb": 394.9
+    }
+  },
+  "olaylar": {
+    "adim_tas_1": {
+      "sure": 3.053,
+      "tepe_db": -1.5,
+      "rms_db": -27.49
+    },
+    "adim_tas_2": {
+      "sure": 3.109,
+      "tepe_db": -1.5,
+      "rms_db": -29.02
+    },
+    "adim_tas_3": {
+      "sure": 4.482,
+      "tepe_db": -1.5,
+      "rms_db": -27.71
+    },
+    "alkis_1": {
+      "sure": 2.545,
+      "tepe_db": -1.5,
+      "rms_db": -23.14
+    },
+    "alkis_2": {
+      "sure": 3.245,
+      "tepe_db": -1.5,
+      "rms_db": -24.63
+    },
+    "ari_1": {
+      "sure": 1.897,
+      "tepe_db": -1.5,
+      "rms_db": -17.83
+    },
+    "ari_2": {
+      "sure": 2.211,
+      "tepe_db": -1.5,
+      "rms_db": -17.85
+    },
+    "at_eseleme_1": {
+      "sure": 2.129,
+      "tepe_db": -1.5,
+      "rms_db": -27.04
+    },
+    "at_eseleme_2": {
+      "sure": 2.194,
+      "tepe_db": -1.5,
+      "rms_db": -25.73
+    },
+    "at_horlama_1": {
+      "sure": 1.161,
+      "tepe_db": -1.5,
+      "rms_db": -21.63
+    },
+    "at_horlama_2": {
+      "sure": 0.936,
+      "tepe_db": -1.5,
+      "rms_db": -21.35
+    },
+    "at_horlama_3": {
+      "sure": 1.106,
+      "tepe_db": -1.5,
+      "rms_db": -20.14
+    },
+    "atmaca_1": {
+      "sure": 3.313,
+      "tepe_db": -1.5,
+      "rms_db": -21.54
+    },
+    "atmaca_2": {
+      "sure": 3.425,
+      "tepe_db": -1.5,
+      "rms_db": -21.78
+    },
+    "ayak_1": {
+      "sure": 1.766,
+      "tepe_db": -1.5,
+      "rms_db": -29.96
+    },
+    "ayak_2": {
+      "sure": 2.005,
+      "tepe_db": -1.5,
+      "rms_db": -29.02
+    },
+    "ayak_3": {
+      "sure": 1.74,
+      "tepe_db": -1.5,
+      "rms_db": -29.16
+    },
+    "bagiris_1": {
+      "sure": 1.443,
+      "tepe_db": -1.5,
+      "rms_db": -20.24
+    },
+    "bagiris_2": {
+      "sure": 1.427,
+      "tepe_db": -1.5,
+      "rms_db": -19.61
+    },
+    "bagiris_3": {
+      "sure": 1.71,
+      "tepe_db": -1.5,
+      "rms_db": -16.47
+    },
+    "baykus_1": {
+      "sure": 3.619,
+      "tepe_db": -1.5,
+      "rms_db": -17.69
+    },
+    "baykus_2": {
+      "sure": 3.627,
+      "tepe_db": -1.5,
+      "rms_db": -16.49
+    },
+    "can_tek_1": {
+      "sure": 1.922,
+      "tepe_db": -1.5,
+      "rms_db": -21.18
+    },
+    "can_tek_2": {
+      "sure": 1.994,
+      "tepe_db": -1.5,
+      "rms_db": -20.69
+    },
+    "can_tek_3": {
+      "sure": 1.99,
+      "tepe_db": -1.5,
+      "rms_db": -23.1
+    },
+    "cekic_1": {
+      "sure": 1.676,
+      "tepe_db": -1.5,
+      "rms_db": -22.21
+    },
+    "cekic_2": {
+      "sure": 3.322,
+      "tepe_db": -1.5,
+      "rms_db": -23.68
+    },
+    "cekic_3": {
+      "sure": 3.489,
+      "tepe_db": -1.5,
+      "rms_db": -19.8
+    },
+    "davul_tek_1": {
+      "sure": 2.502,
+      "tepe_db": -1.5,
+      "rms_db": -16.4
+    },
+    "davul_tek_2": {
+      "sure": 3.305,
+      "tepe_db": -1.5,
+      "rms_db": -17.49
+    },
+    "fincan_1": {
+      "sure": 0.29,
+      "tepe_db": -1.5,
+      "rms_db": -21.34
+    },
+    "fincan_2": {
+      "sure": 0.494,
+      "tepe_db": -1.5,
+      "rms_db": -24.65
+    },
+    "fincan_3": {
+      "sure": 0.319,
+      "tepe_db": -1.5,
+      "rms_db": -21.34
+    },
+    "guguk_1": {
+      "sure": 3.645,
+      "tepe_db": -1.5,
+      "rms_db": -14.64
+    },
+    "guguk_2": {
+      "sure": 4.804,
+      "tepe_db": -1.5,
+      "rms_db": -13.91
+    },
+    "horoz_1": {
+      "sure": 2.149,
+      "tepe_db": -1.5,
+      "rms_db": -16.8
+    },
+    "horoz_2": {
+      "sure": 2.163,
+      "tepe_db": -1.5,
+      "rms_db": -16.35
+    },
+    "ishakkusu_1": {
+      "sure": 0.91,
+      "tepe_db": -1.5,
+      "rms_db": -17.89
+    },
+    "ishakkusu_2": {
+      "sure": 0.89,
+      "tepe_db": -1.5,
+      "rms_db": -16.39
+    },
+    "kagit_1": {
+      "sure": 0.705,
+      "tepe_db": -1.5,
+      "rms_db": -22.46
+    },
+    "kagit_2": {
+      "sure": 0.877,
+      "tepe_db": -1.5,
+      "rms_db": -24.02
+    },
+    "kagit_3": {
+      "sure": 0.833,
+      "tepe_db": -1.5,
+      "rms_db": -23.68
+    },
+    "kalem_1": {
+      "sure": 1.194,
+      "tepe_db": -1.5,
+      "rms_db": -32.93
+    },
+    "kalem_2": {
+      "sure": 1.505,
+      "tepe_db": -1.5,
+      "rms_db": -31.25
+    },
+    "kalem_3": {
+      "sure": 1.509,
+      "tepe_db": -1.5,
+      "rms_db": -33.0
+    },
+    "kandil_cit_1": {
+      "sure": 0.476,
+      "tepe_db": -1.5,
+      "rms_db": -32.1
+    },
+    "kandil_cit_2": {
+      "sure": 0.457,
+      "tepe_db": -1.5,
+      "rms_db": -34.96
+    },
+    "kapi_1": {
+      "sure": 2.401,
+      "tepe_db": -1.5,
+      "rms_db": -25.61
+    },
+    "kapi_2": {
+      "sure": 2.575,
+      "tepe_db": -1.5,
+      "rms_db": -27.15
+    },
+    "kapi_3": {
+      "sure": 3.425,
+      "tepe_db": -1.5,
+      "rms_db": -26.38
+    },
+    "kapi_uzak_1": {
+      "sure": 1.973,
+      "tepe_db": -1.5,
+      "rms_db": -28.71
+    },
+    "kapi_uzak_2": {
+      "sure": 2.775,
+      "tepe_db": -1.5,
+      "rms_db": -30.87
+    },
+    "karga_1": {
+      "sure": 1.496,
+      "tepe_db": -1.5,
+      "rms_db": -19.87
+    },
+    "karga_2": {
+      "sure": 2.15,
+      "tepe_db": -1.5,
+      "rms_db": -19.58
+    },
+    "karga_3": {
+      "sure": 2.138,
+      "tepe_db": -1.5,
+      "rms_db": -18.31
+    },
+    "kase_1": {
+      "sure": 0.492,
+      "tepe_db": -1.5,
+      "rms_db": -27.59
+    },
+    "kase_2": {
+      "sure": 0.512,
+      "tepe_db": -1.5,
+      "rms_db": -27.5
+    },
+    "kepenk_1": {
+      "sure": 1.008,
+      "tepe_db": -1.5,
+      "rms_db": -29.34
+    },
+    "kepenk_2": {
+      "sure": 0.765,
+      "tepe_db": -1.5,
+      "rms_db": -30.0
+    },
+    "kilic_carpisma_1": {
+      "sure": 1.689,
+      "tepe_db": -1.5,
+      "rms_db": -21.9
+    },
+    "kilic_carpisma_2": {
+      "sure": 1.318,
+      "tepe_db": -1.5,
+      "rms_db": -21.55
+    },
+    "kilic_carpisma_3": {
+      "sure": 1.696,
+      "tepe_db": -1.5,
+      "rms_db": -22.28
+    },
+    "kilic_kin_1": {
+      "sure": 1.365,
+      "tepe_db": -1.5,
+      "rms_db": -25.89
+    },
+    "kilic_kin_2": {
+      "sure": 1.36,
+      "tepe_db": -1.5,
+      "rms_db": -24.36
+    },
+    "kirlangic_1": {
+      "sure": 2.236,
+      "tepe_db": -1.5,
+      "rms_db": -17.02
+    },
+    "kirlangic_2": {
+      "sure": 1.944,
+      "tepe_db": -1.5,
+      "rms_db": -16.9
+    },
+    "kirlangic_3": {
+      "sure": 2.29,
+      "tepe_db": -1.5,
+      "rms_db": -16.67
+    },
+    "kisneme_1": {
+      "sure": 2.8,
+      "tepe_db": -1.5,
+      "rms_db": -16.71
+    },
+    "kisneme_2": {
+      "sure": 3.405,
+      "tepe_db": -1.5,
+      "rms_db": -20.62
+    },
+    "kopek_1": {
+      "sure": 0.847,
+      "tepe_db": -1.5,
+      "rms_db": -22.49
+    },
+    "kopek_2": {
+      "sure": 0.866,
+      "tepe_db": -1.5,
+      "rms_db": -22.45
+    },
+    "kopek_3": {
+      "sure": 1.46,
+      "tepe_db": -1.5,
+      "rms_db": -20.86
+    },
+    "kopuz_1": {
+      "sure": 1.787,
+      "tepe_db": -1.5,
+      "rms_db": -21.24
+    },
+    "kopuz_2": {
+      "sure": 1.748,
+      "tepe_db": -1.5,
+      "rms_db": -19.32
+    },
+    "kopuz_3": {
+      "sure": 1.731,
+      "tepe_db": -1.5,
+      "rms_db": -22.79
+    },
+    "koruk_1": {
+      "sure": 2.605,
+      "tepe_db": -1.5,
+      "rms_db": -22.54
+    },
+    "koruk_2": {
+      "sure": 2.605,
+      "tepe_db": -1.5,
+      "rms_db": -21.57
+    },
+    "kosu_1": {
+      "sure": 3.094,
+      "tepe_db": -1.5,
+      "rms_db": -24.75
+    },
+    "kosu_2": {
+      "sure": 2.859,
+      "tepe_db": -1.5,
+      "rms_db": -23.56
+    },
+    "koyun_1": {
+      "sure": 1.886,
+      "tepe_db": -1.5,
+      "rms_db": -18.84
+    },
+    "koyun_2": {
+      "sure": 1.766,
+      "tepe_db": -1.5,
+      "rms_db": -17.78
+    },
+    "koyun_3": {
+      "sure": 3.224,
+      "tepe_db": -1.5,
+      "rms_db": -21.45
+    },
+    "kumas_1": {
+      "sure": 0.452,
+      "tepe_db": -1.5,
+      "rms_db": -33.65
+    },
+    "kumas_2": {
+      "sure": 0.84,
+      "tepe_db": -1.5,
+      "rms_db": -40.11
+    },
+    "kumas_3": {
+      "sure": 0.91,
+      "tepe_db": -1.5,
+      "rms_db": -30.48
+    },
+    "kumru_1": {
+      "sure": 2.989,
+      "tepe_db": -1.5,
+      "rms_db": -18.93
+    },
+    "kumru_2": {
+      "sure": 2.997,
+      "tepe_db": -1.5,
+      "rms_db": -18.05
+    },
+    "kus_karatavuk_1": {
+      "sure": 2.452,
+      "tepe_db": -1.5,
+      "rms_db": -15.69
+    },
+    "kus_karatavuk_2": {
+      "sure": 1.992,
+      "tepe_db": -1.5,
+      "rms_db": -15.89
+    },
+    "kus_karatavuk_3": {
+      "sure": 1.492,
+      "tepe_db": -1.5,
+      "rms_db": -14.53
+    },
+    "kus_serce_1": {
+      "sure": 1.087,
+      "tepe_db": -1.5,
+      "rms_db": -18.08
+    },
+    "kus_serce_2": {
+      "sure": 1.074,
+      "tepe_db": -1.5,
+      "rms_db": -16.67
+    },
+    "kus_serce_3": {
+      "sure": 0.907,
+      "tepe_db": -1.5,
+      "rms_db": -15.31
+    },
+    "metal_1": {
+      "sure": 0.429,
+      "tepe_db": -1.5,
+      "rms_db": -23.57
+    },
+    "metal_2": {
+      "sure": 1.225,
+      "tepe_db": -1.5,
+      "rms_db": -22.81
+    },
+    "metal_3": {
+      "sure": 1.083,
+      "tepe_db": -1.5,
+      "rms_db": -23.9
+    },
+    "muhur_1": {
+      "sure": 0.833,
+      "tepe_db": -1.5,
+      "rms_db": -30.82
+    },
+    "muhur_2": {
+      "sure": 0.833,
+      "tepe_db": -1.5,
+      "rms_db": -30.22
+    },
+    "nal_1": {
+      "sure": 0.718,
+      "tepe_db": -1.5,
+      "rms_db": -26.28
+    },
+    "nal_2": {
+      "sure": 1.355,
+      "tepe_db": -1.5,
+      "rms_db": -29.76
+    },
+    "nal_3": {
+      "sure": 0.84,
+      "tepe_db": -1.5,
+      "rms_db": -26.63
+    },
+    "nefes_1": {
+      "sure": 2.128,
+      "tepe_db": -1.5,
+      "rms_db": -18.49
+    },
+    "nefes_2": {
+      "sure": 2.131,
+      "tepe_db": -1.5,
+      "rms_db": -17.25
+    },
+    "nefes_3": {
+      "sure": 2.091,
+      "tepe_db": -1.5,
+      "rms_db": -19.85
+    },
+    "odun_cat_1": {
+      "sure": 0.546,
+      "tepe_db": -1.5,
+      "rms_db": -33.58
+    },
+    "odun_cat_2": {
+      "sure": 0.622,
+      "tepe_db": -1.5,
+      "rms_db": -32.08
+    },
+    "odun_cat_3": {
+      "sure": 0.587,
+      "tepe_db": -1.5,
+      "rms_db": -31.2
+    },
+    "oksuruk_1": {
+      "sure": 2.821,
+      "tepe_db": -1.5,
+      "rms_db": -26.87
+    },
+    "oksuruk_2": {
+      "sure": 2.613,
+      "tepe_db": -1.5,
+      "rms_db": -27.99
+    },
+    "oksuruk_3": {
+      "sure": 3.147,
+      "tepe_db": -1.5,
+      "rms_db": -23.32
+    },
+    "su_dok_1": {
+      "sure": 2.254,
+      "tepe_db": -1.5,
+      "rms_db": -19.51
+    },
+    "su_dok_2": {
+      "sure": 1.836,
+      "tepe_db": -1.5,
+      "rms_db": -21.48
+    },
+    "tahta_gicirti_1": {
+      "sure": 1.071,
+      "tepe_db": -1.5,
+      "rms_db": -20.26
+    },
+    "tahta_gicirti_2": {
+      "sure": 1.229,
+      "tepe_db": -1.5,
+      "rms_db": -19.98
+    },
+    "tahta_gicirti_3": {
+      "sure": 1.312,
+      "tepe_db": -1.5,
+      "rms_db": -18.43
+    },
+    "tas_1": {
+      "sure": 0.339,
+      "tepe_db": -1.5,
+      "rms_db": -28.47
+    },
+    "tas_2": {
+      "sure": 0.323,
+      "tepe_db": -1.5,
+      "rms_db": -28.52
+    },
+    "tas_3": {
+      "sure": 0.352,
+      "tepe_db": -1.5,
+      "rms_db": -27.21
+    },
+    "tavuk_1": {
+      "sure": 2.642,
+      "tepe_db": -1.5,
+      "rms_db": -21.77
+    },
+    "tavuk_2": {
+      "sure": 2.195,
+      "tepe_db": -1.5,
+      "rms_db": -20.23
+    },
+    "tekerlek_1": {
+      "sure": 4.584,
+      "tepe_db": -1.5,
+      "rms_db": -23.71
+    },
+    "tekerlek_2": {
+      "sure": 5.163,
+      "tepe_db": -1.5,
+      "rms_db": -22.07
+    },
+    "terazi_1": {
+      "sure": 0.638,
+      "tepe_db": -1.5,
+      "rms_db": -26.59
+    },
+    "terazi_2": {
+      "sure": 0.755,
+      "tepe_db": -1.5,
+      "rms_db": -27.83
+    },
+    "vurus_1": {
+      "sure": 1.241,
+      "tepe_db": -1.5,
+      "rms_db": -33.41
+    },
+    "vurus_2": {
+      "sure": 1.319,
+      "tepe_db": -1.5,
+      "rms_db": -33.47
+    },
+    "vurus_3": {
+      "sure": 1.453,
+      "tepe_db": -1.5,
+      "rms_db": -32.13
+    },
+    "yazi_1": {
+      "sure": 0.045,
+      "tepe_db": -1.5,
+      "rms_db": -21.89
+    },
+    "zincir_1": {
+      "sure": 2.0,
+      "tepe_db": -1.5,
+      "rms_db": -28.45
+    },
+    "zincir_2": {
+      "sure": 2.016,
+      "tepe_db": -1.5,
+      "rms_db": -25.84
+    },
+    "zirh_1": {
+      "sure": 1.001,
+      "tepe_db": -1.5,
+      "rms_db": -28.66
+    },
+    "zirh_2": {
+      "sure": 1.101,
+      "tepe_db": -1.5,
+      "rms_db": -26.56
+    },
+    "zirh_3": {
+      "sure": 1.04,
+      "tepe_db": -1.5,
+      "rms_db": -25.16
+    }
+  },
+  "ornekleme": 32000
+}

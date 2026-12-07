@@ -30,7 +30,7 @@ Bu belge, oyun ekibinin sırayla uygulayacağı çalışma planıdır. Merkezî 
 - Etkiler ±5, ±10, ±15; seçenek başına 1–3 gösterge. İki seçenek de en az bir göstergeyi düşürür.
 - Sürükleme sırasında seçenek ve etki **okları**; karar sonrasında sonuç cümlesi ve **sayısal etkiler** gösterilir.
 - Kart başlığı unvan + isimdir. İsimler her yeni oyunun başında oyun tarafından atanır; model isim üretmez. Çift cinsiyetli rollerin isim/portre seçimi de oyun başında yapılır.
-- Oyuncu seçimine göre `{hitap}` → **Beyim / Hatunum**. Metinde yoksa zorla eklenmez.
+- `{hitap}` → **Beyim**: oyunun tek hükümdarı Aras Bey (6 Aralık'ta Beyim/Hatunum seçimi kaldırıldı). Metinde yoksa zorla eklenmez.
 - Kart metni hedefi 20–35, üst sınırı 50 kelime; seçenekler 2–5 kelimelik karar cümleleridir. Her seçeneğin sonuç cümlesi vardır.
 - Sekiz kaybetme sonu + hedef süreye ulaşınca kazanma sonu; kazandıktan sonra rekor için devam edilebilir.
 - **Dizüstü:** Godot istemcisi + yerel Python kart sunucusu; internet gerekmeden çalışır.
@@ -262,7 +262,7 @@ Ortak işler `1.0a–1.0d`: kart biçimini okuma, 23 rol için kör tahmin testi
 | [ ] | 1.9 | `Kart`, `IKartKaynagi`, `YedekDeste` | On kartlık JSON okunur; eksik/bozuk veri kontrollü hata verir | 1.0a |
 | [ ] | 1.10 | `KartGorunumu`, `MetinYerlestirici` | Başlık unvan + oturumda sabit isim; hitap doğru, model metnine isim eklenmez | 1.9 |
 | [ ] | 1.11 | `KaydirmaKontrolu` | Fare/dokunma önizlemesi; eşik altı sürükleme iptal, eşik üstü tek karar; önizleme durumu değiştirmez | 1.8, 1.10 |
-| [ ] | 1.12 | `AcilisEkrani` | Onaylı açılış metni, cinsiyet seçimi ve Tahta Çık çalışır | 1.8 |
+| [ ] | 1.12 | `AcilisEkrani` | Onaylı açılış metni ve tek Tahta Çık düğmesi (Aras Bey) çalışır | 1.8 |
 | [ ] | 1.13 | `OyunYoneticisi` | Açılış → kart → yeni kart temel döngüsü; çift giriş aynı etkiyi iki kez uygulamaz | 1.11, 1.12 |
 
 ### H2 · 2 – 8 Kasım — modelsiz tam oyun

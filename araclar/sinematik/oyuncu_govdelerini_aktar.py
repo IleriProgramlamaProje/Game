@@ -14,60 +14,58 @@ TILE_W, TILE_H, COLUMNS = 80, 112, 6
 # These accessories are drawn at the hand or on the set when the scene uses them.
 PORTRAIT_DETAILS = {
     "aras": ("hukumdar_bey", "#8E2433", "#E6B422", "#E8B98C", 35, 43.75),
-    "selcen": ("valide_hatun", "#8E2F4E", "#C99F78", "#EBC09A", 38, 45.7),
-    "narin": ("senaryo_narin", "#64705D", "#C9A661", "#CFA581", 38, 45.6),
-    "togan": ("senaryo_togan", "#435C54", "#BB925C", "#D9A77C", 38, 45.8),
-    "selim": ("vezir", "#2F4A7D", "#B6A884", "#E8B98C", 37, 46.3),
-    "idris": ("kadi", "#E8E1CF", "#B49C79", "#E8B98C", 37, 46.3),
-    "elif": ("baskatip", "#3D5A80", "#A99064", "#E8B98C", 37, 45.7),
-    "suna": ("elci", "#3B4C9B", "#DBAF5D", "#E8B98C", 37, 45.7),
-    "timur": ("beylerbeyi", "#2E6B4F", "#D4AF61", "#E0B088", 37, 46.2),
-    "cemal": ("soytari", "#C0392B", "#DFB456", "#EBC09A", 37, 45.5),
-    "alper": ("akinci_beyi", "#B3392F", "#A98357", "#E8B98C", 36, 45.1),
-    "sungur": ("kale_kumandani", "#5B6770", "#8998AA", "#E0B088", 37, 45.3),
-    "aylin": ("casusbasi", "#3A3F4B", "#68717F", "#E0B088", 38, 45),
-    "gokce": ("ciftci", "#4A6FA5", "#A9906A", "#D9A67A", 37, 45.7),
-    "umay": ("bas_hekim", "#2A8C8C", "#8EBBB0", "#E8B98C", 38, 45.7),
-    "deniz": ("ozan", "#1F6F78", "#9BB3A4", "#E0B088", 37, 45.7),
-    "kaya": ("coban", "#8B6B4A", "#C9A66B", "#D9A67A", 37, 45.7),
-    "kemal": ("defterdar", "#3E7D4F", "#CCA562", "#E8B98C", 38, 45.7),
-    "savci": ("kervan_basi", "#D9822B", "#967150", "#D9A67A", 38, 45.7),
-    "demir": ("demirci_usta", "#4A4A4A", "#A38270", "#D9A67A", 37, 45.2),
-    "cicek": ("hanci", "#9C4A2F", "#EAC4A0", "#E8B98C", 37, 45.7),
+    "selcen": ("senaryo_selcen", "#1E6B52", "#D9A94A", "#F0C9A4", 38, 45.7),
+    "narin": ("senaryo_narin", "#2E2C3E", "#BFC4CB", "#CFA581", 38, 45.6),
+    "togan": ("senaryo_togan", "#6A6B4C", "#55563C", "#D9A77C", 38, 45.8),
+    "selim": ("vezir", "#2F4A7D", "#B6A884", "#E8B98C", 38, 45.7),
+    "idris": ("kadi", "#6E4E36", "#4F3726", "#E8B98C", 38, 45.7),
+    "elif": ("baskatip_kadin", "#3D5A80", "#A99064", "#E8B98C", 38, 45.7),
+    "suna": ("elci_kadin", "#7FA7CC", "#C7CDD4", "#E8B98C", 38, 45.7),
+    "timur": ("beylerbeyi", "#33363D", "#D4AF61", "#E0B088", 38, 45.7),
+    "cemal": ("soytari", "#C0392B", "#DFB456", "#EBC09A", 38, 45.5),
+    "alper": ("akinci_beyi", "#7A5232", "#A98357", "#E8B98C", 38, 45.7),
+    "sungur": ("kale_kumandani", "#5B6770", "#8998AA", "#E0B088", 38, 45.7),
+    "aylin": ("gozcu_basi_kadin", "#5A4636", "#3B2A1E", "#E0B088", 38, 45.7),
+    "gokce": ("ciftci_kadin", "#9A7650", "#A9906A", "#D9A67A", 38, 45.7),
+    "umay": ("bas_hekim_kadin", "#E3D3B0", "#B9A47E", "#E8B98C", 38, 45.7),
+    "deniz": ("ozan", "#2E5E9E", "#B3392F", "#E0B088", 38, 45.7),
+    "kaya": ("coban", "#8B6B4A", "#5A4A38", "#D9A67A", 38, 45.7),
+    "kemal": ("defterdar", "#6E2236", "#CCA562", "#E8B98C", 38, 45.7),
+    "savci": ("kervan_basi", "#8A5A34", "#5A3A22", "#C99068", 38, 45.7),
+    "demir": ("demirci_usta", "#4A4A4A", "#A38270", "#D9A67A", 38, 45.7),
+    "cicek": ("hanci_kadin", "#9C4A2F", "#EAC4A0", "#E8B98C", 38, 45.7),
     "orhan": ("senaryo_orhan", "#743132", "#C3A680", "#CA9870", 38, 45.8),
-    "ahu": ("senaryo_ahu", "#327470", "#D7A74C", "#DDA97E", 38, 45.7),
+    "ahu": ("senaryo_ahu", "#9A2228", "#C3C9D0", "#DDA97E", 38, 45.7),
     "kutalmis": ("senaryo_kutalmis", "#415B77", "#C3A680", "#CF9C70", 38, 45.8),
-    "eren": ("senaryo_eren", "#394E6E", "#A8A7B2", "#DBB389", 38, 45.7),
+    "eren": ("senaryo_eren", "#46566E", "#8C6A44", "#DBB389", 38, 45.7),
     "aras_cocuk": ("senaryo_aras_cocuk", "#963B43", "#D7AB44", "#E8B98C", 38, 45.7),
     "aras_genc": ("senaryo_aras_genc", "#8E2433", "#E6B422", "#E8B98C", 38, 45.7),
-    "ahu_cocuk": ("senaryo_ahu_cocuk", "#42827A", "#D7A74C", "#DDA97E", 38, 45.7),
-    "ahu_genc": ("senaryo_ahu_genc", "#327470", "#D7A74C", "#DDA97E", 38, 45.7),
+    "ahu_cocuk": ("senaryo_ahu_cocuk", "#B0353A", "#C3C9D0", "#DDA97E", 38, 45.7),
+    "ahu_genc": ("senaryo_ahu_genc", "#9A2228", "#C3C9D0", "#DDA97E", 38, 45.7),
     "togan_cocuk": ("senaryo_togan_cocuk", "#586D50", "#C29353", "#D9A77C", 38, 45.7),
-    "togan_genc": ("senaryo_togan_genc", "#435C54", "#C29353", "#D9A77C", 38, 45.7),
-    "selcen_genc": ("senaryo_selcen_genc", "#9A4561", "#E6B422", "#EBC09A", 38, 45.7),
-    "turgut": ("sinir_beyi", "#6B4A2A", "#D9C9A3", "#D9A67A", 37, 46.2),
+    "togan_genc": ("senaryo_togan_genc", "#6A6B4C", "#55563C", "#D9A77C", 38, 45.7),
+    "selcen_genc": ("senaryo_selcen_genc", "#2A7D60", "#E6B422", "#F0C9A4", 38, 45.7),
+    "turgut": ("sinir_beyi", "#2F5238", "#D9C9A3", "#C99068", 38, 45.7),
     "batur": ("senaryo_batur", "#79583A", "#D2A256", "#BD8D66", 38, 45.8),
-    "mahmud": ("ahi_babasi", "#7A5A3A", "#C9A66B", "#E8B98C", 38, 45.7),
-    "leyla": ("tuccar", "#2A7F62", "#D4AD63", "#D9A67A", 37, 45.7),
+    "mahmud": ("ahi_babasi", "#344F3A", "#8A9A7A", "#E8B98C", 38, 45.7),
+    "leyla": ("tuccar_kadin", "#5E3A7E", "#D4AD63", "#D9A67A", 38, 45.7),
     "aras_yolcu": ("aras_yolcu", "#8A7460", "#AB927B", "#E8B98C", 35, 43.75),
-    "deniz_yasli": ("senaryo_deniz_yasli", "#1F6F78", "#9BB3A4", "#E0B088", 38, 45.7),
-    "korkut": ("koy_yaslisi", "#B08D57", "#8E6B4D", "#E0B088", 37, 46.2),
-    "yunus": ("kam_ata", "#6A4C93", "#AF8C66", "#E0B088", 38, 45.4),
-    "selcen_kolyesiz": ("valide_hatun", "#8E2F4E", "#C99F78", "#EBC09A", 38, 45.7),
+    "deniz_yasli": ("senaryo_deniz_yasli", "#2E5E9E", "#B3392F", "#E0B088", 38, 45.7),
+    "korkut": ("koy_yaslisi", "#B08D57", "#8E6B4D", "#E0B088", 38, 45.7),
+    "yunus": ("dervis", "#8A6F55", "#5E4A38", "#E0B088", 38, 45.7),
+    "selcen_kolyesiz": ("senaryo_selcen", "#1E6B52", "#D9A94A", "#F0C9A4", 38, 45.7),
+    "eren_yoksul": ("senaryo_eren_yoksul", "#7C6A55", "#5E5040", "#DBB389", 38, 45.7),
+    "selim_sanik": ("senaryo_selim_sanik", "#8C8476", "#6E675C", "#E8B98C", 38, 45.7),
 }
 
-# Element coordinates identify baked-in accessories within the original drawings.
+# Held props are marked class="aksesuar" (rol_portrelerini_ciz.py); the cinematic draws them at the hand.
+# The older scenario drawings still identify theirs by coordinates.
 ACCESSORIES = {
-    "idris": {"14"}, "elif": {"10", "14", "33"},
-    "deniz_yasli": {"M-8 79", "-13"}, "korkut": {"32"}, "yunus": {"-22"},
-    "suna": {"-34"}, "gokce": {"M29 72", "30"}, "deniz": {"-8", "-13"},
-    "kaya": {"M33 108"}, "kemal": {"12", "16", "-18"},
-    "demir": {"28", "22"}, "cicek": {"M19 72", "22", "M33 76"},
-    "ahu_cocuk": {"M18 74"}, "togan_cocuk": {"m14 74"},
-    "turgut": {"M29 48", "29"}, "leyla": {"M-31 80", "-25"},
+    "deniz_yasli": {"M-8 79", "-13"}, "ahu_cocuk": {"M18 74"}, "togan_cocuk": {"m14 74"},
 }
 
-BEARDED = {"aras", "aras_yolcu", "selim", "idris", "timur", "togan", "orhan", "kutalmis", "batur", "turgut", "korkut"}
+BEARDED = {"aras", "aras_yolcu", "selim", "selim_sanik", "idris", "timur", "togan", "orhan", "kutalmis", "batur",
+           "turgut", "korkut", "yunus", "kemal", "mahmud", "savci", "demir", "sungur"}
 ARM_PATHS = ("M-19 52-28", "M-19 54 L-27", "M19 54 L27", "M-19 53l-9 23")
 MOUTH_START = re.compile(r"^M-(?:4|6|7|8|9|10) (?:41|43|44|45)(?:[Qq ])")
 ROUND_BEARD = re.compile(r"^M-9 44 Q0 (\d+) 9 44 Z$")
@@ -89,21 +87,26 @@ def take_portrait(path, actor, eyes):
         y, factor = re.fullmatch(r"translate\(0 ([-.\d]+)\) scale\(([-.\d]+)\)", transform).groups()
         translation, scale = float(y), float(factor)
 
+    eyes_removed = 0
     for parent in root.iter():
         for item in list(parent):
             x = item.get("cx", "")
             y = item.get("cy", "")
             d = item.get("d", "")
             item_x = item.get("x", item.get("x1", x))
-            accessory = any(d.startswith(a) if a[0].lower() == "m" else item_x == a
-                            for a in ACCESSORIES.get(actor, ()))
+            accessory = item.get("class") == "aksesuar" or any(
+                d.startswith(a) if a[0].lower() == "m" else item_x == a for a in ACCESSORIES.get(actor, ()))
             static_eye = item.tag == "circle" and x in ("-5", "5", "-4", "4") and y == str(eyes)
             static_hand = item.tag == "circle" and ((x in ("-22", "22") and y == "81")
                                                     or (actor == "aras_yolcu" and x in ("-23", "23") and y == "80"))
-            sabit_kolye = actor == "selcen_kolyesiz" and item.tag == "circle" and x == "0" and y == "58"
+            eyes_removed += static_eye
+            sabit_kolye = actor == "selcen_kolyesiz" and item.get("class") == "kolye"
             static_mouth = MOUTH_START.match(d) and (actor not in BEARDED or item.get("fill") == "none")
             if item.tag == "title" or accessory or static_eye or static_hand or static_mouth or sabit_kolye or d.startswith(ARM_PATHS):
                 parent.remove(item)
+    if eyes_removed != 2:
+        # A missed eye stays in the atlas under the animated face: the cinematic shows two pairs of eyes.
+        raise ValueError(f"{actor}: gövde atlasında y={eyes} üzerinde iki sabit göz bulunmalı, {eyes_removed} bulundu.")
 
     if actor in {"aras", "aras_yolcu"}:
         # The rehearsal's moustache and small mouth opening preserve Aras’s original silhouette.
@@ -121,7 +124,6 @@ def take_portrait(path, actor, eyes):
 
 def take_card_portrait(path, actor):
     root = plain_svg(path)
-    moustache = actor in {"alper", "sungur", "demir"}
     eyes_removed = 0
     for parent in root.iter():
         for item in list(parent):
@@ -129,7 +131,7 @@ def take_card_portrait(path, actor):
             eye = (item.tag == "circle" and item.get("cx") in ("-5", "5", "-4", "4")
                    and item.get("cy") in ("35", "36", "37", "38"))
             eyes_removed += eye
-            mouth = MOUTH_START.match(path_start) and not moustache and (
+            mouth = MOUTH_START.match(path_start) and (
                 actor not in BEARDED or item.get("fill") == "none")
             aras_face = actor == "aras" and path_start.startswith(("M-9 41", "M-8 41"))
             if item.tag == "title" or eye or mouth or aras_face:

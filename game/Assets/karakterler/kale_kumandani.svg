@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112"><title>kale_kumandani</title><circle cx="-25" cy="80" r="13" fill="#B3392F" stroke="#E6B422" stroke-width="2"/><circle cx="-25" cy="80" r="3" fill="#E6B422"/><path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#5B6770"/><path d="M-14 57 L14 57 L12 84 L-12 84 Z" fill="#9AA5AE"/><rect x="-24" y="84" width="48" height="4" fill="#3B2A18"/><circle cx="0" cy="38" r="15" fill="#E0B088"/><circle cx="-5" cy="37" r="1.6" fill="#333"/><circle cx="5" cy="37" r="1.6" fill="#333"/><path d="M-9 44 Q0 39 9 44" fill="none" stroke="#2B1B10" stroke-width="2.5" stroke-linecap="round"/><path d="M-16 32 Q-16 13 0 12 Q16 13 16 32 Z" fill="#7F8C8D"/><rect x="-17" y="29" width="34" height="4" rx="2" fill="#5F6B6D"/><path d="M-2 12 L0 3 L2 12 Z" fill="#7F8C8D"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112">
+  <title>Kale Kumandanı</title>
+  <g transform="translate(0 0.00) scale(1)">
+    <path d="M-23 51Q-31 78-28 105H28Q31 78 23 51Q0 45-23 51Z" fill="#262A31"/><circle cx="-25" cy="72" r="12" fill="#B3392F" stroke="#E6B422" stroke-width="2"/><circle cx="-25" cy="72" r="3" fill="#E6B422"/>
+    <g fill="#3B2A24"><ellipse cx="-12" cy="104" rx="8" ry="3"/><ellipse cx="12" cy="104" rx="8" ry="3"/></g><path d="M-18 90h11v14h-12ZM7 90h11l1 14H7Z" fill="#3B2A24"/><path d="M-20 82H20L18 101H3L0 92-3 101H-18Z" fill="#4A4F55"/><path d="M-24 88-21 53Q0 43 21 53L24 88Z" fill="#5B6770"/><path d="M-14 57H14L12 84H-12Z" fill="#9AA5AE"/><path d="M-13 64h26M-12.5 71h25M-12 78h24" stroke="#7F8C8D" stroke-width="1"/><rect x="-23.5" y="83" width="47" height="4" fill="#3B2A18"/>
+    <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#5B6770"/>
+    <g fill="#E0B088"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
+    <circle cy="38" r="15" fill="#E0B088"/>
+    <path d="M-12 41q12 5 24 0Q10 53 0 55q-10-2-12-14Z" fill="#8C8C8C"/>
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+    <path d="M7.6 40.2l3.8 4.4" stroke="#C48A70" stroke-width="1" fill="none" stroke-linecap="round"/>
+    <path d="M-16 32q-2 9 2 15l3-1q-3-6-1-14ZM16 32q2 9-2 15l-3-1q3-6 1-14Z" fill="#6E7B7D"/><path d="M-16 32 Q-16 13 0 12 Q16 13 16 32 Z" fill="#7F8C8D"/><rect x="-17" y="29" width="34" height="4" rx="2" fill="#5F6B6D"/><path d="M-2 12 L0 3 L2 12 Z" fill="#7F8C8D"/>
+  </g>
+</svg>

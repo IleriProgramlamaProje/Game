@@ -14,8 +14,8 @@ public partial class HikayeAcilisSinematigi
     private static readonly Dictionary<string, KolKiyafeti> KolKiyafetleri = new()
     {
         ["aras"] = new("aras_kol_govde", new("8e2433"), new("c49651"), new("e8b98c"), 54),
-        ["selcen"] = new("selcen_kol_govde", new("8e2f4e"), new("c99f78"), new("ebc09a"), 61),
-        ["togan"] = new("togan_kol_govde", new("435c54"), new("bb925c"), new("d9a77c"), 54)
+        ["selcen"] = new("selcen_kol_govde", new("1e6b52"), new("d9a94a"), new("f0c9a4"), 61),
+        ["togan"] = new("togan_kol_govde", new("6a6b4c"), new("55563c"), new("d9a77c"), 54)
     };
 
     private readonly record struct KolHedefi(Vector2 Avuc, Vector2 Yon, float Kavrama = 0)

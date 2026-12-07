@@ -9,7 +9,7 @@
     "dugumler/ch01.json"
   ],
   "card_schema_version": 2,
-  "content_hash": "4919eab42d594567b8a10e14fcc09b1803b0506677cd2d70482827c64f380304",
+  "content_hash": "c1f7e61aa01be219472e8be66fd364ffd0e63ecc1ab97daa6b25ffce1c61566b",
   "ozel_kartlar": "ozel_kartlar.json",
   "kesit": true,
   "ortak_dosyalar": [
@@ -19,5 +19,6 @@
     "devletler.json",
     "varliklar.json",
     "kartlar.json"
-  ]
+  ],
+  "onceki_gorsel_hash": "4919eab42d594567b8a10e14fcc09b1803b0506677cd2d70482827c64f380304"
 }

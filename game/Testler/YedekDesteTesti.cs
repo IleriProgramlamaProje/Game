@@ -92,7 +92,7 @@ public partial class YedekDesteTesti : Node
         });
         var kaynak = new YedekliKartKaynagi(yerel, () => cevaplar.TryDequeue(out var json) ? json : null, roller);
         var oyun = new OyunYoneticisi(kaynak);
-        oyun.Baslat(Hukumdar.Bey);
+        oyun.Baslat();
         if (oyun.AktifKart.Id != dis.Id || kaynak.Konum != 0 || oyun.Durum.Gostergeler.Degerler.Values.Any(v => v != 50))
             throw new Exception("Dış olay yalnızca kart sağlamalı ve yerel sırayı tüketmemeli.");
         var anlik = oyun.AnligiAl();

@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112"><title>coban</title><path d="M33 108 L33 50 Q33 41 26 44" fill="none" stroke="#7A5A3A" stroke-width="3" stroke-linecap="round"/><path d="M-31 104 L-27 52 Q0 47 27 52 L31 104 Z" fill="#8B6B4A"/><path d="M-9 52 L-6 104 L6 104 L9 52 Z" fill="#C9A66B"/><circle cx="0" cy="38" r="15" fill="#D9A67A"/><circle cx="-5" cy="37" r="1.6" fill="#333"/><circle cx="5" cy="37" r="1.6" fill="#333"/><path d="M-6 45 Q0 49 6 45" fill="none" stroke="#7A3A2A" stroke-width="1.5" stroke-linecap="round"/><path d="M-15 29 Q-15 13 0 13 Q15 13 15 29 Z" fill="#5A4632"/><rect x="-17" y="26" width="34" height="4" rx="2" fill="#4A3826"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112">
+  <title>Çoban</title>
+  <g transform="translate(0 0.00) scale(1)">
+    <g fill="#4A3826"><ellipse cx="-12" cy="104" rx="8" ry="3"/><ellipse cx="12" cy="104" rx="8" ry="3"/></g><path d="M-20 82H20L18 101H3L0 92-3 101H-18Z" fill="#6B5A44"/><path d="M-24 86-21 53Q0 43 21 53L24 86Z" fill="#8B6B4A"/><path d="M-22.36 68H22.36L22.82 73H-22.82Z" fill="#7A5A3A"/><path d="M-23 53Q-12 48-6 49L-8 86H-23ZM23 53Q12 48 6 49L8 86H23Z" fill="#E6DCC6"/><path d="M-6 49-8 86H-23M6 49l2 37h15" stroke="#CDBF9F" stroke-width="2.4" stroke-dasharray="1.6 1.2" fill="none"/>
+    <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#8B6B4A"/>
+    <g class="aksesuar"><path d="M27 108V50q0-9-7-6" fill="none" stroke="#7A5A3A" stroke-width="3" stroke-linecap="round"/></g>
+    <g fill="#D9A67A"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
+    <circle cy="38" r="15" fill="#D9A67A"/>
+    <path d="M-15 36Q-18 19 0 19q18 0 15 17l-2-6-2 3-2-5-3 4-2-5-3 4-2-5-3 4-2-4-2 4-2-3Z" fill="#1E1A1A"/>
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

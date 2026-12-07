@@ -195,7 +195,7 @@ public partial class HikayeAcilisSinematigi
             float yukariAsagi = Mathf.Max(0, -poz.AgizKivrimi) * .37f;
             var merkez = Yer(x + bakis, goz + yukariAsagi);
             var gozBoyutu = new Vector2(1.9f, 1.5f * gozAcikligi) * olcek;
-            GozuCiz(cizim, merkez, gozBoyutu, id == "aylin" ? new Color("e6d7c8") * ton : koyu);
+            GozuCiz(cizim, merkez, gozBoyutu, koyu);
         }
 
         if (yuz.EskiAgiz is { } eski)
@@ -220,7 +220,7 @@ public partial class HikayeAcilisSinematigi
             DudakYeri(en * .55f, orta - acik * .53f), DudakYeri(en, kenar), DudakYeri(en * .61f, orta + acik * .52f),
             DudakYeri(0, orta + acik * .71f), DudakYeri(-en * .61f, orta + acik * .52f)];
         cizim.DrawColoredPolygon(disHat, new Color("4a2526") * ton);
-        if (agiz.Dis > .42f && id != "aylin")
+        if (agiz.Dis > .42f)
             cizim.DrawLine(DudakYeri(-en * .40f, orta - acik * .29f), DudakYeri(en * .40f, orta - acik * .29f),
                 new Color("ead9bf") * ton, Mathf.Min(.62f, acik * .35f) * olcek.Y, true);
         cizim.DrawPolyline([disHat[4], disHat[5], disHat[6], disHat[7], disHat[0]], dudak, .82f * dudakKalinligi, true);

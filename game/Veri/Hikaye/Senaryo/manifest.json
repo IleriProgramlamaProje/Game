@@ -14,7 +14,7 @@
     "dugumler/ch06.json"
   ],
   "card_schema_version": 2,
-  "content_hash": "6b7c79a177be02ac4e9e2567eeac63f7d88133ccc6c2286a4576a5cd8847dc8c",
+  "content_hash": "568ca1dddd9aecfea566f46a4b5558dd254c0681d68cc152a978d91451341609",
   "ozel_kartlar": "ozel_kartlar.json",
   "ortak_dosyalar": [
     "devletler.json",
@@ -22,5 +22,6 @@
   ],
   "epilog_albumu": "epiloglar.json",
   "varlik_envanteri": "varlik_envanteri.json",
-  "onceki_denge": "denge_030.json"
+  "onceki_denge": "denge_030.json",
+  "onceki_gorsel_hash": "6b7c79a177be02ac4e9e2567eeac63f7d88133ccc6c2286a4576a5cd8847dc8c"
 }

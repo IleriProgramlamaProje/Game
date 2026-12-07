@@ -27,7 +27,7 @@ public partial class HikayeAcilisSinematigi
         ["ch05_s08"] = Plan(24, [], [13], ["oda", "koridor"], ["selcen", "ahu", "narin", "suna"], (14.8f, "tas")),
         ["ch05_s08_guvenlik"] = Plan(18, [], [8], ["kriz_avlusu_bes", "divan"], ["cemal", "sungur", "alper", "aras"]),
         ["ch05_s09"] = Plan(34, [], [11, 25], ["oda", "koridor", "safak_odasi_bes", "kriz_avlusu_bes"],
-            ["aras", "cemal", "orhan"], (8.1f, "kapi"), (8.52f, "kapi")),
+            ["aras", "cemal", "orhan"], (8.1f, "vurus"), (8.52f, "vurus")),
         ["ch05_s09_03"] = Plan(19, [], [7], ["safak_odasi_bes"], ["aras"], (4.7f, "metal"))
     };
 

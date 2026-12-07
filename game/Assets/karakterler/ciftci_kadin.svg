@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112">
+  <title>Çiftçi · kadın</title>
+  <g transform="translate(0 0.00) scale(1)">
+    <g fill="#5A3E2A"><ellipse cx="-12" cy="104" rx="8" ry="3"/><ellipse cx="12" cy="104" rx="8" ry="3"/></g><path d="M-20 82H20L18 101H3L0 92-3 101H-18Z" fill="#6B4F34"/><path d="M-24 92-21 53Q0 43 21 53L24 92Z" fill="#9A7650"/><path d="M-12 62H12L14 92H-14Z" fill="#E9DFC8"/><path d="M-13.6 87H13.6" stroke="#8A6A44" stroke-width="2"/><path d="M-21.54 60H21.54L21.85 64H-21.85Z" fill="#6B4A2A"/>
+    <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#9A7650"/>
+    <g class="aksesuar"><path d="M24 72Q38 64 31 48" fill="none" stroke="#C8D0D6" stroke-width="4" stroke-linecap="round"/><path d="M23 72v16" stroke="#7A5A3A" stroke-width="3.5" stroke-linecap="round"/></g>
+    <g fill="#D9A67A"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
+    <path d="M-17 50Q-21 22 0 20q21 2 17 30L0 46Z" fill="#B5793A"/>
+    <circle cy="38" r="15" fill="#D9A67A"/>
+    <path d="M-12 31q12-6 24 0l-1-3q-11-6-22 0Z" fill="#6B4426"/>
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+    <path d="M-16 32Q-15 18 0 18q15 0 16 14-6-5-16-5t-16 5Z" fill="#B5793A"/><g fill="#F4E3C3"><circle cx="-8" cy="23" r="1"/><circle cx="0" cy="21" r="1"/><circle cx="8" cy="23" r="1"/><circle cx="-12" cy="28" r=".9"/><circle cx="12" cy="28" r=".9"/></g><path d="M-15.6 30q15.6-5.5 31.2 0" stroke="#8A5A2A" stroke-width="1.4" fill="none"/><path d="M14 30l6 3-4 3Z" fill="#B5793A"/>
+    <path d="M-12 41q-4 6 -1 12 -4 6 -1 12 -3 5 -1 9" stroke="#6B4426" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M-11.4 46l-3.4 1.5M-12.6 52l-3.4 1.5M-11.6 58l-3.4 1.5M-12.6 64l-3.4 1.5" stroke="#000" stroke-opacity=".25" stroke-width="1"/>
+  </g>
+</svg>

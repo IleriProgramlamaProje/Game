@@ -245,13 +245,13 @@ public partial class ModelBaglantisiTesti : Node
         ekran.BaslangicRastgele = baslangic;
         ekran.Animasyonlar = false;
         AddChild(ekran);
-        ekran.GetNode<Button>("%Beyim").EmitSignal(BaseButton.SignalName.Pressed);
+        ekran.GetNode<Button>("%TahtaCik").EmitSignal(BaseButton.SignalName.Pressed);
         Dogrula(ekran.AktifEkran == OyunEkranlari.Ekran.KartBekliyor && ekran.Oyun.Durum == null,
             "Sunucu isteğinde giriş kilitlenmeli.");
-        ekran.GetNode<Button>("%Hatunum").EmitSignal(BaseButton.SignalName.Pressed);
+        ekran.GetNode<Button>("%TahtaCik").EmitSignal(BaseButton.SignalName.Pressed);
         ekran.HaritayiAc();
         Dogrula(ekran.Oyun.Durum == null && ekran.AktifEkran == OyunEkranlari.Ekran.KartBekliyor,
-            "İstek sürerken ikinci hükümdar seçimi veya harita oyunu değiştirmemeli.");
+            "İstek sürerken ikinci Tahta Çık veya harita oyunu değiştirmemeli.");
         return ekran;
     }
 
@@ -260,8 +260,8 @@ public partial class ModelBaglantisiTesti : Node
         var zaman = Stopwatch.StartNew();
         while (ekran.AktifEkran == OyunEkranlari.Ekran.KartBekliyor && zaman.Elapsed.TotalSeconds < 4.5)
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-        Dogrula(ekran.AktifEkran == OyunEkranlari.Ekran.Oyun && ekran.Oyun.Durum.Cinsiyet == Hukumdar.Bey,
-            "Kart zaman sınırında aynı hükümdara gelmeli.");
+        Dogrula(ekran.AktifEkran == OyunEkranlari.Ekran.Oyun && ekran.Oyun.Durum != null,
+            "Kart zaman sınırında gelip Aras Bey'in oyununu açmalı.");
     }
 
     private static void KararVer(OyunEkranlari ekran)
@@ -362,7 +362,7 @@ public partial class ModelBaglantisiTesti : Node
     {
         var eskiDeste = new YedekDeste(FileAccess.GetFileAsString("res://Veri/yedek_deste.json"), roller);
         var eski = new OyunYoneticisi(eskiDeste);
-        eski.Baslat(Hukumdar.Bey);
+        eski.Baslat();
         Dogrula(eski.KararVer(true, eski.KartKimligi), "Eski oturumda karar verilemedi.");
         string dizin = Path.Combine(Path.GetTempPath(), $"buyruk-m6-{Guid.NewGuid():N}");
         var depo = new OyunKayitDeposu(dizin);
@@ -370,7 +370,7 @@ public partial class ModelBaglantisiTesti : Node
         {
             Surum = OturumKaydi.GuncelSurum, Id = Guid.NewGuid(), KayitZamani = DateTimeOffset.UtcNow,
             Oyun = eski.AnligiAl(),
-            Karakterler = new MetinYerlestirici(tema.Karakterler, Hukumdar.Bey, new Random(0)).KarakterKaydi()
+            Karakterler = new MetinYerlestirici(tema.Karakterler, new Random(0)).KarakterKaydi()
         };
         depo.Kaydet(kayit);
         try

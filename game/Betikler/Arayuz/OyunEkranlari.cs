@@ -212,15 +212,15 @@ public partial class OyunEkranlari : Control
 			Bul<Label>("HataMetni").Text = "Oyun verisi okunamadı. Tema ve deste dosyalarını kontrol edip yeniden deneyin.";
 		}
 	}
-	private void Baslat(Hukumdar hukumdar)
+	private void Baslat()
 	{
 		if (Oyun == null || AktifEkran != Ekran.Acilis) return;
-		_metin = new MetinYerlestirici(_tema.Karakterler, hukumdar, Random.Shared);
+		_metin = new MetinYerlestirici(_tema.Karakterler, Random.Shared);
 		_oturumId = Guid.NewGuid();
 		int konum = BaslangicRastgele?.Next(_olaySayisi) ?? 0;
 		KartIste(konum, new Gostergeler().Degerler, () =>
 		{
-			Oyun.Baslat(hukumdar, konum);
+			Oyun.Baslat(konum);
 			Kaydet();
 			Guncelle();
 		});
@@ -332,7 +332,7 @@ public partial class OyunEkranlari : Control
 		try
 		{
 			kayit.Dogrula(kayit.Id, _tema);
-			_metin = new MetinYerlestirici(_tema.Karakterler, kayit.Oyun.Hukumdar, kayit.Karakterler);
+			_metin = new MetinYerlestirici(_tema.Karakterler, kayit.Karakterler);
 			Oyun.GeriYukle(kayit.Oyun, _tema.Karakterler.Select(r => r.Anahtar).ToHashSet());
 			_oturumId = kayit.Id;
 			Guncelle();
@@ -494,7 +494,7 @@ public partial class OyunEkranlari : Control
 	}
 
 	private void TahtSalonunuKur() =>
-		_sahne.TahtSalonu(Doku(KarakterGorselleri.MekanCizimi(Mekan.TahtSalonuAnahtari)), Doku(KarakterGorselleri.HukumdarYolu(Oyun.Durum.Cinsiyet)));
+		_sahne.TahtSalonu(Doku(KarakterGorselleri.MekanCizimi(Mekan.TahtSalonuAnahtari)), Doku(KarakterGorselleri.HukumdarYolu));
 
 	private bool OyunSuruyor => AktifEkran != Ekran.KartBekliyor && Oyun?.Durum != null && Oyun.Asama is Asama.Kart or Asama.Sonuc;
 
@@ -577,7 +577,7 @@ public partial class OyunEkranlari : Control
 		kaydirma.ScrollVertical = 0;
 		Control odak = ekran switch
 		{
-			Ekran.Acilis => Bul<Control>("Beyim"),
+			Ekran.Acilis => Bul<Control>("TahtaCik"),
 			Ekran.Son => Bul<Control>("Yeniden"),
 			Ekran.Harita => null,
 			_ => _diyalog,

@@ -43,6 +43,8 @@ public partial class SahneGorunumu : Control
     public IReadOnlyList<Texture2D> Sakinler => _sakinDokulari;
     /// <summary>Çubuk ile kart arasında sahnenin göründüğü alan (bu düğümün koordinatlarında).</summary>
     public Rect2 GorunurAlan { get; private set; }
+    /// <summary>Görünen zeminin ortam sesi; zemin her çizildiğinde o mekânın tarifine geçer.</summary>
+    internal MekanOrtamSesi OrtamSesi { get; private set; }
 
     private Control _cizim;
     private ColorRect _ustDolgu, _altDolgu;
@@ -73,6 +75,8 @@ public partial class SahneGorunumu : Control
         _ziyaretci = Resim("Ziyaretci");
         _hukumdar.Visible = _ziyaretci.Visible = false;
         foreach (var s in _sakinler) s.Visible = false;
+        OrtamSesi = new MekanOrtamSesi { Name = "OrtamSesi" };
+        AddChild(OrtamSesi);
         Resized += Yerlestir;
         VisibilityChanged += () => { if (IsVisibleInTree() && _alan != null) AlaniAyarla(_alan()); };
         Yerlestir();
@@ -174,6 +178,7 @@ public partial class SahneGorunumu : Control
     {
         _zemin.Texture = zemin;
         _zemin.SelfModulate = ton;
+        OrtamSesi.Ayarla(HikayeAcilisSinematigi.ZeminOrtami(zemin));
         var (ust, alt) = Kenarlar(zemin);
         _ustDolgu.Color = ust * ton;
         _altDolgu.Color = alt * ton;

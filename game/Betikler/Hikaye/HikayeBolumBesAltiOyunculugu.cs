@@ -19,7 +19,7 @@ public partial class HikayeAcilisSinematigi
         ("ch05_s09", "cemal") when !_besEtkinSatirlar.Contains(5) => Kaygi,
         ("ch06_s01", "aras") when _altiOlayi("elif_olum") && Zaman is >= 12 and < 39 => Keder,
         ("ch06_s02", "eren") => _altiOlayi("eren_muttefik") ? Sefkat : Karar,
-        ("ch06_s03_03", "selim") when _altiOlayi("selim_telafi") => Karar,
+        ("ch06_s03_03", "selim_sanik") when _altiOlayi("selim_telafi") => Karar,
         ("ch06_s09_evlilik", _) when _altiEtkin.Contains(1) => Zaman < 7 ? Karar : Keder,
         _ => oyuncu.Anlik(Zaman)
     };
@@ -49,8 +49,8 @@ public partial class HikayeAcilisSinematigi
         ["ch06_s01"] = [new("aras", 1, Kaygi, (15, Karar), (23, Sefkat)), new("gokce", 1, Sefkat), new("demir", -1, Karar),
             new("elif", -1, Karar, (23, Gulumse)), new("idris", -1, Keder, (28, Karar))],
         ["ch06_s02"] = [new("eren", -1, Karar), new("aras", 1, Kaygi, (18, Karar), (28, Sakin)), new("gokce", -1, Karar)],
-        ["ch06_s03"] = [new("idris", 1, Karar), new("selim", -1, Keder, (16, Kaygi)), new("aras", 1, Karar, (14, Sefkat), (24, Karar))],
-        ["ch06_s03_03"] = [new("aras", 1, Karar), new("selim", -1, Keder, (9, Sakin)), new("idris", 1, Karar)],
+        ["ch06_s03"] = [new("idris", 1, Karar), new("selim_sanik", -1, Keder, (16, Kaygi)), new("aras", 1, Karar, (14, Sefkat), (24, Karar))],
+        ["ch06_s03_03"] = [new("aras", 1, Karar), new("selim_sanik", -1, Keder, (9, Sakin)), new("idris", 1, Karar)],
         ["ch06_s04"] = [new("narin", -1, Keder, (7, Sefkat), (19, Karar)), new("aras", 1, Kaygi, (14, Keder), (21, Sefkat))],
         ["ch06_s05"] = [new("aras", 1, Karar, (9, Kaygi), (31, Gulumse), (40, Sefkat), (46, Kaygi)),
             new("togan", -1, Sakin, (9, Saska), (12, Kaygi), (30, Gulumse), (38, Keder)),

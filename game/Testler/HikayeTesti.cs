@@ -71,6 +71,7 @@ public partial class HikayeTesti : Node
             IliskiUclari(tam);
             Grafik();
             YazarDali();
+            OrtamSesi();
             await Arayuz();
             await IlkBuyrukArayuzu();
             await TamSenaryoArayuzu();
@@ -1033,7 +1034,7 @@ public partial class HikayeTesti : Node
                     string beklenen = sonuc.KaydiAl();
                     await YenidenAc();
                     Kosul(Kayit().KaydiAl() == beklenen && Diyalog().StartsWith("Umay, sedyelerin") &&
-                        portre.EndsWith("/bas_hekim.svg") &&
+                        portre.EndsWith("/bas_hekim_kadin.svg") &&
                         ekran.GetNode<SahneGorunumu>("%Gorunum").Ziyaretci.ResourcePath == portre,
                         "Karar sonucu, metni veya hazır portresiyle yeniden açılmadı.");
                 }

@@ -9,7 +9,7 @@
 
     <circle cy="38" r="15" fill="#E8B98C"/>
 
-    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g><path d="M-8.8 34.6l1.6 3.8" stroke="#C48A70" stroke-width="0.9" fill="none" stroke-linecap="round"/>
     <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
     <ellipse cy="25" rx="19" ry="9" fill="#F4EBD9"/><path d="M-15 26Q0 20 15 26" fill="none" stroke="#E6B422" stroke-width="2"/><circle cy="20" r="3" fill="#8E2433"/>
     <path d="M-9 52 0 59l9-7" fill="none" stroke="#E6B422" stroke-width="1.6"/><circle cy="61" r="2" fill="#E6B422"/>

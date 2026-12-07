@@ -14,8 +14,8 @@ public static class KarakterGorselleri
     public const string HaritaYolu = "res://Assets/harita/krallik_haritasi.svg";
 
     /// <summary>
-    /// Portre anahtarı (ör. <c>hekim_kadin</c>) ya da rol anahtarı → çizim adı. Önce portre anahtarına bakılır,
-    /// böylece "Çift" rollere kadın/erkek ayrı çizim eklenebilir. Bütün roller şimdilik tek çizimlidir.
+    /// Portre anahtarı (ör. <c>hekim_kadin</c>) ya da rol anahtarı → çizim adı. Önce portre anahtarına bakılır:
+    /// "Çift" rollerin kadın kimliği <c>rol_kadin</c> çizimini alır, erkek kimlik (<c>rol_erkek</c>) rol çizimine düşer.
     /// </summary>
     public static readonly IReadOnlyDictionary<string, string> Portreler = new Dictionary<string, string>
     {
@@ -35,14 +35,24 @@ public static class KarakterGorselleri
         ["demirci_usta"] = "demirci_usta",
         ["hanci"] = "hanci",
         ["tuccar"] = "tuccar",
+        ["gozcu_basi"] = "gozcu_basi",
+        ["dervis"] = "dervis",
         // Yakın karşılıklar: çizimin unvanı temadaki rolden farklı.
         ["saray_hatun"] = "valide_hatun",
-        ["gozcu_basi"] = "casusbasi",
         ["koy_kethudasi"] = "koy_yaslisi",
-        ["dervis"] = "kam_ata",
         ["hekim"] = "bas_hekim",
         ["hazinedar"] = "defterdar",
         ["ahi_ustasi"] = "ahi_babasi",
+        // "Çift" rollerin kadın çizimleri.
+        ["baskatip_kadin"] = "baskatip_kadin",
+        ["elci_kadin"] = "elci_kadin",
+        ["gozcu_basi_kadin"] = "gozcu_basi_kadin",
+        ["ciftci_kadin"] = "ciftci_kadin",
+        ["hekim_kadin"] = "bas_hekim_kadin",
+        ["ozan_kadin"] = "ozan_kadin",
+        ["coban_kadin"] = "coban_kadin",
+        ["hanci_kadin"] = "hanci_kadin",
+        ["tuccar_kadin"] = "tuccar_kadin",
     };
 
     /// <summary>Her rolün bulunduğu mekân; mekânı gezerken orada duran karakterler buradan seçilir.</summary>
@@ -90,9 +100,8 @@ public static class KarakterGorselleri
 
     public static string MekanCizimi(string mekan) => MekanKlasoru + mekan + ".svg";
 
-    /// <summary>Tahtta oturan hükümdar: Beyim ya da Hatunum.</summary>
-    public static string HukumdarYolu(Hukumdar hukumdar) =>
-        KarakterKlasoru + (hukumdar == Hukumdar.Hatun ? "hukumdar_hatun" : "hukumdar_bey") + ".svg";
+    /// <summary>Tahtta oturan hükümdar: oyunun tek hükümdarı Aras Bey.</summary>
+    public const string HukumdarYolu = KarakterKlasoru + "hukumdar_bey.svg";
 
     /// <summary>Mekânda duran roller: önce sözcü, sonra çizimi olan diğerleri, en fazla <paramref name="enFazla"/>.</summary>
     public static IReadOnlyList<string> Sakinler(string mekan, string sozcu, int enFazla = 3) =>

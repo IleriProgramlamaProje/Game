@@ -160,7 +160,7 @@ Godot’ta [HikayeElHareketiProvasi.tscn](../game/Testler/HikayeElHareketiProvas
 
 Bölüm I ve II, [HikayeOyunculugu.cs](../game/Betikler/Hikaye/HikayeOyunculugu.cs) içindeki replik sırasına bağlı mimikleri ve çekimlerde belirlenen el hedeflerini kullanır. Genç ve çocuk portrelerinde yüzün, omzun ve kolun oranı çizime göre değişir. Kuruluşta üç kardeş kendi repliğinde konuşur. Deniz’in anlatımı kadraj dışından gelir. Arşivde belgeye, satrançta tahtaya ve bölüm sonunda haritaya kesilen yakın planlarda yüzler kadraj dışındadır.
 
-Portre kaynağı değiştiğinde [oyuncu gövdelerini aktaran komutu](../araclar/sinematik/oyuncu_govdelerini_aktar.py) çalıştır. Bu komut, mevcut karakter SVG’lerinden hareketli parçaları ayıran gövde atlasını ve hizalama verisini günceller. Kol ile parmakların nesneye göre çizim sırası çekimin içinde belirlenir. I.06, Selcen’in dirseğini gövdesinin yanında tutarak mektubu indirdiği prova pozlarını kullanır. II.04’te taş ve armut, II.05’te bardak, II.06’da satranç taşı için tutuşu ve bırakmayı ayrı karelerde incele.
+Rol portreleri ve senaryoya özgü kıyafetler [tam boy portre aracıyla](../araclar/sinematik/rol_portrelerini_ciz.py) tek kalıptan çizilir: ayaklar y=104’te, gözler (±5, 38), ağız `M-4 45q…` ile başlar. Elde taşınan eşya `class="aksesuar"`, Selcen’in kolyesi `class="kolye"` ile işaretlenir. Portre kaynağı değiştiğinde [oyuncu gövdelerini aktaran komutu](../araclar/sinematik/oyuncu_govdelerini_aktar.py) çalıştır. Bu komut, mevcut karakter SVG’lerinden hareketli parçaları ayıran gövde atlasını ve hizalama verisini günceller. Her portrede iki sabit göz bulunamazsa komut durur; böylece canlı gözlerin altında ikinci bir göz çifti kalmaz. I.08’de Eren tozlu, yalınayak ve bileği morarmış hâliyle `eren_yoksul` gövdesinde oynar. Kol ile parmakların nesneye göre çizim sırası çekimin içinde belirlenir. I.06, Selcen’in dirseğini gövdesinin yanında tutarak mektubu indirdiği prova pozlarını kullanır. II.04’te taş ve armut, II.05’te bardak, II.06’da satranç taşı için tutuşu ve bırakmayı ayrı karelerde incele.
 
 Her iki bölümün replik ve sahne kareleri normal girişten çalışan [hikâye testinde](../game/Testler/HikayeSenaryoTesti.cs) kaydedilir. Komuta `-- --ilk-iki-cekim` eklendiğinde test, III.01’i 46 kararla yeniden yükleyince biter. Grafik çalıştırmanın çıktıları `game/.godot/testler/bolum_i/` ve `game/.godot/testler/bolum_ii/` altında ekran boyutuna göre bulunur. `replik-…-acik` ve `replik-…-kapali` kareleri konuşma sırası ile okuma duruşunu karşılaştırmak içindir.
 
@@ -176,7 +176,7 @@ Normal hikâye testine `-- --uc-dort-cekim` eklendiğinde oyun Bölüm IV’ün 
 
 ## Bölüm V ve VI’da mimik ve el-kol animasyonu
 
-[Bölüm V ve VI’nın mimik planı](../game/Betikler/Hikaye/HikayeBolumBesAltiOyunculugu.cs) ifadeleri çekim anına ve etkin hikâye koşullarına bağlar. Togan’ın teklife tepkisi, Elif’in arşivdeki akıbeti, Selim’in hükmü ve Selcen ile Ahu’nun kişisel kapanışları kendi yüz ifadeleriyle oynar. V.03’te çocuk Aras ile yetişkin Selim, VI.05’te bugünkü kardeşlerle genç portreleri, VI.10’da yaşlı Deniz kullanılır. G3’teki Deniz anlatımı ve VI.10’daki çınar, arşiv, pazar ve ev montajının anlatımı kadraj dışından gelir. Jenerik portreleri kendi kayıt cümleleriyle sırayla açılır.
+[Bölüm V ve VI’nın mimik planı](../game/Betikler/Hikaye/HikayeBolumBesAltiOyunculugu.cs) ifadeleri çekim anına ve etkin hikâye koşullarına bağlar. Togan’ın teklife tepkisi, Elif’in arşivdeki akıbeti, Selim’in hükmü ve Selcen ile Ahu’nun kişisel kapanışları kendi yüz ifadeleriyle oynar. V.03’te çocuk Aras ile yetişkin Selim, VI.03’te vezir kaftanı olmadan `selim_sanik` gövdesindeki Selim, VI.05’te bugünkü kardeşlerle genç portreleri, VI.10’da yaşlı Deniz kullanılır. G3’teki Deniz anlatımı ve VI.10’daki çınar, arşiv, pazar ve ev montajının anlatımı kadraj dışından gelir. Jenerik portreleri kendi kayıt cümleleriyle sırayla açılır.
 
 V.02’de Selcen’in kolyesini çıkarırken, masada bırakırken ve tekrar alırken elini ve dirseğini karşılaştır. Kolyenin kullanıldığı çekimlerde Selcen’in gövdesindeki sabit kolye çıkarılır. Tek kolye boyunda, elde veya masada çizilir. V.03’te Selim’in çocuk Aras’ın yazan bileğini yönlendirmesini, Elif’in su tasını bırakmasını ve V.04’te Selcen’in Kutalmış’ın uzanan elinden geri çekilmesini izle. V.07’de kayıp dalında Aras’ın Elif’in elini tutuşu ile güvenli dalda Elif’in yazan elini ayrı kontrol et. V.08’de mektubu yalnız etkin paylaşım dalında iki oyuncu arasında el değiştirirken izle. V.09 sonunda Aras yüzüğü takar ve pencereye yürür.
 
@@ -190,8 +190,10 @@ Normal hikâye testine `-- --bes-alti-cekim` eklendiğinde oyun V.01’e önceki
 | --- | --- |
 | Mekân çizimi, ışık, arka plan veya nesne | [ortamlar.html](../araclar/sinematik/ortamlar.html) |
 | HTML içindeki `data-layer` işaretli SVG’lerin aktarımı | [ortamlari_aktar.py](../araclar/sinematik/ortamlari_aktar.py) |
-| Rüzgâr, nefes, nal, kapı, metal, yağmur, kişneme ve yazı sesleri | [sesleri_uret.py](../araclar/sinematik/sesleri_uret.py) |
-| Çıkarılan SVG’ler, üretilen WAV dosyaları ve Godot içe aktarma ayarları | [açılış varlıkları](../game/Assets/hikaye/acilis/) |
+| Ortam döngüleri, olay ve işaret sesleri, sahne başına ses listesi | [ortam_sesleri_uret.py](../araclar/ses/ortam_sesleri_uret.py), [kayit.py](../araclar/ses/kayit.py) (CC0 kayıtlar), [ses tasarımı](ses_tasarimi.md) |
+| Mekân, vakit, hava ve sahne işaretlerinin ses tarifleri | [ortam_sesleri.json](../game/Veri/ortam_sesleri.json) |
+| Ortam sesinin oynatıcısı | [HikayeOrtamSesi.cs](../game/Betikler/Hikaye/HikayeOrtamSesi.cs) |
+| Çıkarılan SVG’ler ve Godot içe aktarma ayarları | [açılış varlıkları](../game/Assets/hikaye/acilis/) |
 | Altyazı, oynatma, zaman, efektler ve açılışın iki sahnesi | [HikayeAcilisSinematigi.cs](../game/Betikler/Hikaye/HikayeAcilisSinematigi.cs) |
 | Bölüm I’in sonraki çekimleri ve mizanseni | [HikayeBolumBirCekimleri.cs](../game/Betikler/Hikaye/HikayeBolumBirCekimleri.cs) |
 | Bölüm II’nin çekimleri, portre varyantları ve altyazı işaretleri | [HikayeBolumIkiCekimleri.cs](../game/Betikler/Hikaye/HikayeBolumIkiCekimleri.cs) |
@@ -214,11 +216,11 @@ Mekân çizimlerini HTML’de düzenle ve SVG katmanlarını yeniden aktar. Godo
 2. **Yerleşim.** Kutu, konuşan adı, sarılmış replik ve küçük iç boşluklar kadar yüksek olsun. Tam repliği başta ölçerek harfler açılırken yerleşimi sabit tut. Alt sağda küçük **Devam Et** düğmesi için yer ayır. Düğme, yazı doğal olarak tamamlandığında veya oyuncu ekrana dokunup repliği tamamladığında görünür. Görünür olması metni yeniden sardırmasın.
 3. **Yazı ve oyuncu kontrolü.** Repliği karakter karakter aç. Harf ve rakam gruplarına kısa yazı sesi eşlik etsin. Sahneye veya konuşma kutusuna ilk dokunuş yazıyı tamamlar. İkinci dokunuş ya da **Devam Et**, akışı bir sonraki repliğe bırakır. Sessiz planlar bu girişten sonra oynar. Bu sırada ekrana dokunulursa kurgu saati sıradaki repliğe sıçrar ve görüntü o andaki animasyon pozuna geçer. Yazı kendi kendine sonraki repliğe geçmez.
 4. **Okuma sırasında hareket.** Plan süresi oyuncuyu beklediğinde yağmur, yapraklar, kuşlar, sancaklar, atın hafif salınımı ve karakterlerin nefes hareketi sürsün. Bunları `OrtamZamani` ile çiz. Kılıcın parçalanması veya yüzüğün el değiştirmesi gibi olaylar kurgu saatinde kalır ve tek kez olur.
-5. **Plan geçişi.** Kamera içi hareketleri `Akis` ile yumuşat. I.01’in plan kesimleri ve I.02’nin oda-avlu geçişi, iki tarafta yaklaşık 0,38 saniyelik bir kararma ile bağlanır. Sahne sonu ve bir sonraki sahnenin açılışı kademelidir. Rüzgâr ve yağmurun ses düzeyleri saray kapısına geçerken birbirine karışır.
+5. **Plan geçişi.** Kamera içi hareketleri `Akis` ile yumuşat. I.01’in plan kesimleri ve I.02’nin oda-avlu geçişi, iki tarafta yaklaşık 0,38 saniyelik bir kararma ile bağlanır. Sahne sonu ve bir sonraki sahnenin açılışı kademelidir. Görünen dekor değiştiğinde ortam katmanları 1,2 saniyede birbirine geçer. I.01’de yağmur, saray kapısına geçerken açılır.
 6. **Sahne menüsü.** Üç çizgili düğme ekranın sağ üst güvenli alanındadır. Menü açıksa iki saat, yazı ve ses duraklar. Yazı hızı, ses düzeyi, sahneyi atlama ve kaydedip çıkma bu menüdedir.
 7. **Her planı kontrol et.** Kutu kapalıyken, kısa replikle ve en uzun replikle aynı kadrajı karşılaştır. Uzun telefon, 9:16 ve geniş pencerede dekorun ekran kenarlarına ulaştığını, menü ile yazının güvenli alanda olduğunu ve önemli hareketin, yüzün, elin ve nesnenin kutunun üstünde kaldığını kontrol et. Gerekiyorsa sahnenin kamera odağını ya da nesnenin konumunu değiştir. I.01’de kılıç ve kabzayı, I.02’de boş eyeri, sargıyı ve yüzüğü kontrol et. Oyuncu beklerken aynı repliği iki farklı anda görüntüle ve ortam hareketinin sürdüğünü doğrula.
 
-Konuşan kimliği veya açık konuşan başlığı olan senaryo satırları altyazıya girer. Karakter kimliğinden gelen ad, kartlardaki unvanıyla birlikte yazılır. Deniz’in uzun sözleri cümle sınırlarından bölünür. Replik sırası değiştiğinde zaman tablosundaki satır indekslerini ve Deniz’in metnini bölen ifadeleri gözden geçir. Sesler 12 kHz mono WAV olarak önceden üretilir. Rüzgâr ve yağmur döngüde çalar, yazı sesi kademeli açılma boyunca kısa aralıklarla tetiklenir.
+Konuşan kimliği veya açık konuşan başlığı olan senaryo satırları altyazıya girer. Karakter kimliğinden gelen ad, kartlardaki unvanıyla birlikte yazılır. Deniz’in uzun sözleri cümle sınırlarından bölünür. Replik sırası değiştiğinde zaman tablosundaki satır indekslerini ve Deniz’in metnini bölen ifadeleri gözden geçir. Sesler 32 kHz stereo OGG olarak önceden üretilir; horoz, kişneme, koyun, düğün ve çarşı CC0 alan kayıtlarından kesilir. Görünen dekorun ortam katmanları döngüde çalar, seyrek olaylar kendi aralıklarında tetiklenir. Yazı sesi kademeli açılma boyunca kısa aralıklarla çalar. Ayrıntı için [ses tasarımına](ses_tasarimi.md) bak.
 
 Karar ekranında kamera alanını ekran boyutu ve güvenli alan belirler. Kaydırma, sonuç metni ve etki satırı bu alanı değiştirmez. Uzun kart metni, karakterlere ayrılan görüntüyü küçültmeden sayfalara bölünür. Sayfalama, kartın ölçülen metin alanını doldurur. Bir sayfa tamamlandığında devamı varsa sayfa sayacı ve dokunma yönergesi görünür. Son sayfa bitince aynı alan kaydırma ipucunu veya sonuç eylemini gösterir.
 
@@ -234,10 +236,11 @@ Godot .NET kurulumu ve `GODOT` değişkeni için [Game README](../README.md) kul
 # HTML çizimleri değiştiğinde
 python3 araclar/sinematik/ortamlari_aktar.py
 
-# Efekt üretimi değiştiğinde
-python3 araclar/sinematik/sesleri_uret.py
+# Ortam ve olay sesleri değiştiğinde (numpy ve ffmpeg gerekir)
+../AI/.venv/bin/python araclar/ses/ortam_sesleri_uret.py
 
 # Karakterlerin kaynak portreleri değiştiğinde
+python3 araclar/sinematik/rol_portrelerini_ciz.py
 python3 araclar/sinematik/oyuncu_govdelerini_aktar.py
 
 dotnet build game/Game.csproj
@@ -271,7 +274,7 @@ dotnet build game/Game.csproj
 ## Revizyonu uygulama
 
 1. Notu **sahne kimliği, yaklaşık saniye ve istenen değişiklik** ile kaydet. Örneğin “I.02, 27. saniye, yüzük uzatılırken kadraj biraz daha daralsın.”
-2. Mekân ve paleti HTML’de, kamera ve oyunculuğu oynatıcı kodunda, ses dokusunu WAV üretim kaynağında düzenle. Genel bir görüntü değişikliği için önce ilgili planı güncelle.
+2. Mekân ve paleti HTML’de, kamera ve oyunculuğu oynatıcı kodunda, ses dokusunu ses üreticisinde, sahnenin ses tarifini `ortam_sesleri.json` içinde düzenle. Genel bir görüntü değişikliği için önce ilgili planı güncelle.
 3. Sahneyi normal hikâye akışında baştan izle. Her planı ve aşağıdaki görsel kontrolü tamamla. Tıklama sırasını, menüyü ve doğal sahne geçişini dene.
 
 

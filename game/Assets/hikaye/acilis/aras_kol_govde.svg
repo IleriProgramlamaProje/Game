@@ -8,6 +8,7 @@
  <path d="M-19 52Q0 63 19 52Q0 57-19 52Z" fill="#f5f1e6"/>
  <circle cy="36" r="14" fill="#e8b98c"/>
  <g fill="#333"><circle cx="-5" cy="35" r="1.6"/><circle cx="5" cy="35" r="1.6"/></g>
+ <path d="M-8.8 31.6l1.6 3.8" stroke="#C48A70" stroke-width="0.9" fill="none" stroke-linecap="round"/>
  <path d="M-9 41Q0 56 9 41Z" fill="#3b2a1a"/>
  <path d="M-8 41Q0 37 8 41" fill="none" stroke="#2b1b10" stroke-width="2.2" stroke-linecap="round"/>
  <ellipse cy="21" rx="19" ry="11" fill="#fff" stroke="#c9c2b0"/>

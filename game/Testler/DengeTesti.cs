@@ -38,7 +38,7 @@ public partial class DengeTesti : Node
 
     private static Sonuc Simule(OyunYoneticisi oyun, Func<OyunYoneticisi, bool> sec, bool donguAra)
     {
-        oyun.Baslat(Hukumdar.Bey);
+        oyun.Baslat();
         var gorulenler = new HashSet<(string Olay, int Yonetim, int Halk, int Para, int Ordu)>();
         for (int i = 0; i < UstKarar; i++)
         {

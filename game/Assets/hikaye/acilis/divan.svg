@@ -3,7 +3,7 @@
 <rect width="480" height="720" fill="url(#wall)"/>
 <path d="M0 106h480m-480 16h480M0 415h480" stroke="#9f7b61" stroke-width="4"/>
 <path d="M24 361V205q36-67 74 0v156zm359 0V205q36-67 76 0v156z" stroke="#ad8669" stroke-width="5" fill="#d8b993"/>
-<path d="M33 233h54m-26-58v178m332-120h56m-29-57v178" stroke="#857770" stroke-width="4"/>
+<path d="M49 182v179m24-179v179M408 182v179m26-179v179" stroke="#857770" stroke-width="4"/>
 <path d="M112 137h52v210l-26-16-26 16zm207 0h51v210l-25-16-26 16z" fill="#803f47"/><path d="M123 167h30v137h-30zm207 0h30v137h-30z" stroke="#c18c5d" stroke-width="2" fill="none"/>
 <path d="M0 463h480v257H0z" fill="#594644"/><path d="M188 424h105l102 296H77z" fill="#7f454a"/>
 <path d="M191 436h97l91 284M192 436 94 720" stroke="#b88658" stroke-width="4" fill="none"/>

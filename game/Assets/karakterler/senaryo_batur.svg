@@ -8,10 +8,10 @@
     <g fill="#BD8D66"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
 
     <circle cy="38" r="15" fill="#BD8D66"/>
-    <path d="M-12 41q12 5 24 0Q10 53 0 55q-10-2-12-14Z" fill="#493022"/>
+    <path d="M-12 41q12 5 24 0Q10 53 0 55q-10-2-12-14Z" fill="#5E4A3C"/><path d="M-6 47q2 4 1 7M3 47q1 4 0 7M-10 43q1 4 3 7M9 43q-1 4-3 7" stroke="#A9A39A" stroke-width="1.1" fill="none" stroke-linecap="round"/>
     <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
     <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
-    <path d="M-19 30Q-19 13 0 12q19 1 19 18l-6 3 1 11-6-7-1-6H-7l-1 6-6 7 1-11Z" fill="#483527"/><path d="M-13 25Q0 17 13 25" fill="none" stroke="#D2A256" stroke-width="3"/>
+    <path d="M-19 30Q-19 13 0 12q19 1 19 18l-6 3 1 11-6-7-1-6H-7l-1 6-6 7 1-11Z" fill="#483527"/><path d="M-13 25Q0 17 13 25" fill="none" stroke="#D2A256" stroke-width="3"/><path d="M-16 32q-1 5 0 9M16 32q1 5 0 9" stroke="#B4AEA4" stroke-width="2.4" fill="none" stroke-linecap="round"/>
     <path d="M-20 50-26 64-8 69 0 60l8 9 18-5-6-14-20 6Z" fill="#583E2A"/><circle cy="62" r="3" fill="#D2A256"/>
   </g>
 </svg>

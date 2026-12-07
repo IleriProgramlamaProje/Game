@@ -10,7 +10,7 @@ public partial class OyunDurumuTesti : Node
     {
         try
         {
-            var durum = new OyunDurumu(Hukumdar.Bey);
+            var durum = new OyunDurumu();
             var gostergeler = durum.Gostergeler;
             if (!gostergeler.Degerler.Values.All(v => v == 50)) throw new Exception("Her gösterge 50 başlamalı.");
             int bildirilen = 0;

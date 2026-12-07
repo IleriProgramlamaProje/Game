@@ -25,7 +25,7 @@
     "isim": "Elif",
     "unvan": "Başkâtip",
     "cinsiyet": "Kadın",
-    "portre": "baskatip",
+    "portre": "baskatip_kadin",
     "baslangic_durumu": "canli",
     "biyografi_kayitlari": []
   },
@@ -35,7 +35,7 @@
     "isim": "Selcen",
     "unvan": "Hatun",
     "cinsiyet": "Kadın",
-    "portre": "valide_hatun",
+    "portre": "selcen",
     "baslangic_durumu": "canli",
     "biyografi_kayitlari": [],
     "unvan_sonda": true
@@ -46,7 +46,7 @@
     "isim": "Suna",
     "unvan": "Elçi",
     "cinsiyet": "Kadın",
-    "portre": "elci",
+    "portre": "elci_kadin",
     "baslangic_durumu": "canli",
     "biyografi_kayitlari": []
   },
@@ -96,7 +96,7 @@
     "isim": "Aylin",
     "unvan": "Gözcü Başı",
     "cinsiyet": "Kadın",
-    "portre": "casusbasi",
+    "portre": "gozcu_basi_kadin",
     "baslangic_durumu": "canli",
     "biyografi_kayitlari": []
   },
@@ -126,7 +126,7 @@
     "isim": "Yunus",
     "unvan": "Derviş",
     "cinsiyet": "Erkek",
-    "portre": "kam_ata",
+    "portre": "dervis",
     "baslangic_durumu": "canli",
     "biyografi_kayitlari": []
   },
@@ -136,7 +136,7 @@
     "isim": "Gökçe",
     "unvan": "Çiftçi",
     "cinsiyet": "Kadın",
-    "portre": "ciftci",
+    "portre": "ciftci_kadin",
     "baslangic_durumu": "canli",
     "biyografi_kayitlari": []
   },
@@ -146,7 +146,7 @@
     "isim": "Umay",
     "unvan": "Hekim",
     "cinsiyet": "Kadın",
-    "portre": "bas_hekim",
+    "portre": "bas_hekim_kadin",
     "baslangic_durumu": "canli",
     "biyografi_kayitlari": []
   },
@@ -216,7 +216,7 @@
     "isim": "Çiçek",
     "unvan": "Hancı",
     "cinsiyet": "Kadın",
-    "portre": "hanci",
+    "portre": "hanci_kadin",
     "baslangic_durumu": "canli",
     "biyografi_kayitlari": []
   },
@@ -226,7 +226,7 @@
     "isim": "Leyla",
     "unvan": "Tüccar",
     "cinsiyet": "Kadın",
-    "portre": "tuccar",
+    "portre": "tuccar_kadin",
     "baslangic_durumu": "canli",
     "biyografi_kayitlari": []
   },

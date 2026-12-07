@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112">
+  <title>Ozan · kadın</title>
+  <g transform="translate(0 0.00) scale(1)">
+    <g fill="#3B2A24"><ellipse cx="-12" cy="104" rx="8" ry="3"/><ellipse cx="12" cy="104" rx="8" ry="3"/></g><path d="M-28 104-21 49Q0 44 21 49L28 104Z" fill="#2E5E9E"/><path d="M-26 97H26L27 101H-27Z" fill="#B3392F"/>
+    <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#2E5E9E"/>
+    <g fill="#E0B088"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
+    <path d="M-13 36q-3 10-1 22M13 36q3 10 1 22" stroke="#3B2A24" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    <circle cy="38" r="15" fill="#E0B088"/>
+    <path d="M-12 31q12-6 24 0l-1-3q-11-6-22 0Z" fill="#3B2A24"/>
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+    <path d="M-15 30Q-4 10 15 30Q0 26-15 30Z" fill="#B3392F"/><path d="M9 19q11-5 13 4" fill="none" stroke="#B3392F" stroke-width="3" stroke-linecap="round"/><g fill="#E6B422"><circle cx="-9" cy="29" r="1"/><circle cx="-3" cy="28" r="1"/><circle cx="3" cy="28" r="1"/><circle cx="9" cy="29" r="1"/></g>
+    <g class="aksesuar"><path d="M-8 79 20 46" stroke="#5A3A1E" stroke-width="3"/><ellipse cx="-13" cy="85" rx="10" ry="13" fill="#A0652F" stroke="#5A3A1E" stroke-width="1.5"/><circle cx="-13" cy="84" r="2.5" fill="#3B2A18"/></g>
+  </g>
+</svg>

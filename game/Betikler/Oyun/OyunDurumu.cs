@@ -33,17 +33,14 @@ public sealed class Gostergeler
 }
 
 public enum Asama { Acilis, Kart, Sonuc, Son }
-public enum Hukumdar { Bey, Hatun }
 
 public sealed class OyunDurumu
 {
     public Gostergeler Gostergeler { get; } = new();
-    public Hukumdar Cinsiyet { get; }
     public YilSayaci Zaman { get; }
     public int KararSayisi => Zaman.KararSayisi;
-    public OyunDurumu(Hukumdar cinsiyet, int kacKarardaBirYil = 5)
+    public OyunDurumu(int kacKarardaBirYil = 5)
     {
-        Cinsiyet = cinsiyet;
         Zaman = new YilSayaci(kacKarardaBirYil);
     }
 }
@@ -66,13 +63,13 @@ public sealed class OyunYoneticisi
         _kacKarardaBirYil = kacKarardaBirYil;
     }
     /// <param name="baslangic">Destede başlanacak konum; her hükümdarlık aynı kartla açılmasın diye arayüz rastgele seçer.</param>
-    public void Baslat(Hukumdar cinsiyet, int baslangic = 0)
+    /// <summary>Aras'ın hükümdarlığını baştan başlatır; oyunun tek hükümdarı odur.</summary>
+    public void Baslat(int baslangic = 0)
     {
-        if (!Enum.IsDefined(cinsiyet)) throw new ArgumentOutOfRangeException(nameof(cinsiyet));
         _kaynak.Sifirla();
         if (baslangic > 0) _kaynak.KonumaGit(baslangic);
         _kararlar.Clear();
-        Durum = new OyunDurumu(cinsiyet, _kacKarardaBirYil);
+        Durum = new OyunDurumu(_kacKarardaBirYil);
         SonKarar = null;
         SonAnahtarlari = Array.Empty<string>();
         YeniKart();
@@ -119,7 +116,7 @@ public sealed class OyunYoneticisi
         if (Durum == null) throw new InvalidOperationException("Henüz bir oturum başlamadı.");
         return new OyunAnligi
         {
-            Hukumdar = Durum.Cinsiyet, Asama = Asama, AktifOlay = AktifKart.Kopyala(),
+            Asama = Asama, AktifOlay = AktifKart.Kopyala(),
             KararSayisi = Durum.KararSayisi, Yil = Durum.Zaman.TamamlananYil,
             YilOrani = Durum.Zaman.KacKarardaBirYil, KaynakKonumu = _kaynak.Konum,
             Gostergeler = new(Durum.Gostergeler.Degerler),

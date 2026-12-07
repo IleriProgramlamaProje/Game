@@ -22,3 +22,7 @@ Thumbs.db
 # Paylaşılan APK ve sürüm notu
 !exports/buyruk.apk
 !exports/README.md
+
+# Ses üreticisinin dinleme karışımları (yerel)
+araclar/ses/onizleme/
+araclar/ses/kayitlar/

@@ -41,7 +41,7 @@ public partial class KayitliOyunlarEkrani : AltEkran
                 // En yeni kayıt üstte.
                 var dugme = new Button
                 {
-                    Text = $"{(kayit.Oyun.Hukumdar == Hukumdar.Bey ? "Beyim" : "Hatunum")} · {kayit.Oyun.Yil} yıl · {kayit.Oyun.KararSayisi} karar\n{kayit.KayitZamani.ToLocalTime():dd.MM.yyyy · HH:mm}",
+                    Text = $"Aras Bey · {kayit.Oyun.Yil} yıl · {kayit.Oyun.KararSayisi} karar\n{kayit.KayitZamani.ToLocalTime():dd.MM.yyyy · HH:mm}",
                     CustomMinimumSize = new Vector2(0, 56),
                     AutowrapMode = TextServer.AutowrapMode.WordSmart
                 };

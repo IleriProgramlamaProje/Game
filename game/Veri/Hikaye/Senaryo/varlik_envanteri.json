@@ -3,8 +3,8 @@
     "id": "ahi_babasi",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/ahi_babasi.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "7058808cf910e5b4eb157512c0ce84cc82482cfdf09a65ce5fac0cf7bf54072d",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "8e938e66988a08ef78b76e750b3921219bd1c8283dd73726dea24940966cbe15",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -12,8 +12,8 @@
     "id": "akinci_beyi",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/akinci_beyi.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "3f9427983d53fb8fcf229098facdee681e1323203814e084b708a05e8a41a680",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "8767a213990dbe625f7e08f79b1af9f639d5f2ed5a2c3cba1206370c68650af7",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -21,8 +21,17 @@
     "id": "bas_hekim",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/bas_hekim.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "b88847ecebe79d2224e8b22abefe9eef58a82fa5fc55e78cafc49fccfc22e40b",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "4efd629f24e164a9c97a022d01bc89aa2c09fd67b5c9b490f4e08d1f3f275688",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "bas_hekim_kadin",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/bas_hekim_kadin.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "5e3b356a513f86e3be06a4e43d6b1bbecc068356f97a2f25ca8330fa8ccfb58c",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -30,8 +39,17 @@
     "id": "baskatip",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/baskatip.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "a79883b2e0a2122fff8edb729e63afc8060583945147b1dea04ec53e8510bfb9",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "2264ebad79a4c2effc867d3776d518f48e186d1f8ccb69412fc349265b3ca0ba",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "baskatip_kadin",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/baskatip_kadin.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "4e2a2e0e9a40b3eb552bcab750a138ed8ebfe8ae630c4bddfbfa56a42cd705b8",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -39,17 +57,8 @@
     "id": "beylerbeyi",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/beylerbeyi.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "5480e4d929a7eff1aa2f8b71f1388b9f8be9b2f8ac335adaeee5eba4011952cb",
-    "yer_tutucu": false,
-    "export_zorunlu": true
-  },
-  {
-    "id": "casusbasi",
-    "tip": "portre",
-    "kaynak": "res://Assets/karakterler/casusbasi.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "6ded09815fc67f646c005979a032949d2df7e51f564fb291cfe08f8c81e727e0",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "5368230dd127540948e44cd37f6b05238698925a00cc345df84fd7f941dc568c",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -57,8 +66,17 @@
     "id": "ciftci",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/ciftci.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "e110f810ac773c2f774ff1283be2bc26ac0f8fe45662f381edada476f3675bdf",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "0f48ed19b3dc789372b25edba420b46a6bf5d02813a7c9d51c60961460c3fd3c",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "ciftci_kadin",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/ciftci_kadin.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "1b11d10369e9d133c6dbd688ec8bc05b6066ad5adf1253150fed4a6c264ca67c",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -66,8 +84,8 @@
     "id": "coban",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/coban.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "8f2b9a388df796800dc255d6ef50daa64110412df55a5dd9925da34a3315302d",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "e719e89dc2c1abe1fd4e74b703962c651b642a7130d08e56a9ed09b2cba749b2",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -75,8 +93,8 @@
     "id": "defterdar",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/defterdar.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "bd8b39c259901fb5c07d28d93b10a63de4a925ea13316743770a1202d95b77df",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "e07ef62699ea466620bdc11bc23b2ed524ae5670a6db68609e2713c7fe64cae6",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -84,8 +102,17 @@
     "id": "demirci_usta",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/demirci_usta.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "ab467f79d43de56fca9757b72aed10fd16ac2aaa82213d81b8fe2ce8b610ae8b",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "7162c7442d701e65b3bf26f379a185689cfbb54ef4abcc9a7368aeaef7e5c00d",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "dervis",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/dervis.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "14b4eb86e0960e6989f60900beeb307a2afc8c6c246d35665eb5288a0bf601dc",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -93,8 +120,35 @@
     "id": "elci",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/elci.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "6f28122bb45fa6cfa552d7a8759fd7ce796c107f31c20d6a6f0c19df09691283",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "0f5a6ced35b2c09ee11de52bac8d255a7e9ea5c2596263682f74bc7a59be0f72",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "elci_kadin",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/elci_kadin.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "fd96d9e4a182295094f8a1b192844b6a97a4198a718ae868aeef5df648597e65",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "gozcu_basi",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/gozcu_basi.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "0cec0962d71a365fc24f0d51cb1cb7486198158c853b63ae2715949786ccf862",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "gozcu_basi_kadin",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/gozcu_basi_kadin.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "c57f2d27fbd839a9908d0ad1c16cf906c5e6f09d6aa314098d86b584968bdc10",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -102,8 +156,17 @@
     "id": "hanci",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/hanci.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "57c3fbf41ee0e4c3218d7e07cb0b3af578d2dcef8a6e69e567064caf76195e96",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "e3d493a7577d600ef6d5dd60eab5fbf73535bd149e9445e02173bb3e77ae76f3",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "hanci_kadin",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/hanci_kadin.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "b871276123e4bd84afa144b728d9f7e803f4f7b97dccce98bef1860fc1535c1a",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -112,16 +175,7 @@
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/hukumdar_bey.svg",
     "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "dab34b1d199e264647a28fbf7d4d7e607c52547aca30ac8faad6ed5023098e04",
-    "yer_tutucu": false,
-    "export_zorunlu": true
-  },
-  {
-    "id": "hukumdar_hatun",
-    "tip": "portre",
-    "kaynak": "res://Assets/karakterler/hukumdar_hatun.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "801f8faa2177eeddaf5b870fa829064fdff222dfe29c019009c6daf3db605ec5",
+    "sha256": "ba201a2a0d1a7368e81c713936a70bc99c284f2d155aa1e33ec9afda73c9d4ae",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -129,8 +183,8 @@
     "id": "kadi",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/kadi.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "842a3884e885464088a9c0c107468311d68ce9e62619c71724fa91c110b0bb3a",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "1fc02ce5ced6486ec84c40df8f8f18250dd0950cb3f052aad1bb22ea67a78a98",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -138,17 +192,8 @@
     "id": "kale_kumandani",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/kale_kumandani.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "4a23a6b803739ca5967d78cf6306a35f124101e18221c49348e12725cdbccc68",
-    "yer_tutucu": false,
-    "export_zorunlu": true
-  },
-  {
-    "id": "kam_ata",
-    "tip": "portre",
-    "kaynak": "res://Assets/karakterler/kam_ata.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "92ed6baf0a60ea0d23b769443505bdca46f9f13b52bcb8bff271a8d9dffdcdce",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "1a83c04af964dbccf2f045ad1675dd1a58326afb6fe0c5ff087e329e97f75062",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -156,8 +201,8 @@
     "id": "kervan_basi",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/kervan_basi.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "9c97037ad6bd8df7e24c4784588f07f6be8c4d4d02b010ee44caa1ab75ec913d",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "4d91bb17c480cdd9b594cafcaca8992a4c63830ccfd93db2fe5775c23698ee3b",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -165,8 +210,8 @@
     "id": "koy_yaslisi",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/koy_yaslisi.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "4bbbab9398ece42a0792b23376718a482e47e9b244de9d142719d094c971b65b",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "158c36907641fa2e3e554f29c65f10cff52aa77d0880d4ea79b36b5ef908a5bd",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -174,8 +219,8 @@
     "id": "ozan",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/ozan.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "577d3ce7f34d7e95f9db787c88e680b8820d95df633f1b0856a0347d42b131aa",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "639f2504f4530a5e979b2ebcd07d272921a6d13963398f751869d158e3d4cdd0",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -183,8 +228,8 @@
     "id": "sinir_beyi",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/sinir_beyi.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "4e1412006e5831aa452dcbb3e9187dab6ca68c8834329c90a9f0c5be1a90267e",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "d9cbf6d918ee3bc07391d9a45173222ec8c703c88eea8c73c044871e3bf53190",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -192,8 +237,8 @@
     "id": "soytari",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/soytari.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "e7defc456812183243ff3176f628407a7dd5b6f24c396b4c2a5a31782ad36e7c",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "337535c0cda1d604bc0704c1bd86ef9790a44230fe314d5f891b2d06114cef47",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -201,8 +246,17 @@
     "id": "tuccar",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/tuccar.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "e2c220cd3891f7c8c813f6d327c1f09bd73e3de3b96f5bebc73eed54c68b177d",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "9cf5aa4c6205750738d11a40286b2148030e8c14afcdf61c27b174e15aed8a1e",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "tuccar_kadin",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/tuccar_kadin.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "eddb43f90f60afd17df9580b3e79eb21166d806223409e827c6fa1d725a567a0",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -210,8 +264,8 @@
     "id": "valide_hatun",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/valide_hatun.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "2dd8e8ff925b6d6d45dcef9ddbb43e0e88f36b3de6d15aac1ee28cfdd801bad6",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "879467658cff042f9389d8872b06e6cc1310ab9321b2add23e911794dcb9855e",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -219,8 +273,8 @@
     "id": "vezir",
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/vezir.svg",
-    "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "53c3d4f109d6e5501fbe1dae31ccbf70ae7c89197791d46a7da1d49da3e6157d",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "4b16201fbcb4afc17c1cc77a82148365d9c6f6e97df95888d70110e9b67f674f",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -319,7 +373,7 @@
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/senaryo_aras_genc.svg",
     "lisans": "ozgun_proje_cizimi",
-    "sha256": "922dcb5d5ebe5f56447baafcf8c4d03614156a8e19436c3c990eb4db5108162c",
+    "sha256": "6115fecdd785d0fae19efc48706effefcd9ce35d32bc24f4251da7d75ded3698",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -328,7 +382,7 @@
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/senaryo_ahu_cocuk.svg",
     "lisans": "ozgun_proje_cizimi",
-    "sha256": "b4e477a6f6d7a3248bbf02a17deed22f926c3cab235eb0ff6c598ffe05195c76",
+    "sha256": "17a196483fc0ac19ea18cc88999b9b712e077057307b4fd776877ebaf432250f",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -337,7 +391,7 @@
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/senaryo_ahu_genc.svg",
     "lisans": "ozgun_proje_cizimi",
-    "sha256": "12522d29c61919c463c6653264b342357b22a6a076f0c482d0c11c025561882a",
+    "sha256": "93b754a0aa011cff56fc49c3b1fd7a7fbb9374457a06de172a2bea22e4df5145",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -346,7 +400,7 @@
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/senaryo_togan_cocuk.svg",
     "lisans": "ozgun_proje_cizimi",
-    "sha256": "f7cfd1c050c177b86c1d3b9aa0bb1551217eea69c41c5f07a751b6113a2c170e",
+    "sha256": "0ceab73da1fd5210c4170844116c00267976a7ad544e7c9c3ad47f86fbc964de",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -355,7 +409,7 @@
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/senaryo_togan_genc.svg",
     "lisans": "ozgun_proje_cizimi",
-    "sha256": "109d6187668489e9c6e87bd150d3faabbe943d5d455c9123556d42871e6a1c33",
+    "sha256": "2c4eee9f7099b61c62e9294a45fd52e53c81df56576b9cb16c9b8863c3a5e9a0",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -364,7 +418,7 @@
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/senaryo_selcen_genc.svg",
     "lisans": "ozgun_proje_cizimi",
-    "sha256": "39ca03a15aeba93745d7f2aabe02a9ccab092f96763ca0951e05c0f4ce284fbb",
+    "sha256": "bf140dd187968d2c661a91649c742469c730e08953dcf4907caf01872a00972b",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -373,7 +427,7 @@
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/senaryo_deniz_yasli.svg",
     "lisans": "ozgun_proje_cizimi",
-    "sha256": "568fdf8a63f1036461019e57e2347938624ab28843ad2414ee18ea86d8267d7b",
+    "sha256": "cae8d01d2fbed42324d74e679519dea2746027e2b6c74222b3b5b7105a2e7f24",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -382,7 +436,7 @@
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/senaryo_ahu.svg",
     "lisans": "ozgun_proje_cizimi",
-    "sha256": "334ded3a20dd111a2cb13a1d1b9474b07c2a94be1e0603f9030cff57be6b4a84",
+    "sha256": "01da2c6a8fce897b85bfa42071abf130fa1cef656cac854801efd1ee36ca3977",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -391,7 +445,7 @@
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/senaryo_batur.svg",
     "lisans": "ozgun_proje_cizimi",
-    "sha256": "3545e4c342699d3433471b4e313906f7bd2f78039c625e1df578c9fcf8304a76",
+    "sha256": "348f8c3cd5675a1b5ed5115b5af510ddd9c498bc9710776bb0b39d03f11fb400",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -400,7 +454,7 @@
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/senaryo_eren.svg",
     "lisans": "ozgun_proje_cizimi",
-    "sha256": "2d351f65dd90bddf9d21effb1b84f116e73fd8b7d637c54c470b782901982bdb",
+    "sha256": "fe28e10dcdf878bc0533577ef4e91226881c23f925918fc8147d5cc5d7bf1c65",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -418,7 +472,7 @@
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/senaryo_narin.svg",
     "lisans": "ozgun_proje_cizimi",
-    "sha256": "55b8dcb13c168996309e194609b9799a454eb2e1680b2e2911fde02eed6bb6dc",
+    "sha256": "94db480d5c4b579e0b50850e13fa116729d96ee94477eac1408c2fc8b2bca73a",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -427,7 +481,7 @@
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/senaryo_orhan.svg",
     "lisans": "ozgun_proje_cizimi",
-    "sha256": "0836b78e26b4ed5867ddd95adbf8e217f8ac8b98e2eefc83ee71a0d1694c2920",
+    "sha256": "40913a3de5fc5be290eafb86d586a6aa5280497235625445b82f8b7deb51a764",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -436,7 +490,34 @@
     "tip": "portre",
     "kaynak": "res://Assets/karakterler/senaryo_togan.svg",
     "lisans": "ozgun_proje_cizimi",
-    "sha256": "458cc437b8d240319d10fabac47d66336dfe0305ba6e6e2b5219b884445ee733",
+    "sha256": "151d26a86b43320af123705c0231f00cad494e8466bcaef2dab141a4a92351be",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "selcen",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/senaryo_selcen.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "30b2f5d6330f02958aea256b18d8097eab0bd5f2808a80bff2dfd3ea4dd55edb",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "eren_yoksul",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/senaryo_eren_yoksul.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "aa1f1212bc422e7aea2af936ac991f05dd98ae54ab51cfc4442bd8e77e71e3d8",
+    "yer_tutucu": false,
+    "export_zorunlu": true
+  },
+  {
+    "id": "selim_sanik",
+    "tip": "portre",
+    "kaynak": "res://Assets/karakterler/senaryo_selim_sanik.svg",
+    "lisans": "ozgun_proje_cizimi",
+    "sha256": "fe1bc5ddcdc7a6ea45a9f382e2f3ede675d376fbfefa73fe6e481dfdd8d66f5e",
     "yer_tutucu": false,
     "export_zorunlu": true
   }

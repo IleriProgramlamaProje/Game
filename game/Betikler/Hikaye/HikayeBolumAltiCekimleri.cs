@@ -13,8 +13,8 @@ public partial class HikayeAcilisSinematigi
         ["ch06_s01"] = Plan(47, [], [12, 39], ["carsi_gun", "arsiv", "divan"],
             ["aras", "elif", "idris", "suna", "gokce", "demir", "deniz", "cemal"], (4f, "metal"), (40f, "tas")),
         ["ch06_s02"] = Plan(35, [], [12], ["koy", "divan"], ["aras", "eren", "elif", "idris", "gokce"], (3f, "tas")),
-        ["ch06_s03"] = Plan(29, [], [7], ["mahkeme_alti"], ["aras", "selim", "idris", "elif"], (6f, "kapi")),
-        ["ch06_s03_03"] = Plan(17, [], [], ["mahkeme_alti"], ["aras", "selim", "idris"], (11f, "tas")),
+        ["ch06_s03"] = Plan(29, [], [7], ["mahkeme_alti"], ["aras", "selim_sanik", "idris", "elif"], (6f, "kapi")),
+        ["ch06_s03_03"] = Plan(17, [], [], ["mahkeme_alti"], ["aras", "selim_sanik", "idris"], (11f, "tas")),
         ["ch06_s04"] = Plan(29, [], [7], ["yas_odasi"], ["aras", "narin"], (5.6f, "kapi")),
         ["ch06_s05"] = Plan(51, [], [9, 16, 27, 44], ["yamac_alti", "akcay_ovasi", "at_govde"],
             ["aras", "togan", "aras_genc", "togan_genc", "umay"], (3f, "nal"), (9.4f, "tas"), (24f, "nefes")),
@@ -353,7 +353,7 @@ public partial class HikayeAcilisSinematigi
         var idris = Oyuncu("idris", 240, 453, 169, sol: new(new Vector2(213, 431), Jest(1, 3, 6, 8), Vector2.Down, .82f));
         var selimTonu = new Color("b2a8a5");
         float x = 439 - 116 * Akis(1, 7) + (sonuc && !telafi ? 130 * Akis(11, 16) : 0);
-        var selim = Oyuncu("selim", x, 478, 183,
+        var selim = Oyuncu("selim_sanik", x, 478, 183,
             sol: telafi && sonuc ? new(new Vector2(x - 44, 446), Jest(6, 9, 12, 15), Vector2.Left)
                 : SonJest(x, 478, 183, -1, Jest(8, 10.5f, 13, 15.5f) * .65f), ton: selimTonu);
         if (sonuc && yargi) Nobetci(new Vector2(390, 464), new Color("635766"));

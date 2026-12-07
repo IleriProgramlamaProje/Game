@@ -210,7 +210,7 @@ public sealed partial class HikayeOturumu
         return true;
     }
 
-    private static string Yerlestir(string metin) => MetinYerlestirici.Yerlestir(metin, "Beyim");
+    private static string Yerlestir(string metin) => MetinYerlestirici.Yerlestir(metin, MetinYerlestirici.Hitap);
 
     public bool KararVer(string kimlik, HikayeYon yon)
     {

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112">
+  <title>Elçi · kadın</title>
+  <g transform="translate(0 0.00) scale(1)">
+    <g fill="#3B2A24"><ellipse cx="-12" cy="104" rx="8" ry="3"/><ellipse cx="12" cy="104" rx="8" ry="3"/></g><path d="M-28 104-21 49Q0 44 21 49L28 104Z" fill="#7FA7CC"/><path d="M-26 97H26L27 101H-27Z" fill="#C7CDD4"/><path d="M-3 51h6l1.5 52h-9Z" fill="#D5DAE0"/>
+    <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#7FA7CC"/>
+    <g fill="#E8B98C"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
+    <path d="M-20 60Q-23 24 0 16q23 8 20 44L0 54Z" fill="#E6EEF5"/>
+    <circle cy="38" r="15" fill="#E8B98C"/>
+    <path d="M-12 31q12-6 24 0l-1-3q-11-6-22 0Z" fill="#1E1A1A"/>
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+    <path d="M-12 28L-9 10Q0 7 9 10L12 28Q0 25-12 28Z" fill="#3F6E99"/><path d="M-12 28Q0 25 12 28v-3.6Q0 21.4-12 24.4Z" fill="#C7CDD4"/><circle cy="16" r="2" fill="#C7CDD4"/>
+    <path d="M12 41q4 6 1 12 4 6 1 12 3 5 1 9" stroke="#1E1A1A" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M11.4 46l3.4 1.5M12.6 52l3.4 1.5M11.6 58l3.4 1.5M12.6 64l3.4 1.5" stroke="#000" stroke-opacity=".25" stroke-width="1"/>
+    <g class="aksesuar"><rect x="-34" y="76" width="22" height="9" rx="4.5" fill="#F2D9A0" stroke="#B8934A" stroke-width="1"/><circle cx="-14" cy="80.5" r="1.8" fill="#B3392F"/></g>
+  </g>
+</svg>

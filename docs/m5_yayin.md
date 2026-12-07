@@ -48,6 +48,24 @@ Bu içerikte 600 klasik kart, 10 H1 kartı ve 687 ortak hikâye kartı `sadece_d
 
 Kamu ön kontrolü `python3 araclar/hikaye_android.py --kamu --onay ONAY.json`. Onay JSON’unda `commit` yayınlanacak Game commit’ini, `imza_sha256` onaylı Android yayın sertifikasını gösterir. `lisans_kayitlari`, `--envanter` çıktısındaki üç grubun her biri için `sha256` ve `belge` alanlarını taşır. `m4_cihaz_raporu`, `m4_oyuncu_raporu` ve `ekip_onayi` kanıtların referansıdır. Araç kayıtların güncel kaynak ve sertifika özetleriyle eşleşmesini denetler. Belgelerin içeriğini ve gerçek yayın iznini ekip onaylar.
 
+### Lisansı ekip onayı bekleyen varlıklar (6 Aralık)
+
+Senaryo envanterinde (`Veri/Hikaye/Senaryo/varlik_envanteri.json`) 49 varlık `ozgun_proje_cizimi`; aşağıdaki 9 varlık `ekip_dogrulamasi_bekliyor`. Bunlar kullanıcı tarafından sağlanan görsel ve sesler ([arayüz notu](arayuz_assets.md)); pakette ayrı lisans belgeleri yok. Kaynağını bilen ekip üyesi kaydı `ozgun_proje_cizimi` ya da gerçek lisansıyla günceller, belgeyi `lisans_kayitlari` içinde gösterir. `hukumdar_bey.svg`'ye 6 Aralık'ta proje içinde yalnız Aras'ın kaş yara izi eklendi.
+
+| Kimlik | Tür | Dosya |
+| --- | --- | --- |
+| `hukumdar_bey` | portre | `Assets/karakterler/hukumdar_bey.svg` |
+| `carsi` | mekan | `Assets/mekanlar/carsi.svg` |
+| `hazine_odasi` | mekan | `Assets/mekanlar/hazine_odasi.svg` |
+| `kale_surlari` | mekan | `Assets/mekanlar/kale_surlari.svg` |
+| `kervansaray` | mekan | `Assets/mekanlar/kervansaray.svg` |
+| `koy_tarla` | mekan | `Assets/mekanlar/koy_tarla.svg` |
+| `taht_salonu` | mekan | `Assets/mekanlar/taht_salonu.svg` |
+| `demo_acilis` | sahne | `Sahneler/HikayeAcilis.tscn` |
+| `demo_taht_sesi` | ses | `Assets/hikaye/taht_acilis.wav` |
+
+Sinematiklerin ve kart ekranlarının ortam seslerinin çoğu kodla üretildi. `horoz`, `kisneme`, `koyun`, `dugun` ve `carsi` dosyaları ile `ordu` katmanındaki kişnemeler Freesound'daki CC0 alan kayıtlarından kesildi. Kayıtların adresleri [ses tasarımında](ses_tasarimi.md#dış-kayıtlar-cc0); CC0 atıf istemez.
+
 Ön kontrol geçince onaylı yayın anahtarı Godot Android export ayarına dışarıdan verilir. Kamu APK üretiminde araç gerçek imzayı Android SDK `apksigner` ile doğrular.
 
 ```sh

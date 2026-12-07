@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112">
+  <title>Selcen</title>
+  <g transform="translate(0 0.00) scale(1)">
+    <g fill="#3B2A24"><ellipse cx="-12" cy="104" rx="8" ry="3"/><ellipse cx="12" cy="104" rx="8" ry="3"/></g><path d="M-28 104-21 49Q0 44 21 49L28 104Z" fill="#1E6B52"/><path d="M-26 97H26L27 101H-27Z" fill="#D9A94A"/><path d="M-3 50h6l2 53h-10Z" fill="#D9A94A"/>
+    <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#1E6B52"/>
+    <g fill="#F0C9A4"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
+    <path d="M-24 64Q-25 19 0 20q25-1 24 44L0 58Z" fill="#D9A94A"/><path d="M-21 63Q-22 20 0 17q22 3 21 46L0 56Z" fill="#EFE4D5"/><path d="M-13.6 31Q-19 44-15.4 60l3.6-1q-2.6-14 1.4-27ZM13.6 31Q19 44 15.4 60l-3.6-1q2.6-14-1.4-27Z" fill="#7A4A2C"/>
+    <circle cy="38" r="15" fill="#F0C9A4"/>
+    <path d="M-12 31q12-6 24 0l-1-3q-11-6-22 0Z" fill="#7A4A2C"/>
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <path d="M-4 45q4 3 8 0" stroke="#A03747" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+    <path d="M-17 31q2-9 8-11l9-3 9 3q6 2 8 11l-17-4Z" fill="#D9A94A"/><circle cy="21" r="2.4" fill="#2E8B66"/><circle cx="-8" cy="24" r="1.2" fill="#2E8B66"/><circle cx="8" cy="24" r="1.2" fill="#2E8B66"/>
+    <g class="kolye"><path d="M-11 52Q0 63 11 52" stroke="#CDAA71" stroke-width="1.8" fill="none"/><circle cx="-6" cy="57.6" r="1.1" fill="#CDAA71"/><circle cx="6" cy="57.6" r="1.1" fill="#CDAA71"/><circle cy="63" r="3.8" fill="#A06C62" stroke="#CDAA71" stroke-width="1.2"/></g>
+  </g>
+</svg>

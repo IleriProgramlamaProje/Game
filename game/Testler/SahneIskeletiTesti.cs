@@ -55,10 +55,10 @@ public partial class SahneIskeletiTesti : Node
 		Dogrula(g.Degerler["para"] == 35, "Geçersiz etki kısmen uygulanmamalı.");
 		for (int i = 0; i < 5; i++) g.Uygula(new Dictionary<string, int> { ["para"] = -15, ["halk"] = 15 });
 		Dogrula(g.Degerler["para"] == 0 && g.Degerler["halk"] == 100 && g.Sinirda, "İki sınır da tutulmalı.");
-		var isimler = new MetinYerlestirici(tema.Karakterler, Hukumdar.Hatun, new Random(7));
+		var isimler = new MetinYerlestirici(tema.Karakterler, new Random(7));
 		string baslik = isimler.Baslik("hazinedar");
 		Dogrula(baslik == isimler.Baslik("hazinedar"), "İsim oturumda değişmemeli.");
-		Dogrula(isimler.Yerlestir("{hitap}, hoş geldiniz.") == "Hatunum, hoş geldiniz.", "Hitap yanlış.");
+		Dogrula(isimler.Yerlestir("{hitap}, hoş geldiniz.") == "Beyim, hoş geldiniz.", "Hitap yanlış.");
 		Dogrula(isimler.Yerlestir("Sade metin.") == "Sade metin.", "Metne zorla hitap eklenmemeli.");
 		foreach (var rol in tema.Karakterler)
 		{
@@ -68,7 +68,7 @@ public partial class SahneIskeletiTesti : Node
 		}
 		var oyun = new OyunYoneticisi(deste);
 		Dogrula(!oyun.KararVer(false, 0) && !oyun.DevamEt(), "Açılışta karar verilmemeli.");
-		oyun.Baslat(Hukumdar.Bey);
+		oyun.Baslat();
 		long id = oyun.KartKimligi;
 		Dogrula(oyun.KararVer(false, id), "İlk karar uygulanmalı.");
 		Dogrula(!oyun.KararVer(true, id) && oyun.Durum.KararSayisi == 1, "Çift giriş tek sayılmalı.");
@@ -77,7 +77,7 @@ public partial class SahneIskeletiTesti : Node
 		for (int i = 0; i < 100 && oyun.Asama != Asama.Son; i++)
 		{ oyun.KararVer(false, oyun.KartKimligi); oyun.DevamEt(); }
 		Dogrula(oyun.Asama == Asama.Son && !oyun.KararVer(true, oyun.KartKimligi), "Sınırda oyun durmalı.");
-		oyun.Baslat(Hukumdar.Hatun);
+		oyun.Baslat();
 		Dogrula(oyun.Durum.KararSayisi == 0 && oyun.Durum.Gostergeler.Degerler.Values.All(v => v == 50), "Yeni oyun sıfırlanmalı.");
 		Dogrula(!oyun.KararVer(false, id), "Önceki oturumun girdisi reddedilmeli.");
 	}
@@ -116,7 +116,6 @@ public partial class SahneIskeletiTesti : Node
 		kart.SuruklemeyiGuncelle(x);
 		kart.SuruklemeyiBitir(x);
 	}
-	private static string Hitap(OyunEkranlari ekran) => ekran.Oyun.Durum.Cinsiyet == Hukumdar.Bey ? "Beyim" : "Hatunum";
 
 	private async Task SahneyiDene()
 	{
@@ -139,18 +138,19 @@ public partial class SahneIskeletiTesti : Node
 			var gecisler = new List<string>();
 			ekran.SahneGecisi = gecisler.Add;
 			GeriTusu(ekran);
-			Dogrula(gecisler.SequenceEqual(new[] { OyunEkranlari.AnaMenuYolu }), "Hükümdar seçiminde geri tuşu ana menüye dönmeli.");
+			Dogrula(gecisler.SequenceEqual(new[] { OyunEkranlari.AnaMenuYolu }), "Açılışta geri tuşu ana menüye dönmeli.");
 			await YerlesimVeGoruntu(ekran, boyut);
-			Bas(ekran, "Hatunum");
+			Bas(ekran, "TahtaCik");
 			await Bekle();
 			var diyalog = ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu");
 			var salon = ekran.GetNode<SahneGorunumu>("%Sahne");
 			var kart = ekran.Oyun.AktifKart;
-			Dogrula(ekran.Oyun.Durum.Cinsiyet == Hukumdar.Hatun && diyalog.TamMetin.Contains("Hatunum"), "Seçim konuşmaya yansımalı.");
+			Dogrula(diyalog.TamMetin.Contains(MetinYerlestirici.Hitap), "Kart Aras Bey'e Beyim diye seslenmeli.");
 			Dogrula(ekran.GetNode<Label>("%KonusanAdi").Text.StartsWith(Unvan(kart.Konusan) + " "), "Konuşanın unvanı ve adı kutuda görünmeli.");
 			Dogrula(salon.Zemin?.ResourcePath == KarakterGorselleri.MekanCizimi(Mekan.TahtSalonuAnahtari) &&
-				salon.Hukumdar?.ResourcePath == KarakterGorselleri.HukumdarYolu(Hukumdar.Hatun),
-				"Taht salonunda Hatun tahtta oturmalı.");
+				salon.Hukumdar?.ResourcePath == KarakterGorselleri.HukumdarYolu,
+				"Taht salonunda Aras Bey tahtta oturmalı.");
+			Dogrula(salon.OrtamSesi.Ortam == "divan" && salon.OrtamSesi.Etkin, "Taht salonunda divanın ortam sesi çalmalı.");
 			Dogrula(salon.Ziyaretci?.ResourcePath == KarakterGorselleri.PortreYolu(kart.Konusan), "Kartın konuşanı taht salonuna gelmeli.");
 			gecisler.Clear();
 			GeriTusu(ekran);
@@ -163,7 +163,7 @@ public partial class SahneIskeletiTesti : Node
 				Kaydir(ekran, sag: true);
 				await Bekle();
 				Dogrula(ekran.Oyun.Durum.KararSayisi == karar + 1 && ekran.AktifEkran == OyunEkranlari.Ekran.Sonuc, "Kartı kaydırmak bir karar vermeli.");
-				Dogrula(diyalog.TamMetin == ekran.Oyun.SonKarar.Sonuc.Replace("{hitap}", "Hatunum") &&
+				Dogrula(diyalog.TamMetin == ekran.Oyun.SonKarar.Sonuc.Replace("{hitap}", MetinYerlestirici.Hitap) &&
 					ekran.GetNode<Label>("%EylemBilgisi").Text.Length > 0, "Sonuç ve etkileri kutuda anlatılmalı.");
 				GeriTusu(ekran);
 				Dogrula(gecisler.Count == 0 && ekran.AktifEkran == OyunEkranlari.Ekran.Sonuc, "Sonuçta geri tuşu oyunu bırakmamalı.");
@@ -187,9 +187,9 @@ public partial class SahneIskeletiTesti : Node
 			Bas(ekran, "AnaMenuyeDon");
 			Dogrula(gecisler.SequenceEqual(new[] { OyunEkranlari.AnaMenuYolu }), "Sonda Ana Menüye Dön ana menüye dönmeli.");
 			Bas(ekran, "Yeniden");
-			Bas(ekran, "Beyim");
-			Dogrula(ekran.Oyun.Durum.KararSayisi == 0 && salon.Hukumdar?.ResourcePath == KarakterGorselleri.HukumdarYolu(Hukumdar.Bey),
-				"Yeniden başlama sayacı sıfırlamalı, tahtta Bey oturmalı.");
+			Bas(ekran, "TahtaCik");
+			Dogrula(ekran.Oyun.Durum.KararSayisi == 0 && salon.Hukumdar?.ResourcePath == KarakterGorselleri.HukumdarYolu,
+				"Yeniden başlama sayacı sıfırlamalı, tahtta Aras Bey oturmalı.");
 			ekran.Free();
 			await GercekDesteyiDene(sahne, boyut);
 		}
@@ -278,11 +278,13 @@ public partial class SahneIskeletiTesti : Node
 		var salon = ekran.GetNode<SahneGorunumu>("%Sahne");
 		int deger = ekran.Oyun.Durum.Gostergeler.Degerler[secili.Gosterge];
 		string sozcu = tema.Karakterler.Single(r => r.Anahtar == secili.Sozcu).Unvan;
-		Dogrula(diyalog.TamMetin == secili.Durum(deger).Replace("{hitap}", Hitap(ekran)) &&
+		Dogrula(diyalog.TamMetin == secili.Durum(deger).Replace("{hitap}", MetinYerlestirici.Hitap) &&
 			ekran.GetNode<Label>("%KonusanAdi").Text.StartsWith(sozcu + " "), "Mekânın sözcüsü durumu anlatmalı.");
 		Dogrula(salon.Zemin?.ResourcePath == KarakterGorselleri.MekanCizimi(secili.Anahtar) && salon.Sakinler.Count >= 1 &&
 			salon.Sakinler[0].ResourcePath == KarakterGorselleri.PortreYolu(secili.Sozcu) && salon.Hukumdar == null && salon.Ziyaretci == null,
 			"Mekânda hükümdar yok, sözcü ve sakinler durmalı.");
+		Dogrula(salon.OrtamSesi.Ortam == Krallik.Hikaye.HikayeAcilisSinematigi.OrtamVerisi.Mekanlar[secili.Anahtar] && salon.OrtamSesi.Etkin,
+			"Gezilen mekânın ortam sesi çalmalı.");
 		Dogrula(ekran.GetNode<Button>("%HaritayaDon").HasFocus(), "Mekân sözü bitince odak Haritaya Dön'de olmalı.");
 		await YerlesimVeGoruntu(ekran, boyut, "-" + secili.Anahtar);
 		GeriTusu(ekran);
@@ -304,7 +306,7 @@ public partial class SahneIskeletiTesti : Node
 		AddChild(ekran);
 		await Bekle();
 		Dogrula(ekran.Oyun != null, "Altın set destesi oyunda yüklenmeli.");
-		Bas(ekran, "Hatunum");
+		Bas(ekran, "TahtaCik");
 		await Bekle();
 		var tema = Tema.Oku(Oku("res://Veri/tema.json"));
 		var kartlar = new YedekDeste(Oku(ekran.DesteYolu), tema.Karakterler.Select(r => r.Anahtar).ToHashSet()).KartlariYukle();
@@ -347,7 +349,7 @@ public partial class SahneIskeletiTesti : Node
 		{
 			// Telefonda destedeki her söz ve her sonuç tek sayfadır: söz yarım kalmış gibi görünmez.
 			var tumu = kartlar.SelectMany(k => new[] { (k.Id, k.Metin), (k.Id + " sol", k.Sol.Sonuc), (k.Id + " sağ", k.Sag.Sonuc) });
-			var metinci = new MetinYerlestirici(tema.Karakterler, Hukumdar.Hatun, new Random(5));
+			var metinci = new MetinYerlestirici(tema.Karakterler, new Random(5));
 			var tasan = tumu.Where(t => { diyalog.Goster("Vezir Ali", metinci.Yerlestir(t.Item2)); return diyalog.SayfaSayisi > 1; })
 				.Select(t => t.Item1).ToArray();
 			Dogrula(tasan.Length == 0, $"{boyut}: {tasan.Length} söz telefonda tek sayfaya sığmıyor: {string.Join(", ", tasan.Take(5))}");
@@ -365,7 +367,7 @@ public partial class SahneIskeletiTesti : Node
 		oyun.KayitDeposu = new OyunKayitDeposu(kayitDizini);
 		AddChild(oyun);
 		await Bekle();
-		Bas(oyun, "Beyim");
+		Bas(oyun, "TahtaCik");
 		await Bekle();
 		int karar = 0;
 		while (oyun.AktifEkran != OyunEkranlari.Ekran.Son && karar < 200)
@@ -390,8 +392,8 @@ public partial class SahneIskeletiTesti : Node
 				Dogrula(oge.Position.Y >= 0 && oge.End.Y <= boyut.Y, $"{boyut}: sonda {ad} ekranda görünmeli (rekor satırıyla).");
 			}
 		Bas(oyun, "Yeniden");
-		Dogrula(oyun.AktifEkran == OyunEkranlari.Ekran.Acilis, "Tekrar Oyna hükümdar seçimine dönmeli.");
-		Bas(oyun, "Beyim");
+		Dogrula(oyun.AktifEkran == OyunEkranlari.Ekran.Acilis, "Tekrar Oyna açılışa dönmeli.");
+		Bas(oyun, "TahtaCik");
 		Dogrula(oyun.Oyun.Durum.KararSayisi == 0 && oyun.AktifEkran == OyunEkranlari.Ekran.Oyun, "Yeni oyun sıfırdan başlamalı.");
 		oyun.Free();
 		if (System.IO.Directory.Exists(kayitDizini)) System.IO.Directory.Delete(kayitDizini, true);
@@ -529,11 +531,11 @@ public partial class SahneIskeletiTesti : Node
 		Dogrula(scroll.GetHScrollBar().MaxValue <= scroll.Size.X + 1, $"{boyut}: yatay taşma.");
 		var baslik = ekran.GetNode<Label>("%OyunAdi");
 		Dogrula(baslik.Visible == (ekran.AktifEkran == OyunEkranlari.Ekran.Acilis),
-			"Başlık bandı yalnız hükümdar seçiminde görünmeli; oyunda yer sahneye ve konuşmaya kalır.");
+			"Başlık bandı yalnız açılışta görünmeli; oyunda yer sahneye ve konuşmaya kalır.");
 		if (baslik.Visible)
 			Dogrula(baslik.GetGlobalRect().Position.Y >= 0 && baslik.GetGlobalRect().End.Y <= scroll.GetGlobalRect().Position.Y + 1,
 				$"{boyut}: başlık kaydırma alanı üstünde görünür kalmalı.");
-		foreach (string ad in new[] { "Beyim", "Hatunum", "IstatistikCubugu", "Devam", "HaritaDugmesi", "KaydetVeDon",
+		foreach (string ad in new[] { "TahtaCik", "IstatistikCubugu", "Devam", "HaritaDugmesi", "KaydetVeDon",
 					"HaritayaDon", "TahtaDon", "Yeniden", "AnaMenuyeDon" })
 		{
 			var dugme = ekran.GetNode<Button>("%" + ad);

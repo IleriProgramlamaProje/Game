@@ -11,7 +11,7 @@
     <path d="M-12 41q12 5 24 0Q10 60 0 62q-10-2-12-21Z" fill="#706660"/>
     <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
     <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
-    <path d="M-19 32-22 15-10 22 0 8l10 14 12-7-3 17Z" fill="#BA863B"/><path d="M-19 28H19v5H-19Z" fill="#8B4A2B"/><circle cy="24" r="3" fill="#C14742"/>
+    <ellipse cy="25" rx="20" ry="10" fill="#F4EBD9"/><path d="M-16 26Q0 19 16 26M-18 30q18-6 36 0" fill="none" stroke="#D8CDB6" stroke-width="1.3"/><path d="M-1 17Q-7 6 2 0q-3 8 1 17Z" fill="#BA863B"/><circle cy="19" r="3.4" fill="#C14742" stroke="#BA863B" stroke-width="1.3"/>
     <path d="M-15 51 0 63l15-12" fill="none" stroke="#D8A958" stroke-width="2"/><circle cy="63" r="3.5" fill="#D8A958"/>
   </g>
 </svg>

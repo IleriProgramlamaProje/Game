@@ -404,7 +404,8 @@
       {
         "metin": "Geri verebilirim. Yarısı kaldı.",
         "mekan": "taht_salonu",
-        "konusan_id": "eren"
+        "konusan_id": "eren",
+        "portre": "eren_yoksul"
       },
       {
         "metin": "Cemal'in yüzündeki gülümseme söner. Aras, esnafın ücretini ödetir. Gencin linç edilmesini önler.",
@@ -418,7 +419,8 @@
       {
         "metin": "Ben çalışırım. Kimseye borçlu kalmak istemem.",
         "mekan": "taht_salonu",
-        "konusan_id": "eren"
+        "konusan_id": "eren",
+        "portre": "eren_yoksul"
       }
     ],
     "source_ref": "I.08"
@@ -434,7 +436,8 @@
           "olaylar": [
             "c018_a"
           ]
-        }
+        },
+        "portre": "eren_yoksul"
       },
       {
         "metin": "Bugün hayattayım. Bunun için sağ olun.",
@@ -444,7 +447,8 @@
           "olaylar": [
             "c018_b"
           ]
-        }
+        },
+        "portre": "eren_yoksul"
       },
       {
         "metin": "Aras gencin arkasından bakar. Selim, onun ailesini tanıdığına ilişkin hiçbir işaret vermez.",
@@ -3656,7 +3660,8 @@
       {
         "metin": "Bana bir daha evladım demeye hakkım var mı, bilmiyorum.",
         "mekan": "taht_salonu",
-        "konusan_id": "selim"
+        "konusan_id": "selim",
+        "portre": "selim_sanik"
       },
       {
         "metin": "Burada bana öyle demen gerekmiyor.",
@@ -3666,7 +3671,8 @@
       {
         "metin": "Küçükken yanlış yazdığın harfi silip yeniden yazdırırdım. Bazen kâğıt incelir, bir daha yazamazdın. Ben de bunu öğrenemedim. İnsanları istediğim kadar düzeltebileceğimi sandım.",
         "mekan": "taht_salonu",
-        "konusan_id": "selim"
+        "konusan_id": "selim",
+        "portre": "selim_sanik"
       },
       {
         "metin": "Bize ne yaptığını biliyoruz. Bundan sonra ne yapacağına bir daha sen tek başına karar vermeyeceksin.",
@@ -3687,7 +3693,8 @@
           "olaylar": [
             "selim_telafi"
           ]
-        }
+        },
+        "portre": "selim_sanik"
       },
       {
         "metin": "Aras denetimli telafi kararı verdiğinde Selim serbest hüküm kurmaz.",
@@ -3706,7 +3713,8 @@
           "gerceklesmemis_olaylar": [
             "selim_telafi"
           ]
-        }
+        },
+        "portre": "selim_sanik"
       }
     ],
     "source_ref": "VI.03"

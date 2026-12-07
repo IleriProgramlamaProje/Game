@@ -22,7 +22,7 @@ public partial class KartCevirmeTesti : Node
                 ekran.DesteYolu = "res://Testler/Veri/ornek_deste.json";
                 ekran.Animasyonlar = false;
                 AddChild(ekran);
-                ekran.GetNode<Button>("%Beyim").EmitSignal(BaseButton.SignalName.Pressed);
+                ekran.GetNode<Button>("%TahtaCik").EmitSignal(BaseButton.SignalName.Pressed);
                 await Bekle();
                 var kart = ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu");
                 var secenek = yon > 0 ? ekran.Oyun.AktifKart.Sag : ekran.Oyun.AktifKart.Sol;

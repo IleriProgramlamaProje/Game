@@ -1,10 +1,7 @@
 {
   "_not": "1 Kasım 2026. Gösterge adı Yönetim (eski adı Senato). 23 rol, kimlik kartlarıyla. Derviş, Ozan ve Kervan Başı kimlikleri 1 Kasım'da sadeleşti (dua, mecaz, güvenlik çıktı).",
   "tema": "Türk tarzı krallık (Kral, Divan; Türk-İslam kültürü)",
-  "hitap": {
-    "erkek": "Beyim",
-    "kadin": "Hatunum"
-  },
+  "hitap": "Beyim",
   "gostergeler": {
     "liste": [
       "yonetim",

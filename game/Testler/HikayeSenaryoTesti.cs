@@ -760,6 +760,11 @@ public partial class HikayeTesti
             }
 
             kurulus._Process(2.1);
+            var ilkOrtam = kurulus.EtkinOrtamKatmanlari;
+            Kosul(kurulus.GorunenDekor == "vadi" && ilkOrtam.ContainsKey("ruzgar_hafif") && ilkOrtam.ContainsKey("kus_safak") &&
+                !ilkOrtam.ContainsKey("yagmur") && kurulus.CalanOlaySayisi >= 6 &&
+                kurulus.SesOynaticilari.Where(o => o.Bus == "HikayeOrtam").Count() >= ilkOrtam.Count,
+                $"I.01 vadinin ortam katmanlarıyla ve nefes, nal, kılıç işaretleriyle açılmalı: {string.Join(", ", ilkOrtam.Keys)}.");
             Rect2 altyazisizKadraj = kurulus.FilmAlani();
             Kosul(!GorunenMetinler().Any(metin => metin.Contains("Kamera yükselir", StringComparison.Ordinal)),
                 "İlk plan yalnız görüntü ve ortam sesi göstermeli.");
@@ -819,12 +824,16 @@ public partial class HikayeTesti
             kurulus._Process(2);
             AltyaziyiDogrula(kurulus);
             await GoruntuKaydet("03-kaleler");
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            Kosul(kurulus.GorunenDekor == "kaleler", $"Ortam sesi görünen dekoru izlemeli: {kurulus.GorunenDekor}.");
             MenudenAc(kurulus);
             float duraklama = kurulus.Zaman;
             float ortamDuraklama = kurulus.OrtamZamani;
             kurulus._Process(3);
-            Kosul(kurulus.Durakladi && kurulus.Zaman == duraklama && kurulus.OrtamZamani == ortamDuraklama,
-                "Sahne menüsü iki saati de duraklatmalı.");
+            Kosul(kurulus.Durakladi && kurulus.Zaman == duraklama && kurulus.OrtamZamani == ortamDuraklama &&
+                kurulus.SesOynaticilari.All(o => !o.Playing) && kurulus.SesOynaticilari.Any(o => o.StreamPaused),
+                "Sahne menüsü iki saati ve sesleri duraklatmalı.");
             Tikla("Oyuna Dön");
             if (paket.Manifest.OncekiGorselHash is { } oncekiGorselHash)
                 File.WriteAllText(ekran.SenaryoKayitYolu, giris.KaydiAl().Replace(paket.ContentHash,
@@ -937,6 +946,8 @@ public partial class HikayeTesti
                 {
                     Kosul(planlar.ContainsKey(dugum) && gorulenSahneler.Add(dugum),
                         $"Bölüm I’deki her konuşma düğümünün tek bir çekim planı olmalı: {dugum}.");
+                    Kosul(!ekran.GetNode<SahneGorunumu>("%Gorunum").OrtamSesi.Etkin,
+                        $"{dugum}: sinematik açıkken kart ekranının ortamı susmalı.");
                     int replikAdedi = bolumBir.Sahne.Satirlar.Count(satir =>
                         satir.KonusanId != null || satir.KonusanBasligi != null);
                     await PlanKareleri(Sinematik(), dugum, planlar[dugum], replikAdedi);
@@ -1266,6 +1277,12 @@ public partial class HikayeTesti
             void KartCiziminiDogrula(HikayeOturumu oturum)
             {
                 if (oturum.Asama is not (HikayeAsama.Kart or HikayeAsama.Sonuc)) return;
+                var ortam = ekran.GetNode<SahneGorunumu>("%Gorunum").OrtamSesi;
+                Kosul(ortam.Etkin && HikayeAcilisSinematigi.Tarif(ortam.Ortam) != null && ortam.Hedefler.Count > 0,
+                    $"{oturum.Dugum.Id}: kart ekranında görünen mekânın ortam sesi çalmalı ({ortam.Ortam ?? "yok"}).");
+                if (ekran.GetNode<SahneGorunumu>("%Gorunum").Zemin is AtlasTexture)
+                    Kosul(ortam.Durum.Vakit == ekran.KartOrtamDurumu().Vakit && ortam.Durum.Hava == ekran.KartOrtamDurumu().Hava,
+                        $"{oturum.Dugum.Id}: kart, önceki sinematiğin vaktini ve havasını sürdürmeli.");
                 var yuzler = ekran.GetNode<SahneGorunumu>("%Gorunum").FindChildren("KartMimigi", owned: false)
                     .OfType<HikayeKartPortresi>().Where(yuz => yuz.Kisi != null).ToArray();
                 if (HikayeKartMimikPlani.EtkinMimik(oturum) is not { } mimik)
@@ -1297,6 +1314,9 @@ public partial class HikayeTesti
                 bool besAlti = sahne.SahneId.StartsWith("ch05_", StringComparison.Ordinal) ||
                     sahne.SahneId.StartsWith("ch06_", StringComparison.Ordinal) || sahne.SahneId == "karakter_albumu";
                 if (besAlti) Kosul(oyunculuk, $"{ad}: bölümün hareketli oyuncuları açılmalı.");
+                // Sahneyi yalnız bu döngünün saati ilerletsin. Görüntü kaydı gerçek kareleri bekler; makine
+                // yüklüyken o kareler uzar ve kısa bir repliği dudak denetiminden önce bitirebilirdi.
+                sahne.SetProcess(false);
                 var cekilenKonusanlar = new HashSet<string>();
                 while (sahne.IsInsideTree() && kare++ < 1000)
                 {

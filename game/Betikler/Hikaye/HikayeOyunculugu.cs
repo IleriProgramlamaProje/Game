@@ -40,7 +40,7 @@ public partial class HikayeAcilisSinematigi
         else
             foreach (var duygu in OyunculukPlanlari[_sahneId])
                 plan[duygu.Oyuncu] = new MimikPlani(duygu.Bakis, duygu.Replikler);
-        if (_erenRahatladi && !sonCekimler) plan["eren"] = new MimikPlani(1, Gulumse);
+        if (_erenRahatladi && !sonCekimler) plan["eren_yoksul"] = new MimikPlani(1, Gulumse);
         MimikleriKur(plan, _mimikYakinPlani);
     }
 
@@ -60,16 +60,14 @@ public partial class HikayeAcilisSinematigi
             var dudak = new Color(id switch
             {
                 "selcen" or "selcen_genc" => "a03747",
-                "togan" or "orhan" or "kutalmis" or "timur" or "batur" or "turgut" => "ad8066",
-                "selim" or "idris" => "5e514b",
-                "aylin" => "4b444a",
+                "togan" or "orhan" or "kutalmis" or "timur" or "batur" or "turgut" or "kemal" or "savci" or "demir" => "ad8066",
+                "selim" or "selim_sanik" or "idris" or "mahmud" or "sungur" => "5e514b",
                 _ => "754337"
             });
             Vector2 agizOlcegi = id switch
             {
                 "aras" or "aras_yolcu" => new(.54f, .48f),
                 "selcen" => Vector2.One,
-                "aylin" => new(.75f, .44f),
                 "kardes" => new(.45f, .53f),
                 _ => new(.89f, .80f)
             };
@@ -106,6 +104,8 @@ public partial class HikayeAcilisSinematigi
         if (_sahneId is "ch04_s03" or "ch04_s03_04" && satir.KonusanId == "aras") return "aras_yolcu";
         if (_sahneId == "ch06_s07f" && satir.KonusanId == "aras" && Zaman >= 32) return "aras_yolcu";
         if (_sahneId == "ch06_s10" && satir.KonusanId == "deniz") return "deniz_yasli";
+        if (_sahneId is "ch01_s08" or "ch01_s08_03" && satir.KonusanId == "eren") return "eren_yoksul";
+        if (_sahneId is "ch06_s03" or "ch06_s03_03" && satir.KonusanId == "selim") return "selim_sanik";
         return satir.Portre ?? satir.KonusanId;
     }
 
@@ -260,9 +260,9 @@ public partial class HikayeAcilisSinematigi
             new("aras", -1, Sakin), new("gokce", 1, Kaygi), new("demir", 1, Karar),
             new("cemal", -1, Gulumse), new("kaya", 1, Sakin), new("cicek", -1, Gulumse)],
         ["ch01_s08"] = [
-            new("eren", 1, Kaygi, Kaygi, Saska, Karar), new("aylin", 1, Karar), new("umay", -1, Kaygi),
+            new("eren_yoksul", 1, Kaygi, Kaygi, Saska, Karar), new("aylin", 1, Karar), new("umay", -1, Kaygi),
             new("cemal", -1, Keder), new("aras", -1, Kaygi, Kaygi, Karar, Sefkat)],
-        ["ch01_s08_03"] = [new("eren", 1, Sefkat), new("aras", -1, Sefkat), new("selim", -1, Sakin)],
+        ["ch01_s08_03"] = [new("eren_yoksul", 1, Sefkat), new("aras", -1, Sefkat), new("selim", -1, Sakin)],
         ["ch01_s09"] = [
             new("elif", 1, Karar, Kaygi, Karar, Kaygi, Karar, Kaygi, Karar, Kaygi),
             new("aras", -1, Kaygi, Saska, Kaygi, Saska, Kaygi, Karar, Kaygi, Karar)],

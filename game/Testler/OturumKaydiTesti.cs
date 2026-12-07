@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 
 public partial class OturumKaydiTesti : Node
@@ -44,10 +45,26 @@ public partial class OturumKaydiTesti : Node
         ekran.KayitDeposu = depo;
         AddChild(ekran);
         await Bekle();
-        Bas(ekran, "%Hatunum");
+        Bas(ekran, "%TahtaCik");
         var ilk = depo.Listele(tema).Kayitlar.Single();
-        Dogrula(ilk.Oyun.Asama == Asama.Kart && ilk.Oyun.KararSayisi == 0 && ilk.Oyun.Hukumdar == Hukumdar.Hatun,
+        Dogrula(ilk.Oyun.Asama == Asama.Kart && ilk.Oyun.KararSayisi == 0 && ilk.Oyun.EskiHukumdar == null,
             "İlk karar öncesi otomatik kayıt eksik.");
+        // Bey/Hatun seçimi kalktı; o seçimi taşıyan eski kayıtlar Aras Bey'in oyunu olarak açılmalı.
+        string ilkJson = File.ReadAllText(Path.Combine(dizin, ilk.Id.ToString("N") + ".json"));
+        Dogrula(!ilkJson.Contains("\"hukumdar\""), "Yeni kayıt hükümdar seçimi yazmamalı.");
+        foreach (string eskiSecim in new[] { "Bey", "Hatun" })
+        {
+            var eskiId = Guid.NewGuid();
+            var eskiKayit = JsonNode.Parse(ilkJson)!;
+            eskiKayit["id"] = eskiId.ToString();
+            eskiKayit["oyun"]!["hukumdar"] = eskiSecim;
+            string eskiYol = Path.Combine(dizin, eskiId.ToString("N") + ".json");
+            File.WriteAllText(eskiYol, eskiKayit.ToJsonString());
+            var acilan = depo.Yukle(eskiId, tema);
+            Dogrula(acilan.Oyun.EskiHukumdar == eskiSecim && acilan.Oyun.KararSayisi == 0 &&
+                acilan.Oyun.AktifOlay.OlayKimligi == ilk.Oyun.AktifOlay.OlayKimligi, $"{eskiSecim} seçimli eski kayıt açılmalı.");
+            File.Delete(eskiYol);
+        }
         string ilkBaslik = ekran.GetNode<Label>("%KonusanAdi").Text;
         ekran.Free();
 
@@ -117,7 +134,7 @@ public partial class OturumKaydiTesti : Node
         yeni.DesteYolu = "res://Testler/Veri/ornek_deste.json";
         AddChild(yeni);
         await Bekle();
-        Bas(yeni, "%Beyim");
+        Bas(yeni, "%TahtaCik");
         Dogrula(depo.Listele(tema).Kayitlar.Count == 2 && depo.Yukle(ilk.Id, tema).Oyun.KararSayisi == 1,
             "Yeni oyun önceki hükümdarlığı korumalı.");
         Dogrula(!Directory.EnumerateFiles(dizin, "*.tmp").Any(), "Geçici kayıt dosyası kalmamalı.");
@@ -158,7 +175,7 @@ public partial class OturumKaydiTesti : Node
         var cekirdek = new OyunYoneticisi(new YedekDeste(Godot.FileAccess.GetFileAsString(ornek), roller));
         for (int k = 0; k < deste.Count; k++)
         {
-            cekirdek.Baslat(Hukumdar.Bey, k);
+            cekirdek.Baslat(k);
             Dogrula(cekirdek.AktifKart.OlayKimligi == deste[k].OlayKimligi, $"Başlangıç konumu {k} yanlış kartı açtı.");
         }
         int beklenen = new Random(5).Next(deste.Count);
@@ -169,7 +186,7 @@ public partial class OturumKaydiTesti : Node
         ekran.BaslangicRastgele = new Random(5);
         AddChild(ekran);
         await Bekle();
-        Bas(ekran, "%Beyim");
+        Bas(ekran, "%TahtaCik");
         var kayit = depo.Listele(tema).Kayitlar[0];
         Dogrula(beklenen != 0 && ekran.Oyun.AktifKart.OlayKimligi == deste[beklenen].OlayKimligi &&
             kayit.Oyun.AktifOlay.OlayKimligi == deste[beklenen].OlayKimligi && kayit.Oyun.KaynakKonumu == beklenen + 1,

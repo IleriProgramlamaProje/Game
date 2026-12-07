@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112">
+  <title>Başkâtip · kadın</title>
+  <g transform="translate(0 0.00) scale(1)">
+    <g fill="#3B2A24"><ellipse cx="-12" cy="104" rx="8" ry="3"/><ellipse cx="12" cy="104" rx="8" ry="3"/></g><path d="M-28 104-21 49Q0 44 21 49L28 104Z" fill="#3D5A80"/><path d="M-26 97H26L27 101H-27Z" fill="#A99064"/><path d="M0 50v53" stroke="#2C4360" stroke-width="2"/><path d="M-23.16 66H23.16L23.8 71H-23.8Z" fill="#A99064"/><path d="M-14 63-18 77" stroke="#7A5A30" stroke-width="2.6" stroke-linecap="round"/><circle cx="-14" cy="63" r="1.4" fill="#D4AD63"/>
+    <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#3D5A80"/>
+    <g fill="#E8B98C"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
+    <path d="M-19 58Q-22 22 0 20q22 2 19 38L0 53Z" fill="#E9DDC6"/>
+    <circle cy="38" r="15" fill="#E8B98C"/>
+    <path d="M-12 31q12-6 24 0l-1-3q-11-6-22 0Z" fill="#4A3426"/>
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+    <path d="M-15 29q1-10 15-11 14 1 15 11-15-4-30 0Z" fill="#3D5A80"/><path d="M-15 29q15-4 30 0v2.6q-15-4-30 0Z" fill="#A99064"/>
+    <g class="aksesuar"><rect x="-33" y="70" width="18" height="22" rx="2" fill="#F5EBD3" stroke="#B8934A" stroke-width="1"/><path d="M-30 76h12M-30 80h12M-30 84h8" stroke="#8A7A5A" stroke-width="1"/></g><g class="aksesuar"><g fill="#22303F"><circle cx="20.4" cy="83.4" r=".9"/><circle cx="23.2" cy="84.2" r=".7"/><circle cx="24.6" cy="80.6" r=".6"/></g></g>
+  </g>
+</svg>

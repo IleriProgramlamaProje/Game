@@ -29,6 +29,8 @@ public partial class HikayeEkrani : Control
     private SahneGorunumu _gorunum;
     private HikayeSahneOynaticisi _oynatici;
     private HikayeAcilisSinematigi _acilisSinematigi;
+    /// <summary>Son oynatılan sinematik ve bölüm kaynağı; ardından gelen kartın ortamı onun vaktini sürdürür.</summary>
+    private (string Id, string Kaynak) _sonSinematik;
     private HikayePaketi _paket;
     private HikayeOturumu _oturum;
     private static readonly string[] GostergeSirasi = ["yonetim", "halk", "para", "ordu"];
@@ -258,6 +260,7 @@ public partial class HikayeEkrani : Control
             _paket.Sahneler.GetValueOrDefault(sahne.Id) ?? sahne, _oturum.OlayGerceklesti,
             id => _oturum.Yasam.GetValueOrDefault(id, "canli") == "canli");
         _acilisSinematigi = sinematik;
+        _sonSinematik = (sahne.Id, sahne.SourceRef);
         sinematik.Tamamlandi += bitis;
         Bul<Control>("Sinematik").AddChild(sinematik);
     }
@@ -425,7 +428,7 @@ public partial class HikayeEkrani : Control
     }
 
     private void SatirGoster(HikayeSatir satir) => KimligiGoster(satir.KonusanId,
-        MetinYerlestirici.Yerlestir(satir.Metin, "Beyim"), satir.Mekan ?? "taht_salonu", satir.Portre,
+        MetinYerlestirici.Yerlestir(satir.Metin, MetinYerlestirici.Hitap), satir.Mekan ?? "taht_salonu", satir.Portre,
         satir.Hareket != "sabit" && !_ziyaretciHareketiniAtla, satir.KonusanBasligi);
 
     internal static string KartMetni(HikayeOturumu oturum, string metin)
@@ -503,7 +506,20 @@ public partial class HikayeEkrani : Control
         var aras = Doku(_paket.Karakterler[_oturum.Oyuncu].Portre);
         var konusan = id != null && id != _oturum.Oyuncu ? Doku(_paket.Karakterler[id].Portre) : null;
         _gorunum.Mekan(zemin, konusan == null ? [aras] : [aras, konusan], new Color("fff5e9"));
+        _gorunum.OrtamSesi.Ayarla(dekor, KartOrtamDurumu());
         return true;
+    }
+
+    /// <summary>
+    /// Kart ekranının ortamı, kartı açan sinematiğin son vaktini, havasını ve kargaşasını sürdürür. Kayıttan
+    /// açılınca aynı bölüm kaynağının son sinematiği esas alınır; rota seçimi sahneleri sayılmaz.
+    /// </summary>
+    internal OrtamDurumu KartOrtamDurumu()
+    {
+        string kaynak = _oturum.Dugum.SourceRef;
+        string sahne = _sonSinematik.Id != null && _sonSinematik.Kaynak == kaynak ? _sonSinematik.Id
+            : _paket.Sahneler.Values.LastOrDefault(s => s.SourceRef == kaynak && !s.Id.StartsWith("rota_", StringComparison.Ordinal))?.Id;
+        return HikayeAcilisSinematigi.SonDurum(sahne);
     }
 
     private void KimligiGoster(string id, string metin, string mekan, string portre, bool hareket, string konusanBasligi = null)
@@ -806,7 +822,7 @@ public partial class HikayeEkrani : Control
         var sozcu = ErisilebilirKarakter(mekan.Sozcu);
         string baslik = sozcu?.Baslik ?? _haritaTemasi.Karakterler.First(rol => rol.Anahtar == mekan.Sozcu).Unvan;
         Satir($"{Gostergeler.Ad(mekan.Gosterge)} {deger}");
-        Satir($"{baslik}\n{MetinYerlestirici.Yerlestir(mekan.Durum(deger), "Beyim")}");
+        Satir($"{baslik}\n{MetinYerlestirici.Yerlestir(mekan.Durum(deger), MetinYerlestirici.Hitap)}");
         Dugme("Haritaya Dön", HaritaPaneli, "PrimaryButton");
         Dugme("Taht Salonuna Dön", KatmaniKapat);
     }

@@ -79,7 +79,7 @@ public partial class H2OyunTesti : Node
         foreach (int sinir in new[] { 0, 100 })
         {
             var oyun = new OyunYoneticisi(Deste(SonKarti(gosterge, sinir)));
-            oyun.Baslat(Hukumdar.Bey);
+            oyun.Baslat();
             for (int i = 0; i < 4; i++)
             {
                 long kimlik = oyun.KartKimligi;
@@ -95,13 +95,13 @@ public partial class H2OyunTesti : Node
             oyun.AcilisaDon();
             Dogrula(oyun.Asama == Asama.Acilis && oyun.Durum == null && oyun.AktifKart == null &&
                 oyun.SonKarar == null && oyun.SonAnahtarlari.Count == 0, "Açılışa dönüş tüm oturumu temizlemeli.");
-            oyun.Baslat(Hukumdar.Hatun);
+            oyun.Baslat();
             Dogrula(oyun.Durum.KararSayisi == 0 && oyun.Durum.Zaman.TamamlananYil == 0 &&
                 oyun.Durum.Gostergeler.Degerler.Values.All(v => v == 50), "Yeni oyun tüm sayıları sıfırlamalı.");
             Dogrula(!oyun.KararVer(true, eskiKimlik), "Eski oturumun girdisi reddedilmeli.");
         }
         var ciftSon = new OyunYoneticisi(Deste(EtkiliKart(new() { ["para"] = -15, ["halk"] = 15 })));
-        ciftSon.Baslat(Hukumdar.Bey);
+        ciftSon.Baslat();
         for (int i = 0; i < 4; i++) { ciftSon.KararVer(false, ciftSon.KartKimligi); ciftSon.DevamEt(); }
         Dogrula(ciftSon.SonAnahtarlari.SequenceEqual(new[] { "halk_100", "para_0" }), "Eşzamanlı sonlardan biri kayboldu.");
 
@@ -110,7 +110,7 @@ public partial class H2OyunTesti : Node
         foreach (int oran in new[] { 5, 3 })
         {
             var oyun = new OyunYoneticisi(Deste(dengeli), oran);
-            oyun.Baslat(Hukumdar.Bey);
+            oyun.Baslat();
             for (int i = 1; i <= 10; i++)
             {
                 long kimlik = oyun.KartKimligi;
@@ -167,12 +167,12 @@ public partial class H2OyunTesti : Node
                 ekran.DesteYolu = _geciciYol;
                 AddChild(ekran);
                 await Bekle();
-                await Tikla(ekran, "Hatunum");
+                await Tikla(ekran, "TahtaCik");
                 string anahtar = $"{gosterge}_{sinir}";
                 for (int i = 1; i <= 4; i++)
                 {
                     await Tikla(ekran, "SagKarar");
-                    Dogrula(ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu").TamMetin == "Hatunum, sağ kararın ardından çarşı açıldı.",
+                    Dogrula(ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu").TamMetin == "Beyim, sağ kararın ardından çarşı açıldı.",
                         "Yalnız seçilen kararın sonucu ve doğru hitap görünmeli.");
                     var etkiler = ekran.GetNode<Label>("%EylemBilgisi").Text;
                     Dogrula(etkiler.Contains(Gostergeler.Ad(gosterge) + (sinir == 0 ? " −15" : " +15")), "İşaretli sayılar yanlış.");
@@ -194,7 +194,7 @@ public partial class H2OyunTesti : Node
                 await Tikla(ekran, "Yeniden");
                 Dogrula(ekran.Oyun.Asama == Asama.Acilis && ekran.Oyun.Durum == null, "Yeniden Dene eski oyunu temizlemeli.");
                 Dogrula(ekran.GetNode<NinePatchRect>("Zemin").Texture?.ResourcePath == OyunEkranlari.OyunZemini, "Yeni oyunda gündüz şato zemini açılmalı.");
-                await Tikla(ekran, "Beyim");
+                await Tikla(ekran, "TahtaCik");
                 Dogrula(ekran.Oyun.Durum.KararSayisi == 0 && ekran.Oyun.Durum.Zaman.TamamlananYil == 0 &&
                     ekran.Oyun.Durum.Gostergeler.Degerler.Values.All(v => v == 50), "Arayüz yeni oyunu sıfırdan başlatmalı.");
                 ekran.Free();
@@ -207,7 +207,7 @@ public partial class H2OyunTesti : Node
             yilEkrani.DesteYolu = _geciciYol;
             AddChild(yilEkrani);
             await Bekle();
-            await Tikla(yilEkrani, "Beyim");
+            await Tikla(yilEkrani, "TahtaCik");
             for (int i = 1; i <= 10; i++)
             {
                 await Tikla(yilEkrani, i % 2 == 0 ? "SagKarar" : "SolKarar");
@@ -223,7 +223,7 @@ public partial class H2OyunTesti : Node
             ciftEkran.DesteYolu = _geciciYol;
             AddChild(ciftEkran);
             await Bekle();
-            await Tikla(ciftEkran, "Beyim");
+            await Tikla(ciftEkran, "TahtaCik");
             for (int i = 0; i < 4; i++) { await Tikla(ciftEkran, "SolKarar"); await Tikla(ciftEkran, "Devam"); }
             Dogrula(ciftEkran.GetNode<Label>("%SonMetni").Text.Contains(_tema.Sonlar["halk_100"].Metin) &&
                 ciftEkran.GetNode<Label>("%SonMetni").Text.Contains(_tema.Sonlar["para_0"].Metin),
@@ -240,8 +240,7 @@ public partial class H2OyunTesti : Node
             bozukEkran.DesteYolu = _geciciYol;
             AddChild(bozukEkran);
             await Bekle();
-            Dogrula(bozukEkran.Oyun == null && bozukEkran.GetNode<Button>("%Beyim").Disabled &&
-                bozukEkran.GetNode<Button>("%Hatunum").Disabled &&
+            Dogrula(bozukEkran.Oyun == null && bozukEkran.GetNode<Button>("%TahtaCik").Disabled &&
                 bozukEkran.GetNode<Control>("%HataAlani").Visible, "Bozuk deste oynanabilir görünmemeli.");
             Yaz(JsonSerializer.Serialize(new[] { _ornek }));
             await Tikla(bozukEkran, "TekrarYukle");

@@ -6,7 +6,7 @@
  </defs>
  <path fill="url(#tasDuvar)" d="M0 0h480v720H0z"/>
  <path fill="#353442" stroke="#8b7770" stroke-width="8" d="M185 385V247l55-61 55 61v138z"/>
- <path fill="#a49a91" d="M213 306v-51l27-35 27 35v51z"/><path d="M240 223v81m-27-28h54" stroke="#5b5261" stroke-width="5"/>
+ <path fill="#a49a91" d="M213 306v-51l27-35 27 35v51z"/><path d="M231 240v66m18-66v66" stroke="#5b5261" stroke-width="5"/>
  <path fill="#413b47" stroke="#8b7770" stroke-width="6" d="M21 427V315l44-56 44 56v112zm350 0V315l44-56 44 56v112z"/>
  <path d="M0 115h480M0 166h480M0 377h480m-458-246v39m92-53v39m241-44v53m42 199h82M0 453h480" stroke="#98817a" fill="none" opacity=".39"/>
  <path fill="url(#tasZemin)" d="M0 453h480v267H0z"/>

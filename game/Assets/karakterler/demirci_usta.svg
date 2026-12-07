@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112"><title>demirci_usta</title><rect x="28" y="60" width="4" height="32" rx="1" fill="#7A5A3A"/><rect x="22" y="54" width="16" height="10" rx="1.5" fill="#6C7A89"/><path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#4A4A4A"/><path d="M-15 60 L15 60 L18 104 L-18 104 Z" fill="#8B5A2B"/><line x1="-15" y1="60" x2="-9" y2="52" stroke="#8B5A2B" stroke-width="2"/><line x1="15" y1="60" x2="9" y2="52" stroke="#8B5A2B" stroke-width="2"/><circle cx="0" cy="38" r="15" fill="#D9A67A"/><circle cx="-5" cy="37" r="1.6" fill="#333"/><circle cx="5" cy="37" r="1.6" fill="#333"/><path d="M-10 44 Q0 38 10 44" fill="none" stroke="#2B1B10" stroke-width="3.5" stroke-linecap="round"/><path d="M-15 31 Q-15 18 0 18 Q15 18 15 31 Z" fill="#B3392F"/><path d="M13 26 L21 30 L14 32 Z" fill="#B3392F"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112">
+  <title>Demirci Usta</title>
+  <g transform="translate(0 0.00) scale(1)">
+    <g fill="#3B2A24"><ellipse cx="-12" cy="104" rx="8" ry="3"/><ellipse cx="12" cy="104" rx="8" ry="3"/></g><path d="M-18 90h11v14h-12ZM7 90h11l1 14H7Z" fill="#3B2A24"/><path d="M-20 82H20L18 101H3L0 92-3 101H-18Z" fill="#3A3330"/><path d="M-24 86-21 53Q0 43 21 53L24 86Z" fill="#4A4A4A"/><path d="M-14 58H14L18 100H-18Z" fill="#8B5A2B"/><path d="M-14 58-9 50M14 58l-5-8" stroke="#8B5A2B" stroke-width="2"/>
+    <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#4A4A4A"/>
+    <g class="aksesuar"><rect x="21" y="62" width="3.6" height="24" rx="1" fill="#7A5A3A"/><rect x="16" y="56" width="14" height="8" rx="1.5" fill="#6C7A89"/></g>
+    <g fill="#D9A67A"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
+    <circle cy="38" r="15" fill="#D9A67A"/>
+    <path d="M-12 41q12 5 24 0Q10 53 0 55q-10-2-12-14Z" fill="#1E1A1A"/>
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+    <path d="M-15 31Q-15 15 0 15q15 0 15 16Z" fill="#7A3B2A"/><path d="M-16.5 31q16.5-6 33 0v-4q-16.5-6-33 0Z" fill="#4A2E20"/>
+    <g class="aksesuar"><g fill="#C0705C" opacity=".85"><ellipse cx="-23.6" cy="79.6" rx="1.5" ry="1"/><ellipse cx="-20.6" cy="83" rx="1" ry=".7"/><ellipse cx="20.4" cy="83.2" rx="1.2" ry=".8"/></g></g>
+  </g>
+</svg>

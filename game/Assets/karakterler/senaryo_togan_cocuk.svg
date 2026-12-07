@@ -11,7 +11,7 @@
 
     <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
     <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
-    <path d="M-18 29-14 17Q0 9 14 17l4 12Z" fill="#586D50"/><path d="M-19 28Q0 25 19 28v5q-19-3-38 0Z" fill="#C29353"/>
+    <path d="M-15 35Q-17 20 0 20q17 0 15 15-3-5-7-7-3 3-8 1.4-5 1.6-8-1.4-4 2-7 7Z" fill="#9A6B43"/>
     <path d="m14 74 6 2 1 5 7-2 3 6-4 5-9-1-2 7h-4l1-10-4-3Z" fill="#A7733D"/>
   </g>
 </svg>

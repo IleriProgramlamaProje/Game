@@ -3,7 +3,7 @@
  <path d="M-23 87l4-35q19-12 38 0l4 35z" fill="#766253"/><path d="M-19 53l-9 23 8 6 11-26m28-3 9 23-8 6L9 56" fill="#8a7460"/>
  <circle cx="-23" cy="80" r="4" fill="#e8b98c"/><circle cx="23" cy="80" r="4" fill="#e8b98c"/>
  <path d="M-20 74h40v6h-40z" fill="#59493c"/><path d="M-15 85h30m-15-7v21" stroke="#a18a70" opacity=".6"/>
- <circle cy="36" r="14" fill="#e8b98c"/><circle cx="-5" cy="35" r="1.6" fill="#333"/><circle cx="5" cy="35" r="1.6" fill="#333"/>
+ <circle cy="36" r="14" fill="#e8b98c"/><circle cx="-5" cy="35" r="1.6" fill="#333"/><circle cx="5" cy="35" r="1.6" fill="#333"/><path d="M-8.8 31.6l1.6 3.8" stroke="#C48A70" stroke-width="0.9" fill="none" stroke-linecap="round"/>
  <path d="M-9 41q9 15 18 0z" fill="#3b2a1a"/><path d="M-8 41q8-4 16 0" fill="none" stroke="#2b1b10" stroke-width="2" stroke-linecap="round"/>
  <path d="M-18 33q0-13 6-19 12-9 23-2 8 7 8 19l-8 1-6-7-14 2-6 7z" fill="#69595a"/>
  <path d="M-14 27q12-8 24-6m-19 8q9-6 18-5" stroke="#a5988a" stroke-width="1.2" opacity=".45" fill="none"/>

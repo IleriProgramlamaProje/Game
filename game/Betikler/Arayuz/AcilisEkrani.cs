@@ -4,19 +4,11 @@ using System;
 
 public partial class AcilisEkrani : VBoxContainer
 {
-	public event Action<Hukumdar> TahtaCikildi;
+	/// <summary>Aras Bey tahta çıktığında; oyunun tek hükümdarı odur.</summary>
+	public event Action TahtaCikildi;
 
-	public override void _Ready()
-	{
-		GetNode<Button>("%Beyim").Pressed += () => HukumdarSec(Hukumdar.Bey);
-		GetNode<Button>("%Hatunum").Pressed += () => HukumdarSec(Hukumdar.Hatun);
-	}
+	public override void _Ready() =>
+		GetNode<Button>("%TahtaCik").Pressed += () => TahtaCikildi?.Invoke();
 
-	public void EtkinligiAyarla(bool etkin)
-	{
-		GetNode<Button>("%Beyim").Disabled = !etkin;
-		GetNode<Button>("%Hatunum").Disabled = !etkin;
-	}
-
-	private void HukumdarSec(Hukumdar hukumdar) => TahtaCikildi?.Invoke(hukumdar);
+	public void EtkinligiAyarla(bool etkin) => GetNode<Button>("%TahtaCik").Disabled = !etkin;
 }

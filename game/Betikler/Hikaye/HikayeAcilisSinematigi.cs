@@ -48,7 +48,6 @@ public partial class HikayeAcilisSinematigi : Control
     private float _atlamaZamani = float.NegativeInfinity;
     private Transform2D _sahneKamerasi;
     private Func<string, string> _konusanAdi;
-    private readonly Dictionary<string, AudioStreamPlayer> _sesler = new();
     private Action _duraklatMenu;
     private bool _tamamlandi;
     public bool Durakladi { get; private set; }
@@ -167,7 +166,7 @@ public partial class HikayeAcilisSinematigi : Control
         _devamDugmesi = Dugme("Devam Et", Ilerle, new Color("eee7d9", .8f), KoyuYazi, kompakt: true);
         _devamDugmesi.Name = "ReplikDevam";
         Resized += Yerlesim;
-        SesleriKur();
+        OrtamSesiniKur();
         Bastan();
     }
 
@@ -243,19 +242,14 @@ public partial class HikayeAcilisSinematigi : Control
         _aktifReplik = null;
         MimikleriGuncelle(0, bastan: true);
         Yerlesim();
-        foreach (var ses in _sesler.Values) ses.Stop();
-        OrtamSesiniAyarla();
-        if (_kolProvasi == KolProvaSahnesi.Yamac || KurulusSahnesi || UcuncuBolumDisMekan || DorduncuBolumDisMekan || BesDisMekan || AltiDisMekan || _sahneId is "ch01_s03" or "ch01_s07" or "ch01_s08" or "ch01_s08_03"
-            or "ch02_s01" or "ch02_s01_04" or "ch02_s02" or "ch02_s02_07" or "ch02_s03" or "ch02_s04")
-            _sesler["ruzgar"].Play();
-        else if (BosEyerSahnesi) _sesler["yagmur"].Play();
+        OrtamiSifirla();
         Duraklat(false);
     }
 
     public void Duraklat(bool deger)
     {
         Durakladi = deger;
-        foreach (var ses in _sesler.Values) ses.StreamPaused = deger;
+        foreach (var ses in SesOynaticilari) ses.StreamPaused = deger;
     }
 
     public void Geri() => _duraklatMenu();
@@ -265,7 +259,7 @@ public partial class HikayeAcilisSinematigi : Control
         if (_tamamlandi) return;
         _tamamlandi = true;
         SetProcess(false);
-        foreach (var ses in _sesler.Values) ses.Stop();
+        OrtamiDurdur();
         Tamamlandi?.Invoke();
     }
 
@@ -294,19 +288,13 @@ public partial class HikayeAcilisSinematigi : Control
             var sonraki = zamanlar[_siradakiSoz];
             Zaman = sonraki.Bas;
             _atlamaZamani = Zaman;
-            if (KurulusSahnesi && Zaman >= KurulusKesimleri[^1] - .45f)
-            {
-                if (!_sesler["yagmur"].Playing) _sesler["yagmur"].Play();
-                if (Zaman >= KurulusKesimleri[^1] + .45f) _sesler["ruzgar"].Stop();
-            }
-            OrtamSesiniAyarla();
             RepligiAc(sonraki);
             return;
         }
         if (_metin.VisibleCharacters >= 0)
         {
             _metin.VisibleCharacters = -1;
-            _sesler["yazi"].Stop();
+            _yaziSesi.Stop();
             _devamDugmesi.Show();
             return;
         }
@@ -340,7 +328,7 @@ public partial class HikayeAcilisSinematigi : Control
         else Zaman = sonraki;
         if (_zamanaBagliMimikler) MimikleriGuncelle(0);
         SesliIsaretler(onceki);
-        if (Zaman != onceki) OrtamSesiniAyarla();
+        OrtamiGuncelle((float)delta);
         if (!repligiActi) YaziyiAkit((float)delta);
         QueueRedraw();
         if (Zaman >= Sure) Bitir();
@@ -371,8 +359,8 @@ public partial class HikayeAcilisSinematigi : Control
         for (int i = Mathf.Max(onceki, _sonSesliHarf + 3); i < harf; i++)
         {
             if (!char.IsLetterOrDigit(_aktifReplik[i])) continue;
-            _sesler["yazi"].PitchScale = 1 + (i % 5 - 2) * .035f;
-            _sesler["yazi"].Play();
+            _yaziSesi.PitchScale = 1 + (i % 5 - 2) * .035f;
+            _yaziSesi.Play();
             _sonSesliHarf = i;
             break;
         }
@@ -380,6 +368,7 @@ public partial class HikayeAcilisSinematigi : Control
 
     public override void _Draw()
     {
+        _dekorSecildi = false;
         Rect2 kadraj = CekimKadraj();
         float oran = kadraj.Size.X / Kadraj.X;
         if (oran <= 0) return;
@@ -442,6 +431,7 @@ public partial class HikayeAcilisSinematigi : Control
     private void Dekor(string id, Vector2 konum = default)
     {
         // Doku örneklemesi, çizimin dışını aynı kenar renkleriyle sürdürür. Sahnedeki nesnelerin ölçeği sabit kalır.
+        DekoruKaydet(id);
         var doku = _dokular[id];
         var gorunen = GorunenDekorAlani();
         var dokuOlcegi = doku.GetSize() / Kadraj;
@@ -760,7 +750,7 @@ public partial class HikayeAcilisSinematigi : Control
     {
         void Ses(float an, string ad)
         {
-            if (onceki <= an && Zaman > an) _sesler[ad].Play();
+            if (onceki <= an && Zaman > an) IsaretCal(ad);
         }
 
         if (KurulusSahnesi)
@@ -768,14 +758,11 @@ public partial class HikayeAcilisSinematigi : Control
             Ses(.22f, "nefes"); Ses(.64f, "nefes"); Ses(1.08f, "nefes");
             Ses(1.72f, "nal"); Ses(2.06f, "nal"); Ses(2.34f, "nal");
             Ses(1.86f, "metal"); Ses(28.62f, "metal");
-            float kesim = KurulusKesimleri[^1];
-            Ses(kesim - .45f, "yagmur");
-            if (onceki < kesim + .45f && Zaman >= kesim + .45f) _sesler["ruzgar"].Stop();
             Ses(49.2f, "kisneme");
         }
         else if (BosEyerSahnesi)
         {
-            Ses(2f, "kapi"); Ses(2.32f, "kapi"); Ses(2.68f, "kapi");
+            Ses(2f, "vurus"); Ses(2.32f, "vurus"); Ses(2.68f, "vurus");
             Ses(3.34f, "nal"); Ses(3.78f, "nal");
             Ses(8.2f, "nal"); Ses(8.65f, "nal"); Ses(27.9f, "metal");
         }
@@ -797,34 +784,6 @@ public partial class HikayeAcilisSinematigi : Control
             }
             foreach (var (an, ad) in _bolumPlani.Sesler) Ses(an, ad);
         }
-    }
-
-    private void OrtamSesiniAyarla()
-    {
-        float duzey = Akis(0, .6f) * (1 - Akis(Sure - .9f, Sure));
-        float kesim = KurulusKesimleri[^1];
-        float yagmur = KurulusSahnesi ? Akis(kesim - .45f, kesim + .45f) : BosEyerSahnesi ? 1 : 0;
-        _sesler["ruzgar"].VolumeDb = -14 + Mathf.LinearToDb(Mathf.Max(.001f, duzey * (1 - yagmur)));
-        _sesler["yagmur"].VolumeDb = -14 + Mathf.LinearToDb(Mathf.Max(.001f, duzey * yagmur));
-    }
-
-    private void SesleriKur()
-    {
-        string[] sesler = ["ruzgar", "yagmur", "nefes", "nal", "kapi", "metal", "kisneme", "yazi", "kopuz", "tas"];
-        if (_sahneId == "ch05_s07") sesler = [..sesler, "ayak", "kagit"];
-        if (_kolProvasi == KolProvaSahnesi.Mektup) sesler = [..sesler, "kagit"];
-        foreach (string ad in sesler)
-        {
-            bool ortam = ad is "ruzgar" or "yagmur";
-            var akis = GD.Load<AudioStreamWav>($"res://Assets/hikaye/acilis/{ad}.wav");
-            if (ortam)
-            {
-                akis.LoopEnd = (int)Math.Round(akis.GetLength() * akis.MixRate);
-                akis.LoopMode = AudioStreamWav.LoopModeEnum.Forward;
-            }
-            var ses = new AudioStreamPlayer { Stream = akis, VolumeDb = ortam ? -14 : ad == "yazi" ? -20 : -10 };
-            _sesler.Add(ad, ses);
-            AddChild(ses);
-        }
+        foreach (var (an, ad) in SahneIsaretleri(_sahneId)) Ses(an, ad);
     }
 }

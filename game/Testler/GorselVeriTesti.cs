@@ -2,6 +2,8 @@ using Godot;
 using Krallik;
 using System;
 using System.Linq;
+using System.Text.RegularExpressions;
+using System.Text.Json.Nodes;
 
 /// <summary>Her rolün portresi ve mekânı var; harita verisi geçerli; bozuk mekân verisi reddedilir.</summary>
 public partial class GorselVeriTesti : Node
@@ -29,9 +31,27 @@ public partial class GorselVeriTesti : Node
                 Dogrula(ResourceLoader.Exists(KarakterGorselleri.PortreYolu(rol)), $"{rol} rolünün portresi yok.");
                 Dogrula(KarakterGorselleri.Mekanlar.ContainsKey(rol) && ResourceLoader.Exists(KarakterGorselleri.MekanYolu(rol)), $"{rol} rolünün mekânı yok.");
             }
-            Dogrula(KarakterGorselleri.Portreler.Keys.All(roller.Contains), "Portre eşlemesinde temada olmayan rol var.");
-            foreach (var h in Enum.GetValues<Hukumdar>())
-                Dogrula(ResourceLoader.Exists(KarakterGorselleri.HukumdarYolu(h)), $"{h} tahtta oturan çizimi yok.");
+            var ciftRoller = tema.Karakterler.Where(r => r.Cinsiyet == "Çift").Select(r => r.Anahtar).ToHashSet();
+            Dogrula(KarakterGorselleri.Portreler.Keys.All(k => roller.Contains(k) ||
+                    k.EndsWith("_kadin", StringComparison.Ordinal) && ciftRoller.Contains(k[..^"_kadin".Length])),
+                "Portre eşlemesinde temada olmayan rol ya da çift olmayan role kadın çizimi var.");
+            foreach (var rol in ciftRoller)
+            {
+                string kadin = KarakterGorselleri.PortreYolu(rol, rol + "_kadin");
+                Dogrula(ResourceLoader.Exists(kadin) && kadin != KarakterGorselleri.PortreYolu(rol, rol + "_erkek"),
+                    $"{rol}: çift rolün ayrı kadın çizimi yok.");
+            }
+            int tamBoy = 0;
+            foreach (var yol in KarakterGorselleri.Portreler.Values.Select(ad => KarakterGorselleri.KarakterKlasoru + ad + ".svg")
+                         .Append(KarakterGorselleri.HukumdarYolu).Distinct())
+            {
+                Dogrula(TamBoy(yol), $"{yol}: çizim tam boy değil, ayakları yok.");
+                tamBoy++;
+            }
+            tamBoy += HikayeKadrosunuDogrula(roller, ciftRoller);
+            Dogrula(ResourceLoader.Exists(KarakterGorselleri.HukumdarYolu), "Aras Bey'in tahtta oturan çizimi yok.");
+            Dogrula(!ResourceLoader.Exists(KarakterGorselleri.KarakterKlasoru + "hukumdar_hatun.svg"),
+                "Oyunun tek hükümdarı Aras Bey; Hatun hükümdar çizimi kalmamalı.");
             Dogrula(ResourceLoader.Exists(KarakterGorselleri.HaritaYolu), "Harita çizimi yok.");
 
             string json = FileAccess.GetFileAsString("res://Veri/mekanlar.json");
@@ -59,9 +79,50 @@ public partial class GorselVeriTesti : Node
             HataBekle(json.Replace("\"gosterge\": \"ordu\"", "\"gosterge\": \"sans\""), roller);
             HataBekle(json.Replace("\"anahtar\": \"taht_salonu\"", "\"anahtar\": \"carsi\""), roller);
             HataBekle(json.Replace("[0.5, 0.25]", "[0.5, 1.25]"), roller);
-            GD.Print($"GÖRSEL VE VERİ TESTİ BAŞARILI: {_kontrol} kontrol; 23 portre, 2 hükümdar, harita ve mekân verisi.");
+            GD.Print($"GÖRSEL VE VERİ TESTİ BAŞARILI: {_kontrol} kontrol; 23 rol, {ciftRoller.Count} kadın çizimi, " +
+                $"{tamBoy} tam boy çizim, tek hükümdar (Aras Bey), harita ve mekân verisi.");
             GetTree().Quit();
         }
         catch (Exception hata) { GD.PushError(hata.ToString()); GetTree().Quit(1); }
+    }
+
+    /// <summary>Çizim ayaklarıyla birlikte tam boy: iki ayak tabanı yerde (y 104–106).</summary>
+    private static bool TamBoy(string yol)
+    {
+        string svg = FileAccess.GetFileAsString(yol);
+        return Regex.IsMatch(svg, @"<ellipse cx=""-1[0-2]"" cy=""10[4-6]""") && Regex.IsMatch(svg, @"<ellipse cx=""1[0-2]"" cy=""10[4-6]""");
+    }
+
+    /// <summary>
+    /// Senaryo kadrosu: her kişinin ve sahneye özgü kıyafetin çizimi tam boy; kadın kişi çift rolün erkek çizimini almaz;
+    /// rol çizimi dışında bir çizim yalnızca senaryoya özgü (senaryo_*) olabilir.
+    /// </summary>
+    private int HikayeKadrosunuDogrula(System.Collections.Generic.IReadOnlySet<string> roller,
+        System.Collections.Generic.IReadOnlySet<string> ciftRoller)
+    {
+        const string dizin = "res://Veri/Hikaye/Senaryo/";
+        var varliklar = JsonNode.Parse(FileAccess.GetFileAsString(dizin + "varliklar.json")).AsObject();
+        var kisiler = JsonNode.Parse(FileAccess.GetFileAsString(dizin + "karakterler.json")).AsArray();
+        var portreler = new System.Collections.Generic.HashSet<string>();
+        foreach (var kisi in kisiler)
+        {
+            string id = (string)kisi["id"], rol = (string)kisi["rol"], cinsiyet = (string)kisi["cinsiyet"];
+            string yol = (string)varliklar[(string)kisi["portre"]];
+            portreler.Add(yol);
+            if (rol == null) continue;
+            Dogrula(roller.Contains(rol), $"{id}: senaryo rolü temada yok.");
+            if (cinsiyet == "Kadın" && ciftRoller.Contains(rol))
+                Dogrula(yol == KarakterGorselleri.PortreYolu(rol, rol + "_kadin"), $"{id}: kadın karakter rolün kadın çizimini almalı.");
+            else
+                Dogrula(yol == KarakterGorselleri.PortreYolu(rol) || yol.Contains("/senaryo_", StringComparison.Ordinal),
+                    $"{id}: rol çizimi dışındaki portre senaryoya özgü olmalı.");
+        }
+        foreach (var sahne in JsonNode.Parse(FileAccess.GetFileAsString(dizin + "sahneler.json")).AsArray())
+            foreach (var satir in sahne["satirlar"].AsArray())
+                if ((string)satir["portre"] is { } portre)
+                    portreler.Add((string)varliklar[portre]);
+        foreach (var yol in portreler)
+            Dogrula(ResourceLoader.Exists(yol) && TamBoy(yol), $"{yol}: senaryo portresi tam boy değil.");
+        return portreler.Count;
     }
 }

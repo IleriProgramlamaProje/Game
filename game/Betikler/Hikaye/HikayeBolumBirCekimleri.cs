@@ -27,8 +27,8 @@ public partial class HikayeAcilisSinematigi
         ["ch01_s07"] = Plan(12, [], [6.5f], ["carsi_gun", "divan"],
             ["gokce", "kaya", "demir", "cicek", "cemal", "alper", "aras"], (3f, "metal"), (3.7f, "metal")),
         ["ch01_s08"] = Plan(23, [4, 8, 15, 19], [12], ["saray_onu"],
-            ["eren", "aylin", "aras", "umay", "cemal", "alper", "timur"], (13.2f, "metal")),
-        ["ch01_s08_03"] = Plan(13, [2], [], ["saray_onu"], ["eren", "aras", "selim"]),
+            ["eren_yoksul", "aylin", "aras", "umay", "cemal", "alper", "timur"], (13.2f, "metal")),
+        ["ch01_s08_03"] = Plan(13, [2], [], ["saray_onu"], ["eren_yoksul", "aras", "selim"]),
         ["ch01_s09"] = Plan(38, [4, 7, 10, 16, 18, 21, 23, 28], [12.5f, 26], ["arsiv"],
             ["elif", "aras"], (33.5f, "metal")),
     };
@@ -308,7 +308,7 @@ public partial class HikayeAcilisSinematigi
         Kisi("timur", 436, 478, 123, new Color("aa9690"));
         Kisi("aylin", 114, 507, 143);
         float ekmegiUzat = Jest(7.5f, 9.7f, 11.3f, 13.7f);
-        var eren = Oyuncu("eren", 226, 530, 167, sag: new(new Vector2(279, 468), .44f + .54f * ekmegiUzat, Vector2.Right));
+        var eren = Oyuncu("eren_yoksul", 226, 530, 167, sag: new(new Vector2(279, 468), .44f + .54f * ekmegiUzat, Vector2.Right));
         if (Zaman < 12)
             Oyuncu("umay", 324, 524, 171, sol: new(eren.Sag.Bilek, Jest(1.8f, 3.8f, 6.7f, 8), Vector2.Left));
         else
@@ -332,7 +332,7 @@ public partial class HikayeAcilisSinematigi
         float ayril = Akis(8, 12.8f);
         float x = 190 - 142 * ayril, y = 520 - 24 * ayril, boy = 156 - 38 * ayril;
         float selam = _erenRahatladi ? Jest(1.15f, 2.12f, 3.3f, 4.8f) : Jest(1.3f, 2.35f, 4, 5.3f);
-        Oyuncu("eren", x, y, boy, sag: SelamJesti(x, y, boy, selam, 1));
+        Oyuncu("eren_yoksul", x, y, boy, sag: SelamJesti(x, y, boy, selam, 1));
     }
 
     private void Arsiv(Vector2 kok, float oran)

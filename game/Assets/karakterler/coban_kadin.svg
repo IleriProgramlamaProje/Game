@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112">
+  <title>Çoban · kadın</title>
+  <g transform="translate(0 0.00) scale(1)">
+    <g fill="#4A3826"><ellipse cx="-12" cy="104" rx="8" ry="3"/><ellipse cx="12" cy="104" rx="8" ry="3"/></g><path d="M-28 104-21 49Q0 44 21 49L28 104Z" fill="#C9A66B"/><path d="M-26 97H26L27 101H-27Z" fill="#7A5A3A"/><path d="M-23 53Q-12 48-6 49L-8 86H-23ZM23 53Q12 48 6 49L8 86H23Z" fill="#E6DCC6"/><path d="M-6 49-8 86H-23M6 49l2 37h15" stroke="#CDBF9F" stroke-width="2.4" stroke-dasharray="1.6 1.2" fill="none"/>
+    <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#8B6B4A"/>
+    <g class="aksesuar"><path d="M27 108V50q0-9-7-6" fill="none" stroke="#7A5A3A" stroke-width="3" stroke-linecap="round"/></g>
+    <g fill="#D9A67A"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
+    <path d="M-17 50Q-21 22 0 20q21 2 17 30L0 46Z" fill="#5E7A4A"/>
+    <circle cy="38" r="15" fill="#D9A67A"/>
+    <path d="M-12 31q12-6 24 0l-1-3q-11-6-22 0Z" fill="#3B2A24"/>
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+    <path d="M-16 32Q-15 18 0 18q15 0 16 14-6-5-16-5t-16 5Z" fill="#5E7A4A"/><path d="M-15.6 30q15.6-5.5 31.2 0" stroke="#3F5A32" stroke-width="1.4" fill="none"/><path d="M14 30l6 3-4 3Z" fill="#5E7A4A"/>
+  </g>
+</svg>

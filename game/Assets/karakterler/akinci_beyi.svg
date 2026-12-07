@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112"><title>akinci_beyi</title><line x1="30" y1="62" x2="36" y2="106" stroke="#9AA5AE" stroke-width="3"/><line x1="26" y1="64" x2="36" y2="62" stroke="#6B4A2A" stroke-width="3"/><path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#B3392F"/><circle cx="0" cy="38" r="15" fill="#E8B98C"/><circle cx="-5" cy="36" r="1.6" fill="#333"/><circle cx="5" cy="36" r="1.6" fill="#333"/><path d="M-9 44 Q0 39 9 44" fill="none" stroke="#2B1B10" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="0" cy="24" rx="17" ry="10" fill="#4A3322"/><rect x="-17" y="22" width="34" height="5" rx="2" fill="#2E1F14"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112">
+  <title>Akıncı Beyi</title>
+  <g transform="translate(0 0.00) scale(1)">
+    <g fill="#2E1F14"><ellipse cx="-12" cy="104" rx="8" ry="3"/><ellipse cx="12" cy="104" rx="8" ry="3"/></g><path d="M-18 90h11v14h-12ZM7 90h11l1 14H7Z" fill="#2E1F14"/><path d="M-20 82H20L18 101H3L0 92-3 101H-18Z" fill="#4A3424"/><path d="M-24 88-21 53Q0 43 21 53L24 88Z" fill="#7A5232"/><path d="M0 48v40" stroke="#A98357" stroke-width="2"/><path d="M-13 55H13L11.5 67H-11.5Z" fill="#9AA5AE"/><path d="M-13 59h26M-12.5 63h25M0 55v12" stroke="#6E7B7D" stroke-width=".9"/><path d="M-22.29 68H22.29L22.71 73H-22.71Z" fill="#2E1F14"/><path d="M-13 72-30 100" stroke="#6B4A2A" stroke-width="3.2" stroke-linecap="round"/><path d="M-14 69-10 76" stroke="#9AA5AE" stroke-width="2.2"/>
+    <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#7A5232"/>
+    <g fill="#E8B98C"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
+    <circle cy="38" r="15" fill="#E8B98C"/>
+    <path d="M-10.5 41q5.5-4 10.5-1.6 5-2.4 10.5 1.6-3.4 3.4-10.5 1.8-7.1 1.6-10.5-1.8Z" fill="#2B1B10"/>
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+    <path d="M2.6 49.4l3.2 2.8" stroke="#C48A70" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+    <ellipse cy="24" rx="17" ry="10" fill="#4A3322"/><rect x="-17" y="22" width="34" height="5" rx="2" fill="#2E1F14"/>
+  </g>
+</svg>

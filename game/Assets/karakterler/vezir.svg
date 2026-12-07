@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112"><title>vezir</title><path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#2F4A7D"/><circle cx="0" cy="38" r="15" fill="#E8B98C"/><circle cx="-5" cy="37" r="1.6" fill="#333"/><circle cx="5" cy="37" r="1.6" fill="#333"/><path d="M-9 44 Q0 64 9 44 Z" fill="#A8A8A8"/><ellipse cx="0" cy="24" rx="18" ry="9" fill="#F5F1E6"/><rect x="-10" y="8" width="20" height="14" rx="6" fill="#F5F1E6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112">
+  <title>Vezir</title>
+  <g transform="translate(0 0.00) scale(1)">
+    <g fill="#3B2A24"><ellipse cx="-12" cy="104" rx="8" ry="3"/><ellipse cx="12" cy="104" rx="8" ry="3"/></g><path d="M-27 100-21 53Q0 43 21 53L27 100Z" fill="#2F4A7D"/><path d="M-26.3 95H26.3L26.8 99H-26.8Z" fill="#B6A884"/><path d="M-4 49h8l3 50h-14Z" fill="#E9DFC8"/><path d="M-4 49-7 99M4 49l3 50" stroke="#B6A884" stroke-width="1.6" fill="none"/><path d="M-22.66 66H22.66L23.3 71H-23.3Z" fill="#B6A884"/>
+    <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#2F4A7D"/>
+    <g fill="#E8B98C"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
+    <circle cy="38" r="15" fill="#E8B98C"/>
+    <path d="M-12 41q12 5 24 0Q10 60 0 62q-10-2-12-21Z" fill="#A8A8A8"/>
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+    <rect x="-10" y="6" width="20" height="17" rx="6" fill="#F5F1E6"/><ellipse cy="25" rx="18" ry="8.5" fill="#F5F1E6"/><path d="M-15 23q15 6 30 0" stroke="#D8D0BD" stroke-width="1.2" fill="none"/>
+    <g class="aksesuar"><rect x="22.6" y="77.6" width="3.2" height="2.6" rx=".6" fill="#C9A24A" stroke="#7A5A20" stroke-width=".5"/></g>
+  </g>
+</svg>

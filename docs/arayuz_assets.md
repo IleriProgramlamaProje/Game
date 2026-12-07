@@ -6,7 +6,7 @@ Kullanıcının sağladığı 104 PNG'lik UI paketi, mevcut Godot oyununun dört
 
 - Lacivert kumaş zeminin süssüz iç bölgesi sahnede `AtlasTexture` ile seçilip düşük opaklıkta döşenir; kaynak PNG değiştirilmez.
 - Oyun adı altın çerçeveli lacivert bantta; kart, açılış anlatısı, sonuç ve son metinleri parşömen üzerinde koyu mürekkeple gösterilir. Okuma alanlarının kenar boşlukları köşe süslerinden ayrılır.
-- Normal düğmeler lacivert; Beyim/Hatunum, Devam Et, Tekrar Oyna ve menüdeki Yeni Oyun bordo stildedir. Hover/basılı/pasif/klavye odağı ayrı stillere sahiptir. (7 Kasım: karar düğmeleri kaldırıldı; karar sürükleme veya ← → Enter ile verilir.)
+- Normal düğmeler lacivert; Tahta Çık, Devam Et, Tekrar Oyna ve menüdeki Yeni Oyun bordo stildedir. Hover/basılı/pasif/klavye odağı ayrı stillere sahiptir. (7 Kasım: karar düğmeleri kaldırıldı; karar sürükleme veya ← → Enter ile verilir.)
 - Yönetim, Halk, Para ve Ordu için paketteki bina, halk, akçe ve kılıç ikonları kullanılır. Değerler metinle ve gerçek dolum çubuklarıyla gösterilir; hazır doluluk resimleri kullanılmaz. İkonlar giriş yakalamaz.
 - Noto Serif Regular/Bold yazı tipleri ve oklar/eksi için DejaVu Sans yedeği uygulamayla paketlenir; sistem fontuna bağlılık kurulmaz. Kaynak ve lisans dosyaları `fonts/` altındadır.
 - Sürüklenen kartın odağı, parşömen üzerinde görülebilen koyu bir çizgiyle işaretlenir. Kartı kaydırma, çoklu dokunma engeli ve klavye kararları aynı akışta kalır.
@@ -44,7 +44,7 @@ Dikkat: kart çerçevesi dosya numaraları atlastaki sırayla aynı değildir; `
 
 Oyun dikeydir, temel boyut 360×640 (telefonda mantıksal ekran ~360×800). Gerçek telefon denemesinden sonra:
 
-- Oyun ekranında başlık bandı yalnız hükümdar seçiminde görünür. Oyunda yer karta, son ekranında iki düğmeye kalır.
+- Oyun ekranında başlık bandı yalnız açılışta (Tahta Çık) görünür. Oyunda yer karta, son ekranında iki düğmeye kalır.
 - Kart, sayaç ve göstergelerle birlikte sığacak kadar küçülür; en fazla %75'e iner, daha uzun kartta sayfa kayar.
 - Telefonda kaydırma alanları kamera deliğinin altından başlar; zemin tam ekrandır.
 - Kartın altındaki klavye ipucu telefonda gizlenir.
@@ -90,7 +90,7 @@ Paketin 97 parçasından hâlâ kullanılmayanlar, sonraki işler için:
 
 Kart kaydırma kaldırıldı; oyun ekranı artık bir sahnedir. Oyun mantığı (`OyunYoneticisi`: kart, karar, sonuç, son, kayıt) değişmedi.
 
-- **Taht salonu:** `taht_salonu.svg` önünde seçilen hükümdar tahtta oturur (`karakterler/hukumdar_bey.svg`, `hukumdar_hatun.svg`). Kartın konuşanı sağdan yürüyerek gelir, tahtın önünde durur; sıradaki kartta çıkıp yenisi gelir.
+- **Taht salonu:** `taht_salonu.svg` önünde hükümdar Aras Bey tahtta oturur (`karakterler/hukumdar_bey.svg`; 6 Aralık'a kadar Hatun seçeneği de vardı). Kartın konuşanı sağdan yürüyerek gelir, tahtın önünde durur; sıradaki kartta çıkıp yenisi gelir.
 - **Konuşma kutusu** (`DiyalogKutusu`): parşömen kutu, lacivert isim plakası. Söz harf harf akar; kutuya dokunmak, tıklamak ya da Enter tamamlar. Altı satırı aşan söz sayfalara bölünür (▼ işareti). Söz bitince iki seçenek açılır, altlarında etkilenen göstergeler ▲ ▼ ile yazar. Sonuç aynı kutuda anlatılır, altında sayısal etkiler ve Devam Et vardır.
 - **Harita** (`harita/krallik_haritasi.svg`, `KrallikHaritasi`): üstten bakışlı krallık; saray, hazine, kale, çarşı, kervansaray, köy. Ok tuşları mekândan mekâna atlar, Enter ya da dokunma girer. Göstergesi uçta (0–15 ya da 85–100) olan mekânın adı bordo zemindedir.
 - **Mekânlar:** `Veri/mekanlar.json` her mekânın sözcüsünü, göstergesini ve beş aralık için durum cümlesini tutar (kale → ordu, köy → halk, hazine ve çarşı → para, kervansaray → yönetim). Mekânda sözcü ve oranın diğer karakterleri durur; çizim çöküşte soluk, taşkınlıkta sıcak tonlanır. Kartlar yalnız taht salonunda gelir.
@@ -107,3 +107,53 @@ Kart kaydırma kaldırıldı; oyun ekranı artık bir sahnedir. Oyun mantığı 
 
 - Kartın metin alanı sabit yüksekliktedir: telefonda 8 satır, daha geniş kartta genişliğe göre en az 4 satır. Eylem alanı da her kartta 100 birimdir; böylece kart söz, sonuç ve mekân kartında aynı boydadır. Destedeki bütün sözler ve sonuçlar telefonda tek sayfaya sığar (H1 testi 1800 metni dener); sığmayan söz eşit sayfalara bölünür.
 - Sahnenin görünür alanı istatistik çubuğunun altından kartın üstüne kadardır ve yalnız ekran boyundan hesaplanır: dokunma, kaydırma, sayfa geçişi ya da açılan istatistikler sahneyi büyütüp küçültmez. Ayrıntılı istatistikler yarı saydam lacivert kutuda sahnenin üstüne açılır.
+
+## 6 Aralık · Tam boy kadro ve çift rol çizimleri
+
+23 rol portresinin gövdesi alttan kesikti; hepsi senaryo portreleriyle aynı tam boy kalıba geçti (ayaklar, kuşak, kollar, eller). Çizimler [tam boy portre aracıyla](../araclar/sinematik/rol_portrelerini_ciz.py) üretilir; aynı araç sinematik atlasın tanıdığı parçaları ve elde taşınan eşyaları işaretler.
+
+| Rol (tema.json) | Erkek / tek çizim | Kadın çizimi (`rol_kadin`) |
+| --- | --- | --- |
+| baskatip, elci, ciftci, ozan, coban, hanci, tuccar | aynı adlı çizim | aynı adın `_kadin` sürümü |
+| gozcu_basi | `gozcu_basi` (yüzü açık kukuleta) | `gozcu_basi_kadin` |
+| hekim | `bas_hekim` | `bas_hekim_kadin` |
+| dervis | `dervis` (sikke, yamalı hırka, keşkül, ahşap asa) | — |
+| saray_hatun | `valide_hatun` (hotozlu) | — |
+
+- "Çift" rollerde oturumun kadın kimliği `rol_kadin`, erkek kimliği rol çizimini alır. `casusbasi` ve `kam_ata` çizimleri kaldırıldı.
+- Senaryoda kadın karakterler kendi rollerinin kadın çizimiyle konuşur. Selcen'in kendi tam boy çizimi (`senaryo_selcen`) gençlik hâliyle aynı yüz ve renklerdedir; kolyesi büyük ve okunur. Eren sade yolcu giysisindedir, I.08'de `senaryo_eren_yoksul`, VI.03'te Selim `senaryo_selim_sanik` ile görünür.
+- Küçük düzeltmeler: Batur'un sakalına ve şakaklarına kır girdi, Orhan tacı yerine sorguçlu sarık taşır. Soytarı yerel külahlı, Ahi ustası beyaz ahi külahlı, demirci keçe börklüdür. Taht salonu ve mahkeme pencerelerinde haç biçimli kayıtlar düz dikmelere döndü.
+- Oyunun tek hükümdarı Aras Bey. Klasik moddaki Beyim/Hatunum seçimi ve `hukumdar_hatun.svg` kaldırıldı: açılışta tek **ARAS BEY · Tahta Çık** düğmesi var, kartlar hep "Beyim" diye seslenir. Eski kayıtlardaki `hukumdar` alanı okunur ve yok sayılır; Hatun seçilmiş kayıtlar da Aras Bey'in oyunu olarak açılır. Selcen Hatun, Narin Hatun ve divandaki Saray Hatun rolü değişmedi.
+- **Karakter rehberine uyum** (BUYRUK_Karakterler_v0.1): renk, saç ve kıyafetler rehberdeki tariflere çekildi; rolün kadın ve erkek çizimi aynı renkleri paylaşır. Rehber ile senaryo ayrıştığında senaryo geçerlidir: Selcen'in kolyesi rehberde ince, senaryoda hikâyenin ana nesnesi olan ağır kolyedir ve öyle kaldı. Göz renkleri bu ölçekte çizilmez (sinematikte göz ortak animasyonla çizilir).
+
+  | Karakter | Değişiklik |
+  | --- | --- |
+  | Aras | Sağ kaşında çocukluktan kalma küçük yara izi (`hukumdar_bey`, genç ve yolcu hâlleri) |
+  | Selcen · Saray Hatun | Zümrüt yeşili ve altın, uzun kestane saç, açık ten (`senaryo_selcen`, `senaryo_selcen_genc`, `valide_hatun`) |
+  | Ahu | Koyu kırmızı giysi, gümüş süsler (üç yaş hâli) |
+  | Narin | Gümüş işlemeli koyu giysi |
+  | Togan | Sade asker giysisi (kısa üstlük, kayış, kılıç), açık kahverengi saç; börk kalktı. Artık üreticide çiziliyor |
+  | İdris | Sade kahverengi kaftan, kısa kır sakal |
+  | Suna | Açık mavi ve gümüş işlemeli giysi, siyah örgü |
+  | Timur | Yeşil Selcen, Turgut ve Mahmud'a kaldığı için koyu kaftan; kürk yaka ve kemer duruyor |
+  | Cemal | Külahın altından dağınık kahverengi saç |
+  | Alper | Deri ve metal zırh, gür bıyık, çenede yara izi |
+  | Sungur | Gri kısa sakal, sol yanakta yara, koyu pelerin |
+  | Aylin | Hafif deri zırh, kapüşon altında kısa koyu saç (örgü kalktı) |
+  | Turgut | Koyu yeşil kaftan, kestane sakal, güneşten esmer ten |
+  | Korkut | Kırışık alın, kısa ahşap baston |
+  | Yunus | Uzun gri sakal, ahşap asa (tespih yerine) |
+  | Gökçe | Toprak renkli giysi, örgülü kahverengi saç |
+  | Umay | Krem giysi, kuşakta bitki keseleri |
+  | Deniz | Mavi giysi, omuza inen dalgalı siyah saç (yaşlı hâli de mavi) |
+  | Kaya | Koyun postu yelek, dağınık siyah saç; şapka kalktı |
+  | Kemal | Koyu bordo kaftan, kısa sakal |
+  | Mahmud | Sade koyu yeşil giysi, beyaz sakal |
+  | Savcı | Deri yolculuk giysisi, kısa koyu sakal, esmer ten |
+  | Demir | Kısa siyah sakal, ellerde yanık izi |
+  | Çiçek | Kestane saç |
+  | Leyla | Mor giysi, siyah saç, kolye ve iki küpe |
+  | Selim, Elif | Mühür yüzüğü; mürekkep lekeli parmaklar |
+
+  Sinematik atlas, kart portreleri, kol provası gövdeleri ve `oyuncu_govdeleri.json` aynı araçlarla yeniden üretildi; yeni sakallılar (Kemal, Mahmud, Savcı, Demir, Sungur) sakal oyuğu ve dudak rengi listelerine eklendi.
+- `GorselVeriTesti` her çizimin tam boy olduğunu, her çift rolün ayrı kadın çizimini ve senaryodaki kadın karakterlerin erkek rol çizimi almadığını denetler. Görsel değişiklik paketlere `onceki_gorsel_hash` ile işlendi; eski kayıtlar açılmaya devam eder.

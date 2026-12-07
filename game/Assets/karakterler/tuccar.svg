@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112"><title>tuccar</title><path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#2A7F62"/><line x1="-9" y1="50" x2="-12" y2="104" stroke="#E6B422" stroke-width="2"/><line x1="0" y1="48" x2="0" y2="104" stroke="#E6B422" stroke-width="2"/><line x1="9" y1="50" x2="12" y2="104" stroke="#E6B422" stroke-width="2"/><path d="M-31 80 Q-33 97 -21 97 Q-9 97 -11 80 Z" fill="#8E2F4E"/><rect x="-25" y="76" width="8" height="5" fill="#E6B422"/><circle cx="0" cy="38" r="15" fill="#D9A67A"/><circle cx="-5" cy="37" r="1.6" fill="#333"/><circle cx="5" cy="37" r="1.6" fill="#333"/><path d="M-6 45 Q0 49 6 45" fill="none" stroke="#7A3A2A" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="0" cy="24" rx="18" ry="10" fill="#E9D8A6" stroke="#C9B47E" stroke-width="1"/><circle cx="0" cy="21" r="2.5" fill="#B3392F"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112">
+  <title>Tüccar</title>
+  <g transform="translate(0 0.00) scale(1)">
+    <g fill="#3B2A24"><ellipse cx="-12" cy="104" rx="8" ry="3"/><ellipse cx="12" cy="104" rx="8" ry="3"/></g><path d="M-18 90h11v14h-12ZM7 90h11l1 14H7Z" fill="#3B2A24"/><path d="M-27 100-21 53Q0 43 21 53L27 100Z" fill="#5E3A7E"/><path d="M-26.3 95H26.3L26.8 99H-26.8Z" fill="#D4AD63"/><path d="M-9 50-12 99M0 48v51M9 50l3 49" stroke="#E6B422" stroke-width="2" fill="none"/><path d="M-22.91 68H22.91L23.55 73H-23.55Z" fill="#3E2456"/>
+    <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#5E3A7E"/>
+    <g fill="#D9A67A"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
+    <circle cy="38" r="15" fill="#D9A67A"/>
+    <path d="M-8.5 42.6q4.5-2.6 8.5-.6 4-2 8.5.6-3 2.4-8.5.9-5.5 1.5-8.5-.9Z" fill="#3B2A1A"/>
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+    <ellipse cx="0" cy="24" rx="18" ry="10" fill="#E9D8A6" stroke="#C9B47E" stroke-width="1"/><circle cx="0" cy="21" r="2.5" fill="#B3392F"/>
+    <g class="aksesuar"><path d="M-31 80Q-33 97-21 97Q-9 97-11 80Z" fill="#8E2F4E"/><rect x="-25" y="76" width="8" height="5" fill="#E6B422"/></g>
+  </g>
+</svg>

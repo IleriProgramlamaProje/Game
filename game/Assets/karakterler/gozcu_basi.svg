@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112">
+  <title>Gözcü Başı</title>
+  <g transform="translate(0 0.00) scale(1)">
+    <g fill="#23262D"><ellipse cx="-12" cy="104" rx="8" ry="3"/><ellipse cx="12" cy="104" rx="8" ry="3"/></g><path d="M-18 90h11v14h-12ZM7 90h11l1 14H7Z" fill="#23262D"/><path d="M-20 82H20L18 101H3L0 92-3 101H-18Z" fill="#2B2F38"/><path d="M-24 88-21 53Q0 43 21 53L24 88Z" fill="#5A4636"/><path d="M-12 56v14M12 56v14" stroke="#3B2A1E" stroke-width=".8" stroke-dasharray="1.4 1"/><path d="M-22.29 68H22.29L22.71 73H-22.71Z" fill="#3B2A1E"/><path d="M9 72l5 10" stroke="#9AA5AE" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#5A4636"/>
+    <g fill="#E0B088"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
+    <path d="M-20 54Q-24 15 0 14q24 1 20 40L0 50Z" fill="#2B2F38"/>
+    <circle cy="38" r="15" fill="#E0B088"/>
+    <path d="M-8.5 42.6q4.5-2.6 8.5-.6 4-2 8.5.6-3 2.4-8.5.9-5.5 1.5-8.5-.9Z" fill="#3B2A24"/>
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+    <path d="M-17 37Q-17 19 0 19q17 0 17 18-4-10-17-10t-17 10Z" fill="#2B2F38"/>
+  </g>
+</svg>

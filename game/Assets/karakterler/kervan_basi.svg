@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112"><title>kervan_basi</title><path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#D9822B"/><circle cx="0" cy="38" r="15" fill="#D9A67A"/><circle cx="-5" cy="38" r="1.6" fill="#333"/><circle cx="5" cy="38" r="1.6" fill="#333"/><path d="M-6 45 Q0 49 6 45" fill="none" stroke="#7A3A2A" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="0" cy="25" rx="17" ry="9" fill="#2A9D8F"/><path d="M10 30 L22 50 L12 46 Z" fill="#2A9D8F"/><circle cx="-20" cy="90" r="9" fill="#8A6A3A"/><rect x="-24" y="78" width="8" height="5" fill="#8A6A3A"/><circle cx="-20" cy="90" r="3.5" fill="#E6B422"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112">
+  <title>Kervan Başı</title>
+  <g transform="translate(0 0.00) scale(1)">
+    <g fill="#3B2A24"><ellipse cx="-12" cy="104" rx="8" ry="3"/><ellipse cx="12" cy="104" rx="8" ry="3"/></g><path d="M-18 90h11v14h-12ZM7 90h11l1 14H7Z" fill="#3B2A24"/><path d="M-26 94-21 53Q0 43 21 53L26 94 19 102H-19Z" fill="#8A5A34"/><path d="M-24 87H24L25 91H-25Z" fill="#5A3A22"/><path d="M0 48v46" stroke="#6B4426" stroke-width="2"/><path d="M-23.07 70H23.07L23.68 75H-23.68Z" fill="#4A3020"/><rect x="-18" y="73" width="6" height="4" fill="#8A6A3A"/><circle cx="-15" cy="80" r="5" fill="#8A6A3A"/><circle cx="-15" cy="80" r="2" fill="#E6B422"/>
+    <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#8A5A34"/>
+    <g fill="#C99068"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
+    <circle cy="38" r="15" fill="#C99068"/>
+    <path d="M-12 41q12 5 24 0Q10 53 0 55q-10-2-12-14Z" fill="#2E2018"/>
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <path d="M-4 45q4 3 8 0" stroke="#783F34" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+    <ellipse cx="0" cy="25" rx="17" ry="9" fill="#2A9D8F"/><path d="M10 30 L20 48 L12 45 Z" fill="#2A9D8F"/>
+  </g>
+</svg>

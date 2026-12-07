@@ -1,0 +1,2720 @@
+{
+ "aciklama": "Ortam sesleri: sinematikler ve kart, mekân ve klasik oyun ekranları. Ayrıntı: docs/ses_tasarimi.md. Katmanlar res://Assets/hikaye/ses/katman/{ad}.ogg, olaylar res://Assets/hikaye/ses/olay/{ad}_{n}.ogg.",
+ "gecis_suresi": 1.2,
+ "hatira": {
+  "db": -5,
+  "kesim_hz": 2400
+ },
+ "hava": {
+  "yagmur": {
+   "dis": {
+    "ad": "yagmur",
+    "db": -6
+   },
+   "ic": {
+    "ad": "yagmur_ic",
+    "db": -9
+   }
+  },
+  "damla": {
+   "dis": {
+    "ad": "damla",
+    "db": -9
+   }
+  }
+ },
+ "kargasa": {
+  "ad": "uzak_kargasa",
+  "db": -12
+ },
+ "takma_adlar": {
+  "cinar": "vadi"
+ },
+ "mekanlar": {
+  "taht_salonu": "divan",
+  "koy_tarla": "koy",
+  "kale_surlari": "kaleler",
+  "hazine_odasi": "hazine_odasi",
+  "carsi": "carsi_gun",
+  "kervansaray": "kervansaray"
+ },
+ "kart_ortami": {
+  "db": -5,
+  "aralik_carpani": 1.5
+ },
+ "ortamlar": {
+  "vadi": {
+   "dis": true,
+   "katmanlar": [
+    {
+     "ad": "yaprak",
+     "db": -7
+    },
+    {
+     "ad": "dere",
+     "db": -12
+    },
+    {
+     "ad": "ruzgar_hafif",
+     "db": -11
+    },
+    {
+     "ad": "kus_gun",
+     "db": -9,
+     "vakit": [
+      "gun",
+      "aksam"
+     ]
+    },
+    {
+     "ad": "kus_safak",
+     "db": -8,
+     "vakit": [
+      "safak"
+     ]
+    },
+    {
+     "ad": "cirlak",
+     "db": -10,
+     "vakit": [
+      "gece"
+     ]
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "kus_karatavuk",
+     "db": -14,
+     "aralik": [
+      6,
+      14
+     ],
+     "vakit": [
+      "gun",
+      "safak",
+      "aksam"
+     ]
+    },
+    {
+     "ad": "guguk",
+     "db": -20,
+     "aralik": [
+      18,
+      40
+     ],
+     "vakit": [
+      "gun"
+     ]
+    },
+    {
+     "ad": "kumru",
+     "db": -18,
+     "aralik": [
+      14,
+      30
+     ],
+     "vakit": [
+      "gun",
+      "aksam"
+     ]
+    },
+    {
+     "ad": "ari",
+     "db": -20,
+     "aralik": [
+      12,
+      28
+     ],
+     "vakit": [
+      "gun"
+     ]
+    },
+    {
+     "ad": "atmaca",
+     "db": -22,
+     "aralik": [
+      30,
+      60
+     ],
+     "vakit": [
+      "gun"
+     ]
+    },
+    {
+     "ad": "baykus",
+     "db": -20,
+     "aralik": [
+      20,
+      40
+     ],
+     "vakit": [
+      "gece"
+     ]
+    }
+   ]
+  },
+  "kaleler": {
+   "dis": true,
+   "katmanlar": [
+    {
+     "ad": "ruzgar_sert",
+     "db": -6
+    },
+    {
+     "ad": "bayrak",
+     "db": -9
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "atmaca",
+     "db": -18,
+     "aralik": [
+      10,
+      20
+     ]
+    },
+    {
+     "ad": "zirh",
+     "db": -20,
+     "aralik": [
+      8,
+      16
+     ]
+    }
+   ]
+  },
+  "gecit": {
+   "dis": true,
+   "katmanlar": [
+    {
+     "ad": "ruzgar_sert",
+     "db": -6
+    },
+    {
+     "ad": "kervan",
+     "db": -11
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "atmaca",
+     "db": -18,
+     "aralik": [
+      12,
+      24
+     ]
+    },
+    {
+     "ad": "at_horlama",
+     "db": -18,
+     "aralik": [
+      8,
+      16
+     ]
+    }
+   ]
+  },
+  "koy": {
+   "dis": true,
+   "katmanlar": [
+    {
+     "ad": "cesme",
+     "db": -11
+    },
+    {
+     "ad": "koyun_canlari",
+     "db": -10,
+     "vakit": [
+      "gun",
+      "aksam",
+      "safak"
+     ]
+    },
+    {
+     "ad": "ruzgar_hafif",
+     "db": -12
+    },
+    {
+     "ad": "kus_gun",
+     "db": -12,
+     "vakit": [
+      "gun",
+      "safak"
+     ]
+    },
+    {
+     "ad": "cirlak",
+     "db": -10,
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "horoz",
+     "db": -18,
+     "aralik": [
+      20,
+      45
+     ],
+     "vakit": [
+      "safak",
+      "gun"
+     ]
+    },
+    {
+     "ad": "kopek",
+     "db": -20,
+     "aralik": [
+      14,
+      30
+     ]
+    },
+    {
+     "ad": "koyun",
+     "db": -17,
+     "aralik": [
+      10,
+      22
+     ],
+     "vakit": [
+      "gun",
+      "aksam",
+      "safak"
+     ]
+    },
+    {
+     "ad": "tavuk",
+     "db": -18,
+     "aralik": [
+      9,
+      20
+     ],
+     "vakit": [
+      "gun"
+     ]
+    },
+    {
+     "ad": "cekic",
+     "db": -18,
+     "aralik": [
+      7,
+      15
+     ],
+     "vakit": [
+      "gun",
+      "safak"
+     ]
+    },
+    {
+     "ad": "koruk",
+     "db": -20,
+     "aralik": [
+      16,
+      30
+     ],
+     "vakit": [
+      "gun",
+      "safak"
+     ]
+    }
+   ]
+  },
+  "avlu": {
+   "dis": true,
+   "katmanlar": [
+    {
+     "ad": "ruzgar_hafif",
+     "db": -10
+    },
+    {
+     "ad": "sehir_uzak",
+     "db": -16,
+     "vakit": [
+      "gun",
+      "aksam"
+     ]
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "at_horlama",
+     "db": -15,
+     "aralik": [
+      7,
+      15
+     ]
+    },
+    {
+     "ad": "at_eseleme",
+     "db": -18,
+     "aralik": [
+      9,
+      18
+     ]
+    },
+    {
+     "ad": "kus_serce",
+     "db": -18,
+     "aralik": [
+      8,
+      16
+     ],
+     "vakit": [
+      "gun"
+     ]
+    },
+    {
+     "ad": "kopek",
+     "db": -24,
+     "aralik": [
+      20,
+      40
+     ],
+     "vakit": [
+      "gece"
+     ]
+    }
+   ]
+  },
+  "oda": {
+   "dis": false,
+   "katmanlar": [
+    {
+     "ad": "oda_tonu",
+     "db": -6
+    },
+    {
+     "ad": "ocak",
+     "db": -11,
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    },
+    {
+     "ad": "pencere_gun",
+     "db": -12,
+     "vakit": [
+      "gun"
+     ]
+    },
+    {
+     "ad": "pencere_gece",
+     "db": -11,
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    },
+    {
+     "ad": "kus_safak",
+     "db": -16,
+     "vakit": [
+      "safak"
+     ]
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "odun_cat",
+     "db": -20,
+     "aralik": [
+      9,
+      20
+     ],
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    },
+    {
+     "ad": "tahta_gicirti",
+     "db": -24,
+     "aralik": [
+      18,
+      40
+     ]
+    },
+    {
+     "ad": "kumas",
+     "db": -22,
+     "aralik": [
+      15,
+      30
+     ]
+    }
+   ]
+  },
+  "cenaze": {
+   "dis": true,
+   "katmanlar": [
+    {
+     "ad": "ruzgar_hafif",
+     "db": -8
+    },
+    {
+     "ad": "bayrak",
+     "db": -12
+    },
+    {
+     "ad": "sehir_uzak",
+     "db": -20
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "karga",
+     "db": -16,
+     "aralik": [
+      9,
+      20
+     ]
+    },
+    {
+     "ad": "adim_tas",
+     "db": -20,
+     "aralik": [
+      14,
+      26
+     ]
+    },
+    {
+     "ad": "at_horlama",
+     "db": -20,
+     "aralik": [
+      16,
+      30
+     ]
+    },
+    {
+     "ad": "kumas",
+     "db": -20,
+     "aralik": [
+      10,
+      20
+     ]
+    }
+   ]
+  },
+  "yas_odasi": {
+   "dis": false,
+   "katmanlar": [
+    {
+     "ad": "oda_tonu",
+     "db": -6
+    },
+    {
+     "ad": "ocak",
+     "db": -13
+    },
+    {
+     "ad": "pencere_gun",
+     "db": -14,
+     "vakit": [
+      "gun",
+      "safak"
+     ]
+    },
+    {
+     "ad": "pencere_gece",
+     "db": -12,
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "odun_cat",
+     "db": -22,
+     "aralik": [
+      10,
+      22
+     ]
+    },
+    {
+     "ad": "kumas",
+     "db": -22,
+     "aralik": [
+      12,
+      24
+     ]
+    },
+    {
+     "ad": "tahta_gicirti",
+     "db": -24,
+     "aralik": [
+      20,
+      40
+     ]
+    }
+   ]
+  },
+  "koridor": {
+   "dis": false,
+   "katmanlar": [
+    {
+     "ad": "salon_tonu",
+     "db": -7
+    },
+    {
+     "ad": "mesale",
+     "db": -15,
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    },
+    {
+     "ad": "ruzgar_ic",
+     "db": -14
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "adim_tas",
+     "db": -18,
+     "aralik": [
+      8,
+      16
+     ]
+    },
+    {
+     "ad": "kapi_uzak",
+     "db": -20,
+     "aralik": [
+      14,
+      28
+     ]
+    },
+    {
+     "ad": "zirh",
+     "db": -22,
+     "aralik": [
+      16,
+      30
+     ]
+    }
+   ]
+  },
+  "divan": {
+   "dis": false,
+   "katmanlar": [
+    {
+     "ad": "salon_tonu",
+     "db": -6
+    },
+    {
+     "ad": "fisilti",
+     "db": -10
+    },
+    {
+     "ad": "mesale",
+     "db": -16,
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    },
+    {
+     "ad": "pencere_gun",
+     "db": -18,
+     "vakit": [
+      "gun"
+     ]
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "kagit",
+     "db": -18,
+     "aralik": [
+      6,
+      14
+     ]
+    },
+    {
+     "ad": "kumas",
+     "db": -20,
+     "aralik": [
+      8,
+      16
+     ]
+    },
+    {
+     "ad": "oksuruk",
+     "db": -22,
+     "aralik": [
+      15,
+      32
+     ]
+    },
+    {
+     "ad": "adim_tas",
+     "db": -22,
+     "aralik": [
+      18,
+      34
+     ]
+    },
+    {
+     "ad": "zirh",
+     "db": -24,
+     "aralik": [
+      20,
+      40
+     ]
+    }
+   ]
+  },
+  "sofra": {
+   "dis": false,
+   "katmanlar": [
+    {
+     "ad": "oda_tonu",
+     "db": -7
+    },
+    {
+     "ad": "ocak",
+     "db": -9
+    },
+    {
+     "ad": "pencere_gece",
+     "db": -14,
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    },
+    {
+     "ad": "pencere_gun",
+     "db": -15,
+     "vakit": [
+      "gun"
+     ]
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "fincan",
+     "db": -18,
+     "aralik": [
+      6,
+      14
+     ]
+    },
+    {
+     "ad": "kase",
+     "db": -19,
+     "aralik": [
+      12,
+      24
+     ]
+    },
+    {
+     "ad": "su_dok",
+     "db": -21,
+     "aralik": [
+      20,
+      40
+     ]
+    },
+    {
+     "ad": "odun_cat",
+     "db": -20,
+     "aralik": [
+      10,
+      20
+     ]
+    },
+    {
+     "ad": "kandil_cit",
+     "db": -24,
+     "aralik": [
+      16,
+      30
+     ],
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    }
+   ]
+  },
+  "kabul": {
+   "dis": false,
+   "katmanlar": [
+    {
+     "ad": "oda_tonu",
+     "db": -6
+    },
+    {
+     "ad": "pencere_gun",
+     "db": -12,
+     "vakit": [
+      "gun",
+      "safak"
+     ]
+    },
+    {
+     "ad": "ocak",
+     "db": -13,
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    },
+    {
+     "ad": "pencere_gece",
+     "db": -13,
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "kagit",
+     "db": -20,
+     "aralik": [
+      10,
+      20
+     ]
+    },
+    {
+     "ad": "kumas",
+     "db": -21,
+     "aralik": [
+      12,
+      22
+     ]
+    },
+    {
+     "ad": "fincan",
+     "db": -22,
+     "aralik": [
+      18,
+      36
+     ]
+    }
+   ]
+  },
+  "carsi_gun": {
+   "dis": true,
+   "katmanlar": [
+    {
+     "ad": "carsi",
+     "db": -6
+    },
+    {
+     "ad": "bakirci",
+     "db": -12,
+     "vakit": [
+      "gun",
+      "safak"
+     ]
+    },
+    {
+     "ad": "sehir_uzak",
+     "db": -14
+    },
+    {
+     "ad": "ruzgar_hafif",
+     "db": -16
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "kus_serce",
+     "db": -18,
+     "aralik": [
+      8,
+      16
+     ],
+     "vakit": [
+      "gun",
+      "safak"
+     ]
+    },
+    {
+     "ad": "terazi",
+     "db": -19,
+     "aralik": [
+      10,
+      22
+     ]
+    },
+    {
+     "ad": "tekerlek",
+     "db": -18,
+     "aralik": [
+      16,
+      32
+     ]
+    },
+    {
+     "ad": "tavuk",
+     "db": -20,
+     "aralik": [
+      18,
+      34
+     ],
+     "vakit": [
+      "gun",
+      "safak"
+     ]
+    },
+    {
+     "ad": "can_tek",
+     "db": -20,
+     "aralik": [
+      20,
+      40
+     ]
+    },
+    {
+     "ad": "kopek",
+     "db": -22,
+     "aralik": [
+      22,
+      44
+     ]
+    }
+   ]
+  },
+  "saray_onu": {
+   "dis": true,
+   "katmanlar": [
+    {
+     "ad": "sehir_uzak",
+     "db": -9
+    },
+    {
+     "ad": "bayrak",
+     "db": -12
+    },
+    {
+     "ad": "ruzgar_hafif",
+     "db": -12
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "zirh",
+     "db": -18,
+     "aralik": [
+      7,
+      15
+     ]
+    },
+    {
+     "ad": "at_horlama",
+     "db": -18,
+     "aralik": [
+      10,
+      20
+     ]
+    },
+    {
+     "ad": "kus_serce",
+     "db": -19,
+     "aralik": [
+      9,
+      18
+     ],
+     "vakit": [
+      "gun",
+      "safak"
+     ]
+    },
+    {
+     "ad": "kirlangic",
+     "db": -21,
+     "aralik": [
+      18,
+      36
+     ],
+     "vakit": [
+      "gun",
+      "aksam"
+     ]
+    },
+    {
+     "ad": "adim_tas",
+     "db": -21,
+     "aralik": [
+      12,
+      24
+     ]
+    }
+   ]
+  },
+  "arsiv": {
+   "dis": false,
+   "katmanlar": [
+    {
+     "ad": "oda_tonu",
+     "db": -5
+    },
+    {
+     "ad": "pencere_gun",
+     "db": -15,
+     "vakit": [
+      "gun",
+      "safak"
+     ]
+    },
+    {
+     "ad": "pencere_gece",
+     "db": -14,
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "kagit",
+     "db": -17,
+     "aralik": [
+      6,
+      12
+     ]
+    },
+    {
+     "ad": "kalem",
+     "db": -18,
+     "aralik": [
+      8,
+      16
+     ]
+    },
+    {
+     "ad": "kandil_cit",
+     "db": -22,
+     "aralik": [
+      10,
+      20
+     ],
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    },
+    {
+     "ad": "tahta_gicirti",
+     "db": -24,
+     "aralik": [
+      18,
+      36
+     ]
+    }
+   ]
+  },
+  "akcay_ovasi": {
+   "dis": true,
+   "katmanlar": [
+    {
+     "ad": "tarla",
+     "db": -8,
+     "vakit": [
+      "gun",
+      "safak",
+      "aksam"
+     ]
+    },
+    {
+     "ad": "ruzgar_hafif",
+     "db": -9
+    },
+    {
+     "ad": "dere",
+     "db": -15
+    },
+    {
+     "ad": "cirlak",
+     "db": -12,
+     "vakit": [
+      "gece"
+     ]
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "kus_karatavuk",
+     "db": -20,
+     "aralik": [
+      12,
+      26
+     ],
+     "vakit": [
+      "gun",
+      "safak"
+     ]
+    },
+    {
+     "ad": "atmaca",
+     "db": -20,
+     "aralik": [
+      20,
+      40
+     ],
+     "vakit": [
+      "gun"
+     ]
+    },
+    {
+     "ad": "at_horlama",
+     "db": -18,
+     "aralik": [
+      14,
+      28
+     ]
+    }
+   ]
+  },
+  "saray_bahcesi": {
+   "dis": true,
+   "katmanlar": [
+    {
+     "ad": "kus_gun",
+     "db": -8,
+     "vakit": [
+      "gun",
+      "aksam",
+      "safak"
+     ]
+    },
+    {
+     "ad": "cesme",
+     "db": -10
+    },
+    {
+     "ad": "yaprak",
+     "db": -11
+    },
+    {
+     "ad": "cirlak",
+     "db": -9,
+     "vakit": [
+      "gece"
+     ]
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "kus_karatavuk",
+     "db": -15,
+     "aralik": [
+      7,
+      15
+     ],
+     "vakit": [
+      "gun",
+      "safak",
+      "aksam"
+     ]
+    },
+    {
+     "ad": "kumru",
+     "db": -17,
+     "aralik": [
+      12,
+      24
+     ],
+     "vakit": [
+      "gun",
+      "aksam"
+     ]
+    },
+    {
+     "ad": "ari",
+     "db": -19,
+     "aralik": [
+      10,
+      20
+     ],
+     "vakit": [
+      "gun"
+     ]
+    },
+    {
+     "ad": "guguk",
+     "db": -21,
+     "aralik": [
+      25,
+      50
+     ],
+     "vakit": [
+      "gun"
+     ]
+    },
+    {
+     "ad": "ishakkusu",
+     "db": -18,
+     "aralik": [
+      6,
+      12
+     ],
+     "vakit": [
+      "gece"
+     ]
+    }
+   ]
+  },
+  "gece_bahcesi": {
+   "dis": true,
+   "katmanlar": [
+    {
+     "ad": "cirlak",
+     "db": -7
+    },
+    {
+     "ad": "cesme",
+     "db": -11
+    },
+    {
+     "ad": "yaprak",
+     "db": -13
+    },
+    {
+     "ad": "kurbaga",
+     "db": -14
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "ishakkusu",
+     "db": -17,
+     "aralik": [
+      4,
+      9
+     ]
+    },
+    {
+     "ad": "baykus",
+     "db": -19,
+     "aralik": [
+      18,
+      36
+     ]
+    },
+    {
+     "ad": "kopek",
+     "db": -24,
+     "aralik": [
+      30,
+      60
+     ]
+    }
+   ]
+  },
+  "dugun": {
+   "dis": true,
+   "katmanlar": [
+    {
+     "ad": "dugun",
+     "db": -5
+    },
+    {
+     "ad": "ruzgar_hafif",
+     "db": -16
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "alkis",
+     "db": -14,
+     "aralik": [
+      10,
+      20
+     ]
+    },
+    {
+     "ad": "kus_serce",
+     "db": -20,
+     "aralik": [
+      12,
+      24
+     ]
+    }
+   ]
+  },
+  "misafir_odasi": {
+   "dis": false,
+   "katmanlar": [
+    {
+     "ad": "oda_tonu",
+     "db": -6
+    },
+    {
+     "ad": "ocak",
+     "db": -12,
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    },
+    {
+     "ad": "pencere_gun",
+     "db": -13,
+     "vakit": [
+      "gun",
+      "safak"
+     ]
+    },
+    {
+     "ad": "pencere_gece",
+     "db": -13,
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "fincan",
+     "db": -21,
+     "aralik": [
+      14,
+      28
+     ]
+    },
+    {
+     "ad": "kumas",
+     "db": -21,
+     "aralik": [
+      12,
+      24
+     ]
+    },
+    {
+     "ad": "odun_cat",
+     "db": -21,
+     "aralik": [
+      12,
+      24
+     ],
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    }
+   ]
+  },
+  "elcilik_odasi": {
+   "dis": false,
+   "katmanlar": [
+    {
+     "ad": "oda_tonu",
+     "db": -6
+    },
+    {
+     "ad": "pencere_gun",
+     "db": -13,
+     "vakit": [
+      "gun",
+      "safak"
+     ]
+    },
+    {
+     "ad": "mesale",
+     "db": -17,
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    },
+    {
+     "ad": "pencere_gece",
+     "db": -14,
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "kagit",
+     "db": -18,
+     "aralik": [
+      8,
+      16
+     ]
+    },
+    {
+     "ad": "kalem",
+     "db": -19,
+     "aralik": [
+      12,
+      24
+     ]
+    },
+    {
+     "ad": "kumas",
+     "db": -21,
+     "aralik": [
+      12,
+      24
+     ]
+    },
+    {
+     "ad": "zirh",
+     "db": -24,
+     "aralik": [
+      20,
+      40
+     ]
+    }
+   ]
+  },
+  "sinir_kapisi": {
+   "dis": true,
+   "katmanlar": [
+    {
+     "ad": "ruzgar_sert",
+     "db": -8
+    },
+    {
+     "ad": "bayrak",
+     "db": -11
+    },
+    {
+     "ad": "kervan",
+     "db": -12
+    },
+    {
+     "ad": "cesme",
+     "db": -16
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "zirh",
+     "db": -18,
+     "aralik": [
+      8,
+      16
+     ]
+    },
+    {
+     "ad": "at_horlama",
+     "db": -18,
+     "aralik": [
+      10,
+      20
+     ]
+    },
+    {
+     "ad": "zincir",
+     "db": -20,
+     "aralik": [
+      20,
+      40
+     ]
+    },
+    {
+     "ad": "atmaca",
+     "db": -20,
+     "aralik": [
+      18,
+      36
+     ]
+    },
+    {
+     "ad": "can_tek",
+     "db": -20,
+     "aralik": [
+      12,
+      24
+     ]
+    }
+   ]
+  },
+  "orhan_odasi": {
+   "dis": false,
+   "katmanlar": [
+    {
+     "ad": "oda_tonu",
+     "db": -6
+    },
+    {
+     "ad": "pencere_gun",
+     "db": -15
+    },
+    {
+     "ad": "ruzgar_ic",
+     "db": -16
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "tahta_gicirti",
+     "db": -20,
+     "aralik": [
+      9,
+      18
+     ]
+    },
+    {
+     "ad": "kepenk",
+     "db": -22,
+     "aralik": [
+      16,
+      32
+     ]
+    }
+   ]
+  },
+  "yamac_alti": {
+   "dis": true,
+   "katmanlar": [
+    {
+     "ad": "damla",
+     "db": -7
+    },
+    {
+     "ad": "ruzgar_hafif",
+     "db": -10
+    },
+    {
+     "ad": "dere",
+     "db": -14
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "at_horlama",
+     "db": -18,
+     "aralik": [
+      10,
+      20
+     ]
+    },
+    {
+     "ad": "karga",
+     "db": -20,
+     "aralik": [
+      16,
+      32
+     ]
+    },
+    {
+     "ad": "at_eseleme",
+     "db": -20,
+     "aralik": [
+      12,
+      24
+     ]
+    }
+   ]
+  },
+  "kale_meclisi": {
+   "dis": false,
+   "katmanlar": [
+    {
+     "ad": "salon_tonu",
+     "db": -7
+    },
+    {
+     "ad": "mesale",
+     "db": -11
+    },
+    {
+     "ad": "ordu",
+     "db": -12
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "zirh",
+     "db": -18,
+     "aralik": [
+      6,
+      12
+     ]
+    },
+    {
+     "ad": "kagit",
+     "db": -19,
+     "aralik": [
+      10,
+      20
+     ]
+    },
+    {
+     "ad": "kilic_kin",
+     "db": -22,
+     "aralik": [
+      20,
+      40
+     ]
+    }
+   ]
+  },
+  "sinir_karakolu": {
+   "dis": true,
+   "katmanlar": [
+    {
+     "ad": "ruzgar_sert",
+     "db": -7
+    },
+    {
+     "ad": "bayrak",
+     "db": -11
+    },
+    {
+     "ad": "ocak",
+     "db": -14
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "zirh",
+     "db": -18,
+     "aralik": [
+      6,
+      14
+     ]
+    },
+    {
+     "ad": "at_horlama",
+     "db": -18,
+     "aralik": [
+      9,
+      18
+     ]
+    },
+    {
+     "ad": "atmaca",
+     "db": -20,
+     "aralik": [
+      16,
+      32
+     ]
+    },
+    {
+     "ad": "kilic_kin",
+     "db": -22,
+     "aralik": [
+      18,
+      36
+     ]
+    }
+   ]
+  },
+  "kervan_hani": {
+   "dis": false,
+   "katmanlar": [
+    {
+     "ad": "han",
+     "db": -6
+    },
+    {
+     "ad": "ocak",
+     "db": -11
+    },
+    {
+     "ad": "sehir_uzak",
+     "db": -18
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "fincan",
+     "db": -18,
+     "aralik": [
+      5,
+      11
+     ]
+    },
+    {
+     "ad": "kase",
+     "db": -19,
+     "aralik": [
+      9,
+      18
+     ]
+    },
+    {
+     "ad": "su_dok",
+     "db": -21,
+     "aralik": [
+      16,
+      30
+     ]
+    },
+    {
+     "ad": "at_horlama",
+     "db": -22,
+     "aralik": [
+      18,
+      36
+     ]
+    },
+    {
+     "ad": "can_tek",
+     "db": -24,
+     "aralik": [
+      14,
+      28
+     ]
+    }
+   ]
+  },
+  "ust_avlu_bes": {
+   "dis": true,
+   "katmanlar": [
+    {
+     "ad": "ruzgar_hafif",
+     "db": -8
+    },
+    {
+     "ad": "bayrak",
+     "db": -11
+    },
+    {
+     "ad": "sehir_uzak",
+     "db": -14
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "kirlangic",
+     "db": -16,
+     "aralik": [
+      8,
+      18
+     ],
+     "vakit": [
+      "gun",
+      "aksam"
+     ]
+    },
+    {
+     "ad": "kus_serce",
+     "db": -19,
+     "aralik": [
+      10,
+      20
+     ],
+     "vakit": [
+      "gun",
+      "aksam",
+      "safak"
+     ]
+    },
+    {
+     "ad": "at_horlama",
+     "db": -22,
+     "aralik": [
+      20,
+      40
+     ]
+    }
+   ]
+  },
+  "kriz_avlusu_bes": {
+   "dis": true,
+   "katmanlar": [
+    {
+     "ad": "kalabalik_gergin",
+     "db": -5
+    },
+    {
+     "ad": "mesale",
+     "db": -10
+    },
+    {
+     "ad": "ruzgar_hafif",
+     "db": -14
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "bagiris",
+     "db": -14,
+     "aralik": [
+      4,
+      9
+     ]
+    },
+    {
+     "ad": "kosu",
+     "db": -16,
+     "aralik": [
+      6,
+      12
+     ]
+    },
+    {
+     "ad": "zirh",
+     "db": -18,
+     "aralik": [
+      5,
+      10
+     ]
+    },
+    {
+     "ad": "kilic_carpisma",
+     "db": -18,
+     "aralik": [
+      10,
+      20
+     ]
+    },
+    {
+     "ad": "davul_tek",
+     "db": -18,
+     "aralik": [
+      12,
+      24
+     ]
+    },
+    {
+     "ad": "kopek",
+     "db": -22,
+     "aralik": [
+      14,
+      28
+     ]
+    }
+   ]
+  },
+  "safak_odasi_bes": {
+   "dis": false,
+   "katmanlar": [
+    {
+     "ad": "oda_tonu",
+     "db": -7
+    },
+    {
+     "ad": "kus_safak",
+     "db": -10
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "horoz",
+     "db": -20,
+     "aralik": [
+      16,
+      32
+     ]
+    },
+    {
+     "ad": "tahta_gicirti",
+     "db": -24,
+     "aralik": [
+      18,
+      36
+     ]
+    },
+    {
+     "ad": "kumas",
+     "db": -22,
+     "aralik": [
+      14,
+      28
+     ]
+    }
+   ]
+  },
+  "mahkeme_alti": {
+   "dis": false,
+   "katmanlar": [
+    {
+     "ad": "salon_tonu",
+     "db": -6
+    },
+    {
+     "ad": "fisilti",
+     "db": -11
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "oksuruk",
+     "db": -20,
+     "aralik": [
+      8,
+      16
+     ]
+    },
+    {
+     "ad": "kagit",
+     "db": -19,
+     "aralik": [
+      7,
+      14
+     ]
+    },
+    {
+     "ad": "kumas",
+     "db": -21,
+     "aralik": [
+      9,
+      18
+     ]
+    },
+    {
+     "ad": "adim_tas",
+     "db": -22,
+     "aralik": [
+      16,
+      30
+     ]
+    }
+   ]
+  },
+  "hazine_odasi": {
+   "dis": false,
+   "katmanlar": [
+    {
+     "ad": "oda_tonu",
+     "db": -6
+    },
+    {
+     "ad": "mesale",
+     "db": -12
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "terazi",
+     "db": -20,
+     "aralik": [
+      10,
+      22
+     ]
+    },
+    {
+     "ad": "metal",
+     "db": -21,
+     "aralik": [
+      12,
+      26
+     ]
+    },
+    {
+     "ad": "kagit",
+     "db": -20,
+     "aralik": [
+      9,
+      18
+     ]
+    },
+    {
+     "ad": "kalem",
+     "db": -21,
+     "aralik": [
+      12,
+      24
+     ]
+    },
+    {
+     "ad": "muhur",
+     "db": -22,
+     "aralik": [
+      24,
+      48
+     ]
+    },
+    {
+     "ad": "tahta_gicirti",
+     "db": -24,
+     "aralik": [
+      20,
+      40
+     ]
+    }
+   ]
+  },
+  "kervansaray": {
+   "dis": true,
+   "katmanlar": [
+    {
+     "ad": "kervan",
+     "db": -10
+    },
+    {
+     "ad": "ruzgar_hafif",
+     "db": -11
+    },
+    {
+     "ad": "han",
+     "db": -18
+    },
+    {
+     "ad": "cirlak",
+     "db": -12,
+     "vakit": [
+      "gece"
+     ]
+    }
+   ],
+   "olaylar": [
+    {
+     "ad": "at_horlama",
+     "db": -19,
+     "aralik": [
+      10,
+      20
+     ]
+    },
+    {
+     "ad": "can_tek",
+     "db": -20,
+     "aralik": [
+      10,
+      22
+     ]
+    },
+    {
+     "ad": "tekerlek",
+     "db": -20,
+     "aralik": [
+      16,
+      32
+     ]
+    },
+    {
+     "ad": "kus_serce",
+     "db": -20,
+     "aralik": [
+      10,
+      20
+     ],
+     "vakit": [
+      "gun",
+      "safak"
+     ]
+    },
+    {
+     "ad": "kopek",
+     "db": -24,
+     "aralik": [
+      25,
+      50
+     ]
+    }
+   ]
+  }
+ },
+ "sahneler": {
+  "ch01_s01": {
+   "vakit": "safak",
+   "donemler": [
+    {
+     "bas": 0,
+     "son": 1.7,
+     "kapat": [
+      "kus_safak",
+      "yaprak",
+      "dere"
+     ]
+    },
+    {
+     "bas": 36.1,
+     "vakit": "gun"
+    },
+    {
+     "bas": 45.8,
+     "vakit": "gece"
+    },
+    {
+     "bas": 47.7,
+     "vakit": "gece",
+     "hava": "yagmur"
+    }
+   ]
+  },
+  "ch01_s02": {
+   "vakit": "gece",
+   "hava": "yagmur",
+   "isaretler": [
+    [
+     12,
+     "at_horlama"
+    ],
+    [
+     20,
+     "at_horlama"
+    ]
+   ]
+  },
+  "ch01_s03": {
+   "vakit": "gun",
+   "not": "sabah"
+  },
+  "ch01_s03_03": {
+   "vakit": "gun",
+   "isaretler": [
+    [
+     5,
+     "kagit"
+    ],
+    [
+     24,
+     "adim_tas"
+    ]
+   ],
+   "not": "sabah"
+  },
+  "ch01_s04": {
+   "vakit": "gun",
+   "ayar": {
+    "fisilti": 3
+   },
+   "donemler": [
+    {
+     "bas": 12,
+     "son": 15,
+     "ayar": {
+      "fisilti": -8
+     }
+    }
+   ]
+  },
+  "ch01_s04_07": {
+   "vakit": "gun",
+   "isaretler": [
+    [
+     2,
+     "kumas"
+    ],
+    [
+     3,
+     "zirh"
+    ]
+   ]
+  },
+  "ch01_s05": {
+   "vakit": "aksam",
+   "isaretler": [
+    [
+     3,
+     "kase"
+    ],
+    [
+     7,
+     "su_dok"
+    ]
+   ]
+  },
+  "ch01_s06": {
+   "vakit": "gun",
+   "isaretler": [
+    [
+     2,
+     "kagit"
+    ],
+    [
+     13,
+     "muhur"
+    ]
+   ]
+  },
+  "ch01_s07": {
+   "vakit": "gun",
+   "isaretler": [
+    [
+     1.5,
+     "koyun"
+    ]
+   ]
+  },
+  "ch01_s08": {
+   "vakit": "gun",
+   "isaretler": [
+    [
+     5,
+     "kumas"
+    ]
+   ],
+   "not": "ikindi"
+  },
+  "ch01_s08_03": {
+   "vakit": "gun",
+   "isaretler": [
+    [
+     8,
+     "adim_tas"
+    ]
+   ],
+   "not": "ikindi"
+  },
+  "ch01_s09": {
+   "vakit": "gece",
+   "isaretler": [
+    [
+     30,
+     "adim_tas"
+    ]
+   ]
+  },
+  "ch02_s01": {
+   "vakit": "gun",
+   "isaretler": [
+    [
+     13,
+     "at_horlama"
+    ],
+    [
+     34,
+     "at_horlama"
+    ]
+   ],
+   "not": "sabah"
+  },
+  "ch02_s01_04": {
+   "vakit": "gun",
+   "isaretler": [
+    [
+     7,
+     "at_eseleme"
+    ]
+   ],
+   "not": "sabah"
+  },
+  "ch02_s02": {
+   "vakit": "gun",
+   "ek": [
+    {
+     "ad": "kopuz_ezgi",
+     "db": -9,
+     "bas": 0,
+     "son": 12.2
+    }
+   ]
+  },
+  "ch02_s02_07": {
+   "vakit": "gun",
+   "ek": [
+    {
+     "ad": "kopuz_ezgi",
+     "db": -14,
+     "bas": 0,
+     "son": 18
+    }
+   ]
+  },
+  "ch02_s03": {
+   "vakit": "gun",
+   "isaretler": [
+    [
+     4,
+     "zirh"
+    ]
+   ],
+   "not": "ogle"
+  },
+  "ch02_s04": {
+   "vakit": "aksam",
+   "donemler": [
+    {
+     "bas": 12,
+     "son": 91,
+     "vakit": "gun",
+     "hatira": true
+    }
+   ],
+   "isaretler": [
+    [
+     76,
+     "kisneme"
+    ]
+   ]
+  },
+  "ch02_s05": {
+   "vakit": "aksam",
+   "donemler": [
+    {
+     "bas": 19,
+     "son": 41,
+     "vakit": "gun",
+     "hatira": true
+    }
+   ]
+  },
+  "ch02_s05_04": {
+   "vakit": "aksam",
+   "isaretler": [
+    [
+     14,
+     "kagit"
+    ]
+   ]
+  },
+  "ch02_s06": {
+   "vakit": "aksam"
+  },
+  "ch02_s07": {
+   "vakit": "gun",
+   "isaretler": [
+    [
+     2,
+     "kagit"
+    ],
+    [
+     14,
+     "kagit"
+    ]
+   ]
+  },
+  "ch02_s08": {
+   "vakit": "aksam",
+   "isaretler": [
+    [
+     3,
+     "muhur"
+    ]
+   ]
+  },
+  "ch03_s01": {
+   "vakit": "gun",
+   "isaretler": [
+    [
+     4,
+     "kagit"
+    ],
+    [
+     20,
+     "kagit"
+    ]
+   ],
+   "not": "sabah"
+  },
+  "ch03_s02": {
+   "vakit": "gun",
+   "not": "ogle"
+  },
+  "ch03_s03": {
+   "vakit": "gun"
+  },
+  "ch03_s04": {
+   "vakit": "aksam"
+  },
+  "ch03_s05": {
+   "vakit": "gun",
+   "donemler": [
+    {
+     "bas": 18,
+     "son": 41,
+     "hatira": true
+    }
+   ]
+  },
+  "ch03_s05_03": {
+   "vakit": "aksam"
+  },
+  "ch03_s06": {
+   "vakit": "aksam",
+   "isaretler": [
+    [
+     3,
+     "kagit"
+    ]
+   ]
+  },
+  "ch03_s06_03": {
+   "vakit": "aksam",
+   "donemler": [
+    {
+     "bas": 19,
+     "vakit": "gece"
+    }
+   ]
+  },
+  "ch03_s06_06": {
+   "vakit": "gece"
+  },
+  "ch03_s06_aciklik": {
+   "vakit": "gece"
+  },
+  "ch03_s07": {
+   "vakit": "gece",
+   "isaretler": [
+    [
+     15,
+     "muhur"
+    ]
+   ]
+  },
+  "ch03_s07_05": {
+   "vakit": "gece"
+  },
+  "ch03_s07_rota_divan_kilic_ilk_gorusme": {
+   "vakit": "gece"
+  },
+  "ch03_s07_rota_divan_baris_gorusme": {
+   "vakit": "gece"
+  },
+  "ch03_s07_rota_kilic_baris_gorusme": {
+   "vakit": "gece"
+  },
+  "ch03_s07_rota_divan_kilic_gorusme": {
+   "vakit": "gece"
+  },
+  "rota_divan": {
+   "vakit": "gun"
+  },
+  "rota_kilic": {
+   "vakit": "gun"
+  },
+  "rota_baris": {
+   "vakit": "gun"
+  },
+  "ch04_s01d": {
+   "vakit": "gun",
+   "ayar": {
+    "sehir_uzak": 5
+   }
+  },
+  "ch04_s01d_07": {
+   "vakit": "gun"
+  },
+  "ch04_s02d": {
+   "vakit": "gun"
+  },
+  "ch04_s01k": {
+   "vakit": "gun",
+   "not": "sabah"
+  },
+  "ch04_s02k": {
+   "vakit": "gun",
+   "isaretler": [
+    [
+     9.5,
+     "zincir"
+    ],
+    [
+     30,
+     "su_dok"
+    ]
+   ]
+  },
+  "ch04_s02k_05": {
+   "vakit": "gun"
+  },
+  "ch04_s01b": {
+   "vakit": "gun",
+   "isaretler": [
+    [
+     4,
+     "kagit"
+    ]
+   ]
+  },
+  "ch04_s02b": {
+   "vakit": "gun",
+   "isaretler": [
+    [
+     18,
+     "tekerlek"
+    ]
+   ],
+   "not": "ogle"
+  },
+  "ch04_s02b_04": {
+   "vakit": "gun",
+   "not": "ogle"
+  },
+  "ch04_s03": {
+   "vakit": "aksam",
+   "ayar": {
+    "carsi": -4
+   }
+  },
+  "ch04_s03_04": {
+   "vakit": "aksam",
+   "ayar": {
+    "carsi": -3
+   },
+   "ek": [
+    {
+     "ad": "kopuz_ezgi",
+     "db": -10,
+     "bas": 16
+    }
+   ]
+  },
+  "ch04_s04": {
+   "vakit": "gun",
+   "not": "ikindi"
+  },
+  "ch04_s05": {
+   "vakit": "gun"
+  },
+  "ch04_s06": {
+   "vakit": "gece",
+   "isaretler": [
+    [
+     6,
+     "kagit"
+    ]
+   ]
+  },
+  "ch04_s07": {
+   "vakit": "gece"
+  },
+  "ch04_s07_04": {
+   "vakit": "gece"
+  },
+  "ch05_s01": {
+   "vakit": "gun"
+  },
+  "ch05_s02": {
+   "vakit": "aksam"
+  },
+  "ch05_s02_03": {
+   "vakit": "aksam"
+  },
+  "ch05_s03": {
+   "vakit": "gece",
+   "donemler": [
+    {
+     "bas": 24,
+     "hatira": true
+    }
+   ],
+   "isaretler": [
+    [
+     6,
+     "muhur"
+    ]
+   ]
+  },
+  "ch05_s03_04": {
+   "vakit": "gece",
+   "isaretler": [
+    [
+     5,
+     "su_dok"
+    ]
+   ]
+  },
+  "ch05_s04": {
+   "vakit": "gun"
+  },
+  "ch05_s05": {
+   "vakit": "gun",
+   "not": "ikindi"
+  },
+  "ch05_s06": {
+   "vakit": "aksam",
+   "donemler": [
+    {
+     "bas": 30,
+     "vakit": "gece"
+    }
+   ]
+  },
+  "ch05_s07": {
+   "vakit": "gece",
+   "donemler": [
+    {
+     "bas": 38,
+     "kargasa": true
+    }
+   ],
+   "isaretler": [
+    [
+     3,
+     "kepenk"
+    ]
+   ]
+  },
+  "ch05_s08": {
+   "vakit": "gece"
+  },
+  "ch05_s08_guvenlik": {
+   "vakit": "gece",
+   "kargasa": true
+  },
+  "ch05_s09": {
+   "vakit": "gece",
+   "donemler": [
+    {
+     "bas": 25,
+     "vakit": "safak"
+    }
+   ]
+  },
+  "ch05_s09_03": {
+   "vakit": "safak"
+  },
+  "ch06_s01": {
+   "vakit": "gun",
+   "isaretler": [
+    [
+     2,
+     "cekic"
+    ]
+   ],
+   "not": "sabah"
+  },
+  "ch06_s02": {
+   "vakit": "gun"
+  },
+  "ch06_s03": {
+   "vakit": "gun",
+   "isaretler": [
+    [
+     2,
+     "kagit"
+    ]
+   ]
+  },
+  "ch06_s03_03": {
+   "vakit": "gun",
+   "ayar": {
+    "fisilti": -4
+   }
+  },
+  "ch06_s04": {
+   "vakit": "aksam"
+  },
+  "ch06_s05": {
+   "vakit": "gun",
+   "hava": "damla",
+   "donemler": [
+    {
+     "bas": 9,
+     "son": 16,
+     "hatira": true,
+     "hava": ""
+    }
+   ]
+  },
+  "ch06_s06": {
+   "vakit": "gun"
+  },
+  "ch06_s06_04": {
+   "vakit": "gun"
+  },
+  "ch06_s06_son_meclis": {
+   "vakit": "gun"
+  },
+  "ch06_s06_devir_zorunlu": {
+   "vakit": "gun",
+   "ayar": {
+    "fisilti": -6
+   }
+  },
+  "ch06_s06_devir_gonullu": {
+   "vakit": "gun",
+   "ayar": {
+    "fisilti": -6
+   }
+  },
+  "ch06_s07a": {
+   "vakit": "gun",
+   "ek": [
+    {
+     "ad": "kopuz_ezgi",
+     "db": -14,
+     "bas": 29
+    }
+   ]
+  },
+  "ch06_s07b": {
+   "vakit": "gun",
+   "ayar": {
+    "sehir_uzak": 4,
+    "fisilti": -40
+   },
+   "isaretler": [
+    [
+     3,
+     "alkis"
+    ],
+    [
+     6.5,
+     "alkis"
+    ]
+   ]
+  },
+  "ch06_s07c": {
+   "vakit": "gun",
+   "not": "bahar"
+  },
+  "ch06_s07d": {
+   "vakit": "gun"
+  },
+  "ch06_s07e": {
+   "vakit": "gun",
+   "ek": [
+    {
+     "ad": "kopuz_ezgi",
+     "db": -16,
+     "bas": 0,
+     "son": 17
+    }
+   ]
+  },
+  "ch06_s07f": {
+   "vakit": "gun"
+  },
+  "ch06_s08": {
+   "vakit": "gun"
+  },
+  "ch06_s09": {
+   "vakit": "aksam"
+  },
+  "ch06_s09_evlilik": {
+   "vakit": "aksam"
+  },
+  "ch06_s09_03": {
+   "vakit": "gece"
+  },
+  "ch06_s09_ahu": {
+   "vakit": "gun"
+  },
+  "ch06_s09g1": {
+   "vakit": "gun"
+  },
+  "ch06_s09g2": {
+   "vakit": "gun"
+  },
+  "ch06_s09g3": {
+   "vakit": "safak"
+  },
+  "ch06_s09g4": {
+   "vakit": "aksam"
+  },
+  "ch06_s09g5": {
+   "vakit": "gun"
+  },
+  "ch06_s09g6": {
+   "vakit": "aksam"
+  },
+  "ch06_s10": {
+   "vakit": "gun",
+   "ek": [
+    {
+     "ad": "kopuz_ezgi",
+     "db": -14
+    }
+   ]
+  },
+  "karakter_albumu": {
+   "vakit": "aksam",
+   "donemler": [
+    {
+     "bas": 0,
+     "hatira": true
+    }
+   ]
+  }
+ }
+}

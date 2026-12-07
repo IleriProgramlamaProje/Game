@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112"><title>valide_hatun</title><path d="M-27 104 L-21 52 Q0 46 21 52 L27 104 Z" fill="#8E2F4E"/><path d="M-21 66 Q-23 22 0 20 Q23 22 21 66 Z" fill="#F3E6EE"/><circle cx="0" cy="38" r="15" fill="#EBC09A"/><circle cx="-5" cy="38" r="1.6" fill="#333"/><circle cx="5" cy="38" r="1.6" fill="#333"/><path d="M-6 45 Q0 49 6 45" fill="none" stroke="#B0394F" stroke-width="1.8" stroke-linecap="round"/><path d="M-11 27 L-7 15 L0 23 L7 15 L11 27 Z" fill="#E6B422"/><circle cx="0" cy="58" r="3" fill="#E6B422"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="-40 0 80 112">
+  <title>Saray Hatun</title>
+  <g transform="translate(0 0.00) scale(1)">
+    <g fill="#164A39"><ellipse cx="-12" cy="104" rx="8" ry="3"/><ellipse cx="12" cy="104" rx="8" ry="3"/></g><path d="M-28 104-21 49Q0 44 21 49L28 104Z" fill="#1E6B52"/><path d="M-26 97H26L27 101H-27Z" fill="#D9A94A"/><path d="M-3 50h6l2 53h-10Z" fill="#D9A94A"/>
+    <path d="M-19 52-28 77l8 4 9-23m30-6 9 25-8 4-9-23" fill="#1E6B52"/>
+    <g fill="#F0C9A4"><circle cx="-22" cy="81" r="4"/><circle cx="22" cy="81" r="4"/><rect x="-5" y="45" width="10" height="9" rx="3"/></g>
+    <path d="M-21 66Q-25 14 0 8q25 6 21 58L0 58Z" fill="#EFE4D5"/><path d="M-13.6 31Q-19 44-15.4 60l3.6-1q-2.6-14 1.4-27ZM13.6 31Q19 44 15.4 60l-3.6-1q2.6-14-1.4-27Z" fill="#7A4A2C"/>
+    <circle cy="38" r="15" fill="#F0C9A4"/>
+    <path d="M-12 31q12-6 24 0l-1-3q-11-6-22 0Z" fill="#7A4A2C"/>
+    <g fill="#332821"><circle cx="-5" cy="38" r="1.6"/><circle cx="5" cy="38" r="1.6"/></g>
+    <path d="M-4 45q4 3 8 0" stroke="#B0394F" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+    <path d="M-11 28L-8 7Q0 4 8 7L11 28Q0 25-11 28Z" fill="#1E6B52"/><path d="M-11 28Q0 25 11 28v-3.4Q0 21.6-11 24.6ZM-8.4 10Q0 7 8.4 10v2.4Q0 9.4-8.4 12.4Z" fill="#E6B422"/><circle cy="17" r="2.2" fill="#E6B422"/><circle cy="17" r="1" fill="#B3392F"/>
+    <circle cx="0" cy="58" r="3" fill="#E6B422"/>
+  </g>
+</svg>

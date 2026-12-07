@@ -52,22 +52,16 @@ public sealed record KarakterKimligi(string Unvan, string Isim, string Cinsiyet,
 
 public sealed class MetinYerlestirici
 {
+    /// <summary>Oyunun tek hükümdarı Aras Bey'e kartlarda yapılan hitap.</summary>
+    public const string Hitap = "Beyim";
     private readonly OturumKarakterleri _karakterler;
-    private readonly Hukumdar _hukumdar;
-    public MetinYerlestirici(IEnumerable<Rol> roller, Hukumdar hukumdar, Random rastgele)
-    {
+    public MetinYerlestirici(IEnumerable<Rol> roller, Random rastgele) =>
         _karakterler = new OturumKarakterleri(roller, rastgele);
-        _hukumdar = hukumdar;
-    }
-    public MetinYerlestirici(IEnumerable<Rol> roller, Hukumdar hukumdar,
-        IReadOnlyDictionary<string, KarakterKimligi> kimlikler)
-    {
+    public MetinYerlestirici(IEnumerable<Rol> roller, IReadOnlyDictionary<string, KarakterKimligi> kimlikler) =>
         _karakterler = new OturumKarakterleri(roller, kimlikler);
-        _hukumdar = hukumdar;
-    }
     public Dictionary<string, KarakterKimligi> KarakterKaydi() => _karakterler.KaydiAl();
     public KarakterKimligi Kimlik(string rol) => _karakterler.Kimlik(rol);
     public string Baslik(string rol) => _karakterler.Baslik(rol);
     public static string Yerlestir(string metin, string hitap) => metin.Replace("{hitap}", hitap);
-    public string Yerlestir(string metin) => Yerlestir(metin, _hukumdar == Hukumdar.Bey ? "Beyim" : "Hatunum");
+    public string Yerlestir(string metin) => Yerlestir(metin, Hitap);
 }
