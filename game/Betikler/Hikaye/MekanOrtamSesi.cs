@@ -112,7 +112,7 @@ public partial class MekanOrtamSesi : Node
             if (akis is AudioStreamOggVorbis ogg) ogg.Loop = true;
         }
         else GD.PushWarning($"Ortam katmanı bulunamadı: {yol}");
-        var oynatici = new AudioStreamPlayer { Stream = akis, VolumeDb = -80 };
+        var oynatici = new AudioStreamPlayer { Stream = akis, VolumeDb = -80, Bus = OyunAyarlari.KanaliKur(SesTuru.Ortam) };
         AddChild(oynatici);
         return _katmanlar[ad] = new Katman { Oynatici = oynatici };
     }
@@ -150,6 +150,7 @@ public partial class MekanOrtamSesi : Node
             oynatici = new AudioStreamPlayer
             {
                 Stream = GD.Load<AudioStream>($"{HikayeAcilisSinematigi.OlayKlasoru}{dosya}.ogg"), MaxPolyphony = 2,
+                Bus = OyunAyarlari.KanaliKur(SesTuru.Ortam),
             };
             AddChild(oynatici);
             _olaylar[dosya] = oynatici;

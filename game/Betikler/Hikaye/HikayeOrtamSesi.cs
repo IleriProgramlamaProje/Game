@@ -132,7 +132,13 @@ public partial class HikayeAcilisSinematigi
         return DurumHedefleri(dekor, SahneDurumu(sahneId, an), ekler);
     }
 
-    /// <summary>Dekorun verilen vakit, hava ve kargaşa durumunda çalan katmanları ve dB düzeyleri.</summary>
+    /// <summary>Ayarlardaki rüzgâr düzeyinin ölçeklediği katmanlar.</summary>
+    internal static bool RuzgarKatmani(string ad) => ad.StartsWith("ruzgar_", StringComparison.Ordinal);
+
+    /// <summary>
+    /// Dekorun verilen vakit, hava ve kargaşa durumunda çalan katmanları ve dB düzeyleri. Rüzgâr katmanları
+    /// ayarlardaki rüzgâr düzeyi kadar kısılır, rüzgâr kapalıysa hiç çalmaz.
+    /// </summary>
     internal static Dictionary<string, float> DurumHedefleri(string dekor, OrtamDurumu durum, IEnumerable<SahneEki> ekler = null)
     {
         var hedefler = new Dictionary<string, float>();
@@ -142,6 +148,11 @@ public partial class HikayeAcilisSinematigi
         void Ekle(string ad, float db)
         {
             if (durum.Kapali.Contains(ad)) return;
+            if (RuzgarKatmani(ad))
+            {
+                if (OyunAyarlari.RuzgarKazanciDb is not { } ruzgar) return;
+                db += ruzgar;
+            }
             db += durum.Ayar.GetValueOrDefault(ad) + (durum.Hatira ? veri.Hatira.Db : 0);
             hedefler[ad] = Mathf.Max(hedefler.GetValueOrDefault(ad, -80), db);
         }
@@ -176,6 +187,7 @@ public partial class HikayeAcilisSinematigi
         _yaziSesi = new AudioStreamPlayer
         {
             Stream = GD.Load<AudioStream>($"{OlayKlasoru}yazi_1.ogg"), VolumeDb = -20, MaxPolyphony = 2,
+            Bus = OyunAyarlari.KanaliKur(SesTuru.Yazi),
         };
         AddChild(_yaziSesi);
     }
@@ -286,7 +298,7 @@ public partial class HikayeAcilisSinematigi
             oynatici = new AudioStreamPlayer
             {
                 Stream = GD.Load<AudioStream>($"{OlayKlasoru}{dosya}.ogg"), MaxPolyphony = 3,
-                Bus = ortam ? OrtamBusAdi : "Master",
+                Bus = ortam ? OrtamBusAdi : OyunAyarlari.KanaliKur(SesTuru.Efekt),
             };
             AddChild(oynatici);
             _olayOynaticilari[anahtar] = oynatici;
@@ -300,14 +312,16 @@ public partial class HikayeAcilisSinematigi
     /// <summary>Çekim planındaki sahne işareti: kapı, nal, yüzük gibi eylem sesleri.</summary>
     private void IsaretCal(string ad) => OlayCal(ad, IsaretDuzeyleri.GetValueOrDefault(ad, -10), ortam: false);
 
-    private static int OrtamBusu()
+    /// <summary>Sinematik ortamının kanalı: hatıra süzgecini taşır ve ayarlardaki ortam kanalına akar.</summary>
+    internal static int OrtamBusu()
     {
+        string ortam = OyunAyarlari.KanaliKur(SesTuru.Ortam);
         int bus = AudioServer.GetBusIndex(OrtamBusAdi);
         if (bus >= 0) return bus;
         AudioServer.AddBus();
         bus = AudioServer.BusCount - 1;
         AudioServer.SetBusName(bus, OrtamBusAdi);
-        AudioServer.SetBusSend(bus, "Master");
+        AudioServer.SetBusSend(bus, ortam);
         AudioServer.AddBusEffect(bus, new AudioEffectLowPassFilter { CutoffHz = 20000 });
         AudioServer.SetBusEffectEnabled(bus, 0, false);
         return bus;

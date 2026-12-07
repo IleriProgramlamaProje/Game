@@ -77,9 +77,16 @@ public abstract partial class MenuSahnesi : Control
             kaydirma.OffsetRight = -guvenli.Z;
             kaydirma.OffsetBottom = -guvenli.W;
         }
+        if (Size.X > 0) YerlesimiUyarla(new Vector2(Size.X - guvenli.X - guvenli.Z, Size.Y - guvenli.Y - guvenli.W));
         if (icerik != null && Size.X > 0)
             icerik.CustomMinimumSize = new Vector2(Mathf.Clamp(Size.X - guvenli.X - guvenli.Z - 32, 0, IcerikGenisligi), 0);
     }
+
+    /// <summary>
+    /// Sütun genişliği hesaplanmadan önce güvenli alanın boyutuyla çağrılır. Geniş ekranda düzenini değiştiren
+    /// ekran burada <see cref="IcerikGenisligi"/> ve kendi yerleşimini ayarlar.
+    /// </summary>
+    protected virtual void YerlesimiUyarla(Vector2 alan) { }
 
     protected virtual void VarsayilanOdagaGec()
     {

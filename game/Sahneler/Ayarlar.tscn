@@ -77,19 +77,141 @@ theme_type_variation = &"NavyPanel"
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="SesBaslik" type="Label" parent="Kaydirma/Merkez/Icerik/Pano/Duzen"]
+[node name="SesIzgarasi" type="GridContainer" parent="Kaydirma/Merkez/Icerik/Pano/Duzen"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Ses düzeyi: %70"
+theme_override_constants/h_separation = 28
+theme_override_constants/v_separation = 14
+
+[node name="GenelSatiri" type="VBoxContainer" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="SesBaslik" type="Label" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi/GenelSatiri"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Genel ses: %70"
 theme_override_font_sizes/font_size = 18
 
-[node name="Ses" type="HSlider" parent="Kaydirma/Merkez/Icerik/Pano/Duzen"]
+[node name="SesAciklama" type="Label" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi/GenelSatiri"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.78)
+layout_mode = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="Ses" type="HSlider" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi/GenelSatiri"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 32)
 max_value = 100.0
 step = 5.0
 value = 70.0
+
+[node name="OrtamSatiri" type="VBoxContainer" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="OrtamSesBaslik" type="Label" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi/OrtamSatiri"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ortam sesleri: %100"
+theme_override_font_sizes/font_size = 18
+
+[node name="OrtamSesAciklama" type="Label" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi/OrtamSatiri"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.78)
+layout_mode = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="OrtamSes" type="HSlider" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi/OrtamSatiri"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+max_value = 100.0
+step = 5.0
+value = 100.0
+
+[node name="RuzgarSatiri" type="VBoxContainer" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="RuzgarSesBaslik" type="Label" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi/RuzgarSatiri"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Rüzgâr: %100"
+theme_override_font_sizes/font_size = 18
+
+[node name="RuzgarSesAciklama" type="Label" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi/RuzgarSatiri"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.78)
+layout_mode = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="RuzgarSes" type="HSlider" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi/RuzgarSatiri"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+max_value = 100.0
+step = 5.0
+value = 100.0
+
+[node name="EfektSatiri" type="VBoxContainer" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="EfektSesBaslik" type="Label" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi/EfektSatiri"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Sahne efektleri: %100"
+theme_override_font_sizes/font_size = 18
+
+[node name="EfektSesAciklama" type="Label" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi/EfektSatiri"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.78)
+layout_mode = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="EfektSes" type="HSlider" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi/EfektSatiri"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+max_value = 100.0
+step = 5.0
+value = 100.0
+
+[node name="YaziSatiri" type="VBoxContainer" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="YaziSesBaslik" type="Label" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi/YaziSatiri"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Yazı sesi: %100"
+theme_override_font_sizes/font_size = 18
+
+[node name="YaziSesAciklama" type="Label" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi/YaziSatiri"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.78)
+layout_mode = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="YaziSes" type="HSlider" parent="Kaydirma/Merkez/Icerik/Pano/Duzen/SesIzgarasi/YaziSatiri"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+max_value = 100.0
+step = 5.0
+value = 100.0
 
 [node name="TamEkran" type="Button" parent="Kaydirma/Merkez/Icerik/Pano/Duzen"]
 unique_name_in_owner = true
@@ -98,16 +220,24 @@ custom_minimum_size = Vector2(0, 52)
 toggle_mode = true
 text = "TAM EKRAN: KAPALI"
 
-[node name="HikayesizOyna" type="Button" parent="Kaydirma/Merkez/Icerik"]
+[node name="HikayesizIzgara" type="GridContainer" parent="Kaydirma/Merkez/Icerik"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 12
+
+[node name="HikayesizOyna" type="Button" parent="Kaydirma/Merkez/Icerik/HikayesizIzgara"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Hikâyesiz Mod Oyna"
 
-[node name="HikayesizKayitlar" type="Button" parent="Kaydirma/Merkez/Icerik"]
+[node name="HikayesizKayitlar" type="Button" parent="Kaydirma/Merkez/Icerik/HikayesizIzgara"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Hikâyesiz Mod Kayıtları"
 
 [node name="Geri" type="Button" parent="Kaydirma/Merkez/Icerik"]

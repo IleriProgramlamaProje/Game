@@ -665,10 +665,14 @@ public partial class HikayeEkrani : Control
         hiz.Select(_diyalog.HarfHizi < 55 ? 0 : _diyalog.HarfHizi > 55 ? 2 : 1);
         hiz.ItemSelected += i => _diyalog.HarfHizi = new[] { 30f, 55f, 90f }[i];
         _katman.AddChild(hiz);
-        Satir("Ses düzeyi");
-        var ses = new HSlider { MinValue = 0, MaxValue = 100, Value = OyunAyarlari.SesDuzeyi, CustomMinimumSize = new Vector2(0, 32) };
-        ses.ValueChanged += deger => OyunAyarlari.SesiAyarla((int)deger);
-        _katman.AddChild(ses);
+        foreach (var tur in OyunAyarlari.SesTurleri)
+        {
+            var baslik = Etiket("");
+            var kaydirici = new HSlider { Name = $"{tur}Ses", CustomMinimumSize = new Vector2(0, 32) };
+            _katman.AddChild(baslik);
+            _katman.AddChild(kaydirici);
+            AyarlarEkrani.SesKaydiricisiniBagla(tur, kaydirici, baslik);
+        }
     }
 
     private void GunluguAc()

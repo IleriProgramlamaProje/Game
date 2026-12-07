@@ -126,6 +126,13 @@
       "dikis": 0.643,
       "boyut_kb": 212.3
     },
+    "mum": {
+      "sure": 24.0,
+      "tepe_db": -1.3,
+      "rms_db": -26.0,
+      "dikis": 0.091,
+      "boyut_kb": 205.7
+    },
     "ocak": {
       "sure": 28.0,
       "tepe_db": 0.0,

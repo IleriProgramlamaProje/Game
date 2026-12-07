@@ -227,6 +227,28 @@ def k_mesale(rng, sure):
     return yankila(out, ir("avlu"), .22)
 
 
+@katman("mum", 24, -26)
+def k_mum(rng, sure):
+    """Odadaki mumlar ve kandil: kıpırdayan alçak alev, tek tük fitil çıtırtısı, arada cereyanda titreyen alev.
+    Sürekli gürültü yatağı bilerek ince tutulur; yoksa iç mekânda rüzgâr gibi duyulur."""
+    n = ornek(sure)
+    tuval = Tuval(sure)
+    for pan in (-.4, .35):
+        alev = suz(gurultu(n, rng, .5), lambda f: bg(f, 520, .7))
+        alev *= .5 + .3 * np.abs(yavas_egri(n, 7, rng)) + .15 * yavas_egri(n, .3, rng)
+        tuval.katman(alev, .1, pan)
+    for t in aralikli(rng, sure, 3, 9):  # cereyan: alev bir an eğilip kıpırdar
+        m = ornek(rng.uniform(.3, .7))
+        zarfi = np.sin(np.linspace(0, np.pi, m)) ** 2 * (.6 + .4 * np.abs(yavas_egri(m, 9, rng)))
+        alev = suz(gurultu(m, rng, .5), lambda f: bg(f, 600, .8), dairesel=False, kuyruk=0)[:m]
+        tuval.ekle(alev * zarfi, t, pan=rng.uniform(-.5, .5), kazanc=.25)
+    for t in poisson(rng, sure, 1.2):  # fitil ve eriyen mum: çoğu tek çıtırtı, arada küçük kümeler
+        for j in range(1 if rng.random() < .75 else int(rng.integers(3, 7))):
+            cit = tik_cekirdegi(rng, rng.uniform(.0015, .004), rng.uniform(2500, 5000))
+            tuval.ekle(cit, t + j * rng.uniform(.02, .06), pan=rng.uniform(-.5, .5), kazanc=rng.uniform(.15, .45))
+    return yankila(tuval.x, ir("oda"), .15)
+
+
 def ruzgar_katmani(rng, sure, guc=1.0, ot=1.0, sertlik=1.0, hiz=.12):
     n = ornek(sure)
     g_ortak = esinti(n, rng, hiz, sertlik)

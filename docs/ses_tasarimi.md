@@ -9,12 +9,13 @@ Bu belge, Bölüm I–VI sinematiklerinin ortam seslerini sahne sahne listeler. 
 ## İlkeler
 
 1. **Dekor mekânı belirler.** Sinematik bir dekoru çizdiği anda o dekorun ortam tarifi devreye girer. Kesimde dekor değişirse katmanlar çapraz geçişle değişir. İki dekorda ortak olan katman, örneğin rüzgâr, kesilmeden sürer.
-2. **Vakit ve hava sahneden gelir.** Aynı oda gündüz pencereden kuş, akşam ocak ve ilk cırcır, gece yalnız cırcır ve kandil sesi taşır. Yağmur dış mekânda doğrudan, iç mekânda boğuk duyulur.
+2. **Vakit ve hava sahneden gelir.** Aynı odada gündüz pencereden kuş, akşam ve gece cırcır duyulur; ocak ve mum akşam öne çıkar. Yağmur dış mekânda doğrudan, iç mekânda boğuk duyulur.
 3. **Hatıra planları uzaklaşır.** Geçmişe dönen planlarda ortam alçalır ve tizleri kısılır. Böylece oyuncu anıyı şimdiki zamandan ayırır.
 4. **Seyrek olaylar tekrar etmez.** Kuş ötüşü, öksürük, kâğıt ve zırh gibi kısa sesler her ortamda kendi aralığında rastgele zamanlanır. Her olayın iki ya da üç sağ/sol varyantı vardır ve hafif perde farkıyla çalar.
 5. **Sahne işaretleri eylemi izler.** Kapı vuruşu, yüzük, nal ve satranç taşı gibi sesler çekim planındaki saniyeye bağlıdır. Ortam bunların altında kalır.
 6. **Dönem ve yer.** Ses dünyası, Anadolu'da kurulmuş bir Türk beyliğinin saray, çarşı, köy ve sınırına göre kuruldu. Bu dünyada bakırcı çekici, koyun çanı, kervan çıngırağı, ishakkuşu, kopuz ve davul-zurna var. Kilise çanı, ezan, saat tıkırtısı ve barut sesi kullanılmaz.
-7. **Düzeyler.** Döngüler yaklaşık −20 dBFS RMS, olay sesleri en çok −1 dBFS tepe değerle üretilir. Karışım düzeyleri JSON'daki dB değerleridir. Ana ses ayarı bunların hepsini birlikte ölçekler.
+7. **Düzeyler.** Döngüler yaklaşık −20 dBFS RMS, olay sesleri en çok −1 dBFS tepe değerle üretilir. Karışım düzeyleri JSON'daki dB değerleridir. Oyuncu bunları [ses ayarlarındaki](#ses-ayarları) beş kaydırıcıyla tür tür ölçekler.
+8. **Rüzgâr fonda kalır.** Rüzgâr katmanları kuşun, suyun ve kalabalığın altında, eski düzeylerinin yaklaşık %15'inde (−16 dB) çalar. İç mekânda duvar ardındaki rüzgâr ancak sessizlikte duyulur (−18 dB). Oda ve salon tonu gibi sürekli gürültü yatakları da rüzgâr gibi duyulmasın diye 10 dB alçaktadır. İç mekânı ateş taşır: odalarda ocak ve mum, salon ve koridorlarda meşale gün boyu yanar.
 
 ## Ses kütüphanesi
 
@@ -28,6 +29,7 @@ Bütün döngüler periyodik üretilir. Gürültü frekans alanında döngü boy
 | `salon_tonu` | Büyük taş salonun uğultusu | Geniş yankılı, yavaş dalgalanan alçak gürültü | 26 sn |
 | `ocak` | Ocak ateşi: alev, çıtırtı, odun oturması | Alçak alev uğultusu, Poisson çıtırtıları, büyük patlamalar | 28 sn |
 | `mesale` | İki meşale: rüzgârda titreyen alev | Bant geçiren alev gürültüsü, 8–14 Hz titreşim, çıtırtı | 22 sn |
+| `mum` | Odadaki mumlar ve kandil | İnce, kıpırdayan alev; tek tük fitil çıtırtısı ve küçük kümeler; arada cereyanda titreyen alev. Sürekli gürültü yatağı bilerek ince. | 24 sn |
 | `ruzgar_hafif` | Açık havada hafif esinti ve ot hışırtısı | Bantlara bölünmüş gürültüde esinti eğrisi | 30 sn |
 | `ruzgar_sert` | Dağ geçidinde sert rüzgâr ve uğultu | Esinti eğrisi, dar bant ıslık, alçak uğultu | 30 sn |
 | `ruzgar_ic` | Duvarın ardındaki rüzgâr, kepenk sarsıntısı | Boğuk esinti ve seyrek ahşap tıkırtısı | 28 sn |
@@ -98,39 +100,39 @@ Kesin dB değerleri JSON'dadır. Aşağıdaki tabloda katmanlar yüksekten alça
 
 | Dekor | Mekân | Katmanlar | Seyrek olaylar |
 | --- | --- | --- | --- |
-| `vadi`, `cinar` | Ulu Çınar ve vadi | yaprak, dere, ruzgar_hafif, kus_gun (gün), kus_safak (şafak), cirlak (gece) | kus_karatavuk 6–14, guguk 18–40 (gün), kumru 14–30, ari 12–28 (gün), atmaca 30–60 |
-| `kaleler` | Üç kale ve sancaklar | ruzgar_sert, bayrak | atmaca 10–20, zirh 8–16 |
-| `gecit` | Kızıl Geçit | ruzgar_sert, kervan | atmaca 12–24, at_horlama 8–16 |
-| `koy` | Köy: çeşme, demirci, sürü | cesme, koyun_canlari, ruzgar_hafif, kus_gun (gün), cirlak (akşam/gece) | horoz 20–45 (gün), kopek 14–30, koyun 10–22, tavuk 9–20 (gün), cekic 7–15 (gün), koruk 16–30 (gün) |
-| `avlu` | Saray avlusu, ahırın önü | ruzgar_hafif, sehir_uzak (gün) | at_horlama 7–15, at_eseleme 9–18, kus_serce 8–16 (gün), kopek 20–40 (gece) |
-| `oda` | Aras ve Selcen'in odası | oda_tonu, ocak (akşam/gece), pencere_gun (gün), pencere_gece (akşam/gece), kus_safak (şafak) | odun_cat 9–20 (akşam/gece), tahta_gicirti 18–40, kumas 15–30 |
-| `cenaze` | Cenaze alanı, sabah | ruzgar_hafif, bayrak, sehir_uzak | karga 9–20, adim_tas 14–26, at_horlama 16–30, kumas 10–20 |
-| `yas_odasi` | Narin'in odası | oda_tonu, ocak, pencere_gun (gün), pencere_gece (akşam/gece) | odun_cat 10–22, kumas 12–24, tahta_gicirti 20–40 |
-| `koridor` | Saray koridoru | salon_tonu, mesale (akşam/gece), ruzgar_ic | adim_tas 8–16, kapi_uzak 14–28, zirh 16–30 |
-| `divan` | Divan salonu | salon_tonu, fisilti, mesale (akşam/gece), pencere_gun (gün) | kagit 6–14, kumas 8–16, oksuruk 15–32, adim_tas 18–34, zirh 20–40 |
-| `sofra` | Akşam sofrası | oda_tonu, ocak, pencere_gece (akşam/gece), pencere_gun (gün) | fincan 6–14, kase 12–24, su_dok 20–40, odun_cat 10–20, kandil_cit 16–30 |
-| `kabul` | Kabul odası | oda_tonu, pencere_gun (gün), ocak (akşam/gece), pencere_gece (akşam/gece) | kagit 10–20, kumas 12–22, fincan 18–36 |
-| `carsi_gun` | Akçay çarşısı | carsi, bakirci (gün), sehir_uzak, ruzgar_hafif | kus_serce 8–16, terazi 10–22, tekerlek 16–32, tavuk 18–34, can_tek 20–40, kopek 22–44 |
+| `vadi`, `cinar` | Ulu Çınar ve vadi | kus_safak (şafak), kus_gun (gün/akşam), cirlak (gece), yaprak, dere, ruzgar_hafif | kus_karatavuk 6–14, guguk 18–40 (gün), kumru 14–30, ari 12–28 (gün), atmaca 30–60 |
+| `kaleler` | Üç kale ve sancaklar | bayrak, ruzgar_sert | atmaca 10–20, zirh 8–16 |
+| `gecit` | Kızıl Geçit | kervan, ruzgar_sert | atmaca 12–24, at_horlama 8–16 |
+| `koy` | Köy: çeşme, demirci, sürü | koyun_canlari (gün/şafak/akşam), cirlak (akşam/gece), cesme, kus_gun (gün/şafak), ruzgar_hafif | horoz 20–45 (gün), kopek 14–30, koyun 10–22, tavuk 9–20 (gün), cekic 7–15 (gün), koruk 16–30 (gün) |
+| `avlu` | Saray avlusu, ahırın önü | sehir_uzak (gün/akşam), ruzgar_hafif | at_horlama 7–15, at_eseleme 9–18, kus_serce 8–16 (gün), kopek 20–40 (gece) |
+| `oda` | Aras ve Selcen'in odası | ocak, mum (akşam/gece), pencere_gece (akşam/gece), pencere_gun (gün), oda_tonu, kus_safak (şafak) | odun_cat 9–20 (akşam/gece), tahta_gicirti 18–40, kumas 15–30 |
+| `cenaze` | Cenaze alanı, sabah | bayrak, sehir_uzak, ruzgar_hafif | karga 9–20, adim_tas 14–26, at_horlama 16–30, kumas 10–20 |
+| `yas_odasi` | Narin'in odası | ocak, mum, pencere_gece (akşam/gece), pencere_gun (gün/şafak), oda_tonu | odun_cat 10–22, kumas 12–24, tahta_gicirti 20–40 |
+| `koridor` | Saray koridoru | mesale, salon_tonu, ruzgar_ic | adim_tas 8–16, kapi_uzak 14–28, zirh 16–30 |
+| `divan` | Divan salonu | fisilti, mesale, salon_tonu, pencere_gun (gün) | kagit 6–14, kumas 8–16, oksuruk 15–32, adim_tas 18–34, zirh 20–40 |
+| `sofra` | Akşam sofrası | ocak, mum (akşam/gece), pencere_gece (akşam/gece), pencere_gun (gün), oda_tonu | fincan 6–14, kase 12–24, su_dok 20–40, odun_cat 10–20, kandil_cit 16–30 |
+| `kabul` | Kabul odası | ocak, mum (akşam/gece), pencere_gun (gün/şafak), pencere_gece (akşam/gece), oda_tonu | kagit 10–20, kumas 12–22, fincan 18–36 |
+| `carsi_gun` | Akçay çarşısı | carsi, bakirci (gün/şafak), sehir_uzak, ruzgar_hafif | kus_serce 8–16, terazi 10–22, tekerlek 16–32, tavuk 18–34, can_tek 20–40, kopek 22–44 |
 | `saray_onu` | Saray önü meydanı | sehir_uzak, bayrak, ruzgar_hafif | zirh 7–15, at_horlama 10–20, kus_serce 9–18 (gün), kirlangic 18–36 (gün), adim_tas 12–24 |
-| `arsiv` | Saray arşivi | oda_tonu, pencere_gun (gün), pencere_gece (akşam/gece) | kagit 6–12, kalem 8–16, kandil_cit 10–20 (akşam/gece), tahta_gicirti 18–36 |
-| `akcay_ovasi` | Akçay Ovası | tarla, ruzgar_hafif, dere | kus_karatavuk 12–26, atmaca 20–40, at_horlama 14–28 |
-| `saray_bahcesi` | Saray bahçesi | kus_gun (gün), cesme, yaprak, cirlak (gece) | kus_karatavuk 7–15, kumru 12–24, ari 10–20 (gün), guguk 25–50 (gün), ishakkusu 6–12 (gece) |
-| `gece_bahcesi` | Gece bahçesi | cirlak, cesme, yaprak, kurbaga | ishakkusu 4–9, baykus 18–36, kopek 30–60 |
+| `arsiv` | Saray arşivi | mum, pencere_gece (akşam/gece), oda_tonu, pencere_gun (gün/şafak) | kagit 6–12, kalem 8–16, kandil_cit 10–20 (akşam/gece), tahta_gicirti 18–36 |
+| `akcay_ovasi` | Akçay Ovası | tarla (gün/şafak/akşam), cirlak (gece), dere, ruzgar_hafif | kus_karatavuk 12–26, atmaca 20–40, at_horlama 14–28 |
+| `saray_bahcesi` | Saray bahçesi | kus_gun (gün/şafak/akşam), cirlak (gece), cesme, yaprak | kus_karatavuk 7–15, kumru 12–24, ari 10–20 (gün), guguk 25–50 (gün), ishakkusu 6–12 (gece) |
+| `gece_bahcesi` | Gece bahçesi | cirlak, cesme, kurbaga, yaprak | ishakkusu 4–9, baykus 18–36, kopek 30–60 |
 | `dugun` | Düğün hatırası | dugun, ruzgar_hafif | alkis 10–20, kus_serce 12–24 |
-| `misafir_odasi` | Misafir/konuk odası | oda_tonu, ocak (akşam/gece), pencere_gun (gün), pencere_gece (akşam/gece) | tas 14–28, fincan 14–28, kumas 12–24, odun_cat 12–24 (akşam/gece) |
-| `elcilik_odasi` | Elçilik ve sınır konuk odası | oda_tonu, pencere_gun (gün), mesale (akşam/gece), pencere_gece (akşam/gece) | kagit 8–16, kalem 12–24, kumas 12–24, zirh 20–40 |
-| `sinir_kapisi` | Kızıl Geçit kapısı | ruzgar_sert, bayrak, kervan, cesme | zirh 8–16, at_horlama 10–20, zincir 20–40, atmaca 18–36, can_tek 12–24 |
-| `orhan_odasi` | Orhan'ın tozlu odası | oda_tonu, pencere_gun, ruzgar_ic | tahta_gicirti 9–18, kepenk 16–32 |
-| `yamac_alti` | Islak yamaç | damla, ruzgar_hafif, dere | at_horlama 10–20, karga 16–32, at_eseleme 12–24 |
-| `kale_meclisi` | Kale meclisi | salon_tonu, mesale, ordu | zirh 6–12, kagit 10–20, kilic_kin 20–40 |
-| `sinir_karakolu` | Sınır karakolu | ruzgar_sert, bayrak, ocak | zirh 6–14, at_horlama 9–18, atmaca 16–32, kilic_kin 18–36 |
+| `misafir_odasi` | Misafir/konuk odası | ocak, mum (akşam/gece), pencere_gun (gün/şafak), pencere_gece (akşam/gece), oda_tonu | tas 14–28, fincan 14–28, kumas 12–24, odun_cat 12–24 (akşam/gece) |
+| `elcilik_odasi` | Elçilik ve sınır konuk odası | mum, mesale (akşam/gece), pencere_gun (gün/şafak), pencere_gece (akşam/gece), oda_tonu | kagit 8–16, kalem 12–24, kumas 12–24, zirh 20–40 |
+| `sinir_kapisi` | Kızıl Geçit kapısı | kervan, bayrak, cesme, ruzgar_sert | zirh 8–16, at_horlama 10–20, zincir 20–40, atmaca 18–36, can_tek 12–24 |
+| `orhan_odasi` | Orhan'ın tozlu odası | mum, pencere_gun, oda_tonu, ruzgar_ic | tahta_gicirti 9–18, kepenk 16–32 |
+| `yamac_alti` | Islak yamaç | damla, dere, ruzgar_hafif | at_horlama 10–20, karga 16–32, at_eseleme 12–24 |
+| `kale_meclisi` | Kale meclisi | mesale, ordu, salon_tonu | zirh 6–12, kagit 10–20, kilic_kin 20–40 |
+| `sinir_karakolu` | Sınır karakolu | bayrak, ocak, ruzgar_sert | zirh 6–14, at_horlama 9–18, atmaca 16–32, kilic_kin 18–36 |
 | `kervan_hani` | Çiçek'in hanı | han, ocak, sehir_uzak | fincan 5–11, kase 9–18, su_dok 16–30, at_horlama 18–36, can_tek 14–28 |
-| `ust_avlu_bes` | Sarayın üst avlusu, ikindi | ruzgar_hafif, bayrak, sehir_uzak | kirlangic 8–18, kus_serce 10–20, at_horlama 20–40 |
+| `ust_avlu_bes` | Sarayın üst avlusu, ikindi | bayrak, sehir_uzak, ruzgar_hafif | kirlangic 8–18, kus_serce 10–20, at_horlama 20–40 |
 | `kriz_avlusu_bes` | Gece kriz avlusu | kalabalik_gergin, mesale, ruzgar_hafif | bagiris 4–9, kosu 6–12, zirh 5–10, kilic_carpisma 10–20, davul_tek 12–24, kopek 14–28 |
-| `safak_odasi_bes` | Şafakta Aras'ın odası | oda_tonu, kus_safak | horoz 16–32, tahta_gicirti 18–36, kumas 14–28 |
-| `mahkeme_alti` | Mahkeme odası | salon_tonu, fisilti | oksuruk 8–16, kagit 7–14, kumas 9–18, adim_tas 16–30 |
-| `hazine_odasi` | Hazine odası (yalnız kart ve mekân ekranı) | oda_tonu, mesale | kagit 9–18, terazi 10–22, metal 12–26, kalem 12–24, tahta_gicirti 20–40, muhur 24–48 |
-| `kervansaray` | Kervansaray kapısı (yalnız kart ve mekân ekranı) | kervan, ruzgar_hafif, cirlak (gece), han | at_horlama 10–20, can_tek 10–22, kus_serce 10–20 (gün), tekerlek 16–32, kopek 25–50 |
+| `safak_odasi_bes` | Şafakta Aras'ın odası | kus_safak, mum, oda_tonu | horoz 16–32, tahta_gicirti 18–36, kumas 14–28 |
+| `mahkeme_alti` | Mahkeme odası | fisilti, mesale, salon_tonu | oksuruk 8–16, kagit 7–14, kumas 9–18, adim_tas 16–30 |
+| `hazine_odasi` | Hazine odası (yalnız kart ve mekân ekranı) | mesale, oda_tonu | kagit 9–18, terazi 10–22, metal 12–26, kalem 12–24, tahta_gicirti 20–40, muhur 24–48 |
+| `kervansaray` | Kervansaray kapısı (yalnız kart ve mekân ekranı) | kervan, cirlak (gece), han, ruzgar_hafif | at_horlama 10–20, can_tek 10–22, kus_serce 10–20 (gün), tekerlek 16–32, kopek 25–50 |
 
 Hava eklemeleri: Sahne `yagmur` ise dış dekorlara `yagmur`, iç dekorlara `yagmur_ic` eklenir. `damla` bütün dış dekorlara yağmur sonrası damlamayı ekler. `kargasa`, iç dekorlara `uzak_kargasa` katmanını ekler. Böylece kriz gecesinde divandan ya da koridordan dışarıdaki kargaşa duyulur.
 
@@ -153,6 +155,20 @@ Kart, sonuç, mekân gezisi ve klasik oyun ekranları aynı sahne görünümün�
 - **Düzey:** Kart okunurken ses dikkati bölmemeli. Bu yüzden katmanlar sinematik düzeyinin `kart_ortami.db` (−5 dB) altında çalar. Olay aralıkları da `aralik_carpani` (1,5) ile uzar.
 - **Tek ses:** Aynı anda yalnız en son zemin çizilen görünür görünüm duyulur. Haritadan açılan mekân ziyareti alttaki kartı susturur; ziyaret kapanınca kartın sesi geri gelir. Sinematik açılınca kart görünümü gizlenir ve sesi 1,2 saniyede söner. Sinematiğin kendi ortamı başlar.
 - **Testler:** Veri denetimi, her mekânın ve harita noktasının bir tarifi olduğunu kontrol eder. Senaryo testleri her kart ve sonuç ekranında ortamın çaldığını, vaktin önceki sinematikten geldiğini ve sinematik sırasında kart ortamının sustuğunu doğrular. Klasik oyun testi taht salonunda `divan`, gezilen mekânda o mekânın tarifini arar.
+
+## Ses ayarları
+
+Ayarlar ekranında ve oyun içi duraklatma menüsünde her ses türünün kendi kaydırıcısı var. Genel ses ana kanalı ölçekler. Ortam, efekt ve yazı kendi kanallarında çalar ve bu kanallar ana kanala akar. Rüzgâr ortam kanalında çalar: kaydırıcısı yalnız `ruzgar_` ile başlayan katmanların hedef düzeyine kazanç ekler (`HikayeAcilisSinematigi.DurumHedefleri`). Böylece hatıra süzgecinden de geçer ve ortam kaydırıcısıyla birlikte ölçeklenir. Düzeyler `user://ayarlar.cfg` dosyasına kaydedilir. Kaydırıcı oynatılınca o türden kısa bir örnek çalar. Sıfıra çekilen tür tamamen susar, diğerleri etkilenmez. Rüzgâr örneği kaydırıcı oynadıkça yeni düzeyle sürer, bırakılınca susar. Geniş yatay ekranda kaydırıcılar ve hikâyesiz mod düğmeleri iki sütuna dizilir, ayarlar ekranı kaydırmadan sığar; telefonda tek sütundur.
+
+| Kaydırıcı | Kanal | Kapsadığı sesler | Örnek | Kayıt anahtarı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| Genel ses | `Master` | Hepsi | `kopuz_1` | `ses` | %70 |
+| Ortam sesleri | `Ortam` | Sinematik ve kart ekranı katmanları, seyrek olaylar. Sinematiğin `HikayeOrtam` kanalı (hatıra süzgeci) buraya akar. | `kus_karatavuk_1` | `ses_ortam` | %100 |
+| Rüzgâr | `Ortam` (katman kazancı) | `ruzgar_hafif`, `ruzgar_sert`, `ruzgar_ic`; sıfırda bu katmanlar hiç çalmaz | `ruzgar_sert` katmanından 2,5 sn | `ses_ruzgar` | %100 |
+| Sahne efektleri | `Efekt` | Çekim planındaki işaret sesleri (kapı, nal, yüzük, kılıç…) ve demo taht sesi | `kapi_1` | `ses_efekt` | %100 |
+| Yazı sesi | `Yazi` | Sinematik altyazılarının daktilo tıkırtısı | `yazi_1` | `ses_yazi` | %100 |
+
+Kanalları `OyunAyarlari.KanallariKur()` ana kanalın hemen arkasına kurar. Ses çalan her oynatıcı kanalını `OyunAyarlari.KanaliKur(tür)` ile alır. Menü testi her kaydırıcının yalnız kendi kanalını, rüzgâr kaydırıcısının yalnız rüzgâr katmanlarını değiştirdiğini ve kaydedildiğini, hikâye testleri de kart ve sinematik seslerinin doğru kanallarda çaldığını doğrular.
 
 ## Sahne sahne liste
 

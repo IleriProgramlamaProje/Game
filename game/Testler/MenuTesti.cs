@@ -1,4 +1,5 @@
 using Godot;
+using Krallik.Hikaye;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -70,6 +71,15 @@ public partial class MenuTesti : Node
         Dogrula(kaydirma.GetHScrollBar().MaxValue <= kaydirma.Size.X + 1, $"{ad} {boyut}: yatay taşma.");
         var icerik = ekran.GetNode<Control>("%Icerik").GetGlobalRect();
         Dogrula(icerik.Position.X >= 15 && icerik.End.X <= boyut.X - 15, $"{ad} {boyut}: menü sütunu kenarlara değmemeli.");
+        if (ad == "Ayarlar")
+        {
+            bool yatay = boyut.X > boyut.Y && boyut.X - 32 >= 560;
+            Dogrula(ekran.GetNode<GridContainer>("%SesIzgarasi").Columns == (yatay ? 2 : 1),
+                $"Ayarlar {boyut}: ses kaydırıcıları {(yatay ? "yatay ekranda iki" : "dikey ekranda tek")} sütun olmalı.");
+            if (boyut.X >= 1000)
+                Dogrula(ekran.GetNode<Control>("%Geri").GetGlobalRect().End.Y <= boyut.Y,
+                    $"Ayarlar {boyut}: masaüstünde bütün ayarlar kaydırmadan sığmalı.");
+        }
         foreach (var dugum in ekran.FindChildren("*", "BaseButton", true, false))
         {
             var dugme = (Control)dugum;
@@ -87,6 +97,35 @@ public partial class MenuTesti : Node
             Dogrula(hata == Error.Ok, "Ekran görüntüsü kaydedilemedi.");
         }
         ekran.Free();
+    }
+
+    /// <summary>Rüzgâr kaydırıcısı ortam kanalına dokunmadan yalnız rüzgâr katmanlarını kısar ve kaydedilir.</summary>
+    private void RuzgariDene(Node ekran)
+    {
+        var kaydirici = ekran.GetNode<HSlider>("%RuzgarSes");
+        var baslik = ekran.GetNode<Label>("%RuzgarSesBaslik");
+        static System.Collections.Generic.Dictionary<string, float> Kaleler() =>
+            HikayeAcilisSinematigi.DurumHedefleri("kaleler", HikayeAcilisSinematigi.SonDurum(null));
+        int ortam = AudioServer.GetBusIndex("Ortam");
+        var tam = Kaleler();
+        Dogrula((int)kaydirici.Value == OyunAyarlari.Duzey(SesTuru.Ruzgar) && OyunAyarlari.Kanal(SesTuru.Ruzgar) == "Ortam" &&
+            kaydirici.GetNode<AudioStreamPlayer>("Ornek").Bus == "Ortam" && baslik.Text == "Rüzgâr: %100" &&
+            ekran.GetNode<Label>("%RuzgarSesAciklama").Text == OyunAyarlari.TurAciklamasi(SesTuru.Ruzgar) &&
+            AudioServer.GetBusIndex("Ruzgar") < 0 && tam.ContainsKey("ruzgar_sert") && tam.ContainsKey("bayrak"),
+            "Rüzgâr ortam kanalında, kendi kaydırıcısı ve açıklamasıyla ayarlanabilmeli.");
+        kaydirici.Value = 40;
+        var kisik = Kaleler();
+        var dosya = new ConfigFile();
+        Dogrula(OyunAyarlari.Duzey(SesTuru.Ruzgar) == 40 && baslik.Text == "Rüzgâr: %40" &&
+            Mathf.IsEqualApprox(kisik["ruzgar_sert"], tam["ruzgar_sert"] + Mathf.LinearToDb(.4f)) &&
+            kisik["bayrak"] == tam["bayrak"] && Mathf.IsEqualApprox(AudioServer.GetBusVolumeDb(ortam), 0) &&
+            dosya.Load(OyunAyarlari.Dosya) == Error.Ok && (int)dosya.GetValue("ayarlar", "ses_ruzgar", -1) == 40,
+            "Rüzgâr ayarı yalnız rüzgâr katmanlarını kısmalı ve kaydedilmeli.");
+        kaydirici.Value = 0;
+        var kapali = Kaleler();
+        Dogrula(!kapali.ContainsKey("ruzgar_sert") && kapali.ContainsKey("bayrak") && !AudioServer.IsBusMute(ortam) &&
+            baslik.Text == "Rüzgâr: kapalı", "Rüzgâr kapanınca yalnız rüzgâr katmanları susmalı.");
+        kaydirici.Value = 100;
     }
 
     private static void GeriTusu(Node ekran) => ekran.PropagateNotification((int)Node.NotificationWMGoBackRequest);
@@ -195,15 +234,36 @@ public partial class MenuTesti : Node
             "Tam ekran seçeneği yalnız desteklenen ortamda görünmeli.");
         int ana = AudioServer.GetBusIndex("Master");
         ses.Value = 30;
-        Dogrula(OyunAyarlari.SesDuzeyi == 30 && etiket.Text == "Ses düzeyi: %30", "Ses ayarı etikete yansımalı.");
+        Dogrula(OyunAyarlari.SesDuzeyi == 30 && etiket.Text == "Genel ses: %30", "Ses ayarı etikete yansımalı.");
         Dogrula(Mathf.IsEqualApprox(AudioServer.GetBusVolumeDb(ana), Mathf.LinearToDb(0.3f)) && !AudioServer.IsBusMute(ana),
             "Ses ayarı ana kanala uygulanmalı.");
         var dosya = new ConfigFile();
         Dogrula(dosya.Load(OyunAyarlari.Dosya) == Error.Ok && (int)dosya.GetValue("ayarlar", "ses", -1) == 30, "Ses ayarı kaydedilmeli.");
         ses.Value = 0;
-        Dogrula(AudioServer.IsBusMute(ana) && etiket.Text == "Ses düzeyi: kapalı", "Sıfır ses kanalı susturmalı.");
+        Dogrula(AudioServer.IsBusMute(ana) && etiket.Text == "Genel ses: kapalı", "Sıfır ses kanalı susturmalı.");
         ses.Value = 70;
         Dogrula(!AudioServer.IsBusMute(ana), "Ses geri açılmalı.");
+        foreach (var tur in new[] { SesTuru.Ortam, SesTuru.Efekt, SesTuru.Yazi })
+        {
+            var kaydirici = ekran.GetNode<HSlider>($"%{tur}Ses");
+            var baslik = ekran.GetNode<Label>($"%{tur}SesBaslik");
+            int kanal = AudioServer.GetBusIndex(OyunAyarlari.Kanal(tur));
+            Dogrula(kanal > 0 && AudioServer.GetBusSend(kanal) == "Master" && (int)kaydirici.Value == OyunAyarlari.Duzey(tur) &&
+                ekran.GetNode<Label>($"%{tur}SesAciklama").Text == OyunAyarlari.TurAciklamasi(tur),
+                $"{OyunAyarlari.TurAdi(tur)} kendi kanalında, açıklamasıyla ayarlanabilmeli.");
+            kaydirici.Value = 40;
+            dosya = new ConfigFile();
+            Dogrula(OyunAyarlari.Duzey(tur) == 40 && baslik.Text == $"{OyunAyarlari.TurAdi(tur)}: %40" &&
+                Mathf.IsEqualApprox(AudioServer.GetBusVolumeDb(kanal), Mathf.LinearToDb(0.4f)) &&
+                Mathf.IsEqualApprox(AudioServer.GetBusVolumeDb(ana), Mathf.LinearToDb(0.7f)) &&
+                dosya.Load(OyunAyarlari.Dosya) == Error.Ok && (int)dosya.GetValue("ayarlar", $"ses_{OyunAyarlari.Kanal(tur).ToLowerInvariant()}", -1) == 40,
+                $"{OyunAyarlari.TurAdi(tur)} yalnız kendi kanalını değiştirmeli ve kaydedilmeli.");
+            kaydirici.Value = 0;
+            Dogrula(AudioServer.IsBusMute(kanal) && !AudioServer.IsBusMute(ana) && baslik.Text.EndsWith(": kapalı"),
+                $"{OyunAyarlari.TurAdi(tur)} sıfırlanınca yalnız o tür susmalı.");
+            kaydirici.Value = 100;
+        }
+        RuzgariDene(ekran);
         ekran.Free();
     }
 }

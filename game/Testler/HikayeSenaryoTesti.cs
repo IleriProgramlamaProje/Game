@@ -950,7 +950,20 @@ public partial class HikayeTesti
                         $"{dugum}: sinematik açıkken kart ekranının ortamı susmalı.");
                     int replikAdedi = bolumBir.Sahne.Satirlar.Count(satir =>
                         satir.KonusanId != null || satir.KonusanBasligi != null);
-                    await PlanKareleri(Sinematik(), dugum, planlar[dugum], replikAdedi);
+                    var sahneSesi = Sinematik();
+                    // Sinematik bitince oynatıcıları da serbest kalır; kanalları sahne sürerken topla.
+                    var sesKanallari = new HashSet<string>();
+                    void KanallariTopla() => sesKanallari.UnionWith(sahneSesi.SesOynaticilari.Select(o => o.Bus.ToString()));
+                    void SesEklendi(Node dugumu)
+                    {
+                        if (dugumu is AudioStreamPlayer oynatici) sesKanallari.Add(oynatici.Bus.ToString());
+                    }
+                    KanallariTopla();
+                    sahneSesi.ChildEnteredTree += SesEklendi;
+                    await PlanKareleri(sahneSesi, dugum, planlar[dugum], replikAdedi, KanallariTopla);
+                    if (GodotObject.IsInstanceValid(sahneSesi)) sahneSesi.ChildEnteredTree -= SesEklendi;
+                    Kosul(sesKanallari.Count > 0 && sesKanallari.IsSubsetOf(new[] { "HikayeOrtam", "Efekt", "Yazi" }),
+                        $"{dugum}: sinematik sesleri ayarlardaki ortam, efekt ve yazı kanallarında çalmalı: {string.Join(", ", sesKanallari)}.");
                 }
                 bolumBir = HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket);
             }

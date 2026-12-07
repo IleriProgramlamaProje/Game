@@ -48,7 +48,7 @@
    "katmanlar": [
     {
      "ad": "yaprak",
-     "db": -7
+     "db": -11
     },
     {
      "ad": "dere",
@@ -56,7 +56,7 @@
     },
     {
      "ad": "ruzgar_hafif",
-     "db": -11
+     "db": -27
     },
     {
      "ad": "kus_gun",
@@ -158,11 +158,11 @@
    "katmanlar": [
     {
      "ad": "ruzgar_sert",
-     "db": -6
+     "db": -22
     },
     {
      "ad": "bayrak",
-     "db": -9
+     "db": -12
     }
    ],
    "olaylar": [
@@ -189,7 +189,7 @@
    "katmanlar": [
     {
      "ad": "ruzgar_sert",
-     "db": -6
+     "db": -22
     },
     {
      "ad": "kervan",
@@ -233,7 +233,7 @@
     },
     {
      "ad": "ruzgar_hafif",
-     "db": -12
+     "db": -28
     },
     {
      "ad": "kus_gun",
@@ -328,7 +328,7 @@
    "katmanlar": [
     {
      "ad": "ruzgar_hafif",
-     "db": -10
+     "db": -26
     },
     {
      "ad": "sehir_uzak",
@@ -385,11 +385,11 @@
    "katmanlar": [
     {
      "ad": "oda_tonu",
-     "db": -6
+     "db": -16
     },
     {
      "ad": "ocak",
-     "db": -11,
+     "db": -6,
      "vakit": [
       "aksam",
       "gece"
@@ -415,6 +415,22 @@
      "db": -16,
      "vakit": [
       "safak"
+     ]
+    },
+    {
+     "ad": "ocak",
+     "db": -11,
+     "vakit": [
+      "gun",
+      "safak"
+     ]
+    },
+    {
+     "ad": "mum",
+     "db": -9,
+     "vakit": [
+      "aksam",
+      "gece"
      ]
     }
    ],
@@ -454,11 +470,11 @@
    "katmanlar": [
     {
      "ad": "ruzgar_hafif",
-     "db": -8
+     "db": -24
     },
     {
      "ad": "bayrak",
-     "db": -12
+     "db": -15
     },
     {
      "ad": "sehir_uzak",
@@ -505,11 +521,11 @@
    "katmanlar": [
     {
      "ad": "oda_tonu",
-     "db": -6
+     "db": -16
     },
     {
      "ad": "ocak",
-     "db": -13
+     "db": -8
     },
     {
      "ad": "pencere_gun",
@@ -526,6 +542,10 @@
       "aksam",
       "gece"
      ]
+    },
+    {
+     "ad": "mum",
+     "db": -8
     }
    ],
    "olaylar": [
@@ -560,11 +580,11 @@
    "katmanlar": [
     {
      "ad": "salon_tonu",
-     "db": -7
+     "db": -17
     },
     {
      "ad": "mesale",
-     "db": -15,
+     "db": -8,
      "vakit": [
       "aksam",
       "gece"
@@ -572,7 +592,15 @@
     },
     {
      "ad": "ruzgar_ic",
-     "db": -14
+     "db": -32
+    },
+    {
+     "ad": "mesale",
+     "db": -13,
+     "vakit": [
+      "gun",
+      "safak"
+     ]
     }
    ],
    "olaylar": [
@@ -607,7 +635,7 @@
    "katmanlar": [
     {
      "ad": "salon_tonu",
-     "db": -6
+     "db": -16
     },
     {
      "ad": "fisilti",
@@ -615,7 +643,7 @@
     },
     {
      "ad": "mesale",
-     "db": -16,
+     "db": -10,
      "vakit": [
       "aksam",
       "gece"
@@ -626,6 +654,14 @@
      "db": -18,
      "vakit": [
       "gun"
+     ]
+    },
+    {
+     "ad": "mesale",
+     "db": -15,
+     "vakit": [
+      "gun",
+      "safak"
      ]
     }
    ],
@@ -677,11 +713,11 @@
    "katmanlar": [
     {
      "ad": "oda_tonu",
-     "db": -7
+     "db": -17
     },
     {
      "ad": "ocak",
-     "db": -9
+     "db": -6
     },
     {
      "ad": "pencere_gece",
@@ -696,6 +732,14 @@
      "db": -15,
      "vakit": [
       "gun"
+     ]
+    },
+    {
+     "ad": "mum",
+     "db": -8,
+     "vakit": [
+      "aksam",
+      "gece"
      ]
     }
    ],
@@ -751,7 +795,7 @@
    "katmanlar": [
     {
      "ad": "oda_tonu",
-     "db": -6
+     "db": -16
     },
     {
      "ad": "pencere_gun",
@@ -763,7 +807,7 @@
     },
     {
      "ad": "ocak",
-     "db": -13,
+     "db": -7,
      "vakit": [
       "aksam",
       "gece"
@@ -772,6 +816,22 @@
     {
      "ad": "pencere_gece",
      "db": -13,
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    },
+    {
+     "ad": "ocak",
+     "db": -12,
+     "vakit": [
+      "gun",
+      "safak"
+     ]
+    },
+    {
+     "ad": "mum",
+     "db": -10,
      "vakit": [
       "aksam",
       "gece"
@@ -826,7 +886,7 @@
     },
     {
      "ad": "ruzgar_hafif",
-     "db": -16
+     "db": -32
     }
    ],
    "olaylar": [
@@ -897,11 +957,11 @@
     },
     {
      "ad": "bayrak",
-     "db": -12
+     "db": -15
     },
     {
      "ad": "ruzgar_hafif",
-     "db": -12
+     "db": -28
     }
    ],
    "olaylar": [
@@ -960,7 +1020,7 @@
    "katmanlar": [
     {
      "ad": "oda_tonu",
-     "db": -5
+     "db": -15
     },
     {
      "ad": "pencere_gun",
@@ -977,6 +1037,10 @@
       "aksam",
       "gece"
      ]
+    },
+    {
+     "ad": "mum",
+     "db": -8
     }
    ],
    "olaylar": [
@@ -1032,7 +1096,7 @@
     },
     {
      "ad": "ruzgar_hafif",
-     "db": -9
+     "db": -25
     },
     {
      "ad": "dere",
@@ -1098,7 +1162,7 @@
     },
     {
      "ad": "yaprak",
-     "db": -11
+     "db": -15
     },
     {
      "ad": "cirlak",
@@ -1182,7 +1246,7 @@
     },
     {
      "ad": "yaprak",
-     "db": -13
+     "db": -17
     },
     {
      "ad": "kurbaga",
@@ -1225,7 +1289,7 @@
     },
     {
      "ad": "ruzgar_hafif",
-     "db": -16
+     "db": -32
     }
    ],
    "olaylar": [
@@ -1252,11 +1316,11 @@
    "katmanlar": [
     {
      "ad": "oda_tonu",
-     "db": -6
+     "db": -16
     },
     {
      "ad": "ocak",
-     "db": -12,
+     "db": -7,
      "vakit": [
       "aksam",
       "gece"
@@ -1273,6 +1337,22 @@
     {
      "ad": "pencere_gece",
      "db": -13,
+     "vakit": [
+      "aksam",
+      "gece"
+     ]
+    },
+    {
+     "ad": "ocak",
+     "db": -12,
+     "vakit": [
+      "gun",
+      "safak"
+     ]
+    },
+    {
+     "ad": "mum",
+     "db": -10,
      "vakit": [
       "aksam",
       "gece"
@@ -1315,7 +1395,7 @@
    "katmanlar": [
     {
      "ad": "oda_tonu",
-     "db": -6
+     "db": -16
     },
     {
      "ad": "pencere_gun",
@@ -1327,7 +1407,7 @@
     },
     {
      "ad": "mesale",
-     "db": -17,
+     "db": -12,
      "vakit": [
       "aksam",
       "gece"
@@ -1340,6 +1420,10 @@
       "aksam",
       "gece"
      ]
+    },
+    {
+     "ad": "mum",
+     "db": -9
     }
    ],
    "olaylar": [
@@ -1382,11 +1466,11 @@
    "katmanlar": [
     {
      "ad": "ruzgar_sert",
-     "db": -8
+     "db": -24
     },
     {
      "ad": "bayrak",
-     "db": -11
+     "db": -14
     },
     {
      "ad": "kervan",
@@ -1445,7 +1529,7 @@
    "katmanlar": [
     {
      "ad": "oda_tonu",
-     "db": -6
+     "db": -16
     },
     {
      "ad": "pencere_gun",
@@ -1453,7 +1537,11 @@
     },
     {
      "ad": "ruzgar_ic",
-     "db": -16
+     "db": -34
+    },
+    {
+     "ad": "mum",
+     "db": -9
     }
    ],
    "olaylar": [
@@ -1484,7 +1572,7 @@
     },
     {
      "ad": "ruzgar_hafif",
-     "db": -10
+     "db": -26
     },
     {
      "ad": "dere",
@@ -1523,11 +1611,11 @@
    "katmanlar": [
     {
      "ad": "salon_tonu",
-     "db": -7
+     "db": -17
     },
     {
      "ad": "mesale",
-     "db": -11
+     "db": -8
     },
     {
      "ad": "ordu",
@@ -1566,11 +1654,11 @@
    "katmanlar": [
     {
      "ad": "ruzgar_sert",
-     "db": -7
+     "db": -23
     },
     {
      "ad": "bayrak",
-     "db": -11
+     "db": -14
     },
     {
      "ad": "ocak",
@@ -1621,7 +1709,7 @@
     },
     {
      "ad": "ocak",
-     "db": -11
+     "db": -8
     },
     {
      "ad": "sehir_uzak",
@@ -1676,11 +1764,11 @@
    "katmanlar": [
     {
      "ad": "ruzgar_hafif",
-     "db": -8
+     "db": -24
     },
     {
      "ad": "bayrak",
-     "db": -11
+     "db": -14
     },
     {
      "ad": "sehir_uzak",
@@ -1736,7 +1824,7 @@
     },
     {
      "ad": "ruzgar_hafif",
-     "db": -14
+     "db": -30
     }
    ],
    "olaylar": [
@@ -1795,11 +1883,15 @@
    "katmanlar": [
     {
      "ad": "oda_tonu",
-     "db": -7
+     "db": -17
     },
     {
      "ad": "kus_safak",
      "db": -10
+    },
+    {
+     "ad": "mum",
+     "db": -12
     }
    ],
    "olaylar": [
@@ -1834,10 +1926,14 @@
    "katmanlar": [
     {
      "ad": "salon_tonu",
-     "db": -6
+     "db": -16
     },
     {
      "ad": "fisilti",
+     "db": -11
+    },
+    {
+     "ad": "mesale",
      "db": -11
     }
    ],
@@ -1881,11 +1977,11 @@
    "katmanlar": [
     {
      "ad": "oda_tonu",
-     "db": -6
+     "db": -16
     },
     {
      "ad": "mesale",
-     "db": -12
+     "db": -9
     }
    ],
    "olaylar": [
@@ -1948,7 +2044,7 @@
     },
     {
      "ad": "ruzgar_hafif",
-     "db": -11
+     "db": -27
     },
     {
      "ad": "han",
@@ -2021,7 +2117,10 @@
       "kus_safak",
       "yaprak",
       "dere"
-     ]
+     ],
+     "ayar": {
+      "ruzgar_hafif": 8
+     }
     },
     {
      "bas": 36.1,

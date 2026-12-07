@@ -1,8 +1,16 @@
+using System;
 using Godot;
 
 /// <summary>
-/// Ses düzeyi ve tam ekran tercihini <c>user://ayarlar.cfg</c> içinde saklar ve uygular.
+/// Ayarlardan ayrı ayrı açılıp kısılabilen ses türleri. Rüzgâr dışında her tür kendi ses kanalında çalar; rüzgâr
+/// ortam kanalında çalar ve düzeyi yalnız rüzgâr katmanlarının kazancıdır.
+/// </summary>
+public enum SesTuru { Genel, Ortam, Ruzgar, Efekt, Yazi }
+
+/// <summary>
+/// Ses düzeyleri ve tam ekran tercihini <c>user://ayarlar.cfg</c> içinde saklar ve uygular.
 /// Oyun ilk menüyü açtığında bir kez yüklenir; Ayarlar ekranı her değişiklikte kaydeder.
+/// Genel ses ana kanalı (Master), diğer türler ana kanala akan kendi kanallarını ölçekler.
 /// </summary>
 public static class OyunAyarlari
 {
@@ -10,12 +18,52 @@ public static class OyunAyarlari
     private const string Bolum = "ayarlar";
     private static bool _yuklendi;
 
-    /// <summary>0–100 arası ana ses düzeyi.</summary>
-    public static int SesDuzeyi { get; private set; } = 70;
+    public static readonly SesTuru[] SesTurleri = Enum.GetValues<SesTuru>();
+    private static readonly int[] Duzeyler = { 70, 100, 100, 100, 100 };
+
+    /// <summary>0–100 arası genel ses düzeyi.</summary>
+    public static int SesDuzeyi => Duzey(SesTuru.Genel);
     public static bool TamEkran { get; private set; }
 
     /// <summary>Tam ekran yalnız masaüstünde anlamlıdır; telefonda uygulama zaten tam ekrandır.</summary>
     public static bool TamEkranDesteklenir => !OS.HasFeature("mobile") && !OS.HasFeature("web") && DisplayServer.GetName() != "headless";
+
+    /// <summary>0–100 arası ses türü düzeyi.</summary>
+    public static int Duzey(SesTuru tur) => Duzeyler[(int)tur];
+
+    /// <summary>Ana kanala akan kendi kanalı olan tür. Genel ses ana kanalın kendisidir, rüzgâr ortam kanalındadır.</summary>
+    public static bool KendiKanali(SesTuru tur) => tur is SesTuru.Ortam or SesTuru.Efekt or SesTuru.Yazi;
+
+    /// <summary>Rüzgâr katmanlarına eklenecek kazanç (dB); rüzgâr kapalıysa <c>null</c>.</summary>
+    public static float? RuzgarKazanciDb => Duzey(SesTuru.Ruzgar) == 0 ? null : Mathf.LinearToDb(Duzey(SesTuru.Ruzgar) / 100f);
+
+    public static string Kanal(SesTuru tur) => tur switch
+    {
+        SesTuru.Ortam or SesTuru.Ruzgar => "Ortam",
+        SesTuru.Efekt => "Efekt",
+        SesTuru.Yazi => "Yazi",
+        _ => "Master",
+    };
+
+    public static string TurAdi(SesTuru tur) => tur switch
+    {
+        SesTuru.Ortam => "Ortam sesleri",
+        SesTuru.Ruzgar => "Rüzgâr",
+        SesTuru.Efekt => "Sahne efektleri",
+        SesTuru.Yazi => "Yazı sesi",
+        _ => "Genel ses",
+    };
+
+    public static string TurAciklamasi(SesTuru tur) => tur switch
+    {
+        SesTuru.Ortam => "Kuşlar, su, ateş, kalabalık, çarşı ve düğün",
+        SesTuru.Ruzgar => "Esinti, sert rüzgâr ve duvar ardı uğultu",
+        SesTuru.Efekt => "Kapı, nal, yüzük, kılıç gibi eylem sesleri",
+        SesTuru.Yazi => "Sinematik altyazılarının tıkırtısı",
+        _ => "Bütün seslerin ortak düzeyi",
+    };
+
+    private static string Anahtar(SesTuru tur) => tur == SesTuru.Genel ? "ses" : "ses_" + tur.ToString().ToLowerInvariant();
 
     public static void IlkKezUygula()
     {
@@ -24,17 +72,21 @@ public static class OyunAyarlari
         var dosya = new ConfigFile();
         if (dosya.Load(Dosya) == Error.Ok)
         {
-            SesDuzeyi = Mathf.Clamp((int)dosya.GetValue(Bolum, "ses", SesDuzeyi), 0, 100);
+            foreach (var tur in SesTurleri)
+                Duzeyler[(int)tur] = Mathf.Clamp((int)dosya.GetValue(Bolum, Anahtar(tur), Duzey(tur)), 0, 100);
             TamEkran = (bool)dosya.GetValue(Bolum, "tam_ekran", TamEkran);
         }
         SesiUygula();
         if (TamEkran) EkraniUygula();
     }
 
-    public static void SesiAyarla(int duzey)
+    public static void SesiAyarla(int duzey) => SesiAyarla(SesTuru.Genel, duzey);
+
+    public static void SesiAyarla(SesTuru tur, int duzey)
     {
-        SesDuzeyi = Mathf.Clamp(duzey, 0, 100);
-        SesiUygula();
+        Duzeyler[(int)tur] = Mathf.Clamp(duzey, 0, 100);
+        KanallariKur();
+        KanalaUygula(tur);
         Kaydet();
     }
 
@@ -45,11 +97,42 @@ public static class OyunAyarlari
         Kaydet();
     }
 
+    /// <summary>Ses türünün kanal adı; kanal yoksa önce kurulur. Ses çalan her oynatıcı kanalını buradan alır.</summary>
+    public static string KanaliKur(SesTuru tur)
+    {
+        KanallariKur();
+        return Kanal(tur);
+    }
+
+    /// <summary>
+    /// Ortam, efekt ve yazı kanallarını ana kanalın hemen arkasına kurar. Sonradan eklenen kanallar (sinematiğin
+    /// hatıra kanalı gibi) bunlara akabilsin diye hep onlardan önce dururlar.
+    /// </summary>
+    public static void KanallariKur()
+    {
+        foreach (var tur in SesTurleri)
+        {
+            if (!KendiKanali(tur) || AudioServer.GetBusIndex(Kanal(tur)) >= 0) continue;
+            AudioServer.AddBus(1);
+            AudioServer.SetBusName(1, Kanal(tur));
+            AudioServer.SetBusSend(1, "Master");
+            KanalaUygula(tur);
+        }
+    }
+
     private static void SesiUygula()
     {
-        int ana = AudioServer.GetBusIndex("Master");
-        AudioServer.SetBusMute(ana, SesDuzeyi == 0);
-        AudioServer.SetBusVolumeDb(ana, Mathf.LinearToDb(SesDuzeyi / 100f));
+        KanallariKur();
+        foreach (var tur in SesTurleri) KanalaUygula(tur);
+    }
+
+    private static void KanalaUygula(SesTuru tur)
+    {
+        if (tur != SesTuru.Genel && !KendiKanali(tur)) return;
+        int kanal = AudioServer.GetBusIndex(Kanal(tur));
+        if (kanal < 0) return;
+        AudioServer.SetBusMute(kanal, Duzey(tur) == 0);
+        AudioServer.SetBusVolumeDb(kanal, Mathf.LinearToDb(Duzey(tur) / 100f));
     }
 
     private static void EkraniUygula()
@@ -61,7 +144,7 @@ public static class OyunAyarlari
     private static void Kaydet()
     {
         var dosya = new ConfigFile();
-        dosya.SetValue(Bolum, "ses", SesDuzeyi);
+        foreach (var tur in SesTurleri) dosya.SetValue(Bolum, Anahtar(tur), Duzey(tur));
         dosya.SetValue(Bolum, "tam_ekran", TamEkran);
         var hata = dosya.Save(Dosya);
         if (hata != Error.Ok) GD.PushWarning($"Ayarlar kaydedilemedi: {hata}");

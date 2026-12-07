@@ -81,6 +81,12 @@ public partial class HikayeTesti
         Isle(salon.OrtamSesi, 3);
         Kosul(salon.OrtamSesi.Ortam == "koy" && salon.OrtamSesi.Etkin && salon.OrtamSesi.EtkinKatmanlar.ContainsKey("cesme"),
             "Köy çizimi gösterilince köyün çeşmesi duyulmalı.");
+        var kartOynaticilari = salon.OrtamSesi.GetChildren().OfType<AudioStreamPlayer>().ToArray();
+        int sinematikKanali = HikayeAcilisSinematigi.OrtamBusu();
+        Kosul(kartOynaticilari.Length > 0 && kartOynaticilari.All(o => o.Bus == OyunAyarlari.Kanal(SesTuru.Ortam)) &&
+            AudioServer.GetBusSend(sinematikKanali) == OyunAyarlari.Kanal(SesTuru.Ortam) &&
+            sinematikKanali > AudioServer.GetBusIndex(OyunAyarlari.Kanal(SesTuru.Ortam)),
+            "Kart ve sinematik ortamı ayarlardaki ortam kanalına akmalı.");
         var ziyaret = new SahneGorunumu { Size = new Vector2(400, 300) };
         AddChild(ziyaret);
         ziyaret.Mekan(GD.Load<Texture2D>(KarakterGorselleri.MekanCizimi("carsi")), [], Colors.White);

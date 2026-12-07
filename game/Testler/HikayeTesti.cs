@@ -822,6 +822,13 @@ public partial class HikayeTesti : Node
             Kosul(ekran.FindChildren("*", "Label", true, false).OfType<Label>().Any(l =>
                 l.IsVisibleInTree() && l.Text.StartsWith("Bölüm ", StringComparison.Ordinal)),
                 "Bölüm bilgisi duraklatma menüsünde görülmeli.");
+            var etiketler = ekran.FindChildren("*", "Label", true, false).OfType<Label>()
+                .Where(l => l.IsVisibleInTree()).Select(l => l.Text).ToHashSet();
+            Kosul(OyunAyarlari.SesTurleri.All(tur => ekran.FindChild($"{tur}Ses", true, false) is HSlider kaydirici &&
+                    kaydirici.IsVisibleInTree() && (int)kaydirici.Value == OyunAyarlari.Duzey(tur) &&
+                    kaydirici.GetNode<AudioStreamPlayer>("Ornek").Bus == OyunAyarlari.Kanal(tur) &&
+                    etiketler.Contains(AyarlarEkrani.SesMetni(tur, OyunAyarlari.Duzey(tur)))),
+                "Duraklatma menüsünde dört ses türünün kayıtlı düzeyli, kendi kanallı kaydırıcısı olmalı.");
             Kosul(animasyon.SpeedScale == 0 && !kutu.Etkin, "Duraklatma S1 veya kart girişini durdurmadı.");
             Tikla("Oyuna Dön");
             Kosul(animasyon.SpeedScale == 1, "S1 devam etmedi.");
