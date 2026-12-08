@@ -13,6 +13,8 @@ public partial class HikayeTesti : Node
 
     public override async void _Ready()
     {
+        // İçerik testleri bütün dalları sonuna kadar oynar; kurtulma hakkı kuralını yalnız Kurtulma() sınar.
+        HikayeOturumu.YenilgiAcik = false;
         try
         {
             if (OS.GetCmdlineUserArgs().Contains("--bes-alti-cekim"))
@@ -63,6 +65,7 @@ public partial class HikayeTesti : Node
             MuhurVeKayit(demo);
             OzelKartVeAktorBilgisi();
             IlkBuyruk();
+            Kurtulma();
             TamSenaryo();
             Demo(demo);
             AnlatiSurekliligi(demo);
@@ -123,7 +126,8 @@ public partial class HikayeTesti : Node
                 Kosul(oyun.Dugum.KartId == kartIds[i] && kart is { Ters: false } && kart.KonusanId == konusanlar[i] &&
                     kart.Sol == ozel.Options[0].Label && kart.Sag == ozel.Options[1].Label, "Sıralı I.04 kartı veya sabit A/B gösterimi hatalı.");
                 Kosul(oyun.KararVer(kart.Kimlik, yon) && !oyun.KararVer(kart.Kimlik, yon), "I.04 kararı tek kez alınmalı.");
-                var fark = b ? devletB[i] : devletA[i];
+                var fark = (b ? devletB[i] : devletA[i]).Select(e => e.Item1 == "para" && e.Item2 < 0
+                    ? (e.Item1, (int)Math.Round(e.Item2 * HikayeOturumu.AltinKayipCarpani, MidpointRounding.AwayFromZero)) : e).ToArray();
                 foreach (var (key, delta) in fark) beklenenDevlet[key] += delta;
                 int iliski = b ? iliskiB[i] : iliskiA[i];
                 var sonuc = oyun.SonKarar;

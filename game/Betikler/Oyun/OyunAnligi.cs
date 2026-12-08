@@ -29,6 +29,9 @@ public sealed record OyunAnligi
     public required Kart AktifOlay { get; init; }
     public required int KaynakKonumu { get; init; }
     public required KararKaydi[] Kararlar { get; init; }
+    /// <summary>Çarşı takasları; eski kayıtlarda yoktur.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public TakasKaydi[] Takaslar { get; init; }
 
     internal OyunDurumu Dogrula(IReadOnlySet<string> roller)
     {
@@ -41,13 +44,30 @@ public sealed record OyunAnligi
 
         AktifOlay.Dogrula(roller);
         var durum = new OyunDurumu(YilOrani);
-        foreach (var karar in Kararlar)
+        var takaslar = Takaslar ?? Array.Empty<TakasKaydi>();
+        if (takaslar.Any(t => t == null || t.KararSirasi < 0 || t.KararSirasi > KararSayisi) ||
+            takaslar.Zip(takaslar.Skip(1)).Any(c => c.First.KararSirasi > c.Second.KararSirasi))
+            throw new FormatException("Takas geçmişi geçersiz.");
+        var yapilanYillar = new HashSet<int>();
+        void TakaslariOyna(int sira)
         {
+            foreach (var t in takaslar.Where(t => t.KararSirasi == sira))
+            {
+                if (Takas.Engel(durum.Gostergeler.Degerler, t.Kaynak, t.Hedef, !yapilanYillar.Add(sira / YilOrani)) != null)
+                    throw new FormatException("Takas geçmişi kurallara uymuyor.");
+                durum.Gostergeler.Takasla(t.Kaynak, t.Hedef);
+            }
+        }
+        for (int i = 0; i < Kararlar.Length; i++)
+        {
+            var karar = Kararlar[i];
+            TakaslariOyna(i);
             if (karar == null || !Kart.GecerliKimlik(karar.OlayId) || durum.Gostergeler.Sinirda)
                 throw new FormatException("Karar geçmişi geçersiz.");
             durum.Gostergeler.Uygula(karar.Etki);
             durum.Zaman.KarariSay();
         }
+        TakaslariOyna(Kararlar.Length);
         if (durum.Gostergeler.Degerler.Any(p => !Gostergeler.TryGetValue(p.Key, out var deger) || p.Value != deger) ||
             (Asama == Asama.Kart && durum.Gostergeler.Sinirda) ||
             (Asama == Asama.Son && !durum.Gostergeler.Sinirda))

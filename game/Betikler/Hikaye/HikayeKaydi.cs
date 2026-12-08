@@ -53,6 +53,30 @@ public sealed partial class HikayeOturumu
     private Dictionary<string, string> BilgiAnligi(IEnumerable<string> bilgiler) =>
         bilgiler.Order(StringComparer.Ordinal).ToDictionary(id => id, id => _paket.Gunluk[id].Seviye);
 
+    private void GecmisiOynat(IEnumerable<HikayeGirdi> girdiler)
+    {
+        foreach (var girdi in girdiler)
+        {
+            bool gecerli = girdi?.Islem switch
+            {
+                "sol" => KararVer(girdi.Kimlik, HikayeYon.Sol),
+                "sag" => KararVer(girdi.Kimlik, HikayeYon.Sag),
+                "devam" => DevamEt(girdi.Kimlik),
+                "model" => ModelKartiniSec(girdi.Kimlik, girdi.ModelKarti, gecmisten: true),
+                _ => false
+            };
+            if (!gecerli) throw new FormatException("Hikâye olay geçmişi geçersiz.");
+        }
+    }
+
+    /// <summary>Aynı tohumla hikâyeyi bu bölümün girişine kadar yeniden oynar; kurtulma hakları da o anki hâline döner.</summary>
+    public HikayeOturumu BolumBasindan()
+    {
+        var oturum = new HikayeOturumu(_paket, Seed, RunId, _oncekiDenge);
+        oturum.GecmisiOynat(_girdiler.Take(BolumBasiGirdisi).ToArray());
+        return oturum;
+    }
+
     public static HikayeOturumu Kayittan(HikayePaketi paket, string json)
     {
         var kayit = HikayePaketi.Coz<HikayeKayit>(json, "hikâye kaydı");
@@ -72,18 +96,7 @@ public sealed partial class HikayeOturumu
         if (!guncelDenge && !oncekiDenge)
             throw new HikayeKayitUyumsuz($"Hikâye içeriği farklı ({kayit.ContentVersion}). Kayıt kendi içerik sürümü ve özetiyle açılmalı.");
         var oturum = new HikayeOturumu(paket, kayit.Seed, kayit.RunId, oncekiDenge ? onceki : null);
-        foreach (var girdi in kayit.Girdiler)
-        {
-            bool gecerli = girdi?.Islem switch
-            {
-                "sol" => oturum.KararVer(girdi.Kimlik, HikayeYon.Sol),
-                "sag" => oturum.KararVer(girdi.Kimlik, HikayeYon.Sag),
-                "devam" => oturum.DevamEt(girdi.Kimlik),
-                "model" => oturum.ModelKartiniSec(girdi.Kimlik, girdi.ModelKarti, gecmisten: true),
-                _ => false
-            };
-            if (!gecerli) throw new FormatException("Hikâye olay geçmişi geçersiz.");
-        }
+        oturum.GecmisiOynat(kayit.Girdiler);
         var beklenen = JsonSerializer.SerializeToElement(oturum.Checkpoint(), HikayePaketi.Json);
         var kaydedilen = JsonSerializer.SerializeToElement(kayit.Checkpoint, HikayePaketi.Json);
         if (!JsonElement.DeepEquals(beklenen, kaydedilen))

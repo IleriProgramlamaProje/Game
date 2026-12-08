@@ -362,11 +362,14 @@ public partial class HikayeEkrani : Control
                 _diyalog.GrabFocus(true);
                 break;
             case HikayeAsama.Sonuc:
-                _etkiler.Text = Etkiler(_oturum.SonKarar);
+                _etkiler.Text = Etkiler(_oturum.SonKarar) + KurtulmaUyarisi();
                 _etkiler.Show();
                 KonusaniGoster(_oturum.AktifKonusan, KartMekani(), null, false);
                 _diyalog.Goster("Kararın Sonucu", _oturum.SonKarar.Sonuc);
                 KartMimiginiGoster(_oturum.AktifKonusan);
+                break;
+            case HikayeAsama.Yenilgi:
+                YenilgiGoster();
                 break;
             case HikayeAsama.Bitti:
                 if (_paket.Manifest.Kesit)
@@ -628,6 +631,40 @@ public partial class HikayeEkrani : Control
     {
         if (_devam == null || _oturum == null) return;
         _devam.Disabled = _katmanAcik || !_diyalog.Bitti || _dugmeyleIlerle && !_oynatici.Ilerleyebilir;
+    }
+
+    /// <summary>Sonuçta 0'daki göstergeler için kalan kurtulma hakkı; asıl hikâyede (kriz kuyruğu) görünür.</summary>
+    private string KurtulmaUyarisi()
+    {
+        if (_paket.Manifest.KrizPolitikasi != "kuyrukla") return "";
+        if (_oturum.YenilgiGostergesi is { } yenilen)
+            return $"\n{Gostergeler.Ad(yenilen)} yeniden tükendi; kurtulma hakkı kalmadı.";
+        var tukenen = Gostergeler.Siralama.Where(g => _oturum.Devlet.GetValueOrDefault(g, 1) == 0)
+            .Select(g => $"{Gostergeler.Ad(g)} tükendi · kalan kurtulma hakkı {_oturum.KalanKurtulma(g)}").ToArray();
+        return tukenen.Length == 0 ? "" : "\n" + string.Join("\n", tukenen);
+    }
+
+    /// <summary>Bir gösterge kurtulma hakları bittikten sonra yeniden 0'a düştü: hükümdarlık çöker.</summary>
+    private void YenilgiGoster()
+    {
+        string ad = Gostergeler.Ad(_oturum.YenilgiGostergesi);
+        KatmanAc("Hükümdarlık Çöktü", MenuyeDon);
+        Satir($"{ad} tükendi. {HikayeOturumu.KurtulmaHakki} kurtulma hakkının hepsi daha önce kullanılmıştı.");
+        Satir($"Bölüm {_oturum.Chapter.Id} başından yeniden deneyebilir ya da hikâyeye baştan başlayabilirsin.");
+        Dugme("Bölüm Başından Dene", BolumBasindanDene, "PrimaryButton");
+        Dugme("Baştan Başla", () => Baslat(yukle: false));
+        Dugme("Ana Menü", MenuyeDon);
+    }
+
+    private void BolumBasindanDene()
+    {
+        try
+        {
+            var aday = _oturum.BolumBasindan();
+            HikayeKayitDeposu.Yaz(AktifKayitYolu, aday);
+            OturumuAc(aday);
+        }
+        catch (Exception hata) when (Gosterilebilir(hata)) { HataGoster(hata, MenuyeDon); }
     }
 
     private void Isle(Func<HikayeOturumu, bool> islem)

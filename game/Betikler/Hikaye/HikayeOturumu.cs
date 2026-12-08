@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace Krallik.Hikaye;
 
-public enum HikayeAsama { Sahne, Kart, Sonuc, Final, Bitti, SiyasiSon }
+public enum HikayeAsama { Sahne, Kart, Sonuc, Final, Bitti, SiyasiSon, Yenilgi }
 public enum HikayeYon { Sol, Sag }
 public sealed record HikayeKarar(
     int Sira, string DugumId, string KartId, HikayeYon KaynakYon, HikayeYon GosterilenYon,
@@ -147,6 +147,9 @@ public sealed partial class HikayeOturumu
         _final = kaynak._final;
         _siyasiSon = kaynak._siyasiSon;
         _sinirDonemleri = new(kaynak._sinirDonemleri);
+        _kurtulmalar = new(kaynak._kurtulmalar);
+        YenilgiGostergesi = kaynak.YenilgiGostergesi;
+        BolumBasiGirdisi = kaynak.BolumBasiGirdisi;
         _bekleyenKrizler = new(kaynak._bekleyenKrizler);
         _aktifKriz = kaynak._aktifKriz;
         _blokKrizSayisi = kaynak._blokKrizSayisi;
@@ -258,11 +261,11 @@ public sealed partial class HikayeOturumu
         if (_iliski.ContainsKey(konusan) && !iliski.ContainsKey(konusan) && tercih is "Sol" or "Sağ")
             iliski.Add(konusan, tercih == oyuncuYon ? _paket.Denge.Istenen : _paket.Denge.Diger);
 
-        var devletFarki = Farklar(_devlet, secenek.DevletEtkisi, 0, 100);
+        var devletFarki = Farklar(_devlet, AltinKaybiniYumusat(secenek.DevletEtkisi), 0, 100);
         var iliskiFarki = Farklar(_iliski, iliski, _paket.Denge.Min, _paket.Denge.Max);
         foreach (var (id, fark) in devletFarki) _devlet[id] += fark;
         foreach (var (id, fark) in iliskiFarki) _iliski[id] += fark;
-        KrizleriKuyrukla(devletFarki);
+        KrizleriKuyrukla(devletFarki, AltinKaybiniYumusat(secenek.DevletEtkisi));
         _olaylar.UnionWith(secenek.Olaylar ?? []);
         if (normal != null)
         {
@@ -286,14 +289,32 @@ public sealed partial class HikayeOturumu
         return true;
     }
 
+    /// <summary>
+    /// Hikâyede altın, kartların çoğu onu azalttığı için en hızlı biten gösterge. Kartın kaynağı
+    /// (senaryo, yedek deste, model ya da kriz) ne olursa olsun altın kayıpları bu oranla küçülür;
+    /// kazançlar ve diğer göstergeler değişmez. -10 → -6, -5 → -3, -15 → -9.
+    /// </summary>
+    public const double AltinKayipCarpani = 0.6;
+
+    internal static IReadOnlyDictionary<string, int> AltinKaybiniYumusat(IReadOnlyDictionary<string, int> etki) =>
+        etki.TryGetValue("para", out int para) && para < 0
+            ? etki.ToDictionary(e => e.Key, e => e.Key == "para"
+                ? (int)Math.Round(e.Value * AltinKayipCarpani, MidpointRounding.AwayFromZero) : e.Value)
+            : etki;
+
     private static Dictionary<string, int> Farklar(Dictionary<string, int> onceki,
         IReadOnlyDictionary<string, int> etkiler, int alt, int ust) =>
         etkiler.ToDictionary(e => e.Key, e => (int)(Math.Clamp((long)onceki[e.Key] + e.Value, alt, ust) - onceki[e.Key]));
 
     public bool DevamEt(string kimlik)
     {
-        if (kimlik != Kimlik || Asama is HikayeAsama.Kart or HikayeAsama.Bitti) return false;
+        if (kimlik != Kimlik || Asama is HikayeAsama.Kart or HikayeAsama.Bitti or HikayeAsama.Yenilgi) return false;
         _girdiler.Add(new("devam", kimlik));
+        if (Asama == HikayeAsama.Sonuc && YenilgiGostergesi != null)
+        {
+            Asama = HikayeAsama.Yenilgi;
+            return true;
+        }
         if (Asama == HikayeAsama.Final)
         {
             if (++_finalKonum == _final.Length)
@@ -338,7 +359,9 @@ public sealed partial class HikayeOturumu
     {
         for (;;)
         {
+            int oncekiBolum = Dugum?.Chapter ?? -1;
             Dugum = _paket.Dugumler[id];
+            if (Dugum.Chapter != oncekiBolum) BolumBasiGirdisi = _girdiler.Count;
             if (!Dugum.GerekliBilgi.All(OyuncuBilgisi.Contains) || !Dugum.GerekliDugum.All(_tamamlanan.Contains) ||
                 !DurumUygun(Dugum.GerekliDurum) || !GecmisUygun(Dugum.GerekliGecmis))
                 throw new FormatException($"{id}: düğümün anlatı giriş koşulları sağlanmadı.");
