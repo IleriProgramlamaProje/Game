@@ -13,7 +13,16 @@ public sealed record HikayeManifest(
     int SchemaVersion, string ContentVersion, string Baslangic, string Oyuncu,
     string KrizPolitikasi, string Deste, string[] DugumDosyalari, int CardSchemaVersion,
     string ContentHash, string OzelKartlar, bool Kesit = false, string[] OrtakDosyalar = null, string EpilogAlbumu = null,
-    string VarlikEnvanteri = null, string OncekiGorselHash = null, string OncekiDenge = null);
+    string VarlikEnvanteri = null, string OncekiGorselHash = null, string OncekiDenge = null,
+    string[] EskiGorselHashleri = null)
+{
+    /// <summary>
+    /// Yalnız görseli değişmiş eski paketlerin özetleri: <see cref="OncekiGorselHash"/> en son görsel
+    /// değişiklikten önceki özettir, bu liste daha eskileridir. Bu özetlerle yazılmış kayıtlar açılır.
+    /// </summary>
+    public bool GorselOzetiTaniyor(string ozet) =>
+        ozet == OncekiGorselHash || (EskiGorselHashleri?.Contains(ozet, StringComparer.Ordinal) ?? false);
+}
 public sealed record HikayeDenge(int Min, int Max, int Varsayilan, int Istenen, int Diger, int Belirsiz,
     HikayeSiyasiDenge Siyasi = null);
 public sealed record HikayeSiyasiDenge(int IcToplam, int AskeriToplam, int AsgariYonetim, int AsgariOrdu,
@@ -198,6 +207,10 @@ public sealed partial class HikayePaketi
         if (manifest.OncekiGorselHash != null && (!Regex.IsMatch(manifest.OncekiGorselHash, @"\A[0-9a-f]{64}\z") ||
             manifest.OncekiGorselHash == manifest.ContentHash))
             throw new FormatException("Önceki görsel paket özeti geçersiz.");
+        if (manifest.EskiGorselHashleri != null && (manifest.OncekiGorselHash == null || manifest.EskiGorselHashleri.Any(ozet =>
+                ozet == null || !Regex.IsMatch(ozet, @"\A[0-9a-f]{64}\z") || ozet == manifest.ContentHash || ozet == manifest.OncekiGorselHash) ||
+            manifest.EskiGorselHashleri.Distinct(StringComparer.Ordinal).Count() != manifest.EskiGorselHashleri.Length))
+            throw new FormatException("Eski görsel paket özetleri geçersiz.");
         var hashAlani = Regex.Match(manifestMetni, @"""content_hash""\s*:\s*""([0-9a-f]{64})""");
         if (!hashAlani.Success || hashAlani.Groups[1].Value != manifest.ContentHash)
             throw new FormatException("Manifest content_hash alanı 64 küçük onaltılık karakter olmalı.");

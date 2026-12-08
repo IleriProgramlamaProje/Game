@@ -247,7 +247,7 @@ public partial class HikayeAcilisSinematigi
     {
         if (Zaman is >= 29 and < 40 && (_hasat || _susuz))
         {
-            Dekor("koy");
+            KoyMeydani();
             Yapraklar();
             var gokce = Oyuncu("gokce", 261, 480, 193,
                 sag: new(new Vector2(304, 416), _hasat ? .92f : Jest(32, 34.5f, 36, 39),

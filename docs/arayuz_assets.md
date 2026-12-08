@@ -157,3 +157,9 @@ Kart kaydırma kaldırıldı; oyun ekranı artık bir sahnedir. Oyun mantığı 
 
   Sinematik atlas, kart portreleri, kol provası gövdeleri ve `oyuncu_govdeleri.json` aynı araçlarla yeniden üretildi; yeni sakallılar (Kemal, Mahmud, Savcı, Demir, Sungur) sakal oyuğu ve dudak rengi listelerine eklendi.
 - `GorselVeriTesti` her çizimin tam boy olduğunu, her çift rolün ayrı kadın çizimini ve senaryodaki kadın karakterlerin erkek rol çizimi almadığını denetler. Görsel değişiklik paketlere `onceki_gorsel_hash` ile işlendi; eski kayıtlar açılmaya devam eder.
+
+## 8 Aralık · Mekân çizimleri yenilendi
+
+- Altı mekân çizimi (`game/Assets/mekanlar/`) hikâye dekorlarının üslubunda yeniden çizildi: sancaklı, baldakenli ve kürsülü taht salonu; tonozlu, nişli ve sandıklı hazine odası; burçlu ve kapı kuleli surlar; kubbeli bedesten ve tenteli tezgâhlarla çarşı; taçkapılı, revaklı ve develi kervansaray; evleri, çeşmesi ve tarlalarıyla köy. Hükümdarın taht noktası, konuşanın ve sakinlerin ayak hizaları değişmedi. Arka duvarlar artık ayakların gerisinde kalıyor. Yerleşim kuralları `docs/gorsel_yenileme.md` içinde.
+- Yatay ekranda `SahneGorunumu` çizimin kenar sütunlarını yanlara uzatıp kararttığı için sahne ortada düz renkli bir kutu gibi kalmıyor.
+- Görsel değişiklik pakete yine `onceki_gorsel_hash` ile işlendi. Ondan önceki özet de `eski_gorsel_hashleri` listesinde, bu yüzden 7 Aralık öncesinin kayıtları da açılıyor.

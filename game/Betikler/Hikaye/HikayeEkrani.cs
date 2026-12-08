@@ -534,12 +534,14 @@ public partial class HikayeEkrani : Control
         if (!KartDekorlari.TryGetValue(dekor, out var zemin))
         {
             // Bölge 480 × 720 çizim biriminde verilir; yenilenen dekorlar iki kat çözünürlükle içe aktarılır.
+            // Köyün meydanı 500'de başladığı için kesit aşağı kayar; sakinler evlerin dibinde değil meydanda durur.
             var atlas = GD.Load<Texture2D>($"res://Assets/hikaye/acilis/{dekor}.svg");
             float olcek = atlas.GetWidth() / 480f;
+            float ust = dekor == "koy" ? 223 : 159;
             zemin = new AtlasTexture
             {
                 Atlas = atlas,
-                Region = new Rect2(new Vector2(0, 159) * olcek, new Vector2(480, 360) * olcek)
+                Region = new Rect2(new Vector2(0, ust) * olcek, new Vector2(480, 360) * olcek)
             };
             KartDekorlari.Add(dekor, zemin);
         }

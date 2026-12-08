@@ -243,6 +243,11 @@ public partial class HikayeTesti
                 string eski = kayit.Replace(paket.ContentHash, oncekiGorselHash, StringComparison.Ordinal);
                 Kosul(eski != kayit && HikayeOturumu.Kayittan(paket, eski).KaydiAl() == kayit,
                     "Beta oturumu yeni portre ve sahne paketiyle birebir açılmalı.");
+                foreach (string dahaEski in paket.Manifest.EskiGorselHashleri ?? [])
+                    Kosul(HikayeOturumu.Kayittan(paket, kayit.Replace(paket.ContentHash, dahaEski, StringComparison.Ordinal)).KaydiAl() == kayit,
+                        "Daha eski görsel paketle yazılmış kayıt da birebir açılmalı.");
+                Hata(() => HikayeOturumu.Kayittan(paket, kayit.Replace(paket.ContentHash, new string('e', 64), StringComparison.Ordinal)),
+                    "farklı");
                 Hata(() => HikayeOturumu.Kayittan(paket,
                     eski.Replace("\"node_id\":\"" + oyun.Dugum.Id + "\"", "\"node_id\":\"olmayan\"", StringComparison.Ordinal)),
                     "checkpoint");

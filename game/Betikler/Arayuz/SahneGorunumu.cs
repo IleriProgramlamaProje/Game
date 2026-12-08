@@ -8,7 +8,9 @@ using Krallik.Hikaye;
 /// üstte, konuşma kartı altta sahnenin üstüne biner. Çizimler 400×300 birimlik yataydır; telefonun dikey
 /// ekranında çizimin önemli bölgesi (taht salonunda tahtın tepesinden konuşanın ayağına) çubuk ile kart
 /// arasındaki görünür alana sığacak kadar büyütülür, çizimin taşmadığı yerler çizimin kendi üst ve alt
-/// renkleriyle doldurulur. Karakterler çizim birimlerinde, ayaklarının bastığı noktaya göre yerleşir.
+/// renkleriyle doldurulur. Yatay ekranda çizim ekrandan darsa sol ve sağ kenar sütunları yana doğru uzar ve
+/// dışa doğru kararır; çizim ortada düz renkli bir kutu gibi kalmaz. Karakterler çizim birimlerinde,
+/// ayaklarının bastığı noktaya göre yerleşir.
 /// </summary>
 public partial class SahneGorunumu : Control
 {
@@ -49,7 +51,9 @@ public partial class SahneGorunumu : Control
     private Control _cizim;
     private ColorRect _ustDolgu, _altDolgu;
     private TextureRect _zemin, _zeminDevami, _hukumdar, _ziyaretci;
+    private TextureRect _solKenar, _sagKenar, _solKarartma, _sagKarartma;
     private static readonly Dictionary<Texture2D, AtlasTexture> ZeminDevamlari = new();
+    private static readonly Dictionary<Texture2D, (AtlasTexture sol, AtlasTexture sag)> KenarSutunlari = new();
     private readonly List<TextureRect> _sakinler = new();
     private readonly List<Texture2D> _sakinDokulari = new();
     private readonly Dictionary<TextureRect, HikayeKartPortresi> _kartPortreleri = new();
@@ -67,6 +71,12 @@ public partial class SahneGorunumu : Control
         _altDolgu = new ColorRect { Name = "AltDolgu", MouseFilter = MouseFilterEnum.Ignore };
         AddChild(_ustDolgu);
         AddChild(_altDolgu);
+        _solKenar = KenarResmi("SolKenar");
+        _sagKenar = KenarResmi("SagKenar");
+        _solKarartma = KenarResmi("SolKarartma");
+        _sagKarartma = KenarResmi("SagKarartma");
+        _solKarartma.Texture = Karartma(true);
+        _sagKarartma.Texture = Karartma(false);
         _cizim = new Control { Name = "Cizim", MouseFilter = MouseFilterEnum.Ignore };
         AddChild(_cizim);
         _zemin = Resim("Zemin");
@@ -84,6 +94,29 @@ public partial class SahneGorunumu : Control
         VisibilityChanged += () => { if (IsVisibleInTree() && _alan != null) AlaniAyarla(_alan()); };
         Yerlestir();
     }
+
+    private TextureRect KenarResmi(string ad)
+    {
+        var resim = new TextureRect
+        {
+            Name = ad, MouseFilter = MouseFilterEnum.Ignore, Visible = false,
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale
+        };
+        AddChild(resim);
+        return resim;
+    }
+
+    /// <summary>Kenar uzantısının üstüne binen, ekranın kenarına doğru koyulaşan yumuşak karartma.</summary>
+    private static GradientTexture2D Karartma(bool sol) => new()
+    {
+        Width = 64, Height = 1,
+        FillFrom = new Vector2(sol ? 0 : 1, 0), FillTo = new Vector2(sol ? 1 : 0, 0),
+        Gradient = new Gradient
+        {
+            Offsets = new[] { 0f, 1f },
+            Colors = new[] { new Color(0.05f, 0.03f, 0.03f, 0.5f), new Color(0.05f, 0.03f, 0.03f, 0) }
+        }
+    };
 
     private TextureRect Resim(string ad)
     {
@@ -231,6 +264,27 @@ public partial class SahneGorunumu : Control
         if (devam != null) alt = Kenarlar(devam).alt;
         _ustDolgu.Color = ust * ton;
         _altDolgu.Color = alt * ton;
+        var (sol, sag) = Sutunlar(zemin);
+        _solKenar.Texture = sol;
+        _sagKenar.Texture = sag;
+        _solKenar.SelfModulate = _sagKenar.SelfModulate = ton;
+    }
+
+    /// <summary>
+    /// Çizimin sol ve sağ kenarından birer piksellik sütun (kenardaki yumuşatmaya basmamak için bir piksel
+    /// içeriden). Dekor kesitinde sütun, kesitin altındaki zemini de kapsar.
+    /// </summary>
+    private static (AtlasTexture sol, AtlasTexture sag) Sutunlar(Texture2D zemin)
+    {
+        if (zemin == null) return (null, null);
+        if (KenarSutunlari.TryGetValue(zemin, out var sutunlar)) return sutunlar;
+        var (atlas, bolge) = zemin is AtlasTexture { Atlas: { } kaynak } kesit
+            ? (kaynak, new Rect2(kesit.Region.Position, new Vector2(kesit.Region.Size.X, kaynak.GetHeight() - kesit.Region.Position.Y)))
+            : (zemin, new Rect2(0, 0, zemin.GetWidth(), zemin.GetHeight()));
+        AtlasTexture Sutun(float x) => new() { Atlas = atlas, Region = new Rect2(x, bolge.Position.Y, 1, bolge.Size.Y) };
+        sutunlar = (Sutun(bolge.Position.X + 1), Sutun(bolge.End.X - 2));
+        KenarSutunlari[zemin] = sutunlar;
+        return sutunlar;
     }
 
     private static AtlasTexture ZeminDevami(Texture2D zemin)
@@ -372,6 +426,22 @@ public partial class SahneGorunumu : Control
         float alt = _cizim.Position.Y + boyut.Y + devamBoyu - 1;
         _altDolgu.Position = new Vector2(0, alt);
         _altDolgu.Size = new Vector2(Size.X, Mathf.Max(0, Size.Y - alt));
+        // Çizim ekrandan darsa kenar sütunları yanlara uzar; karartma ekranın kenarına doğru koyulaşır.
+        float solBosluk = _cizim.Position.X, sagBas = _cizim.Position.X + boyut.X;
+        bool yanlar = solBosluk > 0.5f && _zemin.Texture != null;
+        _solKenar.Visible = _sagKenar.Visible = _solKarartma.Visible = _sagKarartma.Visible = yanlar;
+        if (yanlar)
+        {
+            float boy = boyut.Y + devamBoyu;
+            _solKenar.Position = new Vector2(0, _cizim.Position.Y);
+            _solKenar.Size = new Vector2(solBosluk + 1, boy);
+            _sagKenar.Position = new Vector2(sagBas - 1, _cizim.Position.Y);
+            _sagKenar.Size = new Vector2(Size.X - sagBas + 1, boy);
+            _solKarartma.Position = Vector2.Zero;
+            _solKarartma.Size = new Vector2(solBosluk, Size.Y);
+            _sagKarartma.Position = new Vector2(sagBas, 0);
+            _sagKarartma.Size = new Vector2(Size.X - sagBas, Size.Y);
+        }
         Karakter(_hukumdar, TahtNoktasi, HukumdarBoyu);
         Konumla(ZiyaretciKonumu);
         var yerler = SakinYerleri[Math.Clamp(_sakinDokulari.Count, 1, 3) - 1];

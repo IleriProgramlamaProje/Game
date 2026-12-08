@@ -283,7 +283,7 @@
     "tip": "mekan",
     "kaynak": "res://Assets/mekanlar/carsi.svg",
     "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "f714cb37713b91fe378f857ff7a1657ac9b016bd9916e734feb32d2a63cde807",
+    "sha256": "7a92526f3d245c2b39146e87bf4f291538887c8a0e9a9168b3a4e0e702a4e913",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -292,7 +292,7 @@
     "tip": "mekan",
     "kaynak": "res://Assets/mekanlar/hazine_odasi.svg",
     "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "021d5622ffce4cbb4566c74c0b17cf2848735a72b2ad1b29dca9af1195c3781d",
+    "sha256": "8df1abfaf73c88a3549230a38ca6072e00e5b2a248f5a8d456f82c884d005585",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -301,7 +301,7 @@
     "tip": "mekan",
     "kaynak": "res://Assets/mekanlar/kale_surlari.svg",
     "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "250d9f7544ff052ac4ccb54786a5a9cbface14762d7570e5dbae7d4b8cc80ebc",
+    "sha256": "d4ae21c05ac837bf870be1353484b9f4867f95812bcd3895b0030c8e90309c1b",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -310,7 +310,7 @@
     "tip": "mekan",
     "kaynak": "res://Assets/mekanlar/kervansaray.svg",
     "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "3b117c698514e886c92ab28c1dc7a754a5d820aa330bf12cb6594db1e7e1ab4c",
+    "sha256": "bc2f1e890bf70194bea5a253ceb1b7ae4a77edc298f3502c6aa6090dfdd24a86",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -319,7 +319,7 @@
     "tip": "mekan",
     "kaynak": "res://Assets/mekanlar/koy_tarla.svg",
     "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "88648296a26bdab0e76824966996361702b3a37009df0486e4de93116b40800b",
+    "sha256": "72766c7f09794b8a3ae6c8fab696c2eed6a3df6bf4b1d1f19a3de2dd7c2ae6e1",
     "yer_tutucu": false,
     "export_zorunlu": true
   },
@@ -328,7 +328,7 @@
     "tip": "mekan",
     "kaynak": "res://Assets/mekanlar/taht_salonu.svg",
     "lisans": "ekip_dogrulamasi_bekliyor",
-    "sha256": "2582bfd74efc7676e06bff6fd72fe3ee93168877f4546111c430d552290f9bff",
+    "sha256": "a4af2e2980b567a0a1c294eb5342a3d67169c6f2f0bdbff398b324b99741de0b",
     "yer_tutucu": false,
     "export_zorunlu": true
   },

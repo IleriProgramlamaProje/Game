@@ -317,7 +317,8 @@ public partial class HikayeAcilisSinematigi
     private void BorcunAdi()
     {
         bool disarida = Zaman < 12;
-        Dekor(disarida ? "koy" : "divan");
+        if (disarida) KoyMeydani();
+        else Dekor("divan");
         float erenX = 333 - 28 * Akis(3, 10);
         float uzan = disarida ? Jest(3, 5.5f, 8.4f, 11.5f) : Jest(15, 17.5f, 23, 25.5f);
         var eren = Oyuncu("eren", erenX, 484, 194,

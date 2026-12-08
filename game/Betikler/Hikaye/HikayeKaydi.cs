@@ -68,7 +68,7 @@ public sealed partial class HikayeOturumu
         bool oncekiDenge = onceki != null && kayit.ContentVersion == onceki.ContentVersion &&
             (kayit.ContentHash == onceki.ContentHash || kayit.ContentHash == onceki.OncekiGorselHash);
         bool guncelDenge = kayit.ContentVersion == paket.Manifest.ContentVersion &&
-            (kayit.ContentHash == paket.ContentHash || kayit.ContentHash == paket.Manifest.OncekiGorselHash);
+            (kayit.ContentHash == paket.ContentHash || paket.Manifest.GorselOzetiTaniyor(kayit.ContentHash));
         if (!guncelDenge && !oncekiDenge)
             throw new HikayeKayitUyumsuz($"Hikâye içeriği farklı ({kayit.ContentVersion}). Kayıt kendi içerik sürümü ve özetiyle açılmalı.");
         var oturum = new HikayeOturumu(paket, kayit.Seed, kayit.RunId, oncekiDenge ? onceki : null);

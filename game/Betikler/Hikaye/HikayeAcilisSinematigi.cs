@@ -435,6 +435,13 @@ public partial class HikayeAcilisSinematigi : Control
 
     private Rect2 GorunenDekorAlani() => _sahneKamerasi.AffineInverse() * FilmAlani();
 
+    /// <summary>
+    /// Bölüm III, IV ve VI'nın köy çekimlerinde oyuncular 480–510 hizasında durur; köy dekorunun meydanı ise
+    /// 500'de başlar, yalağın önü 560 dolayındadır. Dekor yukarı alınır ki oyuncular meydanda, çeşmenin ve
+    /// örsün hizasında dursun (Bölüm I'de sucu 561'de, yalağın önündedir).
+    /// </summary>
+    private void KoyMeydani() => Dekor("koy", new Vector2(0, -64));
+
     private void Dekor(string id, Vector2 konum = default)
     {
         // Doku örneklemesi, çizimin dışını aynı kenar renkleriyle sürdürür. Sahnedeki nesnelerin ölçeği sabit kalır.

@@ -162,9 +162,8 @@ public partial class HikayeAcilisSinematigi
         if (Zaman >= 41) Kamera(kok, oran, new Vector2(239, 375), 1.12f);
         Dekor("saray_bahcesi");
         Kuslar();
-        DrawRect(new Rect2(267, 411, 139, 22), new Color("9d8b81"));
-        DrawRect(new Rect2(281, 433, 14, 40), new Color("756e69"));
-        DrawRect(new Rect2(381, 433, 14, 40), new Color("756e69"));
+        // Duvarın (dibi 448) önündeki taş bank; ayakları 469'da çimene basar, gölgesi çiziminin içindedir.
+        EsyaAlanda("tas_bank", new Rect2(266, 409, 140, 66), EsyaTonu);
         float ahuX = 325 + (_besEtkinSatirlar.Contains(14) ? 49 * Akis(33, 40) : 0);
         float arasX = 68 + 82 * Akis(13, 19);
         var elde = new Vector2(arasX + 48, 429 + 16 * Akis(17, 20));

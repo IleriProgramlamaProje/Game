@@ -35,7 +35,9 @@ Godot SVG'leri ThorVG ile çizer. Tarayıcıda doğru görünen bir çizim oyund
 
 ### Kart ekranı
 
-Hikâye kartlarında sahne, sinematik dekorunun 159–519 arasındaki yatay bir kesitidir (`HikayeEkrani.SenaryoKartiniGoster`). Kesit 480 × 720 çizim biriminde verilir ve dokunun gerçek genişliğine göre ölçeklenir. Böylece iki kat çözünürlükle içe aktarılan dekorlar da aynı yeri gösterir. `SahneGorunumu` kesitin altındaki zemini de çizer: kart kayarken karakterlerin altında düz renk yerine dekorun kendi zemini görünür. Her karakterin ayağının altına, çizimin arkasında kalan yumuşak bir temas gölgesi düşer.
+Hikâye kartlarında sahne, sinematik dekorunun 159–519 arasındaki yatay bir kesitidir (`HikayeEkrani.SenaryoKartiniGoster`). Köyde kesit 223–583'tür. Köyün meydanı 500'de başlar; kesit kaymazsa sakinler evlerin dibinde durur. Kesit 480 × 720 çizim biriminde verilir ve dokunun gerçek genişliğine göre ölçeklenir. Böylece iki kat çözünürlükle içe aktarılan dekorlar da aynı yeri gösterir. `SahneGorunumu` kesitin altındaki zemini de çizer: kart kayarken karakterlerin altında düz renk yerine dekorun kendi zemini görünür. Her karakterin ayağının altına, çizimin arkasında kalan yumuşak bir temas gölgesi düşer.
+
+Yatay ekranda çizim ekrandan dar kalırsa `SahneGorunumu` çizimin sol ve sağ kenarındaki birer piksellik sütunu yanlara uzatır, üstüne de ekran kenarına doğru koyulaşan bir karartma koyar. Böylece çizim ortada düz renkli bir kutu gibi kalmaz. Bu yüzden çizimlerin en dış sütununda yalnız sade duvar, gök ve zemin olmalı. Kenara değen bir ev ya da ağaç yana doğru bant gibi uzar.
 
 Kart uçarken görünen sahneyi denetlemek için Bölüm I–II çekim testi, görünür pencerede her kart için ek bir `-ucus.png` karesi kaydeder (Bölüm I'de `<kart>-ucus.png`, Bölüm II'de `II-kart-<sıra>-ucus.png`).
 
@@ -93,9 +95,25 @@ Eşya çizimleri (16): armut, bakırcı tezgâhı, su tası, bahar çiçeği, ç
 
 Her sahneden bir önce ve sonra çifti: [gorsel_bolum2.jpg](raporlar/gorsel_bolum2.jpg).
 
+### Mekânlar: sonsuz mod, harita ve dekorsuz kartlar
+
+`game/Assets/mekanlar/` altındaki altı çizim (`taht_salonu`, `hazine_odasi`, `kale_surlari`, `carsi`, `kervansaray`, `koy_tarla`) dekorlarla aynı üslupta yeniden çizildi. Bu çizimler şu yerlerde kullanılır: sonsuz modun taht salonu ve harita ziyaretleri, hikâyede haritadan açılan mekânlar ve sinematik dekoru tanımlı olmayan kart düğümleri. Bölüm I–II'de bunlar I.01, I.02, I.04, I.07, I.09, II.04, II.08 ve kart havuzlarıdır; bu kartlar konuşanın rolüne göre mekân alır.
+
+Çizimler 400 × 300 birimdir ve 1200 × 900 piksel içe aktarılır. Yerleşim `SahneGorunumu` ile bağlıdır:
+
+- Taht kipinde hükümdar (200, 207) ayak noktasında 106 birim boyda durur. Konuşan (262, 272) noktasında 124 birim boydadır. Bu kip, rolün mekânı ne olursa olsun kullanılır. Bu yüzden her mekânda ortada, 200 dolayında hükümdarın basacağı zemin vardır: taht salonunda kürsünün üstü, ötekilerde kapının, kemerin ya da köy yolunun önü.
+- Mekân kipinde sakinler 272–278 hizasında, 118 birim boyda durur. Arka duvar ya da sur dibi 190–200 arasındadır.
+- Çizimin üst kenarının ortası (tavan, gök) ve alt kenarının solu (zemin) ekranın çizim dışında kalan yerlerini boyar. Kararma yalnız üstte ve alttadır; yan kenarlar sade kalır, yatay ekranda yana doğru uzar.
+
+Mekân SVG'leri hikâye paketinin varlık envanterinde özetlidir. Çizim değişince `varlik_envanteri.json` içindeki `sha256` güncellenir ve manifest `araclar/hikaye_paketi_muhurle.py` ile yeniden mühürlenir. Eski içerik özeti `onceki_gorsel_hash` alanına, ondan öncekiler `eski_gorsel_hashleri` listesine geçer. Bu özetlerle yazılmış kayıtlar açılmaya devam eder.
+
+### Bölüm I–II'nin kapanışı
+
+- **V.01 bankı:** saray bahçesinin duvarı 448'e indiği için V.01'deki bank artık `tas_bank` çizimidir: kalın taş tabla, iki oymalı ayak ve kendi yer gölgesi. Bölüm V'te ışık kapalı olduğu için gölge çizimin içindedir.
+- **Köy:** Bölüm III, IV ve VI'nın köy çekimlerinde oyuncular 480–510 hizasında durur. Köy dekoru bu çekimlerde 64 birim yukarı alınır (`KoyMeydani`). Böylece oyuncular Bölüm I'deki gibi meydanda, yalağın önünde ve örsün hizasında durur. VI.02 kartının kesiti de aynı nedenle aşağı kayar.
+
+Önce ve sonra çiftleri: [gorsel_mekanlar.jpg](raporlar/gorsel_mekanlar.jpg).
+
 ### Açık konular
 
 - `cenaze`, `kaleler` ve `dugun` dışındaki yenilenen dekorların hepsi sonraki bölümlerde de kullanılıyor. Bu sahnelerde yeni dekor görünür ama ışık ve gölge o bölüm yenilenene kadar kapalı kalır.
-- V.01'de (`ch05_s01`) bahçedeki bank, kodda düz dikdörtgenlerle duvarın önüne çiziliyor. Bölüm V yenilenirken eşya olacak.
-- Dekoru tanımlı olmayan kart düğümleri ve sonsuz mod, kartlarda hâlâ eski düz taht salonu çizimini (`Assets/mekanlar/taht_salonu.svg`) kullanıyor.
-- IV. ve VI. bölümlerin köy sahnelerinde karakterler çeşmenin önünde, çeşmeye göre biraz uzak duruyor. Konumlar o bölümlerin çekim kodunda; o bölümler yenilenirken düzeltilecek.

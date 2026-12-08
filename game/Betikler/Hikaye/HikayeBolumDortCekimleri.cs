@@ -280,7 +280,7 @@ public partial class HikayeAcilisSinematigi
         }
         if (_sahneId == "ch04_s02d" && Zaman is >= 8 and < 15)
         {
-            Dekor("koy");
+            KoyMeydani();
             Yapraklar();
             float pay = Akis(8.5f, 12.5f);
             float kemalX = 139, gokceX = 331 - 32 * Akis(8, 11.8f);
@@ -456,7 +456,7 @@ public partial class HikayeAcilisSinematigi
         }
         else
         {
-            Dekor("koy");
+            KoyMeydani();
             Yapraklar();
             Oyuncu("aras", 241, 485, 163, sol: SelamJesti(241, 485, 163, Jest(23.5f, 24.7f, 25.6f, 26.7f), -1));
             Oyuncu("togan", 427, 511, 145,
