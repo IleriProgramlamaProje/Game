@@ -228,5 +228,45 @@
   "lufs": -16.0,
   "tepe_db": -3.17,
   "boyut": 1731489
+ },
+ "M19_golgeler": {
+  "ham": "M19_golgeler.mp3",
+  "ham_sure": 209.69,
+  "bastan_kirpilan": 0.14,
+  "dongu_bas": 23.68,
+  "dongu_son": 175.29,
+  "benzerlik": 0.461,
+  "ritim": 0.171,
+  "dikis": 0.09,
+  "sure": 151.6,
+  "kazanc_db": -1.2,
+  "lufs": -16.0,
+  "tepe_db": -1.29,
+  "boyut": 1613474
+ },
+ "M20_dar_zaman": {
+  "ham": "M20_dar_zaman.mp3",
+  "ham_sure": 192.81,
+  "bastan_kirpilan": 0.13,
+  "dongu_bas": 24.06,
+  "dongu_son": 147.82,
+  "benzerlik": 0.594,
+  "ritim": 0.267,
+  "dikis": 0.308,
+  "sure": 123.77,
+  "kazanc_db": -0.4,
+  "lufs": -16.0,
+  "tepe_db": -1.17,
+  "boyut": 1249471
+ },
+ "M21_altin_cag": {
+  "ham": "M21_altin_cag.mp3",
+  "ham_sure": 207.57,
+  "bastan_kirpilan": 0.14,
+  "sure": 207.43,
+  "kazanc_db": -2.6,
+  "lufs": -16.0,
+  "tepe_db": -3.14,
+  "boyut": 2282666
  }
 }
