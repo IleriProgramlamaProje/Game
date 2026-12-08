@@ -258,7 +258,7 @@ public sealed partial class HikayeOturumu
         if (_iliski.ContainsKey(konusan) && !iliski.ContainsKey(konusan) && tercih is "Sol" or "Sağ")
             iliski.Add(konusan, tercih == oyuncuYon ? _paket.Denge.Istenen : _paket.Denge.Diger);
 
-        var devletFarki = Farklar(_devlet, secenek.DevletEtkisi, 0, 100);
+        var devletFarki = Farklar(_devlet, AltinKaybiniYumusat(secenek.DevletEtkisi), 0, 100);
         var iliskiFarki = Farklar(_iliski, iliski, _paket.Denge.Min, _paket.Denge.Max);
         foreach (var (id, fark) in devletFarki) _devlet[id] += fark;
         foreach (var (id, fark) in iliskiFarki) _iliski[id] += fark;
@@ -285,6 +285,19 @@ public sealed partial class HikayeOturumu
         Asama = HikayeAsama.Sonuc;
         return true;
     }
+
+    /// <summary>
+    /// Hikâyede altın, kartların çoğu onu azalttığı için en hızlı biten gösterge. Kartın kaynağı
+    /// (senaryo, yedek deste, model ya da kriz) ne olursa olsun altın kayıpları bu oranla küçülür;
+    /// kazançlar ve diğer göstergeler değişmez. -10 → -6, -5 → -3, -15 → -9.
+    /// </summary>
+    public const double AltinKayipCarpani = 0.6;
+
+    internal static IReadOnlyDictionary<string, int> AltinKaybiniYumusat(IReadOnlyDictionary<string, int> etki) =>
+        etki.TryGetValue("para", out int para) && para < 0
+            ? etki.ToDictionary(e => e.Key, e => e.Key == "para"
+                ? (int)Math.Round(e.Value * AltinKayipCarpani, MidpointRounding.AwayFromZero) : e.Value)
+            : etki;
 
     private static Dictionary<string, int> Farklar(Dictionary<string, int> onceki,
         IReadOnlyDictionary<string, int> etkiler, int alt, int ust) =>

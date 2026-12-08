@@ -86,6 +86,12 @@ public partial class OyunEkranlari : Control
 	// Parşömen üzerindeki mürekkep ve eşik geçildiğinde vurgulanan bordo.
 	private static readonly Color Murekkep = new(0.17f, 0.105f, 0.055f);
 	private static readonly Color Vurgu = new(0.5f, 0.11f, 0.06f);
+	/// <summary>Serbest modda kaydırma önizlemesi: artan gösterge yeşil, azalan mavi.</summary>
+	internal static readonly Color ArtisRengi = new(0.13f, 0.48f, 0.2f);
+	internal static readonly Color AzalisRengi = new(0.12f, 0.33f, 0.66f);
+	private HBoxContainer _etkiKutusu;
+	private const string CarsiAnahtari = "carsi";
+	private VBoxContainer _takasKutusu;
 	private bool _istatistikAcik;
 	/// <summary>İstatistik çubuğu açık mı (ayrıntılı gösterge çubukları görünür).</summary>
 	public bool IstatistiklerAcik => _istatistikAcik;
@@ -113,6 +119,8 @@ public partial class OyunEkranlari : Control
 		_diyalog.MetinBitti += MetinBitti;
 		_diyalog.KararOnaylandi += taraf => KararVer(taraf == KartTarafi.Sag);
 		_diyalog.Onizleme += KarariOnizle;
+		EtkiKutusunuKur();
+		TakasKutusunuKur();
 		Bul<Button>("IstatistikCubugu").Toggled += acik => { _istatistikAcik = acik; IstatistikleriGoster(); };
 		_sahne.Takip(SahneAlani);
 		Bul<AcilisEkrani>("AcilisPaneli").TahtaCikildi += Baslat;
@@ -408,6 +416,7 @@ public partial class OyunEkranlari : Control
 	private void KarariOnizle(float oran)
 	{
 		var etiket = Bul<Label>("KararOnizleme");
+		EtkileriGoster(null);
 		if (Mathf.IsZeroApprox(oran) || AktifEkran != Ekran.Oyun || Oyun?.AktifKart == null)
 		{
 			etiket.Text = BeklemeMetni;
@@ -415,14 +424,39 @@ public partial class OyunEkranlari : Control
 			return;
 		}
 		var karar = oran > 0 ? Oyun.AktifKart.Sag : Oyun.AktifKart.Sol;
-		string etkiler = string.Join("   ", Gostergeler.Siralama.Where(karar.Etki.ContainsKey)
-			.Select(k => $"{Gostergeler.Ad(k)} {(karar.Etki[k] > 0 ? "▲" : "▼")}"));
 		bool hazir = Mathf.Abs(oran) >= 1;
 		string ipucu = _diyalog.KlavyeOnizlemesi ? "Enter: onayla · ters ok: vazgeç"
 			: hazir ? "Seçmek için bırak" : "Seçmek için biraz daha kaydır";
 		string ad = _metin.Yerlestir(karar.Etiket);
 		etiket.AddThemeColorOverride("font_color", hazir ? Vurgu : Murekkep);
-		etiket.Text = (oran > 0 ? ad + "  →" : "←  " + ad) + "\n" + etkiler + "\n" + ipucu;
+		etiket.Text = (oran > 0 ? ad + "  →" : "←  " + ad) + "\n" + ipucu;
+		EtkileriGoster(karar.Etki);
+	}
+
+	/// <summary>Önizleme etiketinin altına, her etkilenen gösterge için ayrı renkli bir etiket satırı kurar.</summary>
+	private void EtkiKutusunuKur()
+	{
+		var etiket = Bul<Label>("KararOnizleme");
+		_etkiKutusu = new HBoxContainer { Name = "KararEtkileri", Alignment = BoxContainer.AlignmentMode.Center, Visible = false };
+		_etkiKutusu.AddThemeConstantOverride("separation", 18);
+		etiket.AddSibling(_etkiKutusu);
+	}
+
+	/// <summary>Kaydırılan yöndeki seçeneğin etkileri: artış yeşil ▲, azalış mavi ▼. Boşsa satır gizlenir.</summary>
+	private void EtkileriGoster(IReadOnlyDictionary<string, int> etki)
+	{
+		if (_etkiKutusu == null) return;
+		foreach (var cocuk in _etkiKutusu.GetChildren()) { _etkiKutusu.RemoveChild(cocuk); cocuk.QueueFree(); }
+		_etkiKutusu.Visible = etki is { Count: > 0 };
+		if (!_etkiKutusu.Visible) return;
+		var kaynak = Bul<Label>("KararOnizleme");
+		foreach (var k in Gostergeler.Siralama.Where(etki.ContainsKey))
+		{
+			var l = new Label { Text = $"{Gostergeler.Ad(k)} {(etki[k] > 0 ? "▲" : "▼")}", ThemeTypeVariation = kaynak.ThemeTypeVariation };
+			l.AddThemeFontSizeOverride("font_size", 15);
+			l.AddThemeColorOverride("font_color", etki[k] > 0 ? ArtisRengi : AzalisRengi);
+			_etkiKutusu.AddChild(l);
+		}
 	}
 
 	/// <summary>Kapalı çubukta dört göstergenin sayısı ve yıl; uçtaki gösterge kırmızı yazar.</summary>
@@ -543,7 +577,63 @@ public partial class OyunEkranlari : Control
 		_sahne.Mekan(Doku(KarakterGorselleri.MekanCizimi(mekan.Anahtar)), sakinler, SahneGorunumu.MekanTonu(deger));
 		Bul<Label>("EylemBilgisi").Text = $"{Gostergeler.Ad(mekan.Gosterge)}: {deger}";
 		EkraniGoster(Ekran.Mekan);
+		TakasDugmeleriniGuncelle();
 		_diyalog.Goster(_metin.Baslik(mekan.Sozcu), _metin.Yerlestir(mekan.Durum(deger)));
+	}
+
+	/// <summary>Çarşıda, Haritaya Dön düğmesinin üstünde dört takas düğmesi (10 ver, 4 al).</summary>
+	private void TakasKutusunuKur()
+	{
+		var don = Bul<Button>("HaritayaDon");
+		_takasKutusu = new VBoxContainer { Name = "TakasKutusu", Visible = false };
+		_takasKutusu.AddThemeConstantOverride("separation", 6);
+		var baslik = new Label { Name = "TakasBilgisi", HorizontalAlignment = HorizontalAlignment.Center,
+			AutowrapMode = TextServer.AutowrapMode.WordSmart };
+		baslik.AddThemeFontSizeOverride("font_size", 15);
+		baslik.AddThemeColorOverride("font_color", Murekkep);
+		_takasKutusu.AddChild(baslik);
+		var izgara = new GridContainer { Columns = 2 };
+		izgara.AddThemeConstantOverride("h_separation", 6);
+		izgara.AddThemeConstantOverride("v_separation", 6);
+		foreach (var (kaynak, hedef) in Takas.Ciftler)
+		{
+			var dugme = new Button
+			{
+				Name = $"Takas_{kaynak}_{hedef}", ThemeTypeVariation = don.ThemeTypeVariation,
+				Text = $"{Gostergeler.Ad(kaynak)} −{Takas.Bedel} → {Gostergeler.Ad(hedef)} +{Takas.Kazanc}",
+				CustomMinimumSize = new Vector2(0, 44), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill
+			};
+			dugme.Pressed += () => TakasYap(kaynak, hedef);
+			izgara.AddChild(dugme);
+		}
+		_takasKutusu.AddChild(izgara);
+		don.AddSibling(_takasKutusu);
+		don.GetParent().MoveChild(_takasKutusu, don.GetIndex());
+	}
+
+	private void TakasDugmeleriniGuncelle()
+	{
+		if (_takasKutusu == null || Oyun?.Durum == null) return;
+		string genel = Oyun.BuYilTakasYapildi ? "Bu yılın takas hakkı kullanıldı. Yeni yılda tekrar gel."
+			: "Yılda bir takas: verdiğin her zaman aldığından fazla.";
+		_takasKutusu.GetNode<Label>("TakasBilgisi").Text = genel;
+		foreach (var (kaynak, hedef) in Takas.Ciftler)
+		{
+			var dugme = _takasKutusu.FindChild($"Takas_{kaynak}_{hedef}", true, false) as Button;
+			string engel = Oyun.TakasEngeli(kaynak, hedef);
+			dugme.Disabled = engel != null;
+			dugme.TooltipText = engel ?? "";
+		}
+	}
+
+	private void TakasYap(string kaynak, string hedef)
+	{
+		if (AktifMekan?.Anahtar != CarsiAnahtari || !Oyun.TakasYap(kaynak, hedef)) return;
+		if (KayitDeposu != null) Kaydet();
+		OzetiGuncelle();
+		MekanaGir(AktifMekan);
+		_diyalog.Goster(_metin.Baslik(AktifMekan.Sozcu),
+			$"Anlaştık. {Gostergeler.Ad(kaynak)} {Takas.Bedel} azaldı, {Gostergeler.Ad(hedef)} {Takas.Kazanc} arttı. Bu yıl başka takas yok.");
 	}
 
 	/// <summary>Haritadan taht salonuna: bekleyen kart ya da sonuç yeniden anlatılır.</summary>
@@ -558,6 +648,8 @@ public partial class OyunEkranlari : Control
 	/// <summary>Metin bitince klavye odağı ilgili düğmeye geçer; seçimde odak kutuda kalır, ok tuşları seçer.</summary>
 	private void MetinBitti()
 	{
+		// Diyalog, metin bitince kutudaki bütün düğmeleri açar; takas hakkı yoksa çarşı düğmeleri kapalı kalmalı.
+		if (AktifEkran == Ekran.Mekan) TakasDugmeleriniGuncelle();
 		var dugme = AktifEkran switch { Ekran.Sonuc => Bul<Button>("Devam"), Ekran.Mekan => Bul<Button>("HaritayaDon"), _ => null };
 		if (dugme == null) return;
 		dugme.GrabFocus(true);
@@ -589,6 +681,8 @@ public partial class OyunEkranlari : Control
 		Bul<Control>("EylemBilgisi").Visible = ekran is Ekran.Sonuc or Ekran.Mekan;
 		Bul<Control>("Devam").Visible = ekran == Ekran.Sonuc;
 		Bul<Control>("HaritayaDon").Visible = ekran == Ekran.Mekan;
+		if (_etkiKutusu != null && ekran != Ekran.Oyun) _etkiKutusu.Visible = false;
+		if (_takasKutusu != null) _takasKutusu.Visible = ekran == Ekran.Mekan && AktifMekan?.Anahtar == CarsiAnahtari;
 		Bul<Button>("Yeniden").Disabled = ekran != Ekran.Son;
 		Bul<Button>("AnaMenuyeDon").Disabled = ekran != Ekran.Son;
 		var kaydirma = Bul<ScrollContainer>("Icerik");

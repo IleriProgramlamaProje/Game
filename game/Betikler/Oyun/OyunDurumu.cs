@@ -30,6 +30,47 @@ public sealed class Gostergeler
         foreach (var (anahtar, fark) in etki) _degerler[anahtar] = Math.Clamp(_degerler[anahtar] + fark, 0, 100);
         foreach (var anahtar in etki.Keys) GostergeDegisti?.Invoke(anahtar, _degerler[anahtar]);
     }
+
+    /// <summary>Çarşı takası: kaynaktan bedel düşer, hedefe kazanç eklenir. Kurallar <see cref="Takas"/>'ta.</summary>
+    internal void Takasla(string kaynak, string hedef)
+    {
+        _degerler[kaynak] -= Takas.Bedel;
+        _degerler[hedef] += Takas.Kazanc;
+        GostergeDegisti?.Invoke(kaynak, _degerler[kaynak]);
+        GostergeDegisti?.Invoke(hedef, _degerler[hedef]);
+    }
+}
+
+/// <summary>
+/// Çarşıdaki dönüştürme: bir göstergeden 10 verip diğerine 4 alınır (her zaman zararlı).
+/// Yılda bir kez yapılır; takas bir göstergeyi 0'a ya da 100'e götüremez, yani tek başına oyunu bitiremez.
+/// </summary>
+public static class Takas
+{
+    public const int Bedel = 10;
+    public const int Kazanc = 4;
+    public static readonly IReadOnlyList<(string Kaynak, string Hedef)> Ciftler = Array.AsReadOnly(new[]
+    {
+        ("para", "ordu"), ("para", "yonetim"), ("para", "halk"), ("yonetim", "para")
+    });
+
+    /// <summary>Takas yapılamıyorsa oyuncuya gösterilecek nedeni, yapılabiliyorsa null döndürür.</summary>
+    public static string Engel(IReadOnlyDictionary<string, int> degerler, string kaynak, string hedef, bool buYilYapildi)
+    {
+        if (!Ciftler.Contains((kaynak, hedef))) return "Bu takas çarşıda yapılmıyor.";
+        if (buYilYapildi) return "Bu yılın takas hakkı kullanıldı.";
+        if (degerler[kaynak] - Bedel <= 0) return $"{Krallik.Gostergeler.Ad(kaynak)} vermeye yetmiyor.";
+        if (degerler[hedef] + Kazanc >= 100) return $"{Krallik.Gostergeler.Ad(hedef)} zaten taşmak üzere.";
+        return null;
+    }
+}
+
+public sealed record TakasKaydi
+{
+    /// <summary>Takastan önce verilmiş karar sayısı; kayıt geri yüklenirken geçmiş bu sırayla yeniden oynanır.</summary>
+    public required int KararSirasi { get; init; }
+    public required string Kaynak { get; init; }
+    public required string Hedef { get; init; }
 }
 
 public enum Asama { Acilis, Kart, Sonuc, Son }
@@ -50,6 +91,10 @@ public sealed class OyunYoneticisi
     private readonly IKartKaynagi _kaynak;
     private readonly int _kacKarardaBirYil;
     private readonly List<KararKaydi> _kararlar = new();
+    private readonly List<TakasKaydi> _takaslar = new();
+    public IReadOnlyList<TakasKaydi> Takaslar => _takaslar.AsReadOnly();
+    public bool BuYilTakasYapildi => Durum != null &&
+        _takaslar.Any(t => t.KararSirasi / Durum.Zaman.KacKarardaBirYil == Durum.Zaman.TamamlananYil);
     public Asama Asama { get; private set; } = Asama.Acilis;
     public OyunDurumu Durum { get; private set; }
     public Kart AktifKart { get; private set; }
@@ -69,6 +114,7 @@ public sealed class OyunYoneticisi
         _kaynak.Sifirla();
         if (baslangic > 0) _kaynak.KonumaGit(baslangic);
         _kararlar.Clear();
+        _takaslar.Clear();
         Durum = new OyunDurumu(_kacKarardaBirYil);
         SonKarar = null;
         SonAnahtarlari = Array.Empty<string>();
@@ -78,6 +124,7 @@ public sealed class OyunYoneticisi
     {
         _kaynak.Sifirla();
         _kararlar.Clear();
+        _takaslar.Clear();
         Durum = null;
         AktifKart = null;
         SonKarar = null;
@@ -102,6 +149,19 @@ public sealed class OyunYoneticisi
         Asama = Asama.Sonuc;
         return true;
     }
+    /// <summary>Kart ya da sonuç beklerken çarşıda takas. Kural dışıysa hiçbir şey değişmez.</summary>
+    public string TakasEngeli(string kaynak, string hedef) =>
+        Asama is not (Asama.Kart or Asama.Sonuc) || Durum == null ? "Şu an takas yapılamaz."
+            : Takas.Engel(Durum.Gostergeler.Degerler, kaynak, hedef, BuYilTakasYapildi);
+
+    public bool TakasYap(string kaynak, string hedef)
+    {
+        if (TakasEngeli(kaynak, hedef) != null) return false;
+        Durum.Gostergeler.Takasla(kaynak, hedef);
+        _takaslar.Add(new TakasKaydi { KararSirasi = Durum.KararSayisi, Kaynak = kaynak, Hedef = hedef });
+        return true;
+    }
+
     public bool DevamEt()
     {
         if (Asama != Asama.Sonuc) return false;
@@ -120,7 +180,8 @@ public sealed class OyunYoneticisi
             KararSayisi = Durum.KararSayisi, Yil = Durum.Zaman.TamamlananYil,
             YilOrani = Durum.Zaman.KacKarardaBirYil, KaynakKonumu = _kaynak.Konum,
             Gostergeler = new(Durum.Gostergeler.Degerler),
-            Kararlar = _kararlar.Select(k => k with { Etki = new(k.Etki) }).ToArray()
+            Kararlar = _kararlar.Select(k => k with { Etki = new(k.Etki) }).ToArray(),
+            Takaslar = _takaslar.Count == 0 ? null : _takaslar.ToArray()
         };
     }
 
@@ -134,6 +195,8 @@ public sealed class OyunYoneticisi
         KartKimligi++;
         _kararlar.Clear();
         _kararlar.AddRange(kayit.Kararlar.Select(k => k with { Etki = new(k.Etki) }));
+        _takaslar.Clear();
+        if (kayit.Takaslar != null) _takaslar.AddRange(kayit.Takaslar);
         SonKarar = Asama is Asama.Sonuc or Asama.Son ? (_kararlar[^1].Sag ? AktifKart.Sag : AktifKart.Sol) : null;
         SonAnahtarlari = Asama == Asama.Son ? SonKontrolu.Bul(Durum.Gostergeler) : Array.Empty<string>();
     }

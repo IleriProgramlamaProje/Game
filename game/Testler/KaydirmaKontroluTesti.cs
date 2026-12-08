@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Linq;
 
 public partial class KaydirmaKontroluTesti : Node
 {
@@ -24,7 +25,11 @@ public partial class KaydirmaKontroluTesti : Node
                 throw new Exception("Eşik altı hareket iptal olmalı.");
             kart.SuruklemeyiBaslat(200);
             kart.SuruklemeyiGuncelle(200 - kart.Esik - 5);
-            if (!metin.Text.Contains("▼") || !metin.Text.Contains("▲") || metin.Text.Contains("Para −10"))
+            var etkiSatiri = ekranlar.FindChild("KararEtkileri", true, false).GetChildren().OfType<Label>().ToArray();
+            string tum = metin.Text + " " + string.Join(" ", etkiSatiri.Select(l => l.Text));
+            if (etkiSatiri.Any(l => l.GetThemeColor("font_color") != (l.Text.Contains("▲") ? OyunEkranlari.ArtisRengi : OyunEkranlari.AzalisRengi)))
+                throw new Exception("Artan gösterge yeşil, azalan mavi olmalı.");
+            if (!tum.Contains("▼") || !tum.Contains("▲") || tum.Contains("Para −10"))
                 throw new Exception("Önizleme sayılar yerine etki oklarını göstermeli.");
             if (ekranlar.Oyun.Durum.Gostergeler.Degerler["para"] != 50) throw new Exception("Önizleme değerleri değiştirmemeli.");
             var taraf = kart.SuruklemeyiBitir(200 - kart.Esik - 5);

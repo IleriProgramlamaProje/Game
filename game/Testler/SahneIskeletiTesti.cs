@@ -432,7 +432,8 @@ public partial class SahneIskeletiTesti : Node
 		Dogrula(ekran.Oyun.Durum.KararSayisi == sayi && ekran.AktifEkran == OyunEkranlari.Ekran.Oyun, "Kısa sürükleme iptal olmalı.");
 		var sag = bas + new Vector2(kart.Esik + 6, 0);
 		Fare(true, bas); Girdi(new InputEventMouseMotion { Position = sag, GlobalPosition = sag, ButtonMask = MouseButtonMask.Left });
-		Dogrula((onizleme.Text.Contains("▲") || onizleme.Text.Contains("▼")) && onizleme.Text.Contains("Seçmek için bırak"),
+		string etkiSatiri = string.Join(" ", ekran.FindChild("KararEtkileri", true, false).GetChildren().OfType<Label>().Select(l => l.Text));
+		Dogrula((etkiSatiri.Contains("▲") || etkiSatiri.Contains("▼")) && onizleme.Text.Contains("Seçmek için bırak"),
 			"Eşik geçilince seçenek, etki okları ve bırakma ipucu görünmeli.");
 		Dogrula(ekran.Oyun.Durum.KararSayisi == sayi, "Önizleme karar uygulamamalı.");
 		Dogrula(salon.CizimAlani.IsEqualApprox(cizim), $"{boyut}: kart kaydırılırken sahne büyüyüp küçülmemeli.");
