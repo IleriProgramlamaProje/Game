@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="60" viewBox="0 0 44 30">
+  <!-- Kolyenin kutusu: arkaya açılmış sedef kakmalı kapak, kırmızı kadife iç, pirinç köşebentler. -->
+  <path d="M5 1h34l3 11H2z" fill="#5a3426"/>
+  <path d="M8 3h28l2 7H6z" fill="#a83440"/>
+  <g fill="#efe4d0" opacity=".85"><path d="M22 4l2 2.4-2 2.4-2-2.4z"/><circle cx="13" cy="6.4" r="1"/><circle cx="31" cy="6.4" r="1"/></g>
+  <path d="M1 12h42v16q0 1.6-1.6 1.6H2.6Q1 29.6 1 28z" fill="#6e4030"/>
+  <path d="M3 12h38v5H3z" fill="#8a2a34"/><path d="M3 12h38v2H3z" fill="#5e1a22"/>
+  <path d="M1 18h42" stroke="#4a2a1e" stroke-width="1.2"/>
+  <g fill="#e8dcc6" opacity=".9"><path d="M22 20l3 3.4-3 3.4-3-3.4z"/><path d="M12 22l1.6 1.8-1.6 1.8-1.6-1.8zM32 22l1.6 1.8-1.6 1.8-1.6-1.8z"/></g>
+  <g fill="#d1a15c"><path d="M1 12h4v4H1zM39 12h4v4h-4zM1 25.6h4v4H2.6Q1 29.6 1 28zM39 25.6h4V28q0 1.6-1.6 1.6H39z"/></g>
+</svg>

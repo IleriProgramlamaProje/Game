@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="44" viewBox="0 0 42 22">
+  <!-- Mühürlü suret: katlanmış resmî belge, mühür şeridi; balmumu mühür kodda devletin rengiyle çizilir. -->
+  <path d="M1 2.4L40 1l1 18.6L2 21z" fill="#8f7454"/>
+  <path d="M2 3.2L39 2l1 16.8L3 20z" fill="#eadcb8"/>
+  <path d="M20.5 2.4L21.5 19.6" stroke="#cdb890" stroke-width=".8"/>
+  <g stroke="#6e5644" stroke-width=".7" opacity=".7"><path d="M5 6.4h12M5 9.4h11M5 12.4h12M5 15.4h8M24 6h12M24 9h10"/></g>
+  <path d="M29 11.4l9 6.6M31 11l6 8" stroke="#c8a464" stroke-width="1.2"/>
+</svg>

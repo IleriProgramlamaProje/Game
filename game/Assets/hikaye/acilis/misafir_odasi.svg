@@ -1,9 +1,108 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="720" viewBox="0 0 480 720">
-<defs><linearGradient id="room" x2="0%" y2="100%"><stop stop-color="#373743"/><stop offset=".78" stop-color="#74564b"/><stop offset="1" stop-color="#483b3b"/></linearGradient></defs>
-<rect width="480" height="720" fill="url(#room)"/>
-<path d="M157 399V193q38-78 82-108 51 32 85 108v206z" fill="#5d6273" stroke="#9b795c" stroke-width="7"/>
-<path d="M238 95v303m-78-101h160m-160-65h160" stroke="#84756d" stroke-width="4"/>
-<path d="M0 122h114v294H0zm366 0h114v294H366z" fill="#514750" stroke="#956e53" stroke-width="5"/>
-<path d="M23 144h68v242H23zm366 0h67v242h-67z" stroke="#97745a" stroke-width="2" fill="none"/>
-<path d="M0 487h480v233H0z" fill="#504749"/><path d="M71 692l89-198h160l82 198z" fill="#78605a" stroke="#a5866a" stroke-width="3"/>
+<!-- Akçay sarayında konuk odası, akşam: kirişli ahşap tavan, kalem işi friz, ortada kafesli gece penceresi ve altında
+     minderli sedir, solda raflı duvar nişi (ibrik, kitaplar, kâseler) ve sandık, sağda açık kapı ve ardında aydınlık
+     koridor, tavandan sarkan kandil; tahta döşeme ve büyük kilim. Duvar ile zemin 400'de birleşir; kapıdan giren 440'ta,
+     masadakiler 480–536 arasında durur. -->
+<defs>
+  <linearGradient id="duvar" x2="0" y2="1"><stop stop-color="#3a2a24"/><stop offset=".55" stop-color="#6e5040"/><stop offset="1" stop-color="#7e5e4a"/></linearGradient>
+  <linearGradient id="gece" x2="0" y2="1"><stop stop-color="#141d33"/><stop offset="1" stop-color="#2c3d5a"/></linearGradient>
+  <linearGradient id="zemin" x2="0" y2="1"><stop stop-color="#5e4230"/><stop offset="1" stop-color="#3a281e"/></linearGradient>
+  <linearGradient id="koridor" x2="0" y2="1"><stop stop-color="#e2b277"/><stop offset="1" stop-color="#a8744a"/></linearGradient>
+  <linearGradient id="kanat" x2="1" y2="0"><stop stop-color="#5a3826"/><stop offset="1" stop-color="#3e2618"/></linearGradient>
+  <linearGradient id="sizinti" x2="0" y2="1"><stop stop-color="#ffc77e" stop-opacity=".22"/><stop offset="1" stop-color="#ffc77e" stop-opacity="0"/></linearGradient>
+  <radialGradient id="isik" cx=".5" cy=".5" r=".5"><stop stop-color="#ffbe72" stop-opacity=".42"/><stop offset="1" stop-color="#ffab62" stop-opacity="0"/></radialGradient>
+  <radialGradient id="kose" cx=".5" cy=".46" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+  <clipPath id="pencere"><path d="M178 328V196Q184 148 240 122Q296 148 302 196V328Z"/></clipPath>
+  <clipPath id="zeminKirp"><rect y="400" width="480" height="320"/></clipPath>
+</defs>
+<rect width="480" height="400" fill="url(#duvar)"/>
+<!-- kirişli tavan ve kalem işi friz -->
+<rect width="480" height="66" fill="#211814"/>
+<g fill="#3e2c22"><rect y="8" width="480" height="9"/><rect y="30" width="480" height="11"/><rect y="52" width="480" height="12"/></g>
+<rect y="64" width="480" height="7" fill="#8a6446"/>
+<rect y="71" width="480" height="24" fill="#4e3628"/>
+<g fill="#c49a62"><circle cx="12" cy="83" r="3.2"/><path d="M0 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="36" cy="83" r="3.2"/><path d="M24 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="60" cy="83" r="3.2"/><path d="M48 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="84" cy="83" r="3.2"/><path d="M72 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="108" cy="83" r="3.2"/><path d="M96 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="132" cy="83" r="3.2"/><path d="M120 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="156" cy="83" r="3.2"/><path d="M144 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="180" cy="83" r="3.2"/><path d="M168 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="204" cy="83" r="3.2"/><path d="M192 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="228" cy="83" r="3.2"/><path d="M216 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="252" cy="83" r="3.2"/><path d="M240 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="276" cy="83" r="3.2"/><path d="M264 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="300" cy="83" r="3.2"/><path d="M288 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="324" cy="83" r="3.2"/><path d="M312 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="348" cy="83" r="3.2"/><path d="M336 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="372" cy="83" r="3.2"/><path d="M360 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="396" cy="83" r="3.2"/><path d="M384 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="420" cy="83" r="3.2"/><path d="M408 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="444" cy="83" r="3.2"/><path d="M432 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/><circle cx="468" cy="83" r="3.2"/><path d="M456 83q6-7 12 0q6 7 12 0" stroke="#b8905e" stroke-width="1.4" fill="none"/></g>
+<rect y="95" width="480" height="4" fill="#8a6446"/>
+
+<!-- solda raflı duvar nişi -->
+<path d="M24 334V176Q30 140 74 128Q118 140 124 176V334Z" fill="#8a6446"/>
+<path d="M32 328V180Q38 150 74 140Q110 150 116 180V328Z" fill="#33241e"/>
+<rect x="32" y="232" width="84" height="6" fill="#7a5638"/><rect x="32" y="288" width="84" height="6" fill="#7a5638"/>
+<!-- üst raf: kitaplar ve kâse -->
+<rect x="40" y="200" width="9" height="32" fill="#7a2e2e"/><rect x="50" y="205" width="8" height="27" fill="#2e4a5a"/>
+<rect x="59" y="198" width="10" height="34" fill="#8a6a34"/><path d="M71 232l9-30 6 2-9 30z" fill="#4a5a3a"/>
+<path d="M90 222q12 12 22 0z" fill="#3a7a7a"/><path d="M90 222h22" stroke="#cfe2d6" stroke-width="1.2"/>
+<!-- alt raf: bakır ibrik ve iki fincan -->
+<path d="M52 288q-10-2-10-14 0-10 8-14l2-8h8l2 8q8 4 8 14 0 12-10 14z" fill="#b0703e"/>
+<path d="M50 252h12l-2-5h-8z" fill="#8a5430"/><path d="M68 266q10-2 14-12" stroke="#b0703e" stroke-width="3" fill="none"/>
+<path d="M42 266q-6 4-4 12" stroke="#8a5430" stroke-width="2.4" fill="none"/>
+<path d="M48 272q8 4 16 0" stroke="#e0a868" stroke-width="1.4" fill="none" opacity=".7"/>
+<path d="M88 288h10l-1-10h-8zM102 288h10l-1-10h-8z" fill="#c0a078"/>
+<path d="M32 328V180Q38 150 74 140Q110 150 116 180V328Z" fill="none" stroke="#c49a62" stroke-width="1.6"/>
+<!-- nişin altında demir köşebentli sandık -->
+<rect x="20" y="352" width="96" height="48" rx="3" fill="#5a3424"/>
+<path d="M20 362h96" stroke="#3a2218" stroke-width="3"/><rect x="20" y="348" width="96" height="8" rx="3" fill="#6e4430"/>
+<g fill="#a88a5a"><rect x="20" y="348" width="10" height="52"/><rect x="106" y="348" width="10" height="52"/><rect x="62" y="364" width="12" height="14" rx="2"/></g>
+<circle cx="68" cy="371" r="2" fill="#3a2218"/>
+
+<!-- ortada kafesli pencere: gece, hilal -->
+<path d="M166 338V192Q172 134 240 106Q308 134 314 192V338Z" fill="#5a3e2c"/>
+<path d="M178 328V196Q184 148 240 122Q296 148 302 196V328Z" fill="url(#gece)"/>
+<g clip-path="url(#pencere)">
+  <path d="M280 156a15 15 0 1 0 9 27a12 12 0 1 1 -9 -27z" fill="#efe2b8"/>
+  <g fill="#cfd7e0" opacity=".75"><circle cx="206" cy="180" r="1.2"/><circle cx="230" cy="214" r="1"/><circle cx="268" cy="240" r="1.2"/><circle cx="200" cy="262" r="1"/><circle cx="290" cy="290" r="1"/></g>
+  <path d="M178 300q30-18 62-10t62-6V330H178z" fill="#1a2436"/>
+</g>
+<g clip-path="url(#pencere)" stroke="#4a3324" stroke-width="2.4" fill="none"><path d="M-32.0 120L178.0 330M178.0 120L-32.0 330"/><path d="M-10.0 120L200.0 330M200.0 120L-10.0 330"/><path d="M12.0 120L222.0 330M222.0 120L12.0 330"/><path d="M34.0 120L244.0 330M244.0 120L34.0 330"/><path d="M56.0 120L266.0 330M266.0 120L56.0 330"/><path d="M78.0 120L288.0 330M288.0 120L78.0 330"/><path d="M100.0 120L310.0 330M310.0 120L100.0 330"/><path d="M122.0 120L332.0 330M332.0 120L122.0 330"/><path d="M144.0 120L354.0 330M354.0 120L144.0 330"/><path d="M166.0 120L376.0 330M376.0 120L166.0 330"/><path d="M188.0 120L398.0 330M398.0 120L188.0 330"/><path d="M210.0 120L420.0 330M420.0 120L210.0 330"/><path d="M232.0 120L442.0 330M442.0 120L232.0 330"/><path d="M254.0 120L464.0 330M464.0 120L254.0 330"/><path d="M276.0 120L486.0 330M486.0 120L276.0 330"/><path d="M298.0 120L508.0 330M508.0 120L298.0 330"/><path d="M320.0 120L530.0 330M530.0 120L320.0 330"/><path d="M342.0 120L552.0 330M552.0 120L342.0 330"/><path d="M364.0 120L574.0 330M574.0 120L364.0 330"/><path d="M386.0 120L596.0 330M596.0 120L386.0 330"/><path d="M408.0 120L618.0 330M618.0 120L408.0 330"/><path d="M430.0 120L640.0 330M640.0 120L430.0 330"/><path d="M452.0 120L662.0 330M662.0 120L452.0 330"/><path d="M474.0 120L684.0 330M684.0 120L474.0 330"/><path d="M496.0 120L706.0 330M706.0 120L496.0 330"/></g>
+<g fill="#5a3e2c"><rect x="237.5" y="118" width="5" height="212"/><rect x="178" y="248" width="124" height="5"/></g>
+<path d="M178 328V196Q184 148 240 122Q296 148 302 196V328Z" fill="none" stroke="#9a7452" stroke-width="2"/>
+<rect x="158" y="334" width="164" height="9" fill="#9a7452"/><rect x="158" y="343" width="164" height="2" fill="#4a3324"/>
+
+<!-- pencerenin altında minderli sedir -->
+<g fill="#7a3c34"><rect x="128" y="346" width="56" height="34" rx="9"/><rect x="188" y="346" width="52" height="34" rx="9"/>
+  <rect x="244" y="346" width="52" height="34" rx="9"/><rect x="300" y="346" width="56" height="34" rx="9"/></g>
+<g fill="#2e4058"><rect x="140" y="350" width="30" height="24" rx="7"/><rect x="310" y="350" width="30" height="24" rx="7"/></g>
+<path d="M136 362h40M196 362h36M252 362h36M308 362h40" stroke="#d1a15c" stroke-width="1.4" opacity=".7"/>
+<path d="M122 376H362V400H122Z" fill="#6a2e2a"/>
+<path d="M122 380H362M122 396H362" stroke="#d1a15c" stroke-width="1.6"/>
+<g fill="#d1a15c"><path d="M134 386l5 5-5 5-5-5z"/><path d="M156 386l5 5-5 5-5-5z"/><path d="M178 386l5 5-5 5-5-5z"/><path d="M200 386l5 5-5 5-5-5z"/><path d="M222 386l5 5-5 5-5-5z"/><path d="M244 386l5 5-5 5-5-5z"/><path d="M266 386l5 5-5 5-5-5z"/><path d="M288 386l5 5-5 5-5-5z"/><path d="M310 386l5 5-5 5-5-5z"/><path d="M332 386l5 5-5 5-5-5z"/><path d="M354 386l5 5-5 5-5-5z"/></g>
+
+<!-- sağda açık kapı ve aydınlık koridor -->
+<path d="M386 400V262Q386 220 428 212Q470 220 470 262V400Z" fill="#7a5638"/>
+<path d="M394 400V264Q394 228 428 222Q462 228 462 264V400Z" fill="url(#koridor)"/>
+<path d="M410 338H446V290Q446 276 428 272Q410 276 410 290Z" fill="#c4915c"/>
+<path d="M394 400L462 400L446 338H410Z" fill="#b88250"/>
+<path d="M394 400L410 338M462 400L446 338" stroke="#8a5a36" stroke-width="1.4"/>
+<path d="M418 352h20M414 370h28" stroke="#9a6a40" stroke-width="1.2"/>
+<circle cx="428" cy="300" r="4" fill="#fff0c0"/><circle cx="428" cy="300" r="16" fill="#ffd894" opacity=".35"/>
+<path d="M394 400V264Q394 228 428 222Q462 228 462 264V400" fill="none" stroke="#c49a62" stroke-width="1.6"/>
+<!-- içe açılmış kanat -->
+<path d="M462 236L480 228V420L462 402Z" fill="url(#kanat)"/>
+<path d="M466 250L478 246V300L466 302ZM466 316L478 314V396L466 392Z" fill="none" stroke="#7a5034" stroke-width="1.4"/>
+<circle cx="468" cy="318" r="1.8" fill="#c49a62"/>
+
+<!-- tavandan sarkan kandil -->
+<path d="M352 99V176" stroke="#5a4632" stroke-width="1.6"/>
+<path d="M340 176h24l-4 13q-8 6-16 0z" fill="#b8893f"/><path d="M344 189q8 7 16 0" stroke="#7a5a2e" stroke-width="2" fill="none"/>
+<path d="M352 176q-4-9 0-16 4 7 0 16z" fill="#ffd08a"/>
+<ellipse cx="352" cy="190" rx="130" ry="120" fill="url(#isik)"/>
+<ellipse cx="74" cy="250" rx="90" ry="110" fill="url(#isik)" opacity=".45"/>
+
+<!-- süpürgelik -->
+<rect y="396" width="480" height="4" fill="#3a2a20"/>
+<!-- tahta döşeme -->
+<rect y="400" width="480" height="320" fill="url(#zemin)"/>
+<g fill="none" stroke="#2e2018" stroke-width="1.4" clip-path="url(#zeminKirp)"><path d="M-128.4 400L-600 720"/><path d="M-108.2 400L-554 720"/><path d="M-88.1 400L-508 720"/><path d="M-67.9 400L-462 720"/><path d="M-47.7 400L-416 720"/><path d="M-27.5 400L-370 720"/><path d="M-7.4 400L-324 720"/><path d="M12.8 400L-278 720"/><path d="M33.0 400L-232 720"/><path d="M53.2 400L-186 720"/><path d="M73.3 400L-140 720"/><path d="M93.5 400L-94 720"/><path d="M113.7 400L-48 720"/><path d="M133.9 400L-2 720"/><path d="M154.0 400L44 720"/><path d="M174.2 400L90 720"/><path d="M194.4 400L136 720"/><path d="M214.6 400L182 720"/><path d="M234.7 400L228 720"/><path d="M254.9 400L274 720"/><path d="M275.1 400L320 720"/><path d="M295.3 400L366 720"/><path d="M315.4 400L412 720"/><path d="M335.6 400L458 720"/><path d="M355.8 400L504 720"/><path d="M376.0 400L550 720"/><path d="M396.1 400L596 720"/><path d="M416.3 400L642 720"/><path d="M436.5 400L688 720"/><path d="M456.7 400L734 720"/><path d="M476.8 400L780 720"/><path d="M497.0 400L826 720"/><path d="M517.2 400L872 720"/><path d="M537.4 400L918 720"/><path d="M557.5 400L964 720"/><path d="M577.7 400L1010 720"/><path d="M597.9 400L1056 720"/><path d="M-199.3 448.1L-175.2 448.1"/><path d="M-354.8 553.6L-322.2 553.6"/><path d="M-550.2 686.2L-506.9 686.2"/><path d="M-176.0 448.6L-151.9 448.6"/><path d="M-317.8 550.5L-285.5 550.5"/><path d="M-483.5 669.4L-441.6 669.4"/><path d="M-137.1 437.4L-113.9 437.4"/><path d="M-285.8 550.7L-253.5 550.7"/><path d="M-444.3 671.5L-402.3 671.5"/><path d="M-143.9 461.7L-118.8 461.7"/><path d="M-222.6 525.6L-192.3 525.6"/><path d="M-382.2 655.2L-341.4 655.2"/><path d="M-86.4 433.6L-63.5 433.6"/><path d="M-241.7 568.6L-208.0 568.6"/><path d="M-363.8 674.7L-321.5 674.7"/><path d="M-61.4 431.7L-38.7 431.7"/><path d="M-219.0 578.9L-184.4 578.9"/><path d="M-336.0 688.2L-292.6 688.2"/><path d="M-62.9 456.2L-38.2 456.2"/><path d="M-162.7 556.9L-129.8 556.9"/><path d="M-252.6 647.9L-212.5 647.9"/><path d="M-15.0 430.6L7.6 430.6"/><path d="M-125.1 551.7L-92.6 551.7"/><path d="M-208.0 643.0L-168.2 643.0"/><path d="M1.8 437.6L25.1 437.6"/><path d="M-78.4 534.5L-47.4 534.5"/><path d="M-167.0 641.5L-127.3 641.5"/><path d="M16.9 448.6L41.0 448.6"/><path d="M-56.3 546.4L-24.3 546.4"/><path d="M-157.7 682.1L-114.7 682.1"/><path d="M39.5 450.8L63.8 450.8"/><path d="M-32.3 558.4L0.7 558.4"/><path d="M-103.3 665.0L-61.8 665.0"/><path d="M60.4 456.5L85.1 456.5"/><path d="M7.1 547.4L39.2 547.4"/><path d="M-55.3 653.9L-14.6 653.9"/><path d="M78.4 469.9L104.2 469.9"/><path d="M22.9 579.7L57.5 579.7"/><path d="M-28.8 682.0L14.1 682.0"/><path d="M109.1 458.3L134.0 458.3"/><path d="M74.9 538.9L106.3 538.9"/><path d="M27.1 651.5L67.6 651.5"/><path d="M139.7 441.6L163.3 441.6"/><path d="M111.3 524.2L141.5 524.2"/><path d="M58.3 678.3L101.0 678.3"/><path d="M162.1 446.0L186.0 446.0"/><path d="M129.3 570.8L163.2 570.8"/><path d="M106.0 659.3L147.1 659.3"/><path d="M181.9 468.3L207.6 468.3"/><path d="M163.2 570.8L197.2 570.8"/><path d="M150.6 640.0L190.1 640.0"/><path d="M210.7 438.4L233.9 438.4"/><path d="M196.8 574.6L231.1 574.6"/><path d="M187.7 663.5L229.2 663.5"/><path d="M233.3 469.2L259.0 469.2"/><path d="M231.7 543.8L263.5 543.8"/><path d="M229.6 643.7L269.4 643.7"/><path d="M258.2 455.2L282.8 455.2"/><path d="M264.9 566.7L298.5 566.7"/><path d="M270.0 653.5L310.7 653.5"/><path d="M279.8 433.5L302.7 433.5"/><path d="M294.7 540.0L326.2 540.0"/><path d="M315.5 688.2L359.0 688.2"/><path d="M308.6 460.3L333.6 460.3"/><path d="M323.4 527.1L353.8 527.1"/><path d="M351.0 652.3L391.6 652.3"/><path d="M325.7 434.0L348.6 434.0"/><path d="M352.7 523.6L382.9 523.6"/><path d="M399.9 679.9L442.6 679.9"/><path d="M349.8 437.1L373.0 437.1"/><path d="M394.3 553.6L426.9 553.6"/><path d="M436.0 662.4L477.3 662.4"/><path d="M373.2 437.6L396.4 437.6"/><path d="M431.7 563.9L465.1 563.9"/><path d="M470.0 646.5L510.1 646.5"/><path d="M406.3 455.7L431.0 455.7"/><path d="M445.0 527.0L475.5 527.0"/><path d="M517.9 661.0L559.2 661.0"/><path d="M420.2 438.5L443.5 438.5"/><path d="M481.2 536.2L512.4 536.2"/><path d="M576.4 688.5L619.8 688.5"/><path d="M460.1 462.1L485.3 462.1"/><path d="M513.8 538.2L545.1 538.2"/><path d="M616.8 684.2L659.9 684.2"/><path d="M466.7 438.4L490.0 438.4"/><path d="M549.4 543.7L581.2 543.7"/><path d="M658.7 682.7L701.7 682.7"/><path d="M504.9 455.7L529.6 455.7"/><path d="M565.9 526.0L596.2 526.0"/><path d="M707.5 689.5L751.1 689.5"/><path d="M513.3 438.5L536.6 438.5"/><path d="M605.2 535.5L636.3 535.5"/><path d="M740.8 678.6L783.5 678.6"/><path d="M541.4 443.2L565.0 443.2"/><path d="M638.7 537.8L670.0 537.8"/><path d="M747.5 643.7L787.4 643.7"/><path d="M554.5 433.6L577.3 433.6"/><path d="M689.0 555.0L721.7 555.0"/><path d="M796.8 652.2L837.3 652.2"/><path d="M601.7 454.1L626.2 454.1"/><path d="M706.6 542.3L738.3 542.3"/><path d="M849.8 662.7L891.2 662.7"/><path d="M644.4 468.4L670.1 468.4"/><path d="M746.8 549.0L779.0 549.0"/><path d="M898.9 668.7L940.7 668.7"/><path d="M665.1 464.7L690.5 464.7"/><path d="M754.6 531.0L785.4 531.0"/><path d="M912.3 647.7L952.5 647.7"/></g>
+<path d="M386 400H470L560 720H330Z" fill="url(#sizinti)"/>
+<!-- büyük kilim -->
+<path d="M64 424H416L470 706H10Z" fill="#7a3030"/>
+<path d="M72 430H408L458 698H22Z" fill="none" stroke="#d2a462" stroke-width="3"/>
+<path d="M84 440H396L440 686H40Z" fill="none" stroke="#2e3a52" stroke-width="6"/>
+<path d="M96 452H384L424 674H56Z" fill="none" stroke="#d2a462" stroke-width="1.6"/>
+<g fill="#d2a462" opacity=".85"><path d="M240 480l26 16-26 16-26-16zM240 560l38 26-38 26-38-26z"/></g>
+<g fill="#2e3a52"><path d="M240 488l13 8-13 8-13-8zM240 572l19 14-19 14-19-14z"/></g>
+<g fill="#d2a462" opacity=".7"><path d="M120 520l14 10-14 10-14-10zM360 520l14 10-14 10-14-10zM100 620l18 12-18 12-18-12zM380 620l18 12-18 12-18-12z"/></g>
+<g stroke="#d9c8a0" stroke-width="2"><path d="M16 706v9"/><path d="M25 706v9"/><path d="M34 706v9"/><path d="M43 706v9"/><path d="M52 706v9"/><path d="M61 706v9"/><path d="M70 706v9"/><path d="M79 706v9"/><path d="M88 706v9"/><path d="M97 706v9"/><path d="M106 706v9"/><path d="M115 706v9"/><path d="M124 706v9"/><path d="M133 706v9"/><path d="M142 706v9"/><path d="M151 706v9"/><path d="M160 706v9"/><path d="M169 706v9"/><path d="M178 706v9"/><path d="M187 706v9"/><path d="M196 706v9"/><path d="M205 706v9"/><path d="M214 706v9"/><path d="M223 706v9"/><path d="M232 706v9"/><path d="M241 706v9"/><path d="M250 706v9"/><path d="M259 706v9"/><path d="M268 706v9"/><path d="M277 706v9"/><path d="M286 706v9"/><path d="M295 706v9"/><path d="M304 706v9"/><path d="M313 706v9"/><path d="M322 706v9"/><path d="M331 706v9"/><path d="M340 706v9"/><path d="M349 706v9"/><path d="M358 706v9"/><path d="M367 706v9"/><path d="M376 706v9"/><path d="M385 706v9"/><path d="M394 706v9"/><path d="M403 706v9"/><path d="M412 706v9"/><path d="M421 706v9"/><path d="M430 706v9"/><path d="M439 706v9"/><path d="M448 706v9"/><path d="M457 706v9"/><path d="M466 706v9"/></g>
+<path d="M0 400H480" stroke="#22180f" stroke-width="2.4"/>
+<rect width="480" height="720" fill="url(#kose)"/>
 </svg>

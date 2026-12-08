@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="92" viewBox="0 0 100 46">
+  <!-- Düğün sofrası: kısa oymalı ayaklık üstünde büyük bakır sini; üstünde pilav tabağı, çini kase, somun, şerbet
+       fincanları ve meyve. Önüne oturanın belinden aşağısını örter. -->
+  <path d="M22 22h56l-4 22H26z" fill="#6a4430"/>
+  <path d="M26 26h48M28 34h44" stroke="#4a2e20" stroke-width="1.4"/>
+  <g fill="#8a5c40"><path d="M30 28h6l-1 14h-4zM47 28h6l-1 14h-4zM64 28h6l-1 14h-4z"/></g>
+  <path d="M18 40h64v4H18z" fill="#4a2e20"/>
+  <ellipse cx="50" cy="20" rx="49" ry="9" fill="#8a4e2e"/>
+  <ellipse cx="50" cy="18" rx="49" ry="9" fill="#c47e4a"/>
+  <ellipse cx="50" cy="18" rx="44" ry="7" fill="#b06a3c"/>
+  <path d="M8 16q20-6 40-6" stroke="#f0b480" stroke-width="1.2" fill="none" opacity=".7"/>
+  <path d="M30 18q0-8 12-8t12 8z" fill="#efe4c8"/><path d="M27 18h30" stroke="#d8c8a0" stroke-width="2"/>
+  <g fill="#d8a64e"><circle cx="38" cy="13" r=".8"/><circle cx="44" cy="12" r=".8"/><circle cx="48" cy="15" r=".8"/></g>
+  <path d="M60 14q1 6 7 6t7-6z" fill="#2f7a7a"/><path d="M60 14h14" stroke="#e8dcc0" stroke-width="1"/>
+  <path d="M8 19q0-7 6-7t6 7z" fill="#c08a4a"/><path d="M10 15q4-2 8 0" stroke="#e8c080" stroke-width=".8" fill="none"/>
+  <g fill="#e8dcc0"><path d="M78 19h5l-.6-5h-3.8zM85 19h5l-.6-5h-3.8z"/></g>
+  <g fill="#b8373a"><circle cx="22" cy="17" r="2.4"/><circle cx="25.6" cy="18.4" r="2.2"/></g><circle cx="23.6" cy="15" r="2.2" fill="#c8b45a"/>
+</svg>

@@ -1082,9 +1082,15 @@ public partial class HikayeTesti
                     else if (bolumIki.Dugum.Tip == "card_block")
                         havuzKotalari[dugum] = havuzKotalari.GetValueOrDefault(dugum) + 1;
                     diyalog.Tamamla();
-                    await GoruntuKaydet($"II-kart-{bolumIki.Kararlar.Count + 1:00}");
+                    string kareAdi = $"II-kart-{bolumIki.Kararlar.Count + 1:00}";
+                    await GoruntuKaydet(kareAdi);
                     diyalog.KlavyeyleYonel(KartTarafi.Sol);
                     Kosul(diyalog.KlavyeyleOnayla() == KartTarafi.Sol, $"{dugum} kartı girişi kabul etmeli.");
+                    if (DisplayServer.GetName() != "headless")
+                    {
+                        await ToSignal(GetTree().CreateTimer(.1), SceneTreeTimer.SignalName.Timeout);
+                        await GoruntuKaydet($"{kareAdi}-ucus");
+                    }
                     await ToSignal(GetTree().CreateTimer(.25), SceneTreeTimer.SignalName.Timeout);
                     await Bekle();
                 }

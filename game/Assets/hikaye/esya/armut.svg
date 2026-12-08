@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="48" viewBox="0 0 16 24">
+  <!-- Togan'ın abisine uzattığı armut: sarı-yeşil kabuk, kızarık yanak, sap ve yaprak. -->
+  <path d="M8 4.5q3 0 3 4.5 0 2 1.6 4 2.4 3 2.4 5.6 0 4.6-7 4.6t-7-4.6q0-2.6 2.4-5.6Q5 11 5 9q0-4.5 3-4.5z" fill="#c8b45a"/>
+  <path d="M11.2 14q2.4 2 2.4 4.6 0 3.2-4 4" stroke="#9a8a3a" stroke-width="1.4" fill="none" opacity=".7"/>
+  <ellipse cx="11" cy="17.5" rx="2.2" ry="2.8" fill="#c8743a" opacity=".45"/>
+  <path d="M5.6 9.6q.6-3 2.4-3.6" stroke="#f0e6a4" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <path d="M8 5q.2-2.6 1.4-4" stroke="#5a3a24" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <path d="M9 2.6q3.6-2.4 5.6-.4-3.2 2.6-5.6.4z" fill="#6a8a3a"/>
+</svg>

@@ -10,6 +10,7 @@ public partial class HikayeAcilisSinematigi
 {
     private static readonly Color KarasuOrtusu = new("4a7c78");
     private static readonly Color AkcayOrtusu = new("944e52");
+    private static readonly Color KaraTas = new("453438");
 
     private static readonly Dictionary<string, string> BolumIkiPortreleri = new()
     {
@@ -121,6 +122,7 @@ public partial class HikayeAcilisSinematigi
         float faz = OrtamZamani * 15;
         float sekme = Mathf.Sin(faz * 2) * 3f * gidis;
         float y = zemin - 169 * olcek + sekme;
+        ZeminGolgesi(new Vector2(x + 106 * olcek, zemin - 4 * olcek), 205 * olcek, 26 * olcek);
         for (int i = 0; i < 4; i++)
         {
             float adim = Mathf.Sin(faz + (i % 2 == 0 ? 0 : Mathf.Pi) + i * .28f) * 30 * gidis;
@@ -175,10 +177,11 @@ public partial class HikayeAcilisSinematigi
         if (avluda && Zaman < 28) Kisi("alper", 445, 438, 93, new Color("a69680"));
         if (!avluda)
         {
+            ZeminGolgesi(new Vector2(360, 494), 136, 14);
+            EsyaAlanda("bakir_tezgahi", new Rect2(296, 430, 128, 66), EsyaTonu);
             for (int i = 0; i < 3; i++)
             {
                 var yer = new Vector2(321 + i * 39, 453 + i % 2 * 20);
-                DrawCircle(yer, 15, new Color("9b6854"));
                 float parlak = .3f + .18f * Mathf.Sin(OrtamZamani * 2 + i);
                 DrawArc(yer, 12, 3.3f, 5.1f, 16, new Color("ffe9a7", parlak), 2, true);
             }
@@ -210,10 +213,8 @@ public partial class HikayeAcilisSinematigi
 
     private void Kopuz(Vector2 yer, float calis, bool avucta = false)
     {
-        DrawCircle(yer, 16, new Color("bb8255"));
-        DrawCircle(yer + new Vector2(-1, -1), 9, new Color("714c42"));
-        DrawLine(yer, yer + new Vector2(39, -35), new Color("a4704d"), 9, true);
-        DrawLine(yer, yer + new Vector2(39, -35), new Color("ecd0a0"), 1, true);
+        // Gövdenin ortası yer'de, sap (39, -35) yönünde.
+        Esya("kopuz", yer + new Vector2(0, 21), 34, EsyaTonu, .84f, yer);
         float tel = Mathf.Sin(OrtamZamani * 24) * 3 * calis;
         if (!avucta) DrawLine(yer + new Vector2(-4, -9), yer + new Vector2(12 + tel, -4), new Color("ccaa89"), 4, true);
     }
@@ -246,10 +247,15 @@ public partial class HikayeAcilisSinematigi
             Dekor("saray_bahcesi");
             Kisi("aras", 196, 535, 158);
             float ahuX = 382 - 35 * Akis(.5f, 5.6f);
-            var oyuk = new Vector2(314, 473);
-            DrawCircle(oyuk, 5.2f, new Color("605b4a"), true, -1, true);
+            var oyuk = new Vector2(314, 433);
+            float kazi = Jest(4.9f, 6.5f, 8, 9.8f);
+            for (int i = 0; i < 5 && kazi > .5f; i++)
+            {
+                float dus = Mathf.PosMod(OrtamZamani * 1.3f + i * .21f, 1);
+                DrawCircle(oyuk + new Vector2(-4 + i * 2.2f, 3 + dus * 14), 1.1f, new Color("6e5a44", 1 - dus));
+            }
             var temizle = oyuk + new Vector2(4 * Mathf.Sin(OrtamZamani * 5), -2);
-            Oyuncu("ahu", ahuX, 530, 157, sol: new(temizle, Jest(4.9f, 6.5f, 8, 9.8f), Vector2.Left, .18f));
+            Oyuncu("ahu", ahuX, 530, 157, sol: new(temizle, kazi, Vector2.Left, .18f));
         }
         else if (Zaman < 41)
         {
@@ -270,17 +276,22 @@ public partial class HikayeAcilisSinematigi
             float toganX = 394 - 56 * Akis(14, 22);
             var togan = Oyuncu("togan_cocuk", toganX, 537, 102,
                 sol: new(new Vector2(toganX - 22, 508), .9f, Vector2.Left));
-            var oyuncak = togan.Sol.Avuc + new Vector2(-5, 4);
-            Cokgen(new Color("9a6d4e"), oyuncak + new Vector2(-19, 5), oyuncak + new Vector2(-5, 0),
-                oyuncak + new Vector2(8, -13), oyuncak + new Vector2(16, -8), oyuncak + new Vector2(14, 8),
-                oyuncak + new Vector2(2, 9), oyuncak + new Vector2(-2, 16), oyuncak + new Vector2(-17, 15));
+            Esya("oyuncak_at", togan.Sol.Avuc + new Vector2(-4, 21), 37, EsyaTonu);
             EliCiz(togan.Govde, togan.Sol);
             if (Zaman > 34)
             {
+                // Toprağa çizilen üç ülkenin sınırı: üç oluk aynı noktada birleşir.
                 var yer = new Vector2(245, 516);
+                float ciz = Akis(34, 35.4f);
                 for (int i = -1; i <= 1; i++)
-                    DrawLine(yer, yer + new Vector2(i * 30, i == 0 ? 32 : -12), new Color("594c46"), 2, true);
-                HatiraTasi(aras.Sag.Avuc.Lerp(yer, Akis(36.1f, 36.7f)), 8);
+                {
+                    var uc = yer + new Vector2(i * 44, i == 0 ? 15 : -4 - 2 * i) * ciz;
+                    var orta = yer.Lerp(uc, .5f) + new Vector2(0, i == 0 ? 0 : 2.5f);
+                    DrawPolyline([yer, orta, uc], new Color("70543e", .9f), 3.2f, true);
+                    DrawPolyline([yer + new Vector2(0, 1.8f), orta + new Vector2(0, 1.8f), uc + new Vector2(0, 1.8f)],
+                        new Color("f2dcb4", .55f), 1.2f, true);
+                }
+                HatiraTasi(aras.Sag.Avuc.Lerp(yer, Akis(36.1f, 36.7f)), 8, yerde: Zaman >= 36.7f);
                 if (Zaman < 36.7f) EliCiz(aras.Govde, aras.Sag);
             }
         }
@@ -307,9 +318,7 @@ public partial class HikayeAcilisSinematigi
             var togan = Oyuncu("togan_genc", 266, 530, 139,
                 sol: new(new Vector2(225, 460), Jest(83.4f, 86.5f, 87.2f, 89), Vector2.Left));
             Vector2 armut = AvuctanAvuca(togan.Sol, aras.Sag, 86.65f) - new Vector2(1, 4);
-            DrawCircle(armut, 8, new Color("b3a661"));
-            DrawCircle(armut - new Vector2(0, 6), 5, new Color("b3a661"));
-            DrawLine(armut - new Vector2(1, 10), armut + new Vector2(1, -13), new Color("604937"), 2, true);
+            Esya("armut", armut + new Vector2(0, 10), 17, EsyaTonu);
             EliCiz(togan.Govde, togan.Sol);
             EliCiz(aras.Govde, aras.Sag);
         }
@@ -324,7 +333,7 @@ public partial class HikayeAcilisSinematigi
             var ahu = Oyuncu("ahu", 327 - 27 * yaklas, 533, 174,
                 sol: new(new Vector2(238, 458), Jest(94, 103.5f, 106, 108), Vector2.Left));
             HatirayiTut(ahu, ahu.Sol, aras, aras.Sag, 105, 10);
-            if (Zaman > 113) DrawArc(aras.Sol.Avuc, 4.5f, 0, Mathf.Tau, 14, new Color("edbb73"), 1.7f, true);
+            if (Zaman > 113) Esya("yuzuk", aras.Sol.Avuc + new Vector2(0, 4), 11, EsyaTonu);
         }
         Yapraklar();
     }
@@ -339,13 +348,17 @@ public partial class HikayeAcilisSinematigi
         EliCiz(alan.Govde, alanKol);
     }
 
-    private void HatiraTasi(Vector2 yer, float boy)
+    private void HatiraTasi(Vector2 yer, float boy, bool yerde = false)
     {
-        DrawLine(yer + new Vector2(-2, -boy * 2.5f), yer + new Vector2(2, -boy / 2), new Color("64443a"), 2, true);
-        DrawCircle(yer, boy, new Color("b1a699"));
-        for (int i = -1; i <= 1; i++)
-            DrawLine(yer + new Vector2(i * boy * .34f, -boy * .36f), yer + new Vector2(i * boy * .34f + 1.2f, boy * .28f),
-                new Color("63575a"), 1.4f, true);
+        var delik = yer + new Vector2(0, -boy / 2);
+        if (yerde)
+        {
+            ZeminGolgesi(yer + new Vector2(0, boy * .9f), boy * 2.6f, boy * .7f, .8f);
+            DrawPolyline([delik, delik + new Vector2(boy * 1.4f, boy * .5f), delik + new Vector2(boy * 2.6f, boy * .2f)],
+                new Color("64443a"), 1.6f, true);
+        }
+        else DrawLine(yer + new Vector2(-2, -boy * 2.5f), delik + new Vector2(2, 0), new Color("64443a"), 2, true);
+        Esya("hatira_tasi", yer + new Vector2(0, boy), boy * 2.2f, EsyaTonu);
     }
 
     private void DugunHatirasi(Vector2 kok, float oran)
@@ -361,11 +374,12 @@ public partial class HikayeAcilisSinematigi
             var bugunkuSelcen = Oyuncu("selcen", 332, 503, 171, sol: new(Zaman < 19
                 ? new Vector2(316, 422).Lerp(kutu, birak) : kutu.Lerp(new Vector2(330, 420), tak), tut, Vector2.Up));
             Masa(new Rect2(141, 477, 178, 49));
-            DrawRect(new Rect2(239, 471, 42, 18), new Color("684b50"));
-            DrawRect(new Rect2(245, 473, 30, 10), new Color("9f7662"));
+            ZeminGolgesi(new Vector2(260, 488), 50, 7, .7f);
+            EsyaAlanda("kolye_kutusu", new Rect2(238, 461, 44, 30), EsyaTonu);
             Vector2 boyun = new(332, 409);
-            Kolye(Zaman < 19 ? Zaman < 2.3f ? bugunkuSelcen.Sol.Avuc + new Vector2(0, 3) : kutu
-                : Zaman is > 60.1f and < 62 ? bugunkuSelcen.Sol.Avuc + new Vector2(0, 3) : Zaman <= 60.1f ? kutu : boyun);
+            Vector2 kolye = Zaman < 19 ? Zaman < 2.3f ? bugunkuSelcen.Sol.Avuc + new Vector2(0, 3) : kutu
+                : Zaman is > 60.1f and < 62 ? bugunkuSelcen.Sol.Avuc + new Vector2(0, 3) : Zaman <= 60.1f ? kutu : boyun;
+            Kolye(kolye, kolye == kutu ? .72f : 1);
             if (tut > .35f) EliCiz(bugunkuSelcen.Govde, bugunkuSelcen.Sol);
             Kandil(new Vector2(161, 475));
             return;
@@ -376,6 +390,8 @@ public partial class HikayeAcilisSinematigi
             Dekor("dugun");
             Kisi("orhan", 62, 434, 109);
             Kisi("kutalmis", 405, 435, 112);
+            Esya("sofra_sinisi", new Vector2(66, 440), 104, EsyaTonu);
+            Esya("sofra_sinisi", new Vector2(408, 440), 104, EsyaTonu, ayna: true);
             float yaklas = Akis(21, 27);
             float arasX = 141 + 119 * yaklas;
             var kopca = new Vector2(303, 436);
@@ -384,8 +400,11 @@ public partial class HikayeAcilisSinematigi
             Oyuncu("selcen_genc", 329, 529, 175, sol: new(new Vector2(324, 452), Jest(26, 29, 33.5f, 36), Vector2.Up));
             Kolye(new Vector2(328, 430));
             if (Zaman is >= 28 and < 35) EliCiz(damat.Govde, damat.Sag);
-            Cicek(new Vector2(67, 545), new Color("dab3a6"));
-            Cicek(new Vector2(403, 543), new Color("dec19f"));
+            foreach (var vazo in new Vector2[] { new(60, 547), new(412, 545) })
+            {
+                ZeminGolgesi(vazo, 40, 8, .8f);
+                Esya("cicek_vazosu", vazo + new Vector2(0, 2), 36, EsyaTonu);
+            }
             return;
         }
 
@@ -411,8 +430,7 @@ public partial class HikayeAcilisSinematigi
         else if (hasta)
         {
             Vector2 bardak = AvuctanAvuca(selcen.Sol, aras.Sag, 50.5f) + new Vector2(1, -7);
-            DrawRect(new Rect2(bardak, new Vector2(13, 12)), new Color("bd9b76"));
-            DrawLine(bardak, bardak + new Vector2(13, 0), new Color("e1d5ad"), 2, true);
+            Esya("bardak", bardak + new Vector2(6.5f, 13), 14, EsyaTonu);
             EliCiz(selcen.Govde, selcen.Sol);
             EliCiz(aras.Govde, aras.Sag);
             Kandil(new Vector2(274, 477));
@@ -427,18 +445,12 @@ public partial class HikayeAcilisSinematigi
 
     private void Kolye(Vector2 yer, float olcek = 1)
     {
-        DrawArc(yer, 16 * olcek, .08f, 3.06f, 20, new Color("e3b079"), 2 * olcek, true);
-        DrawCircle(yer + new Vector2(0, 17 * olcek), 4.5f * olcek, new Color("ae6670"));
+        EsyaAlanda("kolye", new Rect2(yer + new Vector2(-20, -2) * olcek, new Vector2(40, 30) * olcek), EsyaTonu);
     }
 
     private void Cicek(Vector2 yer, Color renk)
     {
-        DrawLine(yer, yer + new Vector2(4, -19), new Color("70825b"), 2, true);
-        for (int i = 0; i < 5; i++)
-        {
-            float aci = i * Mathf.Tau / 5;
-            DrawCircle(yer + new Vector2(4, -20) + new Vector2(Mathf.Cos(aci), Mathf.Sin(aci)) * 4, 3, renk);
-        }
+        Esya("cicek", yer + new Vector2(2, 2), 16, EsyaTonu * Colors.White.Lerp(renk.Lightened(.35f), .45f));
     }
 
     private void CicekVeHarita()
@@ -522,12 +534,12 @@ public partial class HikayeAcilisSinematigi
                     (x + y) % 2 == 0 ? new Color("d9bd8f") : new Color("876353"));
         for (int i = 0; i < 4; i++)
         {
-            if (i is not (2 or 3)) Tas(sol + new Vector2(i + 2.5f, 1.5f) * kare, tasBoyu, new Color("453438"));
+            if (i is not (2 or 3)) Tas(sol + new Vector2(i + 2.5f, 1.5f) * kare, tasBoyu, KaraTas);
             if (i != 1) Tas(sol + new Vector2(i + 2.5f, 6.5f) * kare, tasBoyu, Krem);
         }
         var er = sol + new Vector2(4.5f, 1.5f + 2 * Akis(33.1f, 35f)) * kare;
-        Tas(er, tasBoyu, new Color("453438"));
-        Tas(sol + IlkSatrancHamlesi() * kare, tasBoyu, new Color("453438"));
+        Tas(er, tasBoyu, KaraTas);
+        Tas(sol + IlkSatrancHamlesi() * kare, tasBoyu, KaraTas);
         Tas(sol + ArasSatrancHamlesi() * kare, tasBoyu, Krem);
         if (yakindan && Zaman is > 32 and < 36)
         {
@@ -539,6 +551,11 @@ public partial class HikayeAcilisSinematigi
 
     private void Tas(Vector2 yer, float kare, Color renk)
     {
+        if (renk == Krem || renk == KaraTas)
+        {
+            Esya(renk == Krem ? "satranc_ak" : "satranc_kara", yer + new Vector2(0, kare * .27f), kare * .52f, EsyaTonu);
+            return;
+        }
         DrawRect(new Rect2(yer + new Vector2(-.24f, .13f) * kare, new Vector2(.48f, .12f) * kare), renk);
         DrawCircle(yer, kare * .18f, renk);
         DrawCircle(yer - new Vector2(0, kare * .16f), kare * .12f, renk);
@@ -580,11 +597,11 @@ public partial class HikayeAcilisSinematigi
     private void ElcilikBelgeleri(SahneOyuncusu? suna = null)
     {
         Masa(new Rect2(78, 486, 324, 58));
-        DrawRect(new Rect2(86, 481, 150, 29), AkcayOrtusu);
-        DrawRect(new Rect2(243, 481, 150, 29), KarasuOrtusu);
+        EsyaAlanda("masa_ortusu", new Rect2(86, 481, 150, 34), EsyaTonu * AkcayOrtusu.Lightened(.12f));
+        EsyaAlanda("masa_ortusu", new Rect2(243, 481, 150, 34), EsyaTonu * KarasuOrtusu.Lightened(.12f));
         Defter(new Vector2(118, 480), 72, 26);
         Defter(new Vector2(277, 479), 66, 26);
-        DrawCircle(new Vector2(318, 495), 5, new Color("9b5258"));
+        EsyaAlanda("muhur", new Rect2(312, 489, 12, 12), EsyaTonu * new Color("9b5258"));
         if (suna is { } elci)
         {
             if (Zaman < 3.4f)
@@ -660,18 +677,13 @@ public partial class HikayeAcilisSinematigi
 
     private void MuhurluSuret(Vector2 avuc, Color muhur)
     {
-        Defter(avuc + new Vector2(-13, -9), 41, 20);
-        DrawCircle(avuc + new Vector2(18, 3), 3.7f, muhur, true, -1, true);
+        EsyaAlanda("suret", new Rect2(avuc + new Vector2(-13, -10), new Vector2(42, 22)), EsyaTonu);
+        EsyaAlanda("muhur", new Rect2(avuc + new Vector2(13, -2), new Vector2(10, 10)), EsyaTonu * muhur.Lightened(.1f));
     }
 
     private void HaritaCizgileri(Vector2 yer, float olcek)
     {
-        Vector2 N(float x, float y) => yer + new Vector2(x, y) * olcek;
-        Cokgen(new Color("b08b6c"), N(0, 0), N(142, 6), N(159, 75), N(127, 140), N(9, 159));
-        Cokgen(new Color("7f9284"), N(145, 8), N(300, 0), N(303, 160), N(127, 140), N(159, 75));
-        DrawPolyline([N(5, 28), N(90, 57), N(146, 95), N(207, 91), N(284, 133)], new Color("596f74"), 3 * olcek, true);
-        DrawPolyline([N(90, 155), N(104, 114), N(146, 95), N(181, 63), N(245, 32)], new Color("865a48"), 2 * olcek, true);
-        DrawCircle(N(52, 62), 6 * olcek, new Color("854d4b"));
-        DrawCircle(N(235, 108), 6 * olcek, new Color("405e59"));
+        // Geçit (146, 95), Akçay kenti (52, 62), Karasu kenti (235, 108): çizimdeki yerleri koddakiyle aynıdır.
+        EsyaAlanda("harita", new Rect2(yer, new Vector2(303, 160) * olcek), EsyaTonu);
     }
 }
