@@ -1,0 +1,162 @@
+{
+ "M01_cinarin_yemini": {
+  "ham": "M01_cinarin_yemini.mp3",
+  "ham_sure": 149.06,
+  "bastan_kirpilan": 0.14,
+  "sure": 148.91,
+  "kazanc_db": -2.6,
+  "lufs": -16.0,
+  "tepe_db": -3.59,
+  "boyut": 1633959
+ },
+ "M01_donus": {
+  "kaynak": "M01_cinarin_yemini",
+  "sure": 40.0,
+  "boyut": 437232
+ },
+ "M02_ulu_cinar": {
+  "ham": "M02_ulu_cinar.mp3",
+  "ham_sure": 215.9,
+  "bastan_kirpilan": 0.1,
+  "sure": 215.8,
+  "kazanc_db": -1.1,
+  "lufs": -16.0,
+  "tepe_db": -1.76,
+  "boyut": 2336091
+ },
+ "M03_divan": {
+  "ham": "M03_divan.mp3",
+  "ham_sure": 167.46,
+  "bastan_kirpilan": 0.16,
+  "dongu_bas": 44.44,
+  "dongu_son": 121.03,
+  "benzerlik": 0.427,
+  "ritim": 0.316,
+  "dikis": 0.043,
+  "sure": 76.59,
+  "kazanc_db": -2.3,
+  "lufs": -16.0,
+  "tepe_db": -5.36,
+  "boyut": 847176
+ },
+ "M04_saray_gunleri": {
+  "ham": "M04_saray_gunleri.mp3",
+  "ham_sure": 178.52,
+  "bastan_kirpilan": 0.11,
+  "dongu_bas": 47.18,
+  "dongu_son": 141.87,
+  "benzerlik": 0.449,
+  "ritim": 0.352,
+  "dikis": 0.09,
+  "sure": 94.69,
+  "kazanc_db": -2.0,
+  "lufs": -16.0,
+  "tepe_db": -1.99,
+  "boyut": 1054066
+ },
+ "M05_kandil_isiginda": {
+  "ham": "M05_kandil_isiginda.mp3",
+  "ham_sure": 218.01,
+  "bastan_kirpilan": 0.13,
+  "dongu_bas": 28.42,
+  "dongu_son": 150.68,
+  "benzerlik": 0.653,
+  "ritim": 0.444,
+  "dikis": 0.062,
+  "sure": 122.26,
+  "kazanc_db": -0.2,
+  "lufs": -16.1,
+  "tepe_db": -1.2,
+  "boyut": 1266739
+ },
+ "M06_muhursuz_mektup": {
+  "ham": "M06_muhursuz_mektup.mp3",
+  "ham_sure": 187.02,
+  "bastan_kirpilan": 0.14,
+  "dongu_bas": 25.82,
+  "dongu_son": 154.51,
+  "benzerlik": 0.619,
+  "ritim": 0.279,
+  "dikis": 0.049,
+  "sure": 128.69,
+  "kazanc_db": -0.5,
+  "lufs": -16.0,
+  "tepe_db": -1.23,
+  "boyut": 1378851
+ },
+ "M07_agit": {
+  "ham": "M07_agit.mp3",
+  "ham_sure": 229.97,
+  "bastan_kirpilan": 0.1,
+  "sure": 229.87,
+  "kazanc_db": -0.4,
+  "lufs": -16.0,
+  "tepe_db": -1.19,
+  "boyut": 2378485
+ },
+ "M08_selcen": {
+  "ham": "M08_selcen.mp3",
+  "ham_sure": 194.16,
+  "bastan_kirpilan": 0.1,
+  "sure": 194.06,
+  "kazanc_db": -0.6,
+  "lufs": -16.0,
+  "tepe_db": -1.28,
+  "boyut": 2040419
+ },
+ "M09_tas_ve_soz": {
+  "ham": "M09_tas_ve_soz.mp3",
+  "ham_sure": 153.13,
+  "bastan_kirpilan": 0.1,
+  "sure": 153.03,
+  "kazanc_db": -1.9,
+  "lufs": -16.0,
+  "tepe_db": -4.14,
+  "boyut": 1606389
+ },
+ "M10_kardesler": {
+  "ham": "M10_kardesler.mp3",
+  "ham_sure": 188.81,
+  "bastan_kirpilan": 0.16,
+  "sure": 188.66,
+  "kazanc_db": -2.1,
+  "lufs": -16.0,
+  "tepe_db": -4.27,
+  "boyut": 2084184
+ },
+ "M11_yamac": {
+  "ham": "M11_yamac.mp3",
+  "ham_sure": 178.56,
+  "bastan_kirpilan": 0.68,
+  "sure": 177.88,
+  "kazanc_db": -0.1,
+  "lufs": -16.0,
+  "tepe_db": -2.19,
+  "boyut": 1918396
+ },
+ "M12_safak": {
+  "ham": "M12_safak.mp3",
+  "ham_sure": 216.81,
+  "bastan_kirpilan": 0.96,
+  "sure": 215.85,
+  "kazanc_db": -1.4,
+  "lufs": -16.0,
+  "tepe_db": -3.89,
+  "boyut": 2348438
+ },
+ "M13_parcalanan_hanedan": {
+  "ham": "M13_parcalanan_hanedan.mp3",
+  "ham_sure": 184.97,
+  "bastan_kirpilan": 0.43,
+  "dongu_bas": 60.37,
+  "dongu_son": 149.16,
+  "benzerlik": 0.589,
+  "ritim": 0.291,
+  "dikis": 0.409,
+  "sure": 88.78,
+  "kazanc_db": -4.6,
+  "lufs": -16.0,
+  "tepe_db": -5.19,
+  "boyut": 986338
+ }
+}

@@ -3,9 +3,10 @@ using Godot;
 /// <summary>Ses türlerinin düzeylerini ve tam ekran seçeneğini gerçek ayarlara bağlar.</summary>
 public partial class AyarlarEkrani : AltEkran
 {
-	/// <summary>Kaydırıcı oynatılınca o türden çalan kısa örnek: olay sesi, rüzgârda rüzgâr katmanından bir parça.</summary>
+	/// <summary>Kaydırıcı oynatılınca o türden çalan kısa örnek: olay sesi, müzikte kopuz ezgisi, rüzgârda rüzgâr katmanından bir parça.</summary>
 	private static string OrnekSes(SesTuru tur) => tur switch
 	{
+		SesTuru.Muzik => "res://Assets/muzik/kod/ozan_soran.ogg",
 		SesTuru.Ortam => "res://Assets/hikaye/ses/olay/kus_karatavuk_1.ogg",
 		SesTuru.Ruzgar => "res://Assets/hikaye/ses/katman/ruzgar_sert.ogg",
 		SesTuru.Efekt => "res://Assets/hikaye/ses/olay/kapi_1.ogg",

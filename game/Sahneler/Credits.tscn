@@ -13,6 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
+Muzik = "jenerik"
 
 [node name="ZeminRengi" type="ColorRect" parent="."]
 layout_mode = 1
@@ -85,6 +86,10 @@ Mert · Sokul · Kara · Muhammed
 
 Godot Engine ile geliştirildi.
 Yazı tipleri: Noto Serif, DejaVu Sans
+
+Müzik
+Suno ile üretilen parçalar (ücretsiz hesap, ticari olmayan kullanım)
+ve kodla üretilen bölüm açılışları, atmosferler ve kopuz ezgileri
 
 Tahtın ardındaki her hikâyeye teşekkürler."
 horizontal_alignment = 1

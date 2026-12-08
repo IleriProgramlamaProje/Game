@@ -169,6 +169,10 @@ public partial class H2OyunTesti : Node
                 await Bekle();
                 await Tikla(ekran, "TahtaCik");
                 string anahtar = $"{gosterge}_{sinir}";
+                var muzik = MuzikYonetmeni.Bul(ekran);
+                int krizOncesi = muzik.CalanVurgular.Count(v => v == MuzikYonetmeni.Veri.Kriz);
+                Dogrula(muzik.DalgaAcik && muzik.DalgaAdaylari.SequenceEqual(MuzikYonetmeni.Veri.Hikayesiz.Kart),
+                    "Hikâyesiz oyunda kart fonları dalga dalga çalmalı.");
                 for (int i = 1; i <= 4; i++)
                 {
                     await Tikla(ekran, "SagKarar");
@@ -183,6 +187,9 @@ public partial class H2OyunTesti : Node
                     await Tikla(ekran, "Devam");
                 }
                 Dogrula(ekran.AktifEkran == OyunEkranlari.Ekran.Son, "Son paneli açılmalı.");
+                Dogrula(muzik.CalanVurgular.Count(v => v == MuzikYonetmeni.Veri.Kriz) > krizOncesi &&
+                    muzik.CalanVurgular[^1] == $"son_{gosterge}" && !muzik.DalgaAcik && muzik.Yatak.Count == 0,
+                    $"{anahtar}: gösterge sınıra yaklaşınca kriz, sonda o göstergenin son müziği çalmalı.");
                 Dogrula(ekran.GetNode<Label>("%SonBaslik").Text == _tema.Sonlar[anahtar].Baslik &&
                     ekran.GetNode<Label>("%SonMetni").Text == _tema.Sonlar[anahtar].Metin, "Tema anlatımı birebir gösterilmeli.");
                 Dogrula(ekran.GetNode<Label>("%SonOzet").Text == "0 yıl hüküm sürdün, 4 karar verdin.", "Son özeti yanlış.");

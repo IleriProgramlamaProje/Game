@@ -72,6 +72,7 @@ public partial class HikayeTesti : Node
             Grafik();
             YazarDali();
             OrtamSesi();
+            Muzik();
             await Arayuz();
             await IlkBuyrukArayuzu();
             await TamSenaryoArayuzu();

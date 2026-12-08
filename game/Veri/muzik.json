@@ -1,0 +1,939 @@
+{
+  "gecis": 2.5,
+  "bolum_gecikmesi": 6,
+  "kart_dalgasi": {
+    "db": -10,
+    "muzik": [
+      60,
+      90
+    ],
+    "sessizlik": [
+      40,
+      120
+    ],
+    "ilk_sessizlik": [
+      6,
+      14
+    ],
+    "acilis": 6,
+    "kapanis": 8
+  },
+  "ekranlar": {
+    "ana_menu": [
+      "M00_ana_tema"
+    ],
+    "jenerik": [
+      "M02_ulu_cinar"
+    ]
+  },
+  "bolumler": {
+    "1": {
+      "acilis": "bolum_1",
+      "kart": {
+        "gun": [
+          "M04_saray_gunleri"
+        ],
+        "gece": [
+          "M05_kandil_isiginda"
+        ]
+      }
+    },
+    "2": {
+      "acilis": "bolum_2",
+      "kart": {
+        "gun": [
+          "M04_saray_gunleri"
+        ],
+        "gece": [
+          "M05_kandil_isiginda"
+        ]
+      }
+    },
+    "3": {
+      "acilis": "bolum_3",
+      "kart": {
+        "gun": [
+          "M19_golgeler"
+        ],
+        "gece": [
+          "M05_kandil_isiginda"
+        ]
+      }
+    },
+    "4": {
+      "acilis": "bolum_4",
+      "kart": {
+        "gun": [
+          "M19_golgeler"
+        ],
+        "gece": [
+          "M19_golgeler"
+        ],
+        "kilic": [
+          "M14_sinir_hazirligi",
+          "M19_golgeler"
+        ]
+      }
+    },
+    "5": {
+      "acilis": "bolum_5",
+      "kart": {
+        "gun": [
+          "M20_dar_zaman"
+        ],
+        "gece": [
+          "M20_dar_zaman"
+        ]
+      }
+    },
+    "6": {
+      "acilis": "bolum_6",
+      "kart": {
+        "gun": [
+          "M20_dar_zaman"
+        ],
+        "gece": [
+          "M20_dar_zaman"
+        ]
+      }
+    }
+  },
+  "hikayesiz": {
+    "kart": [
+      "M04_saray_gunleri",
+      "M03_divan",
+      "M19_golgeler"
+    ],
+    "sonlar": {
+      "halk": "son_halk",
+      "ordu": "son_ordu",
+      "para": "son_para",
+      "yonetim": "son_yonetim"
+    }
+  },
+  "kriz": "kriz",
+  "parcalar": {
+    "M00_ana_tema": {
+      "dongu": true,
+      "db": -5
+    },
+    "M01_cinarin_yemini": {
+      "dongu": false,
+      "db": -5
+    },
+    "M01_donus": {
+      "dongu": false,
+      "db": -5
+    },
+    "M02_ulu_cinar": {
+      "dongu": false,
+      "db": -5
+    },
+    "M03_divan": {
+      "dongu": true,
+      "db": -5
+    },
+    "M04_saray_gunleri": {
+      "dongu": true,
+      "db": -5
+    },
+    "M05_kandil_isiginda": {
+      "dongu": true,
+      "db": -5
+    },
+    "M06_muhursuz_mektup": {
+      "dongu": true,
+      "db": -5
+    },
+    "M07_agit": {
+      "dongu": false,
+      "db": -5
+    },
+    "M08_selcen": {
+      "dongu": false,
+      "db": -5
+    },
+    "M09_tas_ve_soz": {
+      "dongu": false,
+      "db": -5
+    },
+    "M10_kardesler": {
+      "dongu": false,
+      "db": -5
+    },
+    "M11_yamac": {
+      "dongu": false,
+      "db": -5
+    },
+    "M12_safak": {
+      "dongu": false,
+      "db": -5
+    },
+    "M13_parcalanan_hanedan": {
+      "dongu": true,
+      "db": -5
+    },
+    "M14_sinir_hazirligi": {
+      "dongu": true,
+      "db": -5
+    },
+    "M15_karasu": {
+      "dongu": true,
+      "db": -5
+    },
+    "M16_demirhan": {
+      "dongu": true,
+      "db": -5
+    },
+    "M17_kizil_gecit": {
+      "dongu": true,
+      "db": -5
+    },
+    "M18_senlik": {
+      "dongu": false,
+      "db": -5
+    },
+    "M19_golgeler": {
+      "dongu": true,
+      "db": -5
+    },
+    "M20_dar_zaman": {
+      "dongu": true,
+      "db": -5
+    },
+    "M21_altin_cag": {
+      "dongu": false,
+      "db": -5
+    },
+    "M22_demir_taht": {
+      "dongu": false,
+      "db": -5
+    },
+    "M23_kirik_tac": {
+      "dongu": false,
+      "db": -5
+    },
+    "M24_son_han": {
+      "dongu": false,
+      "db": -5
+    },
+    "M25_sessiz_veda": {
+      "dongu": false,
+      "db": -5
+    },
+    "M26_acik_yol": {
+      "dongu": false,
+      "db": -5,
+      "yedek": "M17_kizil_gecit"
+    },
+    "M27_carsi": {
+      "dongu": true,
+      "db": -5
+    },
+    "M28_yalniz_bir_sabah": {
+      "dongu": false,
+      "db": -5,
+      "yedek": "M05_kandil_isiginda"
+    },
+    "ozan_soran": {
+      "dongu": false,
+      "db": -6
+    },
+    "ozan_gecen": {
+      "dongu": false,
+      "db": -6
+    },
+    "ozan_cozulen": {
+      "dongu": false,
+      "db": -6
+    },
+    "bolum_1": {
+      "dongu": false,
+      "db": -8
+    },
+    "bolum_2": {
+      "dongu": false,
+      "db": -8
+    },
+    "bolum_3": {
+      "dongu": false,
+      "db": -8
+    },
+    "bolum_4": {
+      "dongu": false,
+      "db": -8
+    },
+    "bolum_5": {
+      "dongu": false,
+      "db": -8
+    },
+    "bolum_6": {
+      "dongu": false,
+      "db": -8
+    },
+    "atmosfer_sakin": {
+      "dongu": true,
+      "db": 0
+    },
+    "atmosfer_gergin": {
+      "dongu": true,
+      "db": 0
+    },
+    "atmosfer_karanlik": {
+      "dongu": true,
+      "db": 1
+    },
+    "nabiz_56": {
+      "dongu": true,
+      "db": 0
+    },
+    "nabiz_72": {
+      "dongu": true,
+      "db": 1
+    },
+    "muhur": {
+      "dongu": false,
+      "db": -5
+    },
+    "kriz": {
+      "dongu": false,
+      "db": -14
+    },
+    "son_halk": {
+      "dongu": false,
+      "db": -6.5
+    },
+    "son_ordu": {
+      "dongu": false,
+      "db": -3.5
+    },
+    "son_para": {
+      "dongu": false,
+      "db": -6.5
+    },
+    "son_yonetim": {
+      "dongu": false,
+      "db": -2.5
+    },
+    "deniz_calisma": {
+      "dongu": false,
+      "db": -3
+    },
+    "deniz_tek_tel": {
+      "dongu": false,
+      "db": -3
+    }
+  },
+  "sahneler": {
+    "ch01_s01": {
+      "parca": [
+        "M01_cinarin_yemini"
+      ],
+      "isaretler": [
+        {
+          "an": 47.7,
+          "parca": [],
+          "gecis": 0.8
+        }
+      ]
+    },
+    "ch01_s02": {
+      "parca": [],
+      "isaretler": [
+        {
+          "an": 8,
+          "parca": [
+            "M07_agit"
+          ],
+          "gecis": 8
+        }
+      ]
+    },
+    "ch01_s03": {
+      "parca": [
+        "M07_agit"
+      ],
+      "vurgu": "deniz_tek_tel",
+      "gecikme": 3
+    },
+    "ch01_s03_03": {
+      "parca": [
+        "atmosfer_sakin"
+      ]
+    },
+    "ch01_s04": {
+      "parca": [
+        "M03_divan"
+      ]
+    },
+    "ch01_s04_07": {
+      "parca": [
+        "M03_divan"
+      ]
+    },
+    "ch01_s05": {
+      "parca": [
+        "M08_selcen"
+      ]
+    },
+    "ch01_s06": {
+      "parca": [
+        "M16_demirhan"
+      ]
+    },
+    "ch01_s07": {
+      "parca": [
+        "M04_saray_gunleri"
+      ]
+    },
+    "ch01_s08": {
+      "parca": [
+        "atmosfer_sakin"
+      ]
+    },
+    "ch01_s08_03": {
+      "parca": [
+        "atmosfer_sakin"
+      ]
+    },
+    "ch01_s09": {
+      "parca": [
+        "M05_kandil_isiginda"
+      ],
+      "isaretler": [
+        {
+          "metin": "Bu, Karasu'ya gönderilecekmiş",
+          "parca": [
+            "M06_muhursuz_mektup"
+          ],
+          "gecis": 4
+        }
+      ]
+    },
+    "ch02_s01": {
+      "parca": [
+        "M10_kardesler"
+      ]
+    },
+    "ch02_s01_04": {
+      "parca": [
+        "M10_kardesler"
+      ]
+    },
+    "ch02_s02": {
+      "parca": [],
+      "vurgu": "deniz_calisma"
+    },
+    "ch02_s02_07": {
+      "parca": [],
+      "vurgu": "ozan_gecen"
+    },
+    "ch02_s03": {
+      "parca": [
+        "M15_karasu"
+      ],
+      "isaretler": [
+        {
+          "metin": "Düşerken de aynı yüzü yapardın",
+          "parca": [
+            "M09_tas_ve_soz"
+          ],
+          "gecis": 4
+        }
+      ]
+    },
+    "ch02_s04": {
+      "parca": [
+        "M09_tas_ve_soz"
+      ]
+    },
+    "ch02_s05": {
+      "parca": [
+        "M08_selcen"
+      ],
+      "isaretler": [
+        {
+          "an": 19,
+          "parca": [
+            "M18_senlik"
+          ],
+          "gecis": 3
+        },
+        {
+          "an": 41,
+          "parca": [
+            "M08_selcen"
+          ],
+          "gecis": 4
+        }
+      ]
+    },
+    "ch02_s05_04": {
+      "parca": [
+        "M08_selcen"
+      ]
+    },
+    "ch02_s06": {
+      "parca": [
+        "M16_demirhan"
+      ]
+    },
+    "ch02_s07": {
+      "parca": [
+        "M03_divan"
+      ]
+    },
+    "ch02_s08": {
+      "parca": [
+        "M06_muhursuz_mektup"
+      ]
+    },
+    "ch03_s01": {
+      "parca": [
+        "M06_muhursuz_mektup"
+      ]
+    },
+    "ch03_s02": {
+      "parca": [
+        "M17_kizil_gecit"
+      ]
+    },
+    "ch03_s03": {
+      "parca": [
+        "M05_kandil_isiginda"
+      ]
+    },
+    "ch03_s04": {
+      "parca": [
+        "atmosfer_sakin"
+      ]
+    },
+    "ch03_s05": {
+      "parca": [
+        "M11_yamac"
+      ]
+    },
+    "ch03_s05_03": {
+      "parca": [
+        "M16_demirhan"
+      ]
+    },
+    "ch03_s06": {
+      "parca": [
+        "M08_selcen"
+      ]
+    },
+    "ch03_s06_aciklik": {
+      "parca": [
+        "M08_selcen"
+      ]
+    },
+    "ch03_s06_03": {
+      "parca": [
+        "M08_selcen"
+      ],
+      "isaretler": [
+        {
+          "metin": "Çocukken burası dünyanın tamamıydı",
+          "parca": [
+            "M09_tas_ve_soz"
+          ],
+          "gecis": 4
+        },
+        {
+          "metin": "Senden bütün cevapları istemiyorum",
+          "parca": [
+            "M08_selcen"
+          ],
+          "gecis": 4
+        }
+      ]
+    },
+    "ch03_s06_06": {
+      "parca": [
+        "M09_tas_ve_soz"
+      ]
+    },
+    "ch03_s07": {
+      "parca": [
+        "M03_divan"
+      ]
+    },
+    "ch03_s07_05": {
+      "parca": [],
+      "vurgu": "muhur"
+    },
+    "ch03_s07_rota_divan_kilic_ilk_gorusme": {
+      "parca": [
+        "atmosfer_gergin"
+      ]
+    },
+    "ch03_s07_rota_divan_baris_gorusme": {
+      "parca": [
+        "atmosfer_gergin"
+      ]
+    },
+    "ch03_s07_rota_kilic_baris_gorusme": {
+      "parca": [
+        "atmosfer_gergin"
+      ]
+    },
+    "ch03_s07_rota_divan_kilic_gorusme": {
+      "parca": [
+        "atmosfer_gergin"
+      ]
+    },
+    "rota_divan": {
+      "parca": [],
+      "vurgu": "ozan_soran"
+    },
+    "rota_kilic": {
+      "parca": [],
+      "vurgu": "ozan_soran"
+    },
+    "rota_baris": {
+      "parca": [],
+      "vurgu": "ozan_soran"
+    },
+    "ch04_s01d": {
+      "parca": [
+        "M03_divan"
+      ]
+    },
+    "ch04_s01d_07": {
+      "parca": [
+        "M03_divan"
+      ]
+    },
+    "ch04_s02d": {
+      "parca": [
+        "M04_saray_gunleri"
+      ]
+    },
+    "ch04_s01k": {
+      "parca": [
+        "M14_sinir_hazirligi"
+      ]
+    },
+    "ch04_s02k": {
+      "parca": [
+        "M14_sinir_hazirligi"
+      ]
+    },
+    "ch04_s02k_05": {
+      "parca": [
+        "M07_agit"
+      ]
+    },
+    "ch04_s01b": {
+      "parca": [
+        "M15_karasu"
+      ]
+    },
+    "ch04_s02b": {
+      "parca": [
+        "M17_kizil_gecit"
+      ]
+    },
+    "ch04_s02b_04": {
+      "parca": [
+        "M17_kizil_gecit"
+      ],
+      "vurgu": "ozan_cozulen"
+    },
+    "ch04_s03": {
+      "parca": [
+        "M27_carsi"
+      ]
+    },
+    "ch04_s03_04": {
+      "parca": [
+        "M18_senlik"
+      ]
+    },
+    "ch04_s04": {
+      "parca": [
+        "M16_demirhan"
+      ]
+    },
+    "ch04_s05": {
+      "parca": [
+        "M08_selcen"
+      ]
+    },
+    "ch04_s06": {
+      "parca": [
+        "M06_muhursuz_mektup"
+      ]
+    },
+    "ch04_s07": {
+      "parca": [
+        "M05_kandil_isiginda"
+      ]
+    },
+    "ch04_s07_04": {
+      "parca": [
+        "atmosfer_gergin",
+        "nabiz_56"
+      ]
+    },
+    "ch05_s01": {
+      "parca": [
+        "M06_muhursuz_mektup"
+      ],
+      "isaretler": [
+        {
+          "metin": "Bana taşın ipini değiştirdiğini",
+          "parca": [
+            "M09_tas_ve_soz"
+          ],
+          "gecis": 5
+        }
+      ]
+    },
+    "ch05_s02": {
+      "parca": [
+        "M08_selcen"
+      ]
+    },
+    "ch05_s02_03": {
+      "parca": [
+        "M08_selcen"
+      ]
+    },
+    "ch05_s03": {
+      "parca": [
+        "atmosfer_karanlik",
+        "nabiz_56"
+      ]
+    },
+    "ch05_s03_04": {
+      "parca": []
+    },
+    "ch05_s04": {
+      "parca": [
+        "M16_demirhan"
+      ],
+      "isaretler": [
+        {
+          "metin": "Geçişin kimin hayatından",
+          "parca": [
+            "M08_selcen"
+          ],
+          "gecis": 5
+        }
+      ]
+    },
+    "ch05_s05": {
+      "parca": [
+        "M11_yamac"
+      ]
+    },
+    "ch05_s06": {
+      "parca": [
+        "M13_parcalanan_hanedan"
+      ]
+    },
+    "ch05_s07": {
+      "parca": [
+        "M13_parcalanan_hanedan"
+      ]
+    },
+    "ch05_s08": {
+      "parca": [
+        "M13_parcalanan_hanedan"
+      ]
+    },
+    "ch05_s08_guvenlik": {
+      "parca": [
+        "M13_parcalanan_hanedan"
+      ]
+    },
+    "ch05_s09": {
+      "parca": [
+        "M12_safak"
+      ]
+    },
+    "ch05_s09_03": {
+      "parca": [
+        "M12_safak"
+      ]
+    },
+    "ch06_s01": {
+      "parca": [
+        "M04_saray_gunleri"
+      ]
+    },
+    "ch06_s02": {
+      "parca": [
+        "atmosfer_sakin"
+      ]
+    },
+    "ch06_s03": {
+      "parca": [
+        "atmosfer_gergin",
+        "nabiz_72"
+      ]
+    },
+    "ch06_s03_03": {
+      "parca": [
+        "atmosfer_gergin",
+        "nabiz_72"
+      ]
+    },
+    "ch06_s04": {
+      "parca": [
+        "M07_agit"
+      ]
+    },
+    "ch06_s05": {
+      "parca": [
+        "M13_parcalanan_hanedan"
+      ],
+      "isaretler": [
+        {
+          "an": 9,
+          "parca": [
+            "M11_yamac"
+          ],
+          "gecis": 1.5
+        }
+      ]
+    },
+    "ch06_s06": {
+      "parca": [
+        "M03_divan",
+        "nabiz_56"
+      ]
+    },
+    "ch06_s06_04": {
+      "parca": [
+        "M03_divan",
+        "nabiz_56"
+      ]
+    },
+    "ch06_s06_son_meclis": {
+      "parca": [
+        "M03_divan",
+        "nabiz_56"
+      ]
+    },
+    "ch06_s06_devir_gonullu": {
+      "parca": [
+        "atmosfer_gergin",
+        "nabiz_56"
+      ]
+    },
+    "ch06_s06_devir_zorunlu": {
+      "parca": [
+        "atmosfer_gergin",
+        "nabiz_56"
+      ]
+    },
+    "ch06_s07a": {
+      "parca": [
+        "M21_altin_cag"
+      ],
+      "vurgu": "muhur",
+      "gecikme": 4
+    },
+    "ch06_s07b": {
+      "parca": [
+        "M22_demir_taht"
+      ],
+      "vurgu": "muhur",
+      "gecikme": 4
+    },
+    "ch06_s07c": {
+      "parca": [
+        "M26_acik_yol"
+      ],
+      "vurgu": "muhur",
+      "gecikme": 4
+    },
+    "ch06_s07d": {
+      "parca": [
+        "M23_kirik_tac"
+      ],
+      "vurgu": "muhur",
+      "gecikme": 4
+    },
+    "ch06_s07e": {
+      "parca": [
+        "M24_son_han"
+      ],
+      "vurgu": "muhur",
+      "gecikme": 4
+    },
+    "ch06_s07f": {
+      "parca": [
+        "M25_sessiz_veda"
+      ],
+      "vurgu": "muhur",
+      "gecikme": 4
+    },
+    "ch06_s08": {
+      "parca": [
+        "M12_safak"
+      ]
+    },
+    "ch06_s09": {
+      "parca": [
+        "M08_selcen"
+      ]
+    },
+    "ch06_s09_evlilik": {
+      "parca": [
+        "M08_selcen"
+      ]
+    },
+    "ch06_s09_03": {
+      "parca": [
+        "M09_tas_ve_soz"
+      ]
+    },
+    "ch06_s09_ahu": {
+      "parca": [
+        "M09_tas_ve_soz"
+      ]
+    },
+    "ch06_s09g1": {
+      "parca": [
+        "M08_selcen"
+      ]
+    },
+    "ch06_s09g2": {
+      "parca": [
+        "M08_selcen"
+      ]
+    },
+    "ch06_s09g3": {
+      "parca": [
+        "M28_yalniz_bir_sabah"
+      ]
+    },
+    "ch06_s09g4": {
+      "parca": [
+        "M08_selcen"
+      ]
+    },
+    "ch06_s09g5": {
+      "parca": [
+        "M09_tas_ve_soz"
+      ]
+    },
+    "ch06_s09g6": {
+      "parca": [
+        "M09_tas_ve_soz"
+      ]
+    },
+    "ch06_s10": {
+      "parca": [
+        "M01_donus"
+      ],
+      "ardindan": [
+        "M02_ulu_cinar"
+      ]
+    }
+  }
+}

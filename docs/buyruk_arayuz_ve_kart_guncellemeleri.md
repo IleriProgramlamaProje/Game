@@ -84,6 +84,6 @@ Alttaki iki kart, gerçek kart verisi veya sonraki kararın önizlemesi değildi
 
 **Ayarlar**
 
-Genel ses ana ses kanalına; ortam sesleri, sahne efektleri ve yazı sesi kendi kanallarına; rüzgâr ortam kanalındaki rüzgâr katmanlarının düzeyine; tam ekran (yalnız masaüstü) pencere kipine bağlandı. Hepsi `user://ayarlar.cfg` içinde saklanır. Kanal düzeni `docs/ses_tasarimi.md` içindeki ses ayarları bölümündedir.
+Genel ses ana ses kanalına; müzik, ortam sesleri, sahne efektleri ve yazı sesi kendi kanallarına; rüzgâr ortam kanalındaki rüzgâr katmanlarının düzeyine; tam ekran (yalnız masaüstü) pencere kipine bağlandı. Hepsi `user://ayarlar.cfg` içinde saklanır. Kanal düzeni `docs/ses_tasarimi.md` içindeki ses ayarları bölümündedir.
 
 **Testler** (başsız / Xvfb grafik): H1 294 / 318, H2 1076 / 1127, Menü 132 / 153 kontrol; Açılış, Kart Görünümü, Kaydırma, Kart Çevirme, Oyun Akışı, Oyun Durumu ve Yedek Deste testleri başarılı. Motor hatası yok. H1'e viewport'a gerçek fare sürüklemesi, çoklu dokunma ve klavye kararı kontrolleri geri eklendi.

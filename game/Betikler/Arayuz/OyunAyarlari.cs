@@ -5,7 +5,7 @@ using Godot;
 /// Ayarlardan ayrı ayrı açılıp kısılabilen ses türleri. Rüzgâr dışında her tür kendi ses kanalında çalar; rüzgâr
 /// ortam kanalında çalar ve düzeyi yalnız rüzgâr katmanlarının kazancıdır.
 /// </summary>
-public enum SesTuru { Genel, Ortam, Ruzgar, Efekt, Yazi }
+public enum SesTuru { Genel, Muzik, Ortam, Ruzgar, Efekt, Yazi }
 
 /// <summary>
 /// Ses düzeyleri ve tam ekran tercihini <c>user://ayarlar.cfg</c> içinde saklar ve uygular.
@@ -19,7 +19,7 @@ public static class OyunAyarlari
     private static bool _yuklendi;
 
     public static readonly SesTuru[] SesTurleri = Enum.GetValues<SesTuru>();
-    private static readonly int[] Duzeyler = { 70, 100, 100, 100, 100 };
+    private static readonly int[] Duzeyler = { 70, 100, 100, 100, 100, 100 };
 
     /// <summary>0–100 arası genel ses düzeyi.</summary>
     public static int SesDuzeyi => Duzey(SesTuru.Genel);
@@ -32,13 +32,14 @@ public static class OyunAyarlari
     public static int Duzey(SesTuru tur) => Duzeyler[(int)tur];
 
     /// <summary>Ana kanala akan kendi kanalı olan tür. Genel ses ana kanalın kendisidir, rüzgâr ortam kanalındadır.</summary>
-    public static bool KendiKanali(SesTuru tur) => tur is SesTuru.Ortam or SesTuru.Efekt or SesTuru.Yazi;
+    public static bool KendiKanali(SesTuru tur) => tur is SesTuru.Muzik or SesTuru.Ortam or SesTuru.Efekt or SesTuru.Yazi;
 
     /// <summary>Rüzgâr katmanlarına eklenecek kazanç (dB); rüzgâr kapalıysa <c>null</c>.</summary>
     public static float? RuzgarKazanciDb => Duzey(SesTuru.Ruzgar) == 0 ? null : Mathf.LinearToDb(Duzey(SesTuru.Ruzgar) / 100f);
 
     public static string Kanal(SesTuru tur) => tur switch
     {
+        SesTuru.Muzik => "Muzik",
         SesTuru.Ortam or SesTuru.Ruzgar => "Ortam",
         SesTuru.Efekt => "Efekt",
         SesTuru.Yazi => "Yazi",
@@ -47,6 +48,7 @@ public static class OyunAyarlari
 
     public static string TurAdi(SesTuru tur) => tur switch
     {
+        SesTuru.Muzik => "Müzik",
         SesTuru.Ortam => "Ortam sesleri",
         SesTuru.Ruzgar => "Rüzgâr",
         SesTuru.Efekt => "Sahne efektleri",
@@ -56,6 +58,7 @@ public static class OyunAyarlari
 
     public static string TurAciklamasi(SesTuru tur) => tur switch
     {
+        SesTuru.Muzik => "Menü, sahne ve kart ekranı müzikleri",
         SesTuru.Ortam => "Kuşlar, su, ateş, kalabalık, çarşı ve düğün",
         SesTuru.Ruzgar => "Esinti, sert rüzgâr ve duvar ardı uğultu",
         SesTuru.Efekt => "Kapı, nal, yüzük, kılıç gibi eylem sesleri",
@@ -105,7 +108,7 @@ public static class OyunAyarlari
     }
 
     /// <summary>
-    /// Ortam, efekt ve yazı kanallarını ana kanalın hemen arkasına kurar. Sonradan eklenen kanallar (sinematiğin
+    /// Müzik, ortam, efekt ve yazı kanallarını ana kanalın hemen arkasına kurar. Sonradan eklenen kanallar (sinematiğin
     /// hatıra kanalı gibi) bunlara akabilsin diye hep onlardan önce dururlar.
     /// </summary>
     public static void KanallariKur()

@@ -54,6 +54,9 @@ public partial class OyunEkranlari : Control
 	private IReadOnlySet<string> _roller;
 	private Mekan[] _mekanlar = Array.Empty<Mekan>();
 	private DiyalogKutusu _diyalog;
+	private MuzikYonetmeni _muzik;
+	/// <summary>Son gösterimde kritik sınırdaki göstergeler; karar yeni bir göstergeyi sınıra getirince kriz vurgusu çalar.</summary>
+	private HashSet<string> _tehlikede = new();
 	private SahneGorunumu _sahne;
 	private KrallikHaritasi _harita;
 	private string _sonMekan = Mekan.TahtSalonuAnahtari;
@@ -102,6 +105,7 @@ public partial class OyunEkranlari : Control
 			BaslangicRastgele ??= Random.Shared;
 			if (!OS.HasFeature("mobile")) ModelAdresi ??= OS.GetEnvironment("BUYRUK_MODEL_URL");
 		}
+		_muzik = MuzikYonetmeni.Bul(this);
 		_diyalog = Bul<DiyalogKutusu>("DiyalogKutusu");
 		_sahne = Bul<SahneGorunumu>("Sahne");
 		_harita = Bul<KrallikHaritasi>("Harita");
@@ -452,6 +456,7 @@ public partial class OyunEkranlari : Control
 		Bul<Krallik.Arayuz.Gostergeler>("Gostergeler").DurumuGoster(Oyun.Durum);
 		Bul<Label>("KararSayisi").Text = $"Tahtta geçen yıl: {Oyun.Durum.Zaman.TamamlananYil} · Karar: {Oyun.Durum.KararSayisi}";
 		OzetiGuncelle();
+		KrizMuzigi();
 		switch (Oyun.Asama)
 		{
 			case Asama.Kart:
@@ -478,6 +483,9 @@ public partial class OyunEkranlari : Control
 				Bul<Label>("SonOzet").Text = $"{Oyun.Durum.Zaman.TamamlananYil} yıl hüküm sürdün, {Oyun.Durum.KararSayisi} karar verdin.";
 				RekoruGoster();
 				_sahne.ZiyaretciGitsin();
+				_muzik.Sus(1.5f);
+				if (MuzikYonetmeni.Veri.Hikayesiz.Sonlar.GetValueOrDefault(Oyun.SonAnahtarlari.FirstOrDefault()?.Split('_')[0] ?? "") is { } sonMuzigi)
+					_muzik.Vurgu(sonMuzigi);
 				EkraniGoster(Ekran.Son);
 				break;
 		}
@@ -491,6 +499,13 @@ public partial class OyunEkranlari : Control
 		EkraniGoster(Ekran.Oyun);
 		KarariOnizle(0);
 		_diyalog.Goster(_metin.Baslik(kart.Konusan), _metin.Yerlestir(kart.Metin));
+	}
+
+	private void KrizMuzigi()
+	{
+		var simdi = Oyun.Durum.Gostergeler.Degerler.Where(d => Krallik.Mekan.Tehlikede(d.Value)).Select(d => d.Key).ToHashSet();
+		if (Oyun.Asama == Asama.Sonuc && simdi.Except(_tehlikede).Any()) _muzik?.Vurgu(MuzikYonetmeni.Veri.Kriz);
+		_tehlikede = simdi;
 	}
 
 	private void TahtSalonunuKur() =>
@@ -554,6 +569,9 @@ public partial class OyunEkranlari : Control
 	{
 		if (!Enum.IsDefined(ekran)) throw new ArgumentOutOfRangeException(nameof(ekran));
 		AktifEkran = ekran;
+		// Hükümdar seçimi menü müziğini sürdürür; oyun ekranlarında kart fonları dalga dalga çalar. Sonu Guncelle çalar.
+		if (ekran == Ekran.Acilis) _muzik?.Ekran("ana_menu");
+		else if (ekran != Ekran.Son) _muzik?.Kart(MuzikYonetmeni.Veri.Hikayesiz.Kart);
 		string panel = PanelAdi(ekran);
 		foreach (string ad in Paneller) Bul<Control>(ad).Visible = ad == panel;
 		IstatistikleriGoster();

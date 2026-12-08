@@ -686,6 +686,10 @@ public partial class HikayeTesti
             HikayeAcilisSinematigi Sinematik() =>
                 ekran.GetNode<Control>("%Sinematik").GetChildren().OfType<HikayeAcilisSinematigi>().Single();
             var kurulus = Sinematik();
+            var muzik = MuzikYonetmeni.Bul(this);
+            Kosul(muzik.Sahne == "ch01_s01" && muzik.CalanVurgular.LastOrDefault() == "bolum_1" &&
+                muzik.Yatak.SequenceEqual(["M01_cinarin_yemini"]),
+                "Yeni hikâye bölüm açılışıyla başlamalı, ardından I.01'in müziği girmeli.");
 
             static void MenudenAc(HikayeAcilisSinematigi sahne) =>
                 sahne.GetNode<Button>("SahneMenusu").EmitSignal(Button.SignalName.Pressed);
@@ -846,6 +850,7 @@ public partial class HikayeTesti
                 "I.01 doğal bitişte I.02’ye geçmeli ve güncel özeti yazmalı.");
             var eyer = Sinematik();
             eyer._Process(1.4);
+            Kosul(muzik.Sahne == "ch01_s02" && muzik.Yatak.Count == 0, "I.02 odası müziksiz açılmalı.");
             await GoruntuKaydet("04-oda");
             Kosul(eyer.GecisKararmasi(7.1f) == 0 && eyer.GecisKararmasi(7.31f) is > 0 and < 1 &&
                 Mathf.IsEqualApprox(eyer.GecisKararmasi(7.5f), 1) &&
@@ -856,6 +861,7 @@ public partial class HikayeTesti
                 "Sessiz oda planına dokununca avluya geçilip ilk replik aynı karede başlamalı.");
             await MimikleriDogrula(eyer, "ch01_s02-replik-1");
             eyer._Process(2);
+            Kosul(muzik.Yatak.SequenceEqual(["M07_agit"]), "I.02'de eyersiz at görününce ağıt girmeli.");
             AltyaziyiDogrula(eyer);
             float soruKutuYuksekligi = eyer.AltyaziAlani.Size.Y;
             int soruSatirlari = eyer.GetNode<Label>("Replik").GetLineCount();
@@ -905,6 +911,9 @@ public partial class HikayeTesti
                 var diyalog = ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu");
                 if (bolumBir.Asama == HikayeAsama.Kart)
                 {
+                    Kosul(muzik.DalgaAcik && muzik.DalgaAdaylari.Count == 1 &&
+                        muzik.DalgaAdaylari[0] is "M04_saray_gunleri" or "M05_kandil_isiginda",
+                        $"{bolumBir.Dugum.KartId}: Bölüm I kartlarında saray günleri ya da kandil fonu dalga dalga çalmalı.");
                     KartCiziminiDogrula(bolumBir);
                     gorulenKartlar.Add(bolumBir.Dugum.KartId);
                     if (bolumBir.Dugum.KartId == "C001")
@@ -1021,6 +1030,9 @@ public partial class HikayeTesti
                 $"Normal hikâye arayüzü Bölüm II’yi açmalı. Son düğüm {bitis.Dugum.Id}, " +
                 $"sahneler {string.Join(", ", gorulenSahneler)}, kartlar {string.Join(", ", gorulenKartlar)}.");
             await GoruntuKaydet("bolum_iki_girisi");
+            Kosul(muzik.CalanVurgular.LastOrDefault() == "bolum_2" && muzik.Sahne == "ch02_s01",
+                "Bölüm II'ye geçince bölüm açılışı çalmalı.");
+            int bolumIkiAcilislari = muzik.CalanVurgular.Count(v => v == "bolum_2");
             Kosul(digerVeda != null, "Her iki C018 seçiminin veda çekimi alınmalı.");
             HikayeKayitDeposu.Yaz(ekran.SenaryoKayitYolu, digerVeda);
             await TekrarYukle(digerVeda);
@@ -1031,6 +1043,8 @@ public partial class HikayeTesti
             HikayeKayitDeposu.Yaz(ekran.SenaryoKayitYolu, bitis);
 
             var bolumIki = await TekrarYukle(bitis);
+            Kosul(muzik.CalanVurgular.Count(v => v == "bolum_2") == bolumIkiAcilislari,
+                "Kayıttan açılınca bölüm açılışı yeniden çalmamalı.");
             var bolumIkiPlanlari = new Dictionary<string, float[]>
             {
                 ["ch02_s01"] = [5, 17, 41],

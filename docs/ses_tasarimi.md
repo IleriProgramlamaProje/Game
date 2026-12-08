@@ -14,7 +14,7 @@ Bu belge, Bölüm I–VI sinematiklerinin ortam seslerini sahne sahne listeler. 
 4. **Seyrek olaylar tekrar etmez.** Kuş ötüşü, öksürük, kâğıt ve zırh gibi kısa sesler her ortamda kendi aralığında rastgele zamanlanır. Her olayın iki ya da üç sağ/sol varyantı vardır ve hafif perde farkıyla çalar.
 5. **Sahne işaretleri eylemi izler.** Kapı vuruşu, yüzük, nal ve satranç taşı gibi sesler çekim planındaki saniyeye bağlıdır. Ortam bunların altında kalır.
 6. **Dönem ve yer.** Ses dünyası, Anadolu'da kurulmuş bir Türk beyliğinin saray, çarşı, köy ve sınırına göre kuruldu. Bu dünyada bakırcı çekici, koyun çanı, kervan çıngırağı, ishakkuşu, kopuz ve davul-zurna var. Kilise çanı, ezan, saat tıkırtısı ve barut sesi kullanılmaz.
-7. **Düzeyler.** Döngüler yaklaşık −20 dBFS RMS, olay sesleri en çok −1 dBFS tepe değerle üretilir. Karışım düzeyleri JSON'daki dB değerleridir. Oyuncu bunları [ses ayarlarındaki](#ses-ayarları) beş kaydırıcıyla tür tür ölçekler.
+7. **Düzeyler.** Döngüler yaklaşık −20 dBFS RMS, olay sesleri en çok −1 dBFS tepe değerle üretilir. Karışım düzeyleri JSON'daki dB değerleridir. Oyuncu bunları [ses ayarlarındaki](#ses-ayarları) altı kaydırıcıyla tür tür ölçekler.
 8. **Rüzgâr fonda kalır.** Rüzgâr katmanları kuşun, suyun ve kalabalığın altında, eski düzeylerinin yaklaşık %15'inde (−16 dB) çalar. İç mekânda duvar ardındaki rüzgâr ancak sessizlikte duyulur (−18 dB). Oda ve salon tonu gibi sürekli gürültü yatakları da rüzgâr gibi duyulmasın diye 10 dB alçaktadır. İç mekânı ateş taşır: odalarda ocak ve mum, salon ve koridorlarda meşale gün boyu yanar.
 
 ## Ses kütüphanesi
@@ -158,11 +158,12 @@ Kart, sonuç, mekân gezisi ve klasik oyun ekranları aynı sahne görünümün�
 
 ## Ses ayarları
 
-Ayarlar ekranında ve oyun içi duraklatma menüsünde her ses türünün kendi kaydırıcısı var. Genel ses ana kanalı ölçekler. Ortam, efekt ve yazı kendi kanallarında çalar ve bu kanallar ana kanala akar. Rüzgâr ortam kanalında çalar: kaydırıcısı yalnız `ruzgar_` ile başlayan katmanların hedef düzeyine kazanç ekler (`HikayeAcilisSinematigi.DurumHedefleri`). Böylece hatıra süzgecinden de geçer ve ortam kaydırıcısıyla birlikte ölçeklenir. Düzeyler `user://ayarlar.cfg` dosyasına kaydedilir. Kaydırıcı oynatılınca o türden kısa bir örnek çalar. Sıfıra çekilen tür tamamen susar, diğerleri etkilenmez. Rüzgâr örneği kaydırıcı oynadıkça yeni düzeyle sürer, bırakılınca susar. Geniş yatay ekranda kaydırıcılar ve hikâyesiz mod düğmeleri iki sütuna dizilir, ayarlar ekranı kaydırmadan sığar; telefonda tek sütundur.
+Ayarlar ekranında ve oyun içi duraklatma menüsünde her ses türünün kendi kaydırıcısı var. Genel ses ana kanalı ölçekler. Müzik, ortam, efekt ve yazı kendi kanallarında çalar ve bu kanallar ana kanala akar. Rüzgâr ortam kanalında çalar: kaydırıcısı yalnız `ruzgar_` ile başlayan katmanların hedef düzeyine kazanç ekler (`HikayeAcilisSinematigi.DurumHedefleri`). Böylece hatıra süzgecinden de geçer ve ortam kaydırıcısıyla birlikte ölçeklenir. Düzeyler `user://ayarlar.cfg` dosyasına kaydedilir. Kaydırıcı oynatılınca o türden kısa bir örnek çalar. Sıfıra çekilen tür tamamen susar, diğerleri etkilenmez. Rüzgâr örneği kaydırıcı oynadıkça yeni düzeyle sürer, bırakılınca susar. Geniş yatay ekranda kaydırıcılar ve hikâyesiz mod düğmeleri iki sütuna dizilir, ayarlar ekranı kaydırmadan sığar; telefonda tek sütundur.
 
 | Kaydırıcı | Kanal | Kapsadığı sesler | Örnek | Kayıt anahtarı | Varsayılan |
 | --- | --- | --- | --- | --- | --- |
 | Genel ses | `Master` | Hepsi | `kopuz_1` | `ses` | %70 |
+| Müzik | `Muzik` | Menü, sinematik ve kart ekranı müzikleri, bölüm açılışları ve vurgular. Kanalın üstünde hatıra süzgeci durur. Ayrıntı: [müzik planı](muzik_plani.md#oyundaki-müzik-sistemi). | `ozan_soran` | `ses_muzik` | %100 |
 | Ortam sesleri | `Ortam` | Sinematik ve kart ekranı katmanları, seyrek olaylar. Sinematiğin `HikayeOrtam` kanalı (hatıra süzgeci) buraya akar. | `kus_karatavuk_1` | `ses_ortam` | %100 |
 | Rüzgâr | `Ortam` (katman kazancı) | `ruzgar_hafif`, `ruzgar_sert`, `ruzgar_ic`; sıfırda bu katmanlar hiç çalmaz | `ruzgar_sert` katmanından 2,5 sn | `ses_ruzgar` | %100 |
 | Sahne efektleri | `Efekt` | Çekim planındaki işaret sesleri (kapı, nal, yüzük, kılıç…) ve demo taht sesi | `kapi_1` | `ses_efekt` | %100 |

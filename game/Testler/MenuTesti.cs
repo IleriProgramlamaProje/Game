@@ -160,6 +160,9 @@ public partial class MenuTesti : Node
         var gecisler = new List<string>();
         var ana = Ac("AnaMenu", gecisler);
         await Bekle();
+        Dogrula(MuzikYonetmeni.Bul(ana).Yatak.SequenceEqual(["M00_ana_tema"]) &&
+            GetTree().Root.GetNodeOrNull<MuzikYonetmeni>(nameof(MuzikYonetmeni)) != null,
+            "Ana menü, sahneler arasında yaşayan müzik yönetmeniyle ana temayı çalmalı.");
         Dogrula(GetViewport().GuiGetFocusOwner() == ana.GetNode<Control>("%YeniOyun"), "Ana menüde odak Yeni Oyun'da başlamalı.");
         var beklenen = new Dictionary<string, string>
         {
@@ -192,6 +195,8 @@ public partial class MenuTesti : Node
         {
             var alt = Ac(ad, gecisler);
             await Bekle();
+            Dogrula(MuzikYonetmeni.Bul(alt).Yatak.SequenceEqual([ad == "Credits" ? "M02_ulu_cinar" : "M00_ana_tema"]),
+                $"{ad}: menü müziği çalmalı; jenerikte kapanış parçası.");
             gecisler.Clear();
             Bas(alt, "Geri");
             Dogrula(gecisler.Count == 1 && gecisler[0] == AnaMenuYolu, $"{ad}: geri düğmesi ana menüye dönmeli.");
@@ -243,7 +248,7 @@ public partial class MenuTesti : Node
         Dogrula(AudioServer.IsBusMute(ana) && etiket.Text == "Genel ses: kapalı", "Sıfır ses kanalı susturmalı.");
         ses.Value = 70;
         Dogrula(!AudioServer.IsBusMute(ana), "Ses geri açılmalı.");
-        foreach (var tur in new[] { SesTuru.Ortam, SesTuru.Efekt, SesTuru.Yazi })
+        foreach (var tur in new[] { SesTuru.Muzik, SesTuru.Ortam, SesTuru.Efekt, SesTuru.Yazi })
         {
             var kaydirici = ekran.GetNode<HSlider>($"%{tur}Ses");
             var baslik = ekran.GetNode<Label>($"%{tur}SesBaslik");

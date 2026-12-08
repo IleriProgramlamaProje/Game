@@ -1,0 +1,183 @@
+{
+ "ozan_soran": {
+  "sure": 6.017,
+  "tepe_db": -3.0,
+  "rms_db": -21.53,
+  "lufs": -15.0,
+  "boyut_kb": 75.7,
+  "dongu": false
+ },
+ "ozan_gecen": {
+  "sure": 6.427,
+  "tepe_db": -3.0,
+  "rms_db": -21.14,
+  "lufs": -14.8,
+  "boyut_kb": 82.6,
+  "dongu": false
+ },
+ "ozan_cozulen": {
+  "sure": 6.737,
+  "tepe_db": -3.0,
+  "rms_db": -21.34,
+  "lufs": -14.8,
+  "boyut_kb": 87.2,
+  "dongu": false
+ },
+ "bolum_1": {
+  "sure": 8.886,
+  "tepe_db": -1.0,
+  "rms_db": -18.74,
+  "lufs": -13.2,
+  "boyut_kb": 113.0,
+  "dongu": false
+ },
+ "bolum_2": {
+  "sure": 9.152,
+  "tepe_db": -1.0,
+  "rms_db": -19.29,
+  "lufs": -14.2,
+  "boyut_kb": 112.5,
+  "dongu": false
+ },
+ "bolum_3": {
+  "sure": 9.593,
+  "tepe_db": -1.0,
+  "rms_db": -18.66,
+  "lufs": -13.3,
+  "boyut_kb": 120.6,
+  "dongu": false
+ },
+ "bolum_4": {
+  "sure": 9.715,
+  "tepe_db": -1.0,
+  "rms_db": -18.58,
+  "lufs": -13.6,
+  "boyut_kb": 122.9,
+  "dongu": false
+ },
+ "bolum_5": {
+  "sure": 9.447,
+  "tepe_db": -1.0,
+  "rms_db": -18.6,
+  "lufs": -13.7,
+  "boyut_kb": 114.3,
+  "dongu": false
+ },
+ "bolum_6": {
+  "sure": 9.772,
+  "tepe_db": -1.0,
+  "rms_db": -18.08,
+  "lufs": -13.4,
+  "boyut_kb": 123.4,
+  "dongu": false
+ },
+ "atmosfer_sakin": {
+  "sure": 30.0,
+  "tepe_db": -12.36,
+  "rms_db": -24.0,
+  "dikis": 0.052,
+  "lufs": -22.2,
+  "boyut_kb": 266.7,
+  "dongu": true
+ },
+ "atmosfer_gergin": {
+  "sure": 30.0,
+  "tepe_db": -10.34,
+  "rms_db": -24.0,
+  "dikis": 0.251,
+  "lufs": -22.3,
+  "boyut_kb": 243.8,
+  "dongu": true
+ },
+ "atmosfer_karanlik": {
+  "sure": 30.0,
+  "tepe_db": -14.41,
+  "rms_db": -24.0,
+  "dikis": 0.148,
+  "lufs": -24.1,
+  "boyut_kb": 189.7,
+  "dongu": true
+ },
+ "nabiz_56": {
+  "sure": 17.143,
+  "tepe_db": -11.36,
+  "rms_db": -24.0,
+  "dikis": 0.001,
+  "lufs": -23.9,
+  "boyut_kb": 109.5,
+  "dongu": true
+ },
+ "nabiz_72": {
+  "sure": 13.333,
+  "tepe_db": -12.43,
+  "rms_db": -24.0,
+  "dikis": 0.013,
+  "lufs": -24.8,
+  "boyut_kb": 88.4,
+  "dongu": true
+ },
+ "muhur": {
+  "sure": 6.165,
+  "tepe_db": -1.0,
+  "rms_db": -17.5,
+  "lufs": -16.2,
+  "boyut_kb": 50.0,
+  "dongu": false
+ },
+ "kriz": {
+  "sure": 2.6,
+  "tepe_db": -1.0,
+  "rms_db": -18.06,
+  "lufs": -12.5,
+  "boyut_kb": 21.2,
+  "dongu": false
+ },
+ "son_halk": {
+  "sure": 9.519,
+  "tepe_db": -1.0,
+  "rms_db": -19.26,
+  "lufs": -13.5,
+  "boyut_kb": 127.8,
+  "dongu": false
+ },
+ "son_ordu": {
+  "sure": 6.897,
+  "tepe_db": -1.0,
+  "rms_db": -19.24,
+  "lufs": -16.4,
+  "boyut_kb": 53.3,
+  "dongu": false
+ },
+ "son_para": {
+  "sure": 5.845,
+  "tepe_db": -1.0,
+  "rms_db": -20.47,
+  "lufs": -13.3,
+  "boyut_kb": 79.9,
+  "dongu": false
+ },
+ "son_yonetim": {
+  "sure": 7.317,
+  "tepe_db": -1.0,
+  "rms_db": -20.81,
+  "lufs": -17.6,
+  "boyut_kb": 68.3,
+  "dongu": false
+ },
+ "deniz_calisma": {
+  "sure": 30.555,
+  "tepe_db": -3.0,
+  "rms_db": -22.89,
+  "lufs": -18.3,
+  "boyut_kb": 353.6,
+  "dongu": false
+ },
+ "deniz_tek_tel": {
+  "sure": 4.203,
+  "tepe_db": -3.0,
+  "rms_db": -26.33,
+  "lufs": -18.2,
+  "boyut_kb": 42.5,
+  "dongu": false
+ }
+}

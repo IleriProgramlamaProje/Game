@@ -58,6 +58,11 @@ public partial class HikayeAcilisSinematigi : Control
     internal Rect2 AltyaziAlani => _altyaziAlani;
     internal string SahneId => _sahneId;
     public event Action Tamamlandi;
+    /// <summary>Bir söz ekrana gelirken metniyle bildirilir; müzik sahne içi geçişlerini buna göre yapar.</summary>
+    public event Action<string> SozAcildi;
+    /// <summary>Her karede sahnenin saati; müzik anlatımdaki anlara göre geçiş yapar.</summary>
+    public event Action<float> ZamanIlerledi;
+    internal IReadOnlyList<HikayeSatir> Sozler => _sozler;
 
     internal (float Cekim, double OkumaBeklemesi) OynatmaSuresi(Func<string, double> okumaSuresi)
     {
@@ -327,6 +332,7 @@ public partial class HikayeAcilisSinematigi : Control
         }
         else Zaman = sonraki;
         if (_zamanaBagliMimikler) MimikleriGuncelle(0);
+        ZamanIlerledi?.Invoke(Zaman);
         SesliIsaretler(onceki);
         OrtamiGuncelle((float)delta);
         if (!repligiActi) YaziyiAkit((float)delta);
@@ -340,6 +346,7 @@ public partial class HikayeAcilisSinematigi : Control
         var satir = _sozler[replik.Satir];
         var parcalar = _altyaziMetinleri[replik.Satir];
         _aktifReplik = parcalar[Mathf.Min(replik.Parca, parcalar.Length - 1)];
+        if (replik.Parca == 0) SozAcildi?.Invoke(satir.Metin);
         _konusan.Text = satir.KonusanBasligi ?? _konusanAdi(satir.KonusanId);
         _metin.VisibleCharacters = 0;
         _harfKonumu = 0;

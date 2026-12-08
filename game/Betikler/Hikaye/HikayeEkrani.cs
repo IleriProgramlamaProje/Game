@@ -29,6 +29,9 @@ public partial class HikayeEkrani : Control
     private SahneGorunumu _gorunum;
     private HikayeSahneOynaticisi _oynatici;
     private HikayeAcilisSinematigi _acilisSinematigi;
+    private MuzikYonetmeni _muzik;
+    /// <summary>Açılış müziği çalınmış son bölüm; bölüm değişince bölüm açılışı çalar, kayıttan açılınca çalmaz.</summary>
+    private int? _muzikBolumu;
     /// <summary>Son oynatılan sinematik ve bölüm kaynağı; ardından gelen kartın ortamı onun vaktini sürdürür.</summary>
     private (string Id, string Kaynak) _sonSinematik;
     private HikayePaketi _paket;
@@ -63,6 +66,8 @@ public partial class HikayeEkrani : Control
     public override void _Ready()
     {
         OyunAyarlari.IlkKezUygula();
+        _muzik = MuzikYonetmeni.Bul(this);
+        _muzik.Ekran("ana_menu");
         _diyalog = Bul<DiyalogKutusu>("DiyalogKutusu");
         _gorunum = Bul<SahneGorunumu>("Gorunum");
         _gorunum.Takip(SahneKadrajiniHesapla);
@@ -250,7 +255,7 @@ public partial class HikayeEkrani : Control
         Dugme("Vazgeç", Giris);
     }
 
-    private void SinematigiOynat(HikayeSahne sahne, Action bitis)
+    private void SinematigiOynat(HikayeSahne sahne, Action bitis, float muzikGecikmesi = 0)
     {
         Bul<Control>("Cerceve").Hide();
         _gorunum.Hide();
@@ -262,6 +267,9 @@ public partial class HikayeEkrani : Control
         _acilisSinematigi = sinematik;
         _sonSinematik = (sahne.Id, sahne.SourceRef);
         sinematik.Tamamlandi += bitis;
+        _muzik.SahneBasladi(sahne.Id, muzikGecikmesi);
+        sinematik.SozAcildi += metin => _muzik.SatirAcildi(sahne.Id, metin);
+        sinematik.ZamanIlerledi += an => _muzik.ZamanGecti(sahne.Id, an);
         Bul<Control>("Sinematik").AddChild(sinematik);
     }
 
@@ -289,6 +297,7 @@ public partial class HikayeEkrani : Control
     {
         _oturum = aday;
         _gosterilenDevir = null;
+        _muzikBolumu = yukle ? _oturum.Chapter.Id : null;
         KatmaniKapat();
         Bul<Control>("Cerceve").Show();
         Goster(modelIste: !yukle);
@@ -304,18 +313,19 @@ public partial class HikayeEkrani : Control
         _ekranDegisti = true;
         Callable.From(() => _ekranDegisti = false).CallDeferred();
         _gosterilenKimlik = _oturum.Kimlik;
+        float muzikGecikmesi = BolumMuzigi();
         if (_secim == HikayeSecimi.Senaryo && _oturum.Asama == HikayeAsama.Kart &&
             _gosterilenDevir != _gosterilenKimlik && DevirGorusmesi(_oturum.Dugum.KartId) is { } devir)
         {
             _gosterilenDevir = _gosterilenKimlik;
-            SinematigiOynat(devir, () => Goster(modelIste: false));
+            SinematigiOynat(devir, () => Goster(modelIste: false), muzikGecikmesi);
             return;
         }
         if (_secim == HikayeSecimi.Senaryo && _oturum.Sahne is { } acilis &&
             HikayeAcilisSinematigi.Destekler(acilis.Id))
         {
             string kimlik = _gosterilenKimlik;
-            SinematigiOynat(acilis, () => Isle(oturum => oturum.DevamEt(kimlik)));
+            SinematigiOynat(acilis, () => Isle(oturum => oturum.DevamEt(kimlik)), muzikGecikmesi);
             return;
         }
         Bul<Control>("Cerceve").Show();
@@ -341,6 +351,7 @@ public partial class HikayeEkrani : Control
             ModelKartiniHazirla(aday);
             return;
         }
+        if (_oturum.Asama is HikayeAsama.Kart or HikayeAsama.Sonuc) KartMuzigi();
         switch (_oturum.Asama)
         {
             case HikayeAsama.Kart:
@@ -379,6 +390,7 @@ public partial class HikayeEkrani : Control
                 if (_oturum.Sahne is { } sahne)
                 {
                     _dugmeyleIlerle = true;
+                    if (_secim == HikayeSecimi.Senaryo) _muzik.SahneBasladi(sahne.Id, muzikGecikmesi);
                     _oynatici.Oynat(sahne, _gosterilenKimlik, VarlikYolu);
                 }
                 else
@@ -390,6 +402,31 @@ public partial class HikayeEkrani : Control
                 break;
         }
         IlerlemeDugmesi();
+    }
+
+    /// <summary>
+    /// Yeni bölüme geçilince bölümün açılış müziği çalar; dönen değer, sahnenin müziğinin ne kadar sonra
+    /// gireceğidir. Yalnız birleşik hikâyede çalar, kayıttan açılınca o bölümün açılışı yeniden çalmaz.
+    /// </summary>
+    private float BolumMuzigi()
+    {
+        if (_secim != HikayeSecimi.Senaryo || _oturum.Chapter.Id == _muzikBolumu) return 0;
+        _muzikBolumu = _oturum.Chapter.Id;
+        if (MuzikYonetmeni.Veri.Bolumler.GetValueOrDefault(_oturum.Chapter.Id.ToString())?.Acilis is not { } acilis) return 0;
+        _muzik.Vurgu(acilis);
+        return MuzikYonetmeni.Veri.BolumGecikmesi;
+    }
+
+    /// <summary>
+    /// Kart ekranında bölümün kart fonu dalga dalga çalar; gece sahnesinden gelen kartlarda gece fonu. Karar bir
+    /// göstergeyi kritik sınıra getirdiyse kısa kriz vurgusu duyulur.
+    /// </summary>
+    private void KartMuzigi()
+    {
+        bool senaryo = _secim == HikayeSecimi.Senaryo;
+        string vakit = senaryo ? KartOrtamDurumu().Vakit : "gun";
+        _muzik.Kart(senaryo ? MuzikYonetmeni.KartFonu(_oturum.Chapter.Id, vakit, _oturum.Rota) : []);
+        if (_oturum.Asama == HikayeAsama.Sonuc && _oturum.SonKarar?.Krizler.Length > 0) _muzik.Vurgu(MuzikYonetmeni.Veri.Kriz);
     }
 
     internal static HikayeSahne DevirGorusmesi(string kart) => kart switch

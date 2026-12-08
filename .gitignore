@@ -26,3 +26,6 @@ Thumbs.db
 # Ses üreticisinin dinleme karışımları (yerel)
 araclar/ses/onizleme/
 araclar/ses/kayitlar/
+
+# Suno'dan indirilen ham müzik dosyaları (oyuna hazırlanmış halleri game/Assets/muzik/suno altında)
+muzik_ham/

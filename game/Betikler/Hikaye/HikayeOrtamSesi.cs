@@ -333,6 +333,7 @@ public partial class HikayeAcilisSinematigi
         if (AudioServer.GetBusEffect(bus, 0) is not AudioEffectLowPassFilter suzgec) return;
         suzgec.CutoffHz = Mathf.Exp(Mathf.Lerp(Mathf.Log(20000f), Mathf.Log(OrtamVerisi.Hatira.KesimHz), oran));
         AudioServer.SetBusEffectEnabled(bus, 0, oran > .01f);
+        MuzikYonetmeni.Hatira(oran, OrtamVerisi.Hatira.KesimHz);
     }
 
     /// <summary>Ses verisinin, dosyaların ve çekim planlarının birbirini tuttuğunu denetler.</summary>

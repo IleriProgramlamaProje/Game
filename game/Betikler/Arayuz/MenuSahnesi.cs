@@ -10,12 +10,16 @@ public abstract partial class MenuSahnesi : Control
     /// <summary>Menü sütununun geniş ekrandaki azami genişliği.</summary>
     [Export] public float IcerikGenisligi { get; set; } = 420;
 
+    /// <summary>Ekranın müziği, <c>muzik.json</c> içindeki <c>ekranlar</c> adlarından biri. Jenerik kendi parçasını seçer.</summary>
+    [Export] public string Muzik { get; set; } = "ana_menu";
+
     /// <summary>Hazır olduğunda klavye odağını alacak düğmenin benzersiz adı.</summary>
     protected virtual string VarsayilanOdak => string.Empty;
 
     public sealed override void _Ready()
     {
         OyunAyarlari.IlkKezUygula();
+        MuzikYonetmeni.Bul(this).Ekran(Muzik);
         Resized += Yerlesim;
         Yerlesim();
         BaglantilariKur();
