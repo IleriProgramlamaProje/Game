@@ -3,7 +3,10 @@ using Godot;
 /// <summary>Ses türlerinin düzeylerini ve tam ekran seçeneğini gerçek ayarlara bağlar.</summary>
 public partial class AyarlarEkrani : AltEkran
 {
-	/// <summary>Kaydırıcı oynatılınca o türden çalan kısa örnek: olay sesi, müzikte kopuz ezgisi, rüzgârda rüzgâr katmanından bir parça.</summary>
+	/// <summary>
+	/// Kaydırıcı oynatılınca o türden çalan kısa örnek: olay sesi, rüzgârda rüzgâr katmanından bir parça. Müzikte kopuz
+	/// ezgisi yalnız o an müzik çalmıyorsa çalar.
+	/// </summary>
 	private static string OrnekSes(SesTuru tur) => tur switch
 	{
 		SesTuru.Muzik => "res://Assets/muzik/kod/ozan_soran.ogg",
@@ -69,6 +72,8 @@ public partial class AyarlarEkrani : AltEkran
 			}
 			if (tur != SesTuru.Ruzgar)
 			{
+				// Menü ya da sahne müziği çalıyorsa kaydırıcının etkisi onda duyulur; üstüne ikinci bir müzik çalmasın.
+				if (tur == SesTuru.Muzik && MuzikYonetmeni.Duyuluyor) return;
 				if (!ornek.Playing) ornek.Play();
 				return;
 			}

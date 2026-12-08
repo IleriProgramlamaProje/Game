@@ -50,6 +50,12 @@ public partial class HikayeTesti : Node
                 GetTree().Quit();
                 return;
             }
+            if (OS.GetCmdlineUserArgs().Contains("--ortam-dokumu"))
+            {
+                OrtamDokumu();
+                GetTree().Quit();
+                return;
+            }
             var demo = HikayePaketi.GodotYukle(yayin: true);
             if (OS.GetCmdlineUserArgs().Contains("--senaryo"))
             {

@@ -10,9 +10,9 @@
  "ozan_gecen": {
   "sure": 6.427,
   "tepe_db": -3.0,
-  "rms_db": -21.14,
+  "rms_db": -21.15,
   "lufs": -14.8,
-  "boyut_kb": 82.6,
+  "boyut_kb": 82.7,
   "dongu": false
  },
  "ozan_cozulen": {
@@ -119,7 +119,7 @@
  "muhur": {
   "sure": 6.165,
   "tepe_db": -1.0,
-  "rms_db": -17.5,
+  "rms_db": -17.52,
   "lufs": -16.2,
   "boyut_kb": 50.0,
   "dongu": false
@@ -129,7 +129,7 @@
   "tepe_db": -1.0,
   "rms_db": -18.06,
   "lufs": -12.5,
-  "boyut_kb": 21.2,
+  "boyut_kb": 21.1,
   "dongu": false
  },
  "son_halk": {
@@ -143,24 +143,24 @@
  "son_ordu": {
   "sure": 6.897,
   "tepe_db": -1.0,
-  "rms_db": -19.24,
+  "rms_db": -19.25,
   "lufs": -16.4,
-  "boyut_kb": 53.3,
+  "boyut_kb": 53.2,
   "dongu": false
  },
  "son_para": {
   "sure": 5.845,
   "tepe_db": -1.0,
-  "rms_db": -20.47,
+  "rms_db": -20.49,
   "lufs": -13.3,
-  "boyut_kb": 79.9,
+  "boyut_kb": 79.8,
   "dongu": false
  },
  "son_yonetim": {
   "sure": 7.317,
   "tepe_db": -1.0,
-  "rms_db": -20.81,
-  "lufs": -17.6,
+  "rms_db": -20.83,
+  "lufs": -17.5,
   "boyut_kb": 68.3,
   "dongu": false
  },
@@ -175,9 +175,9 @@
  "deniz_tek_tel": {
   "sure": 4.203,
   "tepe_db": -3.0,
-  "rms_db": -26.33,
-  "lufs": -18.2,
-  "boyut_kb": 42.5,
+  "rms_db": -26.36,
+  "lufs": -18.3,
+  "boyut_kb": 42.8,
   "dongu": false
  }
 }

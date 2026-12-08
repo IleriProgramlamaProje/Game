@@ -19,7 +19,13 @@ public static class OyunAyarlari
     private static bool _yuklendi;
 
     public static readonly SesTuru[] SesTurleri = Enum.GetValues<SesTuru>();
-    private static readonly int[] Duzeyler = { 70, 100, 100, 100, 100, 100 };
+    private static readonly int[] Duzeyler = { 85, 100, 100, 100, 100, 100 };
+
+    /// <summary>
+    /// Kayıtlı düzeylerin ölçeği. 1: düzey doğrudan genlikti (%50 yalnız −6 dB). 2: düzeyin karesi genliktir
+    /// (<see cref="KazancDb"/>). Eski dosyadaki düzeyler yüklenirken aynı sesi verecek biçimde çevrilir.
+    /// </summary>
+    private const int Olcek = 2;
 
     /// <summary>0–100 arası genel ses düzeyi.</summary>
     public static int SesDuzeyi => Duzey(SesTuru.Genel);
@@ -35,7 +41,17 @@ public static class OyunAyarlari
     public static bool KendiKanali(SesTuru tur) => tur is SesTuru.Muzik or SesTuru.Ortam or SesTuru.Efekt or SesTuru.Yazi;
 
     /// <summary>Rüzgâr katmanlarına eklenecek kazanç (dB); rüzgâr kapalıysa <c>null</c>.</summary>
-    public static float? RuzgarKazanciDb => Duzey(SesTuru.Ruzgar) == 0 ? null : Mathf.LinearToDb(Duzey(SesTuru.Ruzgar) / 100f);
+    public static float? RuzgarKazanciDb => Duzey(SesTuru.Ruzgar) == 0 ? null : KazancDb(Duzey(SesTuru.Ruzgar));
+
+    /// <summary>
+    /// Kaydırıcı düzeyinin (0–100) kazancı. Kulak yüksekliği logaritmik duyar; genlik düzeyin karesi olunca
+    /// kaydırıcının her yeri işe yarar: %70 yaklaşık −6 dB, %50 −12 dB, %25 −24 dB, %10 −40 dB.
+    /// </summary>
+    public static float KazancDb(int duzey) => duzey <= 0 ? -80 : Mathf.LinearToDb(Mathf.Pow(Mathf.Min(duzey, 100) / 100f, 2));
+
+    /// <summary>Eski (doğrudan genlik) ölçekteki düzeyi yeni ölçekte aynı sesi veren düzeye çevirir; kaydırıcının 5'lik adımına oturur.</summary>
+    internal static int EskiOlcektenCevir(int eski) =>
+        eski <= 0 ? 0 : Mathf.Clamp(Mathf.RoundToInt(Mathf.Sqrt(eski / 100f) * 20) * 5, 5, 100);
 
     public static string Kanal(SesTuru tur) => tur switch
     {
@@ -75,9 +91,15 @@ public static class OyunAyarlari
         var dosya = new ConfigFile();
         if (dosya.Load(Dosya) == Error.Ok)
         {
+            bool eski = (int)dosya.GetValue(Bolum, "olcek", 1) < Olcek;
             foreach (var tur in SesTurleri)
-                Duzeyler[(int)tur] = Mathf.Clamp((int)dosya.GetValue(Bolum, Anahtar(tur), Duzey(tur)), 0, 100);
+            {
+                if (!dosya.HasSectionKey(Bolum, Anahtar(tur))) continue;
+                int duzey = Mathf.Clamp((int)dosya.GetValue(Bolum, Anahtar(tur)), 0, 100);
+                Duzeyler[(int)tur] = eski ? EskiOlcektenCevir(duzey) : duzey;
+            }
             TamEkran = (bool)dosya.GetValue(Bolum, "tam_ekran", TamEkran);
+            if (eski) Kaydet();
         }
         SesiUygula();
         if (TamEkran) EkraniUygula();
@@ -121,6 +143,19 @@ public static class OyunAyarlari
             AudioServer.SetBusSend(1, "Master");
             KanalaUygula(tur);
         }
+        SinirlayiciyiKur();
+    }
+
+    /// <summary>
+    /// Ana kanalın sonunda güvenlik sınırlayıcısı: müzik, ortam ve efektler aynı anda tepe yapınca ses kırpılıp
+    /// cızırdamasın. Olağan düzeylerde hiç devreye girmez.
+    /// </summary>
+    private static void SinirlayiciyiKur()
+    {
+        int ana = AudioServer.GetBusIndex("Master");
+        for (int i = 0; i < AudioServer.GetBusEffectCount(ana); i++)
+            if (AudioServer.GetBusEffect(ana, i) is AudioEffectHardLimiter) return;
+        AudioServer.AddBusEffect(ana, new AudioEffectHardLimiter { CeilingDb = -.5f, PreGainDb = 0, Release = .1f });
     }
 
     private static void SesiUygula()
@@ -135,7 +170,7 @@ public static class OyunAyarlari
         int kanal = AudioServer.GetBusIndex(Kanal(tur));
         if (kanal < 0) return;
         AudioServer.SetBusMute(kanal, Duzey(tur) == 0);
-        AudioServer.SetBusVolumeDb(kanal, Mathf.LinearToDb(Duzey(tur) / 100f));
+        AudioServer.SetBusVolumeDb(kanal, KazancDb(Duzey(tur)));
     }
 
     private static void EkraniUygula()
@@ -148,6 +183,7 @@ public static class OyunAyarlari
     {
         var dosya = new ConfigFile();
         foreach (var tur in SesTurleri) dosya.SetValue(Bolum, Anahtar(tur), Duzey(tur));
+        dosya.SetValue(Bolum, "olcek", Olcek);
         dosya.SetValue(Bolum, "tam_ekran", TamEkran);
         var hata = dosya.Save(Dosya);
         if (hata != Error.Ok) GD.PushWarning($"Ayarlar kaydedilemedi: {hata}");

@@ -2,10 +2,10 @@
 
 Bu belge oyunun bütün müziğini listeler. Parçalar ikiye ayrılıyor:
 
-- **Suno ile üretilecekler (M00–M28).** Melodili ve uzun parçalar. Hepsi sözsüz. Ücretsiz Suno hesabıyla üretilecek.
+- **Suno ile üretilenler (M00–M28).** Melodili ve uzun parçalar. Hepsi sözsüz. Ücretsiz Suno hesabıyla üretildi.
 - **Kodla üretilenler (K01–K09).** Kısa imzalar, synth atmosferleri, sinematik vuruşlar ve Suno parçalarından türetilen kesimler. Bunlar [ortam sesleri](ses_tasarimi.md) gibi kod ile üretilir. K01–K08 hazır.
 
-Müzik sistemi oyunda kurulu. Kodla üretilen parçalar ve Suno'dan gelen M01–M21 çalıyor. Kalan Suno parçaları `game/Assets/muzik/suno/` altına kondukça kendi yerlerinde çalmaya başlar; ayrıntı [Oyundaki müzik sistemi](#oyundaki-müzik-sistemi) bölümünde.
+Bütün müzik hazır ve oyunda: kodla üretilen parçalar ve Suno'dan gelen M00–M28 kendi yerlerinde çalıyor. Her sahnenin müziği o sahnenin ortam sesine göre dengelendi; ayrıntı [Oyundaki müzik sistemi](#oyundaki-müzik-sistemi) bölümünde.
 
 Ana tema (M00), arkadaşımızın Suno ile ürettiği parçadır. Diğer parçalar ondan türemez. Bütün parçalar bir film müziği gibi orkestrayı, ortaçağ ve halk çalgılarını, elektronik dokuyu ve vurmalıları harmanlar.
 
@@ -62,7 +62,7 @@ Aşağıdakiler bildiğim kadarıyladır. Suno'nun şartları sık değişiyor, 
 
 ## Genel liste
 
-M01–M13 (7 Aralık) ve M14–M21 (8 Aralık) üretildi ve oyunda. Öncelik 1, en çok duyulan parçaları ve hikâyenin taşıyıcı anlarını kapsar. Öncelik 3 parçaları üretilmezse yerlerinde geçici olarak başka bir parça çalar.
+M01–M13 (7 Aralık), M14–M28 ve M00 (8 Aralık) üretildi; bütün parçalar oyunda. Öncelik 1, en çok duyulan parçaları ve hikâyenin taşıyıcı anlarını kapsar. Öncelik 3 parçalarının yedekleri veride duruyor: dosyası silinirse yerinde parantezdeki parça çalar.
 
 | No | Ad | Öncelik | Nerede | Biçim |
 | --- | --- | --- | --- | --- |
@@ -447,14 +447,15 @@ K09'u [muzik_hazirla.py](../araclar/ses/muzik_hazirla.py) yapar. Ham MP3'leri `m
 ```
 
 - **Sessizlik.** Baştaki ve sondaki sessizlik kırpılır. Sonlu parçalar 2 saniyelik bir sönmeyle kapanır.
-- **Döngüler.** `muzik.json`da döngü işaretli parçalarda (M03–M06, M13–M17, M19, M20; ileride M27) araç döngünün başını ve sonunu kendisi seçer. Önce çevrelerindeki ±3 saniyenin tınısı ve armonisi birbirine en çok benzeyen aday çiftler bulunur. Sonra her adayın sonu, vuruşları başınkilerle örtüşecek biçimde ±0,4 saniye kaydırılır. Tını ve ritim puanı en yüksek aday seçilir. Döngü yalnız bu bölümdür: giriş ve kapanış döngüye girmez. Dikişte son 1,5 saniye, başın hemen öncesiyle eş güçlü çapraz geçer. `--onizleme` her dikişin 6 saniye öncesini ve sonrasını `araclar/ses/onizleme/dikisler.mp3` dosyasına dizer.
+- **Döngüler.** `muzik.json`da döngü işaretli parçalarda (M00, M03–M06, M13–M17, M19, M20, M27) araç döngünün başını ve sonunu kendisi seçer. Önce çevrelerindeki ±3 saniyenin tınısı ve armonisi birbirine en çok benzeyen aday çiftler bulunur. Sonra her adayın sonu, vuruşları başınkilerle örtüşecek biçimde ±0,4 saniye kaydırılır. Tını ve ritim puanı en yüksek aday seçilir. Döngü yalnız bu bölümdür: giriş ve kapanış döngüye girmez. Dikişte son 1,5 saniye, başın hemen öncesiyle eş güçlü çapraz geçer. `--onizleme` her dikişin 6 saniye öncesini ve sonrasını `araclar/ses/onizleme/dikisler.mp3` dosyasına dizer.
 - **Kart dalgaları.** Ayrı kesim gerekmedi. Kart ekranı döngünün rastgele bir yerinden başlar, 6 saniyede açılır, 60–90 saniye sonra 8 saniyede söner.
 - **Finalin dönüşü.** M01'in ilk 40 saniyesi, 5 saniyelik sönmeyle `M01_donus` olarak kesildi.
-- **Demir Taht'ın sonu.** M22 gelince sonu, sahnedeki gibi kapı vuruşuyla kesilecek.
+- **Demir Taht'ın sonu.** Suno sürümü tek vuruşla bitmiyor, son iki saniyede söner; girişi ise ilk 20 saniyede yükselir. Bu yüzden VI.07b'de M22, mühürden 4 saniye sonra girer ve sinematikte kapı kapandığı anda (27,8 sn, kapı sesiyle) 1,5 saniyede söner. Ani bir kesik yerine kapının vuruşu müziğin son anını taşır. Sahnenin geri kalanı sessiz geçer.
 - **Düzey.** Her parça −16 LUFS'a getirilir, −1 dBFS üstündeki tepeler yumuşak sınırlanır. Ton kaydırma gerekmedi.
 
 | Döngü | Ham süre | Döngü bölümü | Döngü süresi | Tını benzerliği | Ritim örtüşmesi |
 | --- | --- | --- | --- | --- | --- |
+| M00 | 176 sn | 13,7–95,2 sn | 82 sn | 0,65 | 0,35 |
 | M03 | 167 sn | 44,4–121,0 sn | 77 sn | 0,43 | 0,32 |
 | M04 | 179 sn | 47,2–141,9 sn | 95 sn | 0,45 | 0,35 |
 | M05 | 218 sn | 28,4–150,7 sn | 122 sn | 0,65 | 0,44 |
@@ -466,6 +467,7 @@ K09'u [muzik_hazirla.py](../araclar/ses/muzik_hazirla.py) yapar. Ham MP3'leri `m
 | M17 | 216 sn | 59,8–161,6 sn | 102 sn | 0,34 | 0,29 |
 | M19 | 210 sn | 23,7–175,3 sn | 152 sn | 0,46 | 0,17 |
 | M20 | 193 sn | 24,1–147,8 sn | 124 sn | 0,59 | 0,27 |
+| M27 | 155 sn | 40,5–124,9 sn | 84 sn | 0,46 | 0,62 |
 
 Ritim örtüşmesi, dikişin iki yanındaki vuruş zarflarının ilintisidir. Parçanın kendi ölçü tekrarı aynı ölçüyle 0,24–0,48 verir. M03–M06 ve M14–M16'da dikiş bu düzeyde ya da üstünde. M13'te biraz altında: 0,29'a karşı 0,48. M17'nin tını benzerliği listenin en düşüğü (0,34). M19'un ritim örtüşmesi en düşük: 0,17'ye karşı parçanın kendi tekrarı 0,31. Ritmi daha iyi oturan adaylarda tını benzerliği 0,2'ye düşüyor; M19 seyrek vuruşlu bir kart fonu olduğu için aracın seçimi bırakıldı. Dinlemede takılırsa M13, M17 ya da M19'un döngüsü elle seçilir.
 
@@ -479,7 +481,7 @@ Açılışta K02-I çalar. Kart ekranlarında gündüz M04, gece M05 çalar.
 
 | Sahne | Ne oluyor | Müzik |
 | --- | --- | --- |
-| I.01 `ch01_s01` | Çınarın altında üç kardeşin yemini, kılıç üçe bölünür | M01; saray kapısında yağmur başlayınca (47,7 sn) müzik kesilir |
+| I.01 `ch01_s01` | Çınarın altında üç kardeşin yemini, kılıç üçe bölünür | M01; saray kapısında yağmur başlarken (47 sn) müzik 2 sn'de söner |
 | I.02 `ch01_s02` | Kapıya üç vuruş, Orhan'ın eyersiz atı | Odada ortam; avluda at görününce (8 sn) M07 yavaşça girer |
 | I.03 `ch01_s03` | Orhan'ın cenazesi | Deniz telleri susturur (K08 tek tel), 3 sn sonra M07 |
 | `ch01_s03_03` | Selim'in yüzük kutusu, bakır ayna | K03 sakin |
@@ -579,7 +581,7 @@ Açılışta K02-VI çalar. Kart ekranlarında M20 çalar.
 | VI.06 `ch06_s06`, `_04`, `_son_meclis` | Son meclis | M03 ve K04 |
 | Devir görüşmeleri | Togan yönetimi devralır | K03 gergin ve K04 |
 | VI.07a | Altın Çağ | K05, 4 sn sonra M21 |
-| VI.07b | Demir Taht | K05, 4 sn sonra M22 |
+| VI.07b | Demir Taht | K05, 4 sn sonra M22; kapılar kapanınca (27,8 sn) 1,5 sn'de söner, sahne sessiz biter |
 | VI.07c | İki Sancak | K05, 4 sn sonra M26 (yoksa M17) |
 | VI.07d | Kırık Taç | K05, 4 sn sonra M23 |
 | VI.07e | Son Han | K05, 4 sn sonra M24 |
@@ -609,7 +611,7 @@ Açılışta K02-VI çalar. Kart ekranlarında M20 çalar.
 
 1. **Deneme.** M04'ü üretin ve indirmeyi deneyin. WAV varsa WAV, yoksa MP3 indirin.
 2. **Öncelik 1.** M01 ve M03–M13. İki hesapla yaklaşık iki üç gün sürer.
-3. **Öncelik 2, sonra 3.** M14–M21 geldi (8 Aralık); M22–M25 ve Öncelik 3 kaldı.
+3. **Öncelik 2, sonra 3.** Öncelik 2, Öncelik 3 ve M00 geldi (8 Aralık). Bütün parçalar tamam.
 4. **Dosyalar.** `M04_saray_gunleri.mp3` gibi adlandırıp `Game/muzik_ham/` klasörüne koyun. Bu klasör Git'e girmez.
 5. **Kayıt.** Her parça için hangi hesapla, hangi tarihte üretildiğini ve Suno bağlantısını `muzik_ham/kayit.txt` dosyasına yazın. Lisans kaydı buradan çıkacak.
 6. **Hazırlık.** Ben parçaları keser, döngüler, düzeyler ve oyuna bağlarım.
@@ -622,22 +624,26 @@ Müzik ayrı bir ses kanalında (`Muzik`) çalar. Ayarlar ekranında ve oyun iç
 - **Yönetmen.** [MuzikYonetmeni.cs](../game/Betikler/Arayuz/MuzikYonetmeni.cs) ağacın köküne bir kez eklenir. Sahne değişse de susmaz; menüden hikâyeye geçerken müzik kesilmez.
 - **Veri.** [muzik.json](../game/Veri/muzik.json) şunları tutar: parçaların döngü bilgisi ve dB düzeyi, ekranların müziği, bölüm açılışları ve kart fonları, hikâyesiz modun dalgaları ve sonları, her sahnenin müziği.
 - **Sahne.** Her sinematik kendi yatağını çalar. Yatak bir ya da birkaç katmandır, örneğin `atmosfer_gergin` ile `nabiz_56`. Sahne içi geçişler iki türlü işaretlenir. Anlatım altyazıya girmediği için anlatımdaki anlar saniyeyle (`an`) verilir. Konuşmalar metinle (`metin`) verilir. Sahne açılırken bir vurgu da çalabilir, örneğin rota girişinde K01, siyasi sonda K05. Vurgudan sonra yatak `gecikme` saniye bekler.
-- **Geçiş.** Parçalar 2,5 saniyede birbirine geçer. Ardışık sahnelerde aynı parça sürüyorsa kesilmez. Sönmekte olan parça yeniden istenirse kaldığı yerden yükselir.
+- **Geçiş.** Parçalar 2,5 saniyede birbirine geçer. Kazanç eş güçlü bir S eğrisiyle değişir: başta ve sonda yavaş, ortada hızlı. Böylece açılış ve sönüş ani duyulmaz, çapraz geçişte ortada ses çukuru da olmaz. Ardışık sahnelerde aynı parça sürüyorsa kesilmez; iki sahnenin dengesi farklıysa düzeyi geçiş süresinde kayar. Sönmekte olan parça yeniden istenirse kaldığı yerden yükselir. Sahne içi işaretler en az 1,5 saniyede geçer. Sonlu bir parçanın ardından başka parça gelecekse (VI.10'da `M01_donus` → M02), ilki bitmeden son 2,5 saniyesinde çapraz geçilir. Menüye dönünce ya da müzik susunca çalan vurgu da aynı sürede söner. Kodla üretilen tek seferlik parçalar 8 ms'lik yumuşak bir girişle başlar, ilk örnekte tık duyulmaz.
 - **Bölüm açılışı.** Yeni bölüme geçilince K02 çalar, sahnenin müziği 6 saniye sonra girer. Kayıttan açılınca bölüm açılışı yeniden çalmaz.
-- **Kart ekranı.** İlk 6–14 saniye yalnız ortam duyulur. Sonra bölümün kart fonu 6 saniyede açılır, 60–90 saniye çalar, 8 saniyede söner. Ardından 40–120 saniye yalnız ortam kalır. Döngü parçalar rastgele bir yerinden başlar. Kart dalgaları sinematik düzeyinin 10 dB altındadır. Kartlar arka arkaya açılırken dalga bozulmaz.
+- **Kart ekranı.** İlk 6–14 saniye yalnız ortam duyulur. Sonra bölümün kart fonu 6 saniyede açılır, 60–90 saniye çalar, 8 saniyede söner. Ardından 40–120 saniye yalnız ortam kalır. Döngü parçalar rastgele bir yerinden başlar. Kart dalgaları sinematik düzeyinin 6 dB altındadır; kart ortamı da sahnenin 5 dB altında çaldığı için müzikle ortam arasındaki oran sinematiktekine yakın kalır. Kartlar arka arkaya açılırken dalga bozulmaz.
 - **Hatıra.** Sinematiğin hatıra planlarında müzik kanalı da ortam sesiyle aynı süzgeçten geçer (2400 Hz).
 - **Eksik parça.** Dosyası olmayan parça sessizce atlanır. Yedeği tanımlıysa yedek çalar: M26 yoksa M17, M28 yoksa M05. VI.10'da `M01_donus` yoksa M02 hemen başlar.
 - **Hikâyesiz mod.** Hükümdar seçimi menü müziğini sürdürür. Oyunda M04, M03 ve M19 dalga dalga çalar. Karar bir göstergeyi kritik aralığa sokunca K06, oyun sonunda o göstergenin K07 parçası çalar.
-- **Düzey.** Bütün müzik oyunda yaklaşık −21 LUFS duyulur. Kodla üretilen parçaların dB değerleri buna göre verildi. Suno parçaları −16 LUFS'a getirildi ve `muzik.json`da −5 dB çalar. Dinlemeden sonra parça parça ayarlanabilir.
+- **Düzey.** Bütün müzik oyunda yaklaşık −21 LUFS duyulur. Kodla üretilen parçaların dB değerleri buna göre verildi. Suno parçaları −16 LUFS'a getirildi ve `muzik.json`da −5 dB çalar.
+- **Ortamla denge.** Müzik ortam sesini bastırmamalı, onun altında da kalmamalı. Hedef, müzik yatağının ortam katmanlarından 5,5 dB yüksek duyulmasıdır: müzik önde, kuş, ateş, kalabalık ve rüzgâr altında açıkça duyulur. [muzik_dengele.py](../araclar/ses/muzik_dengele.py) her sinematik için müziğin ve o sahnede çalan ortam katmanlarının yüksekliğini ölçer, farkı hedefe getiren ayarı sahnenin `db` alanına yazar. Ayar ±3 dB ile sınırlıdır: kalabalık avluda müzik en çok 3 dB yükselir, sessiz odada en çok 3 dB alçalır. Müziği olan 90 sahne ölçüldü, 87'sine ayar yazıldı. Fark önce 1,5–10,3 dB arasında dağılırken şimdi 4,5–7,3 dB arasında, ortancası 5,5 dB. Sahne sahne sonuç `araclar/ses/muzik_denge_raporu.json` dosyasında.
+- **Efektlere yer açma.** Kapı, nal, kılıç gibi sahne efektleri müziğin altında kaybolmasın diye müzik kanalında efekt kanalını dinleyen bir sıkıştırıcı durur. Efekt çalarken müzik 5 ms içinde efektin gücüne göre kısılır: vurucu bir efekt (tepe −12 dBFS) yaklaşık 4 dB, yumuşak olanlar daha az. Efekt bitince müzik yarım saniyede geri gelir. Kısma oranı yumuşaktır (1,25), müzik pompalamaz. Eşik efekt kaydırıcısına göre kayar: efekt kısıldıkça müzik daha az kısılır, efekt kapalıysa hiç kısılmaz.
+- **Taşma koruması.** Ana kanalın sonunda −0,5 dB tavanlı bir sınırlayıcı durur. Müzik, ortam ve efekt aynı anda tepe yapınca ses kırpılıp cızırdamaz; olağan düzeylerde devreye girmez.
 
 ### Suno parçası eklemek
 
 1. Ham MP3'ü `muzik_ham/` altına `muzik.json`daki adıyla koyun, örneğin `M14_sinir_hazirligi.mp3`. `kayit.txt` dosyasına bir satır ekleyin.
 2. `muzik_hazirla.py --yalniz M14_sinir_hazirligi --onizleme` çalıştırın. Araç 96 kbps OGG'yi `game/Assets/muzik/suno/` altına yazar.
 3. Godot'ta içe aktarın (`--headless --import`). Kodda değişiklik gerekmez; parça sahnelerinde, kart ekranlarında ve menülerde kendiliğinden çalar.
-4. Hikâye testi müzik verisini denetler. Sahnesi eksik, adı tanımsız ya da işareti çekimde yerini bulamayan parça hata verir. Var olan her parçanın OGG olarak içe aktarıldığını da denetler.
+4. Yeni parça bir sahneye girdiyse dengeyi yeniden ölçün: önce ortam dökümünü alın (`Godot --headless --path game res://Testler/HikayeTesti.tscn -- --ortam-dokumu`), sonra `python araclar/ses/muzik_dengele.py` çalıştırın. Döküm Git'e girmez.
+5. Müzik testi veriyi denetler. Dosyası olmayan, adı tanımsız ya da işareti çekimde yerini bulamayan parça hata verir. Sahne ayarlarının ±3 dB içinde, işaret geçişlerinin en az 1,5 saniye olduğunu ve her parçanın OGG olarak içe aktarıldığını da denetler.
 
 ### Kalanlar
 
-- **Boyut.** M01–M21 ve `M01_donus` 96 kbps OGG ile 33 MB tutuyor. Bütün Suno parçaları gelince APK'ya yaklaşık 40 MB eklenir.
+- **Boyut.** M00–M28 ve `M01_donus` 96 kbps OGG ile 48 MB, kodla üretilen parçalar 3 MB tutuyor.
 - **Jenerik ve lisans.** Emeği Geçenler'de müzik satırı var: Suno ile, ücretsiz hesapla, ticari olmayan kullanım için üretildi. Parça başına kayıt `muzik_ham/kayit.txt` dosyasında; Suno bağlantıları MP3'lerin içindeki Suno kimliğinden dolduruldu; hesap sütunu üreten kişi tarafından doldurulacak. Hikâye varlık envanteri yalnız hikâye paketinin varlıklarını tuttuğu için müzik oraya girmedi. `muzik_ham/` klasörü Git'e girmez.

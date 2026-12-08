@@ -268,5 +268,95 @@
   "lufs": -16.0,
   "tepe_db": -3.14,
   "boyut": 2282666
+ },
+ "M00_ana_tema": {
+  "ham": "M00_ana_tema.mp3",
+  "ham_sure": 176.23,
+  "bastan_kirpilan": 0.12,
+  "dongu_bas": 13.65,
+  "dongu_son": 95.24,
+  "benzerlik": 0.649,
+  "ritim": 0.351,
+  "dikis": 0.647,
+  "sure": 81.59,
+  "kazanc_db": -1.9,
+  "lufs": -16.0,
+  "tepe_db": -2.69,
+  "boyut": 887996
+ },
+ "M22_demir_taht": {
+  "ham": "M22_demir_taht.mp3",
+  "ham_sure": 199.97,
+  "bastan_kirpilan": 0.25,
+  "sure": 199.72,
+  "kazanc_db": -2.0,
+  "lufs": -16.0,
+  "tepe_db": -4.15,
+  "boyut": 2132737
+ },
+ "M23_kirik_tac": {
+  "ham": "M23_kirik_tac.mp3",
+  "ham_sure": 286.45,
+  "bastan_kirpilan": 1.15,
+  "sure": 285.3,
+  "kazanc_db": -0.5,
+  "lufs": -16.0,
+  "tepe_db": -1.23,
+  "boyut": 3150284
+ },
+ "M24_son_han": {
+  "ham": "M24_son_han.mp3",
+  "ham_sure": 213.23,
+  "bastan_kirpilan": 0.14,
+  "sure": 213.09,
+  "kazanc_db": 0.5,
+  "lufs": -16.0,
+  "tepe_db": -1.07,
+  "boyut": 2233154
+ },
+ "M25_sessiz_veda": {
+  "ham": "M25_sessiz_veda.mp3",
+  "ham_sure": 197.21,
+  "bastan_kirpilan": 0.14,
+  "sure": 197.07,
+  "kazanc_db": -1.7,
+  "lufs": -16.0,
+  "tepe_db": -1.42,
+  "boyut": 2174916
+ },
+ "M26_acik_yol": {
+  "ham": "M26_acik_yol.mp3",
+  "ham_sure": 152.97,
+  "bastan_kirpilan": 0.11,
+  "sure": 152.87,
+  "kazanc_db": -2.4,
+  "lufs": -16.0,
+  "tepe_db": -3.08,
+  "boyut": 1659441
+ },
+ "M27_carsi": {
+  "ham": "M27_carsi.mp3",
+  "ham_sure": 154.89,
+  "bastan_kirpilan": 0.03,
+  "dongu_bas": 40.45,
+  "dongu_son": 124.89,
+  "benzerlik": 0.461,
+  "ritim": 0.616,
+  "dikis": 0.061,
+  "sure": 84.44,
+  "kazanc_db": -1.4,
+  "lufs": -16.0,
+  "tepe_db": -1.51,
+  "boyut": 943702
+ },
+ "M28_yalniz_bir_sabah": {
+  "ham": "M28_yalniz_bir_sabah.mp3",
+  "ham_sure": 183.89,
+  "bastan_kirpilan": 0.13,
+  "sure": 183.76,
+  "kazanc_db": 0.1,
+  "lufs": -16.0,
+  "tepe_db": -1.14,
+  "boyut": 1975947
  }
 }

@@ -1,0 +1,632 @@
+{
+ "ch01_s01": {
+  "muzik": -21.1,
+  "ortam": -23.6,
+  "fark": 2.5,
+  "ayar": 3.0,
+  "sonraki_fark": 5.5
+ },
+ "ch01_s03": {
+  "muzik": -21.1,
+  "ortam": -27.0,
+  "fark": 5.9,
+  "ayar": -0.5,
+  "sonraki_fark": 5.4
+ },
+ "ch01_s03_03": {
+  "muzik": -22.2,
+  "ortam": -31.4,
+  "fark": 9.2,
+  "ayar": -3.0,
+  "sonraki_fark": 6.2
+ },
+ "ch01_s04": {
+  "muzik": -21.1,
+  "ortam": -25.7,
+  "fark": 4.6,
+  "ayar": 1.0,
+  "sonraki_fark": 5.6
+ },
+ "ch01_s04_07": {
+  "muzik": -21.1,
+  "ortam": -31.4,
+  "fark": 10.3,
+  "ayar": -3.0,
+  "sonraki_fark": 7.3
+ },
+ "ch01_s05": {
+  "muzik": -21.1,
+  "ortam": -23.3,
+  "fark": 2.2,
+  "ayar": 3.0,
+  "sonraki_fark": 5.2
+ },
+ "ch01_s06": {
+  "muzik": -21.1,
+  "ortam": -28.9,
+  "fark": 7.8,
+  "ayar": -2.5,
+  "sonraki_fark": 5.3
+ },
+ "ch01_s07": {
+  "muzik": -21.0,
+  "ortam": -24.0,
+  "fark": 3.0,
+  "ayar": 2.5,
+  "sonraki_fark": 5.5
+ },
+ "ch01_s08": {
+  "muzik": -22.2,
+  "ortam": -28.3,
+  "fark": 6.1,
+  "ayar": -0.5,
+  "sonraki_fark": 5.6
+ },
+ "ch01_s08_03": {
+  "muzik": -22.2,
+  "ortam": -28.3,
+  "fark": 6.1,
+  "ayar": -0.5,
+  "sonraki_fark": 5.6
+ },
+ "ch01_s09": {
+  "muzik": -21.1,
+  "ortam": -28.5,
+  "fark": 7.4,
+  "ayar": -2.0,
+  "sonraki_fark": 5.4
+ },
+ "ch02_s01": {
+  "muzik": -21.2,
+  "ortam": -27.3,
+  "fark": 6.1,
+  "ayar": -0.5,
+  "sonraki_fark": 5.6
+ },
+ "ch02_s01_04": {
+  "muzik": -21.2,
+  "ortam": -27.3,
+  "fark": 6.1,
+  "ayar": -0.5,
+  "sonraki_fark": 5.6
+ },
+ "ch02_s03": {
+  "muzik": -21.1,
+  "ortam": -28.6,
+  "fark": 7.5,
+  "ayar": -2.0,
+  "sonraki_fark": 5.5
+ },
+ "ch02_s04": {
+  "muzik": -21.0,
+  "ortam": -27.0,
+  "fark": 6.0,
+  "ayar": -0.5,
+  "sonraki_fark": 5.5
+ },
+ "ch02_s05": {
+  "muzik": -21.1,
+  "ortam": -25.0,
+  "fark": 3.9,
+  "ayar": 1.5,
+  "sonraki_fark": 5.4
+ },
+ "ch02_s05_04": {
+  "muzik": -21.1,
+  "ortam": -25.2,
+  "fark": 4.1,
+  "ayar": 1.5,
+  "sonraki_fark": 5.6
+ },
+ "ch02_s06": {
+  "muzik": -21.1,
+  "ortam": -24.1,
+  "fark": 3.0,
+  "ayar": 2.5,
+  "sonraki_fark": 5.5
+ },
+ "ch02_s07": {
+  "muzik": -21.1,
+  "ortam": -29.9,
+  "fark": 8.8,
+  "ayar": -3.0,
+  "sonraki_fark": 5.8
+ },
+ "ch02_s08": {
+  "muzik": -21.0,
+  "ortam": -26.9,
+  "fark": 5.9,
+  "ayar": -0.5,
+  "sonraki_fark": 5.4
+ },
+ "ch03_s01": {
+  "muzik": -21.0,
+  "ortam": -29.5,
+  "fark": 8.5,
+  "ayar": -3.0,
+  "sonraki_fark": 5.5
+ },
+ "ch03_s02": {
+  "muzik": -21.1,
+  "ortam": -28.0,
+  "fark": 6.9,
+  "ayar": -1.5,
+  "sonraki_fark": 5.4
+ },
+ "ch03_s03": {
+  "muzik": -21.1,
+  "ortam": -25.7,
+  "fark": 4.6,
+  "ayar": 1.0,
+  "sonraki_fark": 5.6
+ },
+ "ch03_s04": {
+  "muzik": -22.2,
+  "ortam": -26.1,
+  "fark": 3.9,
+  "ayar": 1.5,
+  "sonraki_fark": 5.4
+ },
+ "ch03_s05": {
+  "muzik": -21.1,
+  "ortam": -29.9,
+  "fark": 8.8,
+  "ayar": -3.0,
+  "sonraki_fark": 5.8
+ },
+ "ch03_s05_03": {
+  "muzik": -21.1,
+  "ortam": -28.5,
+  "fark": 7.4,
+  "ayar": -2.0,
+  "sonraki_fark": 5.4
+ },
+ "ch03_s06": {
+  "muzik": -21.1,
+  "ortam": -24.1,
+  "fark": 3.0,
+  "ayar": 2.5,
+  "sonraki_fark": 5.5
+ },
+ "ch03_s06_aciklik": {
+  "muzik": -21.1,
+  "ortam": -24.1,
+  "fark": 3.0,
+  "ayar": 2.5,
+  "sonraki_fark": 5.5
+ },
+ "ch03_s06_03": {
+  "muzik": -21.1,
+  "ortam": -23.3,
+  "fark": 2.2,
+  "ayar": 3.0,
+  "sonraki_fark": 5.2
+ },
+ "ch03_s06_06": {
+  "muzik": -21.0,
+  "ortam": -22.7,
+  "fark": 1.7,
+  "ayar": 3.0,
+  "sonraki_fark": 4.7
+ },
+ "ch03_s07": {
+  "muzik": -21.1,
+  "ortam": -25.9,
+  "fark": 4.8,
+  "ayar": 0.5,
+  "sonraki_fark": 5.3
+ },
+ "ch03_s07_rota_divan_kilic_ilk_gorusme": {
+  "muzik": -22.4,
+  "ortam": -25.9,
+  "fark": 3.5,
+  "ayar": 2.0,
+  "sonraki_fark": 5.5
+ },
+ "ch03_s07_rota_divan_baris_gorusme": {
+  "muzik": -22.4,
+  "ortam": -25.9,
+  "fark": 3.5,
+  "ayar": 2.0,
+  "sonraki_fark": 5.5
+ },
+ "ch03_s07_rota_kilic_baris_gorusme": {
+  "muzik": -22.4,
+  "ortam": -25.9,
+  "fark": 3.5,
+  "ayar": 2.0,
+  "sonraki_fark": 5.5
+ },
+ "ch03_s07_rota_divan_kilic_gorusme": {
+  "muzik": -22.4,
+  "ortam": -25.9,
+  "fark": 3.5,
+  "ayar": 2.0,
+  "sonraki_fark": 5.5
+ },
+ "ch04_s01d": {
+  "muzik": -21.1,
+  "ortam": -26.0,
+  "fark": 4.9,
+  "ayar": 0.5,
+  "sonraki_fark": 5.4
+ },
+ "ch04_s01d_07": {
+  "muzik": -21.1,
+  "ortam": -27.6,
+  "fark": 6.5,
+  "ayar": -1.0,
+  "sonraki_fark": 5.5
+ },
+ "ch04_s02d": {
+  "muzik": -21.0,
+  "ortam": -26.4,
+  "fark": 5.4,
+  "ayar": 0.0,
+  "sonraki_fark": 5.4
+ },
+ "ch04_s01k": {
+  "muzik": -21.2,
+  "ortam": -25.7,
+  "fark": 4.5,
+  "ayar": 1.0,
+  "sonraki_fark": 5.5
+ },
+ "ch04_s02k": {
+  "muzik": -21.2,
+  "ortam": -25.9,
+  "fark": 4.7,
+  "ayar": 1.0,
+  "sonraki_fark": 5.7
+ },
+ "ch04_s02k_05": {
+  "muzik": -21.1,
+  "ortam": -28.7,
+  "fark": 7.6,
+  "ayar": -2.0,
+  "sonraki_fark": 5.6
+ },
+ "ch04_s01b": {
+  "muzik": -21.1,
+  "ortam": -29.9,
+  "fark": 8.8,
+  "ayar": -3.0,
+  "sonraki_fark": 5.8
+ },
+ "ch04_s02b": {
+  "muzik": -21.1,
+  "ortam": -26.8,
+  "fark": 5.7,
+  "ayar": -0.0,
+  "sonraki_fark": 5.7
+ },
+ "ch04_s02b_04": {
+  "muzik": -21.1,
+  "ortam": -26.8,
+  "fark": 5.7,
+  "ayar": -0.0,
+  "sonraki_fark": 5.7
+ },
+ "ch04_s03": {
+  "muzik": -21.1,
+  "ortam": -24.0,
+  "fark": 2.9,
+  "ayar": 2.5,
+  "sonraki_fark": 5.4
+ },
+ "ch04_s03_04": {
+  "muzik": -21.1,
+  "ortam": -24.7,
+  "fark": 3.6,
+  "ayar": 2.0,
+  "sonraki_fark": 5.6
+ },
+ "ch04_s04": {
+  "muzik": -21.1,
+  "ortam": -24.2,
+  "fark": 3.1,
+  "ayar": 2.5,
+  "sonraki_fark": 5.6
+ },
+ "ch04_s05": {
+  "muzik": -21.1,
+  "ortam": -29.1,
+  "fark": 8.0,
+  "ayar": -2.5,
+  "sonraki_fark": 5.5
+ },
+ "ch04_s06": {
+  "muzik": -21.0,
+  "ortam": -23.5,
+  "fark": 2.5,
+  "ayar": 3.0,
+  "sonraki_fark": 5.5
+ },
+ "ch04_s07": {
+  "muzik": -21.1,
+  "ortam": -28.5,
+  "fark": 7.4,
+  "ayar": -2.0,
+  "sonraki_fark": 5.4
+ },
+ "ch04_s07_04": {
+  "muzik": -20.1,
+  "ortam": -24.0,
+  "fark": 4.0,
+  "ayar": 1.5,
+  "sonraki_fark": 5.5
+ },
+ "ch05_s01": {
+  "muzik": -21.0,
+  "ortam": -24.7,
+  "fark": 3.7,
+  "ayar": 2.0,
+  "sonraki_fark": 5.7
+ },
+ "ch05_s02": {
+  "muzik": -21.1,
+  "ortam": -23.0,
+  "fark": 1.9,
+  "ayar": 3.0,
+  "sonraki_fark": 4.9
+ },
+ "ch05_s02_03": {
+  "muzik": -21.1,
+  "ortam": -23.0,
+  "fark": 1.9,
+  "ayar": 3.0,
+  "sonraki_fark": 4.9
+ },
+ "ch05_s03": {
+  "muzik": -20.5,
+  "ortam": -30.5,
+  "fark": 10.0,
+  "ayar": -3.0,
+  "sonraki_fark": 7.0
+ },
+ "ch05_s04": {
+  "muzik": -21.1,
+  "ortam": -29.1,
+  "fark": 8.0,
+  "ayar": -2.5,
+  "sonraki_fark": 5.5
+ },
+ "ch05_s05": {
+  "muzik": -21.1,
+  "ortam": -29.6,
+  "fark": 8.5,
+  "ayar": -3.0,
+  "sonraki_fark": 5.5
+ },
+ "ch05_s06": {
+  "muzik": -21.1,
+  "ortam": -22.7,
+  "fark": 1.6,
+  "ayar": 3.0,
+  "sonraki_fark": 4.6
+ },
+ "ch05_s07": {
+  "muzik": -21.1,
+  "ortam": -24.1,
+  "fark": 3.0,
+  "ayar": 2.5,
+  "sonraki_fark": 5.5
+ },
+ "ch05_s08": {
+  "muzik": -21.1,
+  "ortam": -24.5,
+  "fark": 3.4,
+  "ayar": 2.0,
+  "sonraki_fark": 5.4
+ },
+ "ch05_s08_guvenlik": {
+  "muzik": -21.1,
+  "ortam": -22.6,
+  "fark": 1.5,
+  "ayar": 3.0,
+  "sonraki_fark": 4.5
+ },
+ "ch05_s09": {
+  "muzik": -21.1,
+  "ortam": -24.0,
+  "fark": 2.9,
+  "ayar": 2.5,
+  "sonraki_fark": 5.4
+ },
+ "ch05_s09_03": {
+  "muzik": -21.1,
+  "ortam": -27.1,
+  "fark": 6.0,
+  "ayar": -0.5,
+  "sonraki_fark": 5.5
+ },
+ "ch06_s01": {
+  "muzik": -21.0,
+  "ortam": -25.1,
+  "fark": 4.1,
+  "ayar": 1.5,
+  "sonraki_fark": 5.6
+ },
+ "ch06_s02": {
+  "muzik": -22.2,
+  "ortam": -25.2,
+  "fark": 3.0,
+  "ayar": 2.5,
+  "sonraki_fark": 5.5
+ },
+ "ch06_s03": {
+  "muzik": -20.0,
+  "ortam": -26.9,
+  "fark": 6.8,
+  "ayar": -1.5,
+  "sonraki_fark": 5.3
+ },
+ "ch06_s03_03": {
+  "muzik": -20.0,
+  "ortam": -28.2,
+  "fark": 8.2,
+  "ayar": -2.5,
+  "sonraki_fark": 5.7
+ },
+ "ch06_s04": {
+  "muzik": -21.1,
+  "ortam": -24.3,
+  "fark": 3.2,
+  "ayar": 2.5,
+  "sonraki_fark": 5.7
+ },
+ "ch06_s05": {
+  "muzik": -21.1,
+  "ortam": -27.3,
+  "fark": 6.2,
+  "ayar": -0.5,
+  "sonraki_fark": 5.7
+ },
+ "ch06_s06": {
+  "muzik": -19.3,
+  "ortam": -28.6,
+  "fark": 9.3,
+  "ayar": -3.0,
+  "sonraki_fark": 6.3
+ },
+ "ch06_s06_04": {
+  "muzik": -19.3,
+  "ortam": -28.6,
+  "fark": 9.3,
+  "ayar": -3.0,
+  "sonraki_fark": 6.3
+ },
+ "ch06_s06_son_meclis": {
+  "muzik": -19.3,
+  "ortam": -24.4,
+  "fark": 5.1,
+  "ayar": 0.5,
+  "sonraki_fark": 5.6
+ },
+ "ch06_s07a": {
+  "muzik": -21.2,
+  "ortam": -24.9,
+  "fark": 3.7,
+  "ayar": 2.0,
+  "sonraki_fark": 5.7
+ },
+ "ch06_s07b": {
+  "muzik": -21.2,
+  "ortam": -27.9,
+  "fark": 6.7,
+  "ayar": -1.0,
+  "sonraki_fark": 5.7
+ },
+ "ch06_s07c": {
+  "muzik": -21.1,
+  "ortam": -28.0,
+  "fark": 6.9,
+  "ayar": -1.5,
+  "sonraki_fark": 5.4
+ },
+ "ch06_s07d": {
+  "muzik": -21.1,
+  "ortam": -28.4,
+  "fark": 7.3,
+  "ayar": -2.0,
+  "sonraki_fark": 5.3
+ },
+ "ch06_s07e": {
+  "muzik": -21.1,
+  "ortam": -25.4,
+  "fark": 4.3,
+  "ayar": 1.0,
+  "sonraki_fark": 5.3
+ },
+ "ch06_s07f": {
+  "muzik": -21.0,
+  "ortam": -29.0,
+  "fark": 8.0,
+  "ayar": -2.5,
+  "sonraki_fark": 5.5
+ },
+ "ch06_s08": {
+  "muzik": -21.1,
+  "ortam": -28.0,
+  "fark": 6.9,
+  "ayar": -1.5,
+  "sonraki_fark": 5.4
+ },
+ "ch06_s09": {
+  "muzik": -21.1,
+  "ortam": -23.5,
+  "fark": 2.4,
+  "ayar": 3.0,
+  "sonraki_fark": 5.4
+ },
+ "ch06_s09_evlilik": {
+  "muzik": -21.1,
+  "ortam": -23.5,
+  "fark": 2.4,
+  "ayar": 3.0,
+  "sonraki_fark": 5.4
+ },
+ "ch06_s09_03": {
+  "muzik": -21.0,
+  "ortam": -22.7,
+  "fark": 1.7,
+  "ayar": 3.0,
+  "sonraki_fark": 4.7
+ },
+ "ch06_s09_ahu": {
+  "muzik": -21.0,
+  "ortam": -22.5,
+  "fark": 1.5,
+  "ayar": 3.0,
+  "sonraki_fark": 4.5
+ },
+ "ch06_s09g1": {
+  "muzik": -21.1,
+  "ortam": -24.4,
+  "fark": 3.3,
+  "ayar": 2.0,
+  "sonraki_fark": 5.3
+ },
+ "ch06_s09g2": {
+  "muzik": -21.1,
+  "ortam": -29.0,
+  "fark": 7.9,
+  "ayar": -2.5,
+  "sonraki_fark": 5.4
+ },
+ "ch06_s09g3": {
+  "muzik": -21.0,
+  "ortam": -27.1,
+  "fark": 6.1,
+  "ayar": -0.5,
+  "sonraki_fark": 5.6
+ },
+ "ch06_s09g4": {
+  "muzik": -21.1,
+  "ortam": -24.5,
+  "fark": 3.4,
+  "ayar": 2.0,
+  "sonraki_fark": 5.4
+ },
+ "ch06_s09g5": {
+  "muzik": -21.0,
+  "ortam": -27.5,
+  "fark": 6.5,
+  "ayar": -1.0,
+  "sonraki_fark": 5.5
+ },
+ "ch06_s09g6": {
+  "muzik": -21.0,
+  "ortam": -23.3,
+  "fark": 2.3,
+  "ayar": 3.0,
+  "sonraki_fark": 5.3
+ },
+ "ch06_s10": {
+  "muzik": -21.8,
+  "ortam": -23.5,
+  "fark": 1.7,
+  "ayar": 3.0,
+  "sonraki_fark": 4.7
+ }
+}

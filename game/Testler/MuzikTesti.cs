@@ -35,6 +35,8 @@ public partial class HikayeTesti
                 .All(p => MuzikYonetmeni.Yol(p.Key) == $"{MuzikYonetmeni.SunoKlasoru}{p.Key}.ogg") &&
             MuzikYonetmeni.Yol("bolum_1") == $"{MuzikYonetmeni.KodKlasoru}bolum_1.ogg",
             "Suno parçaları suno, kodla üretilenler kod klasöründen okunmalı.");
+        var eksikDosya = veri.Parcalar.Keys.Where(p => !ResourceLoader.Exists(MuzikYonetmeni.Yol(p))).ToArray();
+        Kosul(eksikDosya.Length == 0, $"Bütün müzik parçalarının dosyası olmalı: {string.Join(", ", eksikDosya)}");
         foreach (var (ad, parca) in veri.Parcalar.Where(p => ResourceLoader.Exists(MuzikYonetmeni.Yol(p.Key))))
         {
             var akis = GD.Load<AudioStream>(MuzikYonetmeni.Yol(ad));
@@ -48,6 +50,17 @@ public partial class HikayeTesti
             MuzikYonetmeni.KartFonu(4, "gun", "baris").SequenceEqual(["M19_golgeler"]) &&
             MuzikYonetmeni.KartFonu(9, "gun", null).Length == 0,
             "Kart fonu bölüme, vakte ve rotaya göre seçilmeli.");
+
+        // Geçiş eğrisi: uçlar yumuşak, çapraz geçişte toplam güç sabit.
+        bool esGuclu = true;
+        for (float k = 0; k <= 1; k += .05f)
+            esGuclu &= Mathf.IsEqualApprox(Mathf.Pow(MuzikYonetmeni.Genlik(k), 2) + Mathf.Pow(MuzikYonetmeni.Genlik(1 - k), 2), 1, .001f);
+        Kosul(esGuclu && MuzikYonetmeni.Genlik(0) == 0 && Mathf.IsEqualApprox(MuzikYonetmeni.Genlik(1), 1) &&
+            MuzikYonetmeni.Genlik(.05f) < .02f && MuzikYonetmeni.Genlik(.95f) > .99f,
+            "Müzik geçişi eş güçlü olmalı, başı ve sonu yumuşak açılıp kapanmalı.");
+        Kosul(veri.Sahneler.Values.All(s => s.Db is null or >= -3 and <= 3) &&
+            veri.Sahneler.Values.SelectMany(s => s.Isaretler ?? []).All(i => i.Gecis is null or >= 1.5f),
+            "Sahne düzey ayarları ±3 dB içinde, sahne içi geçişler en az 1,5 saniye olmalı.");
 
         var muzik = new MuzikYonetmeni();
         AddChild(muzik);
@@ -72,22 +85,17 @@ public partial class HikayeTesti
         Isle(2);
         Kosul(Kazanc("nabiz_56") == 0 && !Oynatici("nabiz_56").Playing, "Sönen katman sonunda durmalı.");
 
-        // Henüz üretilmemiş (dosyası da yedeği de olmayan) bir parçanın sahnesi; hepsi üretildiyse denetim düşer.
-        var (eksikSahne, eksikTarif) = veri.Sahneler.FirstOrDefault(s => s.Value.Parca is { Length: > 0 } p &&
-            s.Value.Vurgu == null && s.Value.Ardindan == null && p.All(x => MuzikYonetmeni.Calinabilir(x) == null));
-        if (eksikSahne != null)
-        {
-            muzik.SahneBasladi(eksikSahne);
-            Kosul(muzik.Yatak.SequenceEqual(eksikTarif.Parca), $"{eksikSahne}: henüz üretilmemiş parça yatakta yerini korumalı.");
-            Isle(3);
-            Kosul(muzik.Kazanclar.Values.All(k => k == 0) && muzik.Oynaticilar.All(o => !o.Playing),
-                $"{eksikSahne}: dosyası olmayan parça sessizce atlanmalı, önceki müzik susmalı.");
-        }
+        muzik.SahneBasladi("ch01_s04_07");
+        Isle(3);
+        Kosul(muzik.Kazanclar.Where(k => k.Key != "M03_divan").All(k => k.Value == 0) && Kazanc("M03_divan") == 1 &&
+            Oynatici("atmosfer_gergin") is not { Playing: true },
+            "Yeni sahnenin parçası girince öncekiler sönüp durmalı.");
         muzik.SahneBasladi("ch06_s05");
         Isle(3);
+        float hanedanDb = veri.Parcalar["M13_parcalanan_hanedan"].Db + (veri.Sahneler["ch06_s05"].Db ?? 0);
         Kosul(Kazanc("M13_parcalanan_hanedan") == 1 && Oynatici("M13_parcalanan_hanedan") is { Playing: true } hanedan &&
-            ((AudioStreamOggVorbis)hanedan.Stream).Loop && Mathf.IsEqualApprox(hanedan.VolumeDb, veri.Parcalar["M13_parcalanan_hanedan"].Db),
-            "Suno parçası sahnesinde kendi düzeyinde ve döngüde çalmalı.");
+            ((AudioStreamOggVorbis)hanedan.Stream).Loop && Mathf.IsEqualApprox(hanedan.VolumeDb, hanedanDb),
+            "Suno parçası sahnesinde kendi düzeyi ve sahnenin ortam dengesiyle, döngüde çalmalı.");
         muzik.ZamanGecti("ch06_s05", 8.9f);
         Kosul(muzik.Yatak.SequenceEqual(["M13_parcalanan_hanedan"]), "VI.05 yamaç anından önce kriz müziği sürmeli.");
         muzik.ZamanGecti("ch06_s04", 30);
@@ -97,6 +105,11 @@ public partial class HikayeTesti
         muzik.SahneBasladi("ch01_s09");
         muzik.SatirAcildi("ch01_s09", paket.Sahneler["ch01_s09"].Satirlar[1].Metin);
         Kosul(muzik.Yatak.SequenceEqual(["M06_muhursuz_mektup"]), "I.09'da Elif kâğıdı okuyunca mektup müziği girmeli.");
+        muzik.SahneBasladi("ch06_s07b");
+        muzik.ZamanGecti("ch06_s07b", 27.7f);
+        Kosul(muzik.Yatak.SequenceEqual(["M22_demir_taht"]), "VI.07b'de Demir Taht kapılar kapanana dek sürmeli.");
+        muzik.ZamanGecti("ch06_s07b", 27.9f);
+        Kosul(muzik.Yatak.Count == 0, "VI.07b'de kapılar kapanınca müzik kesilmeli.");
 
         muzik.SahneBasladi("ch02_s02");
         Isle(.5f);
@@ -110,12 +123,35 @@ public partial class HikayeTesti
         Isle(2.5f);
         Kosul(Oynatici("atmosfer_sakin") is { Playing: true } && Kazanc("atmosfer_sakin") > 0, "Bekleme bitince yatak girmeli.");
 
+        // Aynı parça düzeyi farklı sahneye geçince kesilmeden, sıçramadan yeni düzeyine kayar.
+        string selcen = "M08_selcen";
+        float Duzey(string sahne) => veri.Parcalar[selcen].Db + (veri.Sahneler[sahne].Db ?? 0);
+        muzik.SahneBasladi("ch01_s05");
+        Isle(3);
+        Kosul(Mathf.IsEqualApprox(muzik.Duzeyler[selcen], Duzey("ch01_s05")), "Sahne düzeyi uygulanmalı.");
+        muzik.SahneBasladi("ch04_s05");
+        Isle(1);
+        float arada = muzik.Duzeyler[selcen];
+        Kosul(Duzey("ch04_s05") < Duzey("ch01_s05") - 3 && arada < Duzey("ch01_s05") && arada > Duzey("ch04_s05") &&
+            Kazanc(selcen) == 1 && Oynatici(selcen) is { Playing: true }, "Düzey farkı geçiş boyunca yavaşça kapanmalı.");
+        Isle(2);
+        Kosul(Mathf.IsEqualApprox(muzik.Duzeyler[selcen], Duzey("ch04_s05")), "Geçiş sonunda yeni sahnenin düzeyine varmalı.");
+
         muzik.SahneBasladi("ch06_s10");
         Isle(.5f);
         var donus = Oynatici("M01_donus");
         Kosul(muzik.Yatak.SequenceEqual(["M01_donus"]) && donus is { Playing: true } && !((AudioStreamOggVorbis)donus.Stream).Loop,
             "VI.10 açılış parçasının dönüşüyle başlamalı.");
-        donus.EmitSignal(AudioStreamPlayer.SignalName.Finished);
+        donus.Seek((float)donus.Stream.GetLength() - veri.Gecis + .3f);
+        Isle(.25f);
+        Kosul(muzik.Yatak.SequenceEqual(["M02_ulu_cinar"]) && Oynatici("M02_ulu_cinar") is { Playing: true } && donus.Playing,
+            "Dönüşün son geçiş süresinde Ulu Çınar, sönen kuyruğun üstüne çapraz geçerek girmeli.");
+        muzik.Sus(.05f);
+        Isle(.5f);
+        muzik.SahneBasladi("ch06_s10");
+        Isle(.5f);
+        Kosul(muzik.Yatak.SequenceEqual(["M01_donus"]), "VI.10 yeniden açılınca dönüş baştan çalmalı.");
+        Oynatici("M01_donus").EmitSignal(AudioStreamPlayer.SignalName.Finished);
         Isle(.5f);
         Kosul(muzik.Yatak.SequenceEqual(["M02_ulu_cinar"]) && Oynatici("M02_ulu_cinar") is { Playing: true },
             "Dönüş bitince Ulu Çınar başlamalı.");
@@ -137,12 +173,36 @@ public partial class HikayeTesti
             muzik._Process(.25);
         Kosul(muzik.DalgaCaliyor, "Sessizliğin ardından yeni dalga gelmeli.");
 
+        muzik.Vurgu("bolum_3");
+        Isle(.25f);
+        var vurgu = Oynatici("bolum_3");
+        Kosul(vurgu is { Playing: true } && muzik.DuyulanVar, "Vurgu çalmalı ve müzik duyuluyor sayılmalı.");
         muzik.Ekran("ana_menu");
         Kosul(!muzik.DalgaAcik && muzik.Yatak.SequenceEqual(["M00_ana_tema"]), "Menü kart dalgasını kapatıp kendi müziğine geçmeli.");
+        Isle(veri.Gecis / 2);
+        Kosul(vurgu.Playing && vurgu.VolumeDb < veri.Parcalar["bolum_3"].Db - 1, "Menüye dönülünce vurgu kesilmeden sönmeli.");
+        Isle(veri.Gecis / 2 + .5f);
+        Kosul(!vurgu.Playing, "Sönen vurgu sonunda durmalı.");
         muzik.Vurgu("yok_boyle_bir_parca");
         Kosul(muzik.CalanVurgular.Last() != "yok_boyle_bir_parca", "Dosyası olmayan vurgu çalmamalı.");
+        muzik.Sus(1);
+        Isle(1.5f);
+        Kosul(!muzik.DuyulanVar, "Susunca müzik duyulmuyor sayılmalı; ayarlardaki müzik örneği o zaman çalar.");
 
         int bus = MuzikYonetmeni.MuzikBusu();
+        var kisma = AudioServer.GetBusEffect(bus, MuzikYonetmeni.KismaSirasi) as AudioEffectCompressor;
+        Kosul(kisma != null && kisma.Sidechain == OyunAyarlari.Kanal(SesTuru.Efekt) && AudioServer.IsBusEffectEnabled(bus, MuzikYonetmeni.KismaSirasi),
+            "Müzik kanalı sahne efekti çalarken kısılmalı (efekt kanalından beslenen sıkıştırıcı).");
+        int efekt = OyunAyarlari.Duzey(SesTuru.Efekt);
+        OyunAyarlari.SesiAyarla(SesTuru.Efekt, 50);
+        muzik._Process(.1);
+        Kosul(Mathf.IsEqualApprox(kisma.Threshold, MuzikYonetmeni.KismaEsigiDb - OyunAyarlari.KazancDb(50)),
+            "Efektler kısılınca müzik de daha az kısılmalı.");
+        OyunAyarlari.SesiAyarla(SesTuru.Efekt, 0);
+        muzik._Process(.1);
+        Kosul(!AudioServer.IsBusEffectEnabled(bus, MuzikYonetmeni.KismaSirasi), "Efektler kapalıyken müzik kısılmamalı.");
+        OyunAyarlari.SesiAyarla(SesTuru.Efekt, efekt);
+        muzik._Process(.1);
         MuzikYonetmeni.Hatira(1, 2400);
         Kosul(AudioServer.IsBusEffectEnabled(bus, 0) &&
             Mathf.IsEqualApprox(((AudioEffectLowPassFilter)AudioServer.GetBusEffect(bus, 0)).CutoffHz, 2400, .5f) &&

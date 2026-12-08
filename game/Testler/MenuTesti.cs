@@ -117,7 +117,7 @@ public partial class MenuTesti : Node
         var kisik = Kaleler();
         var dosya = new ConfigFile();
         Dogrula(OyunAyarlari.Duzey(SesTuru.Ruzgar) == 40 && baslik.Text == "Rüzgâr: %40" &&
-            Mathf.IsEqualApprox(kisik["ruzgar_sert"], tam["ruzgar_sert"] + Mathf.LinearToDb(.4f)) &&
+            Mathf.IsEqualApprox(kisik["ruzgar_sert"], tam["ruzgar_sert"] + OyunAyarlari.KazancDb(40)) &&
             kisik["bayrak"] == tam["bayrak"] && Mathf.IsEqualApprox(AudioServer.GetBusVolumeDb(ortam), 0) &&
             dosya.Load(OyunAyarlari.Dosya) == Error.Ok && (int)dosya.GetValue("ayarlar", "ses_ruzgar", -1) == 40,
             "Rüzgâr ayarı yalnız rüzgâr katmanlarını kısmalı ve kaydedilmeli.");
@@ -240,10 +240,18 @@ public partial class MenuTesti : Node
         int ana = AudioServer.GetBusIndex("Master");
         ses.Value = 30;
         Dogrula(OyunAyarlari.SesDuzeyi == 30 && etiket.Text == "Genel ses: %30", "Ses ayarı etikete yansımalı.");
-        Dogrula(Mathf.IsEqualApprox(AudioServer.GetBusVolumeDb(ana), Mathf.LinearToDb(0.3f)) && !AudioServer.IsBusMute(ana),
+        Dogrula(Mathf.IsEqualApprox(AudioServer.GetBusVolumeDb(ana), OyunAyarlari.KazancDb(30)) && !AudioServer.IsBusMute(ana),
             "Ses ayarı ana kanala uygulanmalı.");
         var dosya = new ConfigFile();
         Dogrula(dosya.Load(OyunAyarlari.Dosya) == Error.Ok && (int)dosya.GetValue("ayarlar", "ses", -1) == 30, "Ses ayarı kaydedilmeli.");
+        Dogrula(Mathf.IsEqualApprox(OyunAyarlari.KazancDb(50), Mathf.LinearToDb(.25f)) &&
+            Mathf.IsEqualApprox(OyunAyarlari.KazancDb(100), 0) && OyunAyarlari.KazancDb(10) < -39,
+            "Kaydırıcı algıya göre ölçeklenmeli: %50 yaklaşık yarı yükseklik (−12 dB), %10 neredeyse sessiz.");
+        Dogrula(OyunAyarlari.EskiOlcektenCevir(70) == 85 && OyunAyarlari.EskiOlcektenCevir(100) == 100 &&
+            OyunAyarlari.EskiOlcektenCevir(0) == 0 && OyunAyarlari.EskiOlcektenCevir(50) == 70 &&
+            OyunAyarlari.EskiOlcektenCevir(1) == 10, "Eski ayar dosyasındaki düzeyler aynı sesi verecek biçimde çevrilmeli.");
+        Dogrula(Enumerable.Range(0, AudioServer.GetBusEffectCount(ana)).Count(i => AudioServer.GetBusEffect(ana, i) is AudioEffectHardLimiter) == 1,
+            "Ana kanalda tek bir güvenlik sınırlayıcısı olmalı.");
         ses.Value = 0;
         Dogrula(AudioServer.IsBusMute(ana) && etiket.Text == "Genel ses: kapalı", "Sıfır ses kanalı susturmalı.");
         ses.Value = 70;
@@ -259,8 +267,8 @@ public partial class MenuTesti : Node
             kaydirici.Value = 40;
             dosya = new ConfigFile();
             Dogrula(OyunAyarlari.Duzey(tur) == 40 && baslik.Text == $"{OyunAyarlari.TurAdi(tur)}: %40" &&
-                Mathf.IsEqualApprox(AudioServer.GetBusVolumeDb(kanal), Mathf.LinearToDb(0.4f)) &&
-                Mathf.IsEqualApprox(AudioServer.GetBusVolumeDb(ana), Mathf.LinearToDb(0.7f)) &&
+                Mathf.IsEqualApprox(AudioServer.GetBusVolumeDb(kanal), OyunAyarlari.KazancDb(40)) &&
+                Mathf.IsEqualApprox(AudioServer.GetBusVolumeDb(ana), OyunAyarlari.KazancDb(70)) &&
                 dosya.Load(OyunAyarlari.Dosya) == Error.Ok && (int)dosya.GetValue("ayarlar", $"ses_{OyunAyarlari.Kanal(tur).ToLowerInvariant()}", -1) == 40,
                 $"{OyunAyarlari.TurAdi(tur)} yalnız kendi kanalını değiştirmeli ve kaydedilmeli.");
             kaydirici.Value = 0;

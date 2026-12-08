@@ -2,7 +2,7 @@
   "gecis": 2.5,
   "bolum_gecikmesi": 6,
   "kart_dalgasi": {
-    "db": -10,
+    "db": -6,
     "muzik": [
       60,
       90
@@ -331,11 +331,12 @@
       ],
       "isaretler": [
         {
-          "an": 47.7,
+          "an": 47.0,
           "parca": [],
-          "gecis": 0.8
+          "gecis": 2.0
         }
-      ]
+      ],
+      "db": 3.0
     },
     "ch01_s02": {
       "parca": [],
@@ -354,47 +355,56 @@
         "M07_agit"
       ],
       "vurgu": "deniz_tek_tel",
-      "gecikme": 3
+      "gecikme": 3,
+      "db": -0.5
     },
     "ch01_s03_03": {
       "parca": [
         "atmosfer_sakin"
-      ]
+      ],
+      "db": -3.0
     },
     "ch01_s04": {
       "parca": [
         "M03_divan"
-      ]
+      ],
+      "db": 1.0
     },
     "ch01_s04_07": {
       "parca": [
         "M03_divan"
-      ]
+      ],
+      "db": -3.0
     },
     "ch01_s05": {
       "parca": [
         "M08_selcen"
-      ]
+      ],
+      "db": 3.0
     },
     "ch01_s06": {
       "parca": [
         "M16_demirhan"
-      ]
+      ],
+      "db": -2.5
     },
     "ch01_s07": {
       "parca": [
         "M04_saray_gunleri"
-      ]
+      ],
+      "db": 2.5
     },
     "ch01_s08": {
       "parca": [
         "atmosfer_sakin"
-      ]
+      ],
+      "db": -0.5
     },
     "ch01_s08_03": {
       "parca": [
         "atmosfer_sakin"
-      ]
+      ],
+      "db": -0.5
     },
     "ch01_s09": {
       "parca": [
@@ -408,17 +418,20 @@
           ],
           "gecis": 4
         }
-      ]
+      ],
+      "db": -2.0
     },
     "ch02_s01": {
       "parca": [
         "M10_kardesler"
-      ]
+      ],
+      "db": -0.5
     },
     "ch02_s01_04": {
       "parca": [
         "M10_kardesler"
-      ]
+      ],
+      "db": -0.5
     },
     "ch02_s02": {
       "parca": [],
@@ -440,12 +453,14 @@
           ],
           "gecis": 4
         }
-      ]
+      ],
+      "db": -2.0
     },
     "ch02_s04": {
       "parca": [
         "M09_tas_ve_soz"
-      ]
+      ],
+      "db": -0.5
     },
     "ch02_s05": {
       "parca": [
@@ -466,67 +481,80 @@
           ],
           "gecis": 4
         }
-      ]
+      ],
+      "db": 1.5
     },
     "ch02_s05_04": {
       "parca": [
         "M08_selcen"
-      ]
+      ],
+      "db": 1.5
     },
     "ch02_s06": {
       "parca": [
         "M16_demirhan"
-      ]
+      ],
+      "db": 2.5
     },
     "ch02_s07": {
       "parca": [
         "M03_divan"
-      ]
+      ],
+      "db": -3.0
     },
     "ch02_s08": {
       "parca": [
         "M06_muhursuz_mektup"
-      ]
+      ],
+      "db": -0.5
     },
     "ch03_s01": {
       "parca": [
         "M06_muhursuz_mektup"
-      ]
+      ],
+      "db": -3.0
     },
     "ch03_s02": {
       "parca": [
         "M17_kizil_gecit"
-      ]
+      ],
+      "db": -1.5
     },
     "ch03_s03": {
       "parca": [
         "M05_kandil_isiginda"
-      ]
+      ],
+      "db": 1.0
     },
     "ch03_s04": {
       "parca": [
         "atmosfer_sakin"
-      ]
+      ],
+      "db": 1.5
     },
     "ch03_s05": {
       "parca": [
         "M11_yamac"
-      ]
+      ],
+      "db": -3.0
     },
     "ch03_s05_03": {
       "parca": [
         "M16_demirhan"
-      ]
+      ],
+      "db": -2.0
     },
     "ch03_s06": {
       "parca": [
         "M08_selcen"
-      ]
+      ],
+      "db": 2.5
     },
     "ch03_s06_aciklik": {
       "parca": [
         "M08_selcen"
-      ]
+      ],
+      "db": 2.5
     },
     "ch03_s06_03": {
       "parca": [
@@ -547,17 +575,20 @@
           ],
           "gecis": 4
         }
-      ]
+      ],
+      "db": 3.0
     },
     "ch03_s06_06": {
       "parca": [
         "M09_tas_ve_soz"
-      ]
+      ],
+      "db": 3.0
     },
     "ch03_s07": {
       "parca": [
         "M03_divan"
-      ]
+      ],
+      "db": 0.5
     },
     "ch03_s07_05": {
       "parca": [],
@@ -566,22 +597,26 @@
     "ch03_s07_rota_divan_kilic_ilk_gorusme": {
       "parca": [
         "atmosfer_gergin"
-      ]
+      ],
+      "db": 2.0
     },
     "ch03_s07_rota_divan_baris_gorusme": {
       "parca": [
         "atmosfer_gergin"
-      ]
+      ],
+      "db": 2.0
     },
     "ch03_s07_rota_kilic_baris_gorusme": {
       "parca": [
         "atmosfer_gergin"
-      ]
+      ],
+      "db": 2.0
     },
     "ch03_s07_rota_divan_kilic_gorusme": {
       "parca": [
         "atmosfer_gergin"
-      ]
+      ],
+      "db": 2.0
     },
     "rota_divan": {
       "parca": [],
@@ -598,12 +633,14 @@
     "ch04_s01d": {
       "parca": [
         "M03_divan"
-      ]
+      ],
+      "db": 0.5
     },
     "ch04_s01d_07": {
       "parca": [
         "M03_divan"
-      ]
+      ],
+      "db": -1.0
     },
     "ch04_s02d": {
       "parca": [
@@ -613,22 +650,26 @@
     "ch04_s01k": {
       "parca": [
         "M14_sinir_hazirligi"
-      ]
+      ],
+      "db": 1.0
     },
     "ch04_s02k": {
       "parca": [
         "M14_sinir_hazirligi"
-      ]
+      ],
+      "db": 1.0
     },
     "ch04_s02k_05": {
       "parca": [
         "M07_agit"
-      ]
+      ],
+      "db": -2.0
     },
     "ch04_s01b": {
       "parca": [
         "M15_karasu"
-      ]
+      ],
+      "db": -3.0
     },
     "ch04_s02b": {
       "parca": [
@@ -644,38 +685,45 @@
     "ch04_s03": {
       "parca": [
         "M27_carsi"
-      ]
+      ],
+      "db": 2.5
     },
     "ch04_s03_04": {
       "parca": [
         "M18_senlik"
-      ]
+      ],
+      "db": 2.0
     },
     "ch04_s04": {
       "parca": [
         "M16_demirhan"
-      ]
+      ],
+      "db": 2.5
     },
     "ch04_s05": {
       "parca": [
         "M08_selcen"
-      ]
+      ],
+      "db": -2.5
     },
     "ch04_s06": {
       "parca": [
         "M06_muhursuz_mektup"
-      ]
+      ],
+      "db": 3.0
     },
     "ch04_s07": {
       "parca": [
         "M05_kandil_isiginda"
-      ]
+      ],
+      "db": -2.0
     },
     "ch04_s07_04": {
       "parca": [
         "atmosfer_gergin",
         "nabiz_56"
-      ]
+      ],
+      "db": 1.5
     },
     "ch05_s01": {
       "parca": [
@@ -689,23 +737,27 @@
           ],
           "gecis": 5
         }
-      ]
+      ],
+      "db": 2.0
     },
     "ch05_s02": {
       "parca": [
         "M08_selcen"
-      ]
+      ],
+      "db": 3.0
     },
     "ch05_s02_03": {
       "parca": [
         "M08_selcen"
-      ]
+      ],
+      "db": 3.0
     },
     "ch05_s03": {
       "parca": [
         "atmosfer_karanlik",
         "nabiz_56"
-      ]
+      ],
+      "db": -3.0
     },
     "ch05_s03_04": {
       "parca": []
@@ -722,69 +774,82 @@
           ],
           "gecis": 5
         }
-      ]
+      ],
+      "db": -2.5
     },
     "ch05_s05": {
       "parca": [
         "M11_yamac"
-      ]
+      ],
+      "db": -3.0
     },
     "ch05_s06": {
       "parca": [
         "M13_parcalanan_hanedan"
-      ]
+      ],
+      "db": 3.0
     },
     "ch05_s07": {
       "parca": [
         "M13_parcalanan_hanedan"
-      ]
+      ],
+      "db": 2.5
     },
     "ch05_s08": {
       "parca": [
         "M13_parcalanan_hanedan"
-      ]
+      ],
+      "db": 2.0
     },
     "ch05_s08_guvenlik": {
       "parca": [
         "M13_parcalanan_hanedan"
-      ]
+      ],
+      "db": 3.0
     },
     "ch05_s09": {
       "parca": [
         "M12_safak"
-      ]
+      ],
+      "db": 2.5
     },
     "ch05_s09_03": {
       "parca": [
         "M12_safak"
-      ]
+      ],
+      "db": -0.5
     },
     "ch06_s01": {
       "parca": [
         "M04_saray_gunleri"
-      ]
+      ],
+      "db": 1.5
     },
     "ch06_s02": {
       "parca": [
         "atmosfer_sakin"
-      ]
+      ],
+      "db": 2.5
     },
     "ch06_s03": {
       "parca": [
         "atmosfer_gergin",
         "nabiz_72"
-      ]
+      ],
+      "db": -1.5
     },
     "ch06_s03_03": {
       "parca": [
         "atmosfer_gergin",
         "nabiz_72"
-      ]
+      ],
+      "db": -2.5
     },
     "ch06_s04": {
       "parca": [
         "M07_agit"
-      ]
+      ],
+      "db": 2.5
     },
     "ch06_s05": {
       "parca": [
@@ -796,27 +861,31 @@
           "parca": [
             "M11_yamac"
           ],
-          "gecis": 1.5
+          "gecis": 2.0
         }
-      ]
+      ],
+      "db": -0.5
     },
     "ch06_s06": {
       "parca": [
         "M03_divan",
         "nabiz_56"
-      ]
+      ],
+      "db": -3.0
     },
     "ch06_s06_04": {
       "parca": [
         "M03_divan",
         "nabiz_56"
-      ]
+      ],
+      "db": -3.0
     },
     "ch06_s06_son_meclis": {
       "parca": [
         "M03_divan",
         "nabiz_56"
-      ]
+      ],
+      "db": 0.5
     },
     "ch06_s06_devir_gonullu": {
       "parca": [
@@ -835,97 +904,121 @@
         "M21_altin_cag"
       ],
       "vurgu": "muhur",
-      "gecikme": 4
+      "gecikme": 4,
+      "db": 2.0
     },
     "ch06_s07b": {
       "parca": [
         "M22_demir_taht"
       ],
       "vurgu": "muhur",
-      "gecikme": 4
+      "gecikme": 4,
+      "isaretler": [
+        {
+          "an": 27.8,
+          "parca": [],
+          "gecis": 1.5
+        }
+      ],
+      "db": -1.0
     },
     "ch06_s07c": {
       "parca": [
         "M26_acik_yol"
       ],
       "vurgu": "muhur",
-      "gecikme": 4
+      "gecikme": 4,
+      "db": -1.5
     },
     "ch06_s07d": {
       "parca": [
         "M23_kirik_tac"
       ],
       "vurgu": "muhur",
-      "gecikme": 4
+      "gecikme": 4,
+      "db": -2.0
     },
     "ch06_s07e": {
       "parca": [
         "M24_son_han"
       ],
       "vurgu": "muhur",
-      "gecikme": 4
+      "gecikme": 4,
+      "db": 1.0
     },
     "ch06_s07f": {
       "parca": [
         "M25_sessiz_veda"
       ],
       "vurgu": "muhur",
-      "gecikme": 4
+      "gecikme": 4,
+      "db": -2.5
     },
     "ch06_s08": {
       "parca": [
         "M12_safak"
-      ]
+      ],
+      "db": -1.5
     },
     "ch06_s09": {
       "parca": [
         "M08_selcen"
-      ]
+      ],
+      "db": 3.0
     },
     "ch06_s09_evlilik": {
       "parca": [
         "M08_selcen"
-      ]
+      ],
+      "db": 3.0
     },
     "ch06_s09_03": {
       "parca": [
         "M09_tas_ve_soz"
-      ]
+      ],
+      "db": 3.0
     },
     "ch06_s09_ahu": {
       "parca": [
         "M09_tas_ve_soz"
-      ]
+      ],
+      "db": 3.0
     },
     "ch06_s09g1": {
       "parca": [
         "M08_selcen"
-      ]
+      ],
+      "db": 2.0
     },
     "ch06_s09g2": {
       "parca": [
         "M08_selcen"
-      ]
+      ],
+      "db": -2.5
     },
     "ch06_s09g3": {
       "parca": [
         "M28_yalniz_bir_sabah"
-      ]
+      ],
+      "db": -0.5
     },
     "ch06_s09g4": {
       "parca": [
         "M08_selcen"
-      ]
+      ],
+      "db": 2.0
     },
     "ch06_s09g5": {
       "parca": [
         "M09_tas_ve_soz"
-      ]
+      ],
+      "db": -1.0
     },
     "ch06_s09g6": {
       "parca": [
         "M09_tas_ve_soz"
-      ]
+      ],
+      "db": 3.0
     },
     "ch06_s10": {
       "parca": [
@@ -933,7 +1026,8 @@
       ],
       "ardindan": [
         "M02_ulu_cinar"
-      ]
+      ],
+      "db": 3.0
     }
   }
 }

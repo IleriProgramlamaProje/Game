@@ -158,16 +158,18 @@ Kart, sonuç, mekân gezisi ve klasik oyun ekranları aynı sahne görünümün�
 
 ## Ses ayarları
 
-Ayarlar ekranında ve oyun içi duraklatma menüsünde her ses türünün kendi kaydırıcısı var. Genel ses ana kanalı ölçekler. Müzik, ortam, efekt ve yazı kendi kanallarında çalar ve bu kanallar ana kanala akar. Rüzgâr ortam kanalında çalar: kaydırıcısı yalnız `ruzgar_` ile başlayan katmanların hedef düzeyine kazanç ekler (`HikayeAcilisSinematigi.DurumHedefleri`). Böylece hatıra süzgecinden de geçer ve ortam kaydırıcısıyla birlikte ölçeklenir. Düzeyler `user://ayarlar.cfg` dosyasına kaydedilir. Kaydırıcı oynatılınca o türden kısa bir örnek çalar. Sıfıra çekilen tür tamamen susar, diğerleri etkilenmez. Rüzgâr örneği kaydırıcı oynadıkça yeni düzeyle sürer, bırakılınca susar. Geniş yatay ekranda kaydırıcılar ve hikâyesiz mod düğmeleri iki sütuna dizilir, ayarlar ekranı kaydırmadan sığar; telefonda tek sütundur.
+Ayarlar ekranında ve oyun içi duraklatma menüsünde her ses türünün kendi kaydırıcısı var. Genel ses ana kanalı ölçekler. Müzik, ortam, efekt ve yazı kendi kanallarında çalar ve bu kanallar ana kanala akar. Rüzgâr ortam kanalında çalar: kaydırıcısı yalnız `ruzgar_` ile başlayan katmanların hedef düzeyine kazanç ekler (`HikayeAcilisSinematigi.DurumHedefleri`). Böylece hatıra süzgecinden de geçer ve ortam kaydırıcısıyla birlikte ölçeklenir. Düzeyler `user://ayarlar.cfg` dosyasına kaydedilir. Kaydırıcı oynatılınca o türden kısa bir örnek çalar; müzik o anda zaten duyuluyorsa müzik kaydırıcısı ayrı örnek çalmaz, çalan müzik yeni düzeyle sürer. Sıfıra çekilen tür tamamen susar, diğerleri etkilenmez. Rüzgâr örneği kaydırıcı oynadıkça yeni düzeyle sürer, bırakılınca susar. Geniş yatay ekranda kaydırıcılar ve hikâyesiz mod düğmeleri iki sütuna dizilir, ayarlar ekranı kaydırmadan sığar; telefonda tek sütundur.
 
 | Kaydırıcı | Kanal | Kapsadığı sesler | Örnek | Kayıt anahtarı | Varsayılan |
 | --- | --- | --- | --- | --- | --- |
-| Genel ses | `Master` | Hepsi | `kopuz_1` | `ses` | %70 |
+| Genel ses | `Master` | Hepsi | `kopuz_1` | `ses` | %85 |
 | Müzik | `Muzik` | Menü, sinematik ve kart ekranı müzikleri, bölüm açılışları ve vurgular. Kanalın üstünde hatıra süzgeci durur. Ayrıntı: [müzik planı](muzik_plani.md#oyundaki-müzik-sistemi). | `ozan_soran` | `ses_muzik` | %100 |
 | Ortam sesleri | `Ortam` | Sinematik ve kart ekranı katmanları, seyrek olaylar. Sinematiğin `HikayeOrtam` kanalı (hatıra süzgeci) buraya akar. | `kus_karatavuk_1` | `ses_ortam` | %100 |
 | Rüzgâr | `Ortam` (katman kazancı) | `ruzgar_hafif`, `ruzgar_sert`, `ruzgar_ic`; sıfırda bu katmanlar hiç çalmaz | `ruzgar_sert` katmanından 2,5 sn | `ses_ruzgar` | %100 |
 | Sahne efektleri | `Efekt` | Çekim planındaki işaret sesleri (kapı, nal, yüzük, kılıç…) ve demo taht sesi | `kapi_1` | `ses_efekt` | %100 |
 | Yazı sesi | `Yazi` | Sinematik altyazılarının daktilo tıkırtısı | `yazi_1` | `ses_yazi` | %100 |
+
+Kaydırıcının kazancı düzeyin karesidir (`OyunAyarlari.KazancDb`): %70 yaklaşık −6 dB, %50 −12 dB, %25 −24 dB, %10 −40 dB. Kulak yüksekliği logaritmik duyduğu için kaydırıcının her yeri işe yarar; düz ölçekte %50 yalnız −6 dB'ye denk gelip kaydırıcının yarısı neredeyse hiç fark yaratmıyordu. Eski ölçekle kaydedilmiş ayarlar ilk açılışta aynı sesi verecek düzeye çevrilir (`olcek` anahtarı). Ana kanalın sonunda −0,5 dB tavanlı bir sınırlayıcı durur, müzik kanalında da efektlere yer açan yumuşak bir kısıcı vardır; ikisinin ayrıntısı [müzik planında](muzik_plani.md#oyundaki-müzik-sistemi).
 
 Kanalları `OyunAyarlari.KanallariKur()` ana kanalın hemen arkasına kurar. Ses çalan her oynatıcı kanalını `OyunAyarlari.KanaliKur(tür)` ile alır. Menü testi her kaydırıcının yalnız kendi kanalını, rüzgâr kaydırıcısının yalnız rüzgâr katmanlarını değiştirdiğini ve kaydedildiğini, hikâye testleri de kart ve sinematik seslerinin doğru kanallarda çaldığını doğrular.
 

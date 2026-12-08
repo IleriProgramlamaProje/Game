@@ -491,6 +491,9 @@ def uret(ad: str) -> tuple[np.ndarray, dict]:
         x = yumusak_sinir(rms_ayarla(x[:, :ornek(dongu)], hedef), .85)
     else:
         x = sessizligi_kirp(tepe_ayarla(x, hedef), -62, .25)
+        # Tek seferlik parça sıfırdan açılsın: vuruşla başlayan vurgu bile tık sesi çıkarmasın.
+        n = ornek(.008)
+        x[:, :n] *= .5 - .5 * np.cos(np.linspace(0, np.pi, n))
     return x, olcum(x, bool(dongu))
 
 

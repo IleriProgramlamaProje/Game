@@ -29,3 +29,6 @@ araclar/ses/kayitlar/
 
 # Suno'dan indirilen ham müzik dosyaları (oyuna hazırlanmış halleri game/Assets/muzik/suno altında)
 muzik_ham/
+
+# Müzik dengesi için Godot'tan alınan sahne sahne ortam dökümü (yerel, yeniden üretilir)
+araclar/ses/ortam_dokumu.json

@@ -65,6 +65,9 @@ public partial class HikayeAcilisSinematigi
     internal int CalanOlaySayisi { get; private set; }
     internal string GorunenDekor => _gorunenDekor ?? _bolumPlani?.Dekorlar.FirstOrDefault(d => !DekorOlmayanlar.Contains(d))
         ?? (KurulusSahnesi ? "vadi" : "oda");
+    /// <summary>Çekim planının ortam sesi veren dekorları; müzik dengesi dökümü (Testler/OrtamDokumu.cs) kullanır.</summary>
+    internal IEnumerable<string> OrtamDekorlari =>
+        (_bolumPlani?.Dekorlar ?? [GorunenDekor]).Where(d => d != null && !DekorOlmayanlar.Contains(d));
     internal IReadOnlyDictionary<string, float> EtkinOrtamKatmanlari =>
         _ortamKatmanlari.Where(k => k.Value.Kazanc > 0).ToDictionary(k => k.Key, k => k.Value.Kazanc);
     internal IEnumerable<AudioStreamPlayer> SesOynaticilari =>
