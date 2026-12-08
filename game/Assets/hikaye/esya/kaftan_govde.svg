@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="264" viewBox="0 0 120 132">
+  <!-- Orhan Han'ın eski kışlık kaftanı (soluk lacivert), önden: kürk yaka, kordon düğmeler, kuşak, yıpranmış astar ve sağ etekte sökük. -->
+  <defs>
+    <linearGradient id="kumas" x2="1" y2="0">
+      <stop offset="0" stop-color="#252e44"/>
+      <stop offset=".35" stop-color="#3b4a6a"/>
+      <stop offset=".65" stop-color="#34425f"/>
+      <stop offset="1" stop-color="#212839"/>
+    </linearGradient>
+    <linearGradient id="kurk" x2="0" y2="1">
+      <stop offset="0" stop-color="#8f6a4c"/>
+      <stop offset="1" stop-color="#5e4331"/>
+    </linearGradient>
+  </defs>
+  <!-- arka etek ve astar (önün açıklığından görünür) -->
+  <path d="M18 40 L10 124 Q60 131 110 124 L102 40 Z" fill="#c2ab86"/>
+  <path d="M40 80 L46 124 M78 82 L74 124" stroke="#a48d6b" stroke-width="1.2" fill="none" opacity=".7"/>
+  <!-- sol ön kanat -->
+  <path d="M22 12 Q38 7 50 9 L61 38 L64 127 Q34 128 8 123 L16 40 Z" fill="url(#kumas)"/>
+  <!-- sağ ön kanat (astarı katlanmış etek köşesiyle) -->
+  <path d="M98 12 Q82 7 70 9 L61 38 L64 127 Q90 127 112 123 L104 40 Z" fill="#2e3954"/>
+  <path d="M86 127 Q100 126 112 123 L108 104 Q96 112 86 127 Z" fill="#c9b18a"/>
+  <path d="M90 122 Q99 116 107 108" stroke="#a88e68" stroke-width="1" fill="none"/>
+  <!-- kumaş kıvrımları -->
+  <path d="M30 46 Q27 86 24 120 M46 50 Q46 90 48 124 M84 48 Q86 84 88 118" stroke="#151b2a" stroke-width="1.6" fill="none" opacity=".45"/>
+  <path d="M36 48 Q34 84 33 118" stroke="#5a6c92" stroke-width="1.2" fill="none" opacity=".55"/>
+  <!-- ön açıklık altın şeridi -->
+  <path d="M61 38 L64 127" stroke="#c3a680" stroke-width="4" fill="none"/>
+  <path d="M61 38 L64 127" stroke="#e2cba0" stroke-width="1.2" fill="none"/>
+  <!-- etek ucu şeridi -->
+  <path d="M8 123 Q34 128 64 127 Q90 127 112 123" stroke="#c3a680" stroke-width="3" fill="none"/>
+  <!-- kordon düğmeler -->
+  <g stroke="#d8bf8c" stroke-width="2.2" stroke-linecap="round" fill="none">
+    <path d="M53 46 H70"/><path d="M53 55 H70"/><path d="M54 64 H71"/>
+  </g>
+  <g fill="#e9d6a8"><circle cx="61.4" cy="46" r="2"/><circle cx="61.6" cy="55" r="2"/><circle cx="62" cy="64" r="2"/></g>
+  <!-- kuşak -->
+  <path d="M15 70 Q60 76 105 70 L106 80 Q60 86 14 80 Z" fill="#a0533d"/>
+  <path d="M15 72 Q60 78 105 72" stroke="#c87a52" stroke-width="1.2" fill="none"/>
+  <path d="M40 80 L37 96 M44 81 L42 97 M48 82 L47 96" stroke="#a0533d" stroke-width="2" stroke-linecap="round"/>
+  <!-- kürk yaka -->
+  <path d="M20 13 Q34 4 50 8 L61 38 L54 44 Q46 26 36 18 Q28 16 22 20 Z" fill="url(#kurk)"/>
+  <path d="M100 13 Q86 4 70 8 L61 38 L68 44 Q74 26 84 18 Q92 16 98 20 Z" fill="url(#kurk)"/>
+  <g stroke="#b08a65" stroke-width="1" fill="none" stroke-linecap="round" opacity=".8">
+    <path d="M27 12 l-2 4 M35 10 l-1 4 M43 12 l0 4 M50 18 l2 3 M55 28 l2 3"/>
+    <path d="M93 12 l2 4 M85 10 l1 4 M77 12 l0 4 M70 18 l-2 3 M65 28 l-2 3"/>
+  </g>
+  <!-- omuzlarda yıpranma -->
+  <path d="M24 22 Q30 20 34 24" stroke="#6d7fa3" stroke-width="2" fill="none" opacity=".6"/>
+  <!-- sökük: sağ etekte açılmış dikiş ve sarkan iplik -->
+  <path d="M90 100 l3 -3 l3 3 l3 -3 l3 3 l-1 5 l-3 -2 l-3 3 l-3 -2 l-2 2 z" fill="#d5bd94"/>
+  <path d="M98 105 q4 6 0 10 q-3 3 1 6" stroke="#e8c79d" stroke-width="1.1" fill="none"/>
+  <!-- dış hat: zeminden ayrılsın -->
+  <path d="M22 12 Q38 7 50 9 L61 38 L70 9 Q82 7 98 12 L104 40 L112 123 Q90 127 64 127 Q34 128 8 123 L16 40 Z" fill="none" stroke="#0f1420" stroke-width="1.4" opacity=".55"/>
+</svg>

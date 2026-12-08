@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="60" viewBox="0 0 44 30">
+  <!-- Demirin örsü: boynuzlu örs, kütük üstünde. Örsün yüzü en üstte. -->
+  <path d="M12 30l2-14h16l2 14z" fill="#5a4030"/><path d="M14 22h16M13 27h18" stroke="#7a5a40" stroke-width="1"/>
+  <path d="M16 16h12l-2-4h-8z" fill="#2e3036"/>
+  <path d="M0 0q10-1 14 3h28v6H14q-6 1-14-9z" fill="#3a3d44"/>
+  <path d="M14 1.4h28" stroke="#a8aeb6" stroke-width="1.4"/>
+  <path d="M18 9h20l-2 3H20z" fill="#30323a"/>
+</svg>

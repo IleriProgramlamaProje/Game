@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="80" viewBox="0 0 64 40">
+  <!-- Kaftanın sağ kolu; omuz dikişi sol üstte (4, 6). Sol kol bunun aynasıdır. -->
+  <defs>
+    <linearGradient id="kol" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b4a6a"/>
+      <stop offset="1" stop-color="#28314a"/>
+    </linearGradient>
+  </defs>
+  <path d="M2 2 Q22 -1 40 10 Q52 17 58 27 L50 35 Q42 26 30 22 Q16 20 3 22 Z" fill="url(#kol)"/>
+  <path d="M10 8 Q26 8 40 18" stroke="#151b2a" stroke-width="1.4" fill="none" opacity=".45"/>
+  <!-- manşet -->
+  <path d="M58 27 L50 35 L54 39 L62 31 Z" fill="#c3a680"/>
+  <path d="M52 35 L60 28" stroke="#e2cba0" stroke-width="1" fill="none"/>
+  <!-- dirsekte yıpranma -->
+  <path d="M30 14 q4 2 6 6" stroke="#6d7fa3" stroke-width="1.8" fill="none" opacity=".6"/>
+  <path d="M2 2 Q22 -1 40 10 Q52 17 58 27 L62 31 L54 39 L50 35 Q42 26 30 22 Q16 20 3 22 Z" fill="none" stroke="#0f1420" stroke-width="1.2" opacity=".55"/>
+</svg>

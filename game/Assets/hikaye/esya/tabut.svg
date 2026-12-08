@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="132" viewBox="0 0 160 66">
+  <!-- Orhan Han'ın tabutu, yandan: ceviz gövde, üstünde altın çınar işlemeli koyu yas örtüsü, baş ucunda börkü. -->
+  <defs>
+    <linearGradient id="ortu" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c3540"/>
+      <stop offset="1" stop-color="#171d25"/>
+    </linearGradient>
+    <linearGradient id="ceviz" x2="0" y2="1">
+      <stop offset="0" stop-color="#6a4532"/>
+      <stop offset="1" stop-color="#3e281f"/>
+    </linearGradient>
+  </defs>
+  <!-- ahşap gövde: örtünün altından görünen alt kasa -->
+  <path d="M8 46 H152 L147 64 H13 Z" fill="url(#ceviz)"/>
+  <path d="M10 52 H150 M12 58 H148" stroke="#2a1a14" stroke-width="1" opacity=".6"/>
+  <path d="M8 46 H152" stroke="#a07552" stroke-width="1.4"/>
+  <circle cx="22" cy="55" r="2" fill="#b58c52"/><circle cx="138" cy="55" r="2" fill="#b58c52"/>
+  <!-- yas örtüsü: tümsek üst, yanlara dökülen kıvrımlar -->
+  <path d="M6 48 Q4 30 18 22 Q80 12 142 22 Q156 30 154 48 Q146 46 138 50 Q128 45 118 50 Q106 45 94 50 Q80 45 66 50 Q54 45 42 50 Q30 45 20 50 Q12 46 6 48 Z" fill="url(#ortu)"/>
+  <path d="M30 22 Q28 36 30 47 M60 18 Q58 34 60 47 M100 18 Q102 34 100 47 M130 22 Q132 36 130 47" stroke="#0e1218" stroke-width="1.6" fill="none" opacity=".6"/>
+  <path d="M18 24 Q80 14 142 24" stroke="#4a5866" stroke-width="1.4" fill="none" opacity=".7"/>
+  <!-- altın kenar şeridi ve saçak -->
+  <path d="M6 46 Q12 44 20 48 Q30 43 42 48 Q54 43 66 48 Q80 43 94 48 Q106 43 118 48 Q128 43 138 48 Q146 44 154 46" stroke="#b8954f" stroke-width="2.4" fill="none"/>
+  <g stroke="#b8954f" stroke-width="1" stroke-linecap="round">
+    <path d="M12 47v3 M24 48v3 M36 47v3 M48 47v3 M60 47v3 M72 47v3 M84 47v3 M96 47v3 M108 47v3 M120 47v3 M132 47v3 M144 47v3"/>
+  </g>
+  <!-- ortada altın iplikle işlenmiş çınar: Akçay hanedanının işareti -->
+  <g transform="translate(80 33)" fill="#c8a35a">
+    <path d="M-1 8 L-1 1 Q-6 -1 -9 2 Q-8 -4 -3 -3 Q-6 -8 -1 -9 Q0 -12 1 -9 Q6 -8 3 -3 Q8 -4 9 2 Q6 -1 1 1 L1 8 Z"/>
+    <path d="M-5 8 H5" stroke="#c8a35a" stroke-width="1.2"/>
+  </g>
+  <!-- baş ucunda Han'ın börkü -->
+  <path d="M14 22 Q14 10 24 8 Q34 10 34 22 Z" fill="#5a3f2e"/>
+  <path d="M12 22 Q24 18 36 22 L35 25 Q24 21 13 25 Z" fill="#8a6446"/>
+  <circle cx="24" cy="12" r="2.2" fill="#d4af61"/>
+  <path d="M24 10 V4" stroke="#d4af61" stroke-width="1.4"/>
+  <!-- dış hat -->
+  <path d="M6 48 Q4 30 18 22 Q80 12 142 22 Q156 30 154 48 L147 64 H13 Z" fill="none" stroke="#0b0e12" stroke-width="1.2" opacity=".6"/>
+</svg>

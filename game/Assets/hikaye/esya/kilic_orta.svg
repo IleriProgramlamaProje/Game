@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="96" viewBox="0 0 36 48">
+  <!-- Kılıcın orta parçası: iki ucu da kırık, oluklu ağız. -->
+  <path d="M13 4 l1.6 2.4 l1.5 -2.6 l1.8 2.5 l1.6 -2.8 l2 2.4 l1.5 -2 l-.5 38 l-1.7 2.2 l-1.6 -2.6 l-1.8 2.8 l-1.7 -2.4 l-1.6 2.5 l-1.4 -2.2 z" fill="#d6d7cf"/>
+  <path d="M18 6 V42" stroke="#a8aaa4" stroke-width="1.6"/>
+  <path d="M14.2 7 V41" stroke="#f4f4ee" stroke-width=".8"/>
+  <path d="M13 4 l1.6 2.4 l1.5 -2.6 l1.8 2.5 l1.6 -2.8 l2 2.4 l1.5 -2 l-.5 38 l-1.7 2.2 l-1.6 -2.6 l-1.8 2.8 l-1.7 -2.4 l-1.6 2.5 l-1.4 -2.2 z" fill="none" stroke="#45484a" stroke-width=".8"/>
+</svg>

@@ -189,6 +189,8 @@ Normal hikâye testine `-- --bes-alti-cekim` eklendiğinde oyun V.01’e önceki
 | Düzenlenecek şey | Kaynak |
 | --- | --- |
 | Mekân çizimi, ışık, arka plan veya nesne | [ortamlar.html](../araclar/sinematik/ortamlar.html) |
+| Sahne içi eşyalar (masa, kase, kandil, mektup, yüzük…) | [eşya SVG'leri](../game/Assets/hikaye/esya/), yöntem için [görsel yenileme](gorsel_yenileme.md) |
+| Dekor ışığı, karakter tonu ve temas gölgeleri | [HikayeSahneIsigi.cs](../game/Betikler/Hikaye/HikayeSahneIsigi.cs) |
 | HTML içindeki `data-layer` işaretli SVG’lerin aktarımı | [ortamlari_aktar.py](../araclar/sinematik/ortamlari_aktar.py) |
 | Ortam döngüleri, olay ve işaret sesleri, sahne başına ses listesi | [ortam_sesleri_uret.py](../araclar/ses/ortam_sesleri_uret.py), [kayit.py](../araclar/ses/kayit.py) (CC0 kayıtlar), [ses tasarımı](ses_tasarimi.md) |
 | Mekân, vakit, hava ve sahne işaretlerinin ses tarifleri | [ortam_sesleri.json](../game/Veri/ortam_sesleri.json) |

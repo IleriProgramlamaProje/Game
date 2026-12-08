@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="32" viewBox="0 0 28 16">
+  <!-- Selim'in getirdiği yüzük kutusu: ceviz, pirinç köşelikler ve kilit. -->
+  <path d="M1 6h26v10H1z" fill="#5a3426"/>
+  <path d="M1 6 Q14 0 27 6 Z" fill="#6e4030"/>
+  <path d="M1 6h26" stroke="#d5a65c" stroke-width="1.4"/>
+  <path d="M1 15.4h26" stroke="#3a2018" stroke-width="1.2"/>
+  <g fill="#d5a65c"><path d="M1 6h3v3H1zM24 6h3v3h-3zM1 13h3v3H1zM24 13h3v3h-3z"/><rect x="12" y="5.4" width="4" height="5" rx="1"/></g>
+  <path d="M6 11 q8 -2 16 0" stroke="#8a5a40" stroke-width=".8" fill="none"/>
+</svg>

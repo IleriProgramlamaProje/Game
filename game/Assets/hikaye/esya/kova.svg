@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="52" viewBox="0 0 22 26">
+  <!-- Ahşap su kovası: çember kuşaklı, kulplu, ağzında su. -->
+  <path d="M3 3 Q11 -4 19 3" stroke="#3b3a38" stroke-width="1.2" fill="none"/>
+  <path d="M2 6 h18 l-2 18 h-14 z" fill="#7a5638"/>
+  <path d="M6 6 V24 M11 6 V24 M16 6 V24" stroke="#5c3f28" stroke-width=".9"/>
+  <path d="M2.4 10 h17.2 M3.4 20 h15.2" stroke="#4a4d52" stroke-width="1.8"/>
+  <ellipse cx="11" cy="6" rx="9" ry="2" fill="#8fb3b6"/>
+  <path d="M2 6 h18 l-2 18 h-14 z" fill="none" stroke="#2a1c12" stroke-width=".8"/>
+</svg>

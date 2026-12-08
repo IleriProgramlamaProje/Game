@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="100" viewBox="0 0 240 50">
+  <!-- Masanın ön kuşağı: çerçeveli pano. Masanın boyuna göre gerilir. -->
+  <defs><linearGradient id="k" x2="0" y2="1"><stop stop-color="#5a4038"/><stop offset="1" stop-color="#3f2b25"/></linearGradient></defs>
+  <rect width="240" height="50" fill="url(#k)"/>
+  <rect width="240" height="3" fill="#2e1f1b"/>
+  <rect x="8" y="8" width="224" height="34" fill="none" stroke="#6f5244" stroke-width="1.6"/>
+  <rect x="11" y="11" width="218" height="28" fill="none" stroke="#2f201b" stroke-width="1"/>
+  <rect y="46" width="240" height="4" fill="#2e1f1b"/>
+</svg>

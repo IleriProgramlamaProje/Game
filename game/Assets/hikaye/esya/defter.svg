@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="44" viewBox="0 0 36 22">
+  <!-- Elif'in açık defteri: deri cilt, iki sayfa, ayraç. -->
+  <path d="M0 3 Q9 1 18 4 Q27 1 36 3 V21 Q27 19 18 22 Q9 19 0 21 Z" fill="#6a3a2c"/>
+  <path d="M2 2 Q9 0 18 3 V20 Q9 17.6 2 19.4 Z" fill="#eadcbc"/>
+  <path d="M34 2 Q27 0 18 3 V20 Q27 17.6 34 19.4 Z" fill="#e2d2ae"/>
+  <path d="M18 3V20" stroke="#8a6a4a" stroke-width=".8"/>
+  <g stroke="#6e5240" stroke-width=".6" opacity=".8"><path d="M4 6h11M4 9h12M4 12h10M4 15h11M21 6h11M21 9h9M21 12h11"/></g>
+  <path d="M26 2 v9 l1.4 -1.4 l1.4 1.4 v-9" fill="#a33a30"/>
+</svg>

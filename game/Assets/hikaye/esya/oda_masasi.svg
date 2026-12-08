@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="692" height="352" viewBox="90 480 346 176">
+  <!-- I.02 yazı masası: dekordaki masanın aynısı, karakterlerin önüne çizilir. Dünya koordinatlarında (90,480)'den başlar. -->
+
+  <path d="M157 484H372L430 529H96Z" fill="#7a5538"/>
+  <path d="M164 488H366L418 526H108Z" fill="#86603f"/>
+  <path d="M120 520q80-6 150-2t140 0M150 500q70-4 130 0t110-2" stroke="#6a4630" stroke-width="1.2" fill="none" opacity=".7"/>
+  <path d="M157 484H372L430 529H96Z" fill="none" stroke="#b08a5e" stroke-width="1.6"/>
+  <path d="M96 529H430L424 546H102Z" fill="#4e3427"/>
+  <path d="M110 533H416" stroke="#9a7450" stroke-width="1.4"/>
+  <g fill="#b08a5e"><path d="M210 537l6-3 6 3-6 3zM258 537l6-3 6 3-6 3zM306 537l6-3 6 3-6 3z"/></g>
+  <path d="M117 546h30l-6 94q-1 10-9 12-8-2-9-12zM380 546h30l-6 94q-1 10-9 12-8-2-9-12z" fill="#43291f"/>
+  <path d="M122 560h20M385 560h20" stroke="#9a7450" stroke-width="2"/>
+  <!-- kâğıt, kalem kutusu, divit, mum tabağı -->
+  <path d="M211 494L272 493L280 516L203 517Z" fill="#e6d6b4"/>
+  <path d="M215 500h48M212 505h52M210 510h34" stroke="#7f624d" stroke-width="1.3"/>
+  <path d="M154 508l36-2 2 7-36 2z" fill="#5a3b28" stroke="#c49a5e" stroke-width="1"/>
+  <path d="M158 509h26" stroke="#c49a5e" stroke-width="1"/>
+  <ellipse cx="300" cy="508" rx="8" ry="3.5" fill="#2a2426"/><path d="M293 508v-6h14v6" fill="#3a3236"/><ellipse cx="300" cy="502" rx="7" ry="2.6" fill="#141012"/>
+  <path d="M284 512L306 486" stroke="#e8dcc6" stroke-width="2"/><path d="M302 490l7-7-2 9z" fill="#e8dcc6"/>
+  <ellipse cx="174" cy="500" rx="11" ry="3.6" fill="#b48a4c" stroke="#6e5326" stroke-width="1"/>
+
+</svg>

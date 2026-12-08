@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="52" viewBox="0 0 44 26">
+  <!-- Çiçek'in sepeti: somunlar, elma ve armut; hasır örgü. -->
+  <ellipse cx="14" cy="6" rx="9" ry="5" fill="#c08a4a"/><ellipse cx="14" cy="5" rx="6" ry="2.4" fill="#e0b06a"/>
+  <ellipse cx="29" cy="5" rx="9" ry="5" fill="#b8803e"/><path d="M23 4q6-3 12 0" stroke="#e8c080" stroke-width="1" fill="none"/>
+  <circle cx="38" cy="8" r="3.4" fill="#c0452e"/><circle cx="7" cy="9" r="3" fill="#8aa040"/>
+  <path d="M2 8h40l-4 18H6z" fill="#9a6a38"/>
+  <g stroke="#6e4a24" stroke-width="1"><path d="M3 12h38M4 17h36M5 22h34"/></g>
+  <g stroke="#c4925a" stroke-width=".8"><path d="M10 8l1 18M18 8v18M26 8v18M34 8l-1 18"/></g>
+  <path d="M2 8h40" stroke="#c4925a" stroke-width="2"/>
+</svg>

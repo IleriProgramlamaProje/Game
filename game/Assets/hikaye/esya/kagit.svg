@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 60 40">
+  <!-- Yazılı kâğıt: kenarı sararmış kâğıt, köşesi kıvrık. Satırları kod çizer. -->
+  <path d="M5 0 L60 3 L56 40 L0 38 Z" fill="#dcc59a"/>
+  <path d="M5 0 L60 3 L56 40 L0 38 Z" fill="none" stroke="#9c8055" stroke-width=".8"/>
+  <path d="M2 30 L57 32" stroke="#c4aa7c" stroke-width=".7"/>
+  <path d="M5 0 L60 3 L59 9 Q50 6 40 7 L5 4 Z" fill="#e9d8b4" opacity=".6"/>
+  <path d="M52 40 L56 40 L57 33 Q53 35 52 40 Z" fill="#b89a6a"/>
+</svg>

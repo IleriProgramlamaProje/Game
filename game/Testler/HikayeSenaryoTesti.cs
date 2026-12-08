@@ -939,8 +939,15 @@ public partial class HikayeTesti
                     if (DisplayServer.GetName() != "headless" && ekran.GetNode<SahneGorunumu>("%Gorunum").Yuruyor)
                         await ToSignal(GetTree().CreateTimer(.75), SceneTreeTimer.SignalName.Timeout);
                     await GoruntuKaydet(bolumBir.Dugum.KartId);
+                    string kartId = bolumBir.Dugum.KartId;
                     diyalog.KlavyeyleYonel(KartTarafi.Sol);
                     Kosul(diyalog.KlavyeyleOnayla() == KartTarafi.Sol, $"{dugum} kartı oyuncu girişini kabul etmeli.");
+                    // Kart uçarken altında kalan sahne (karakterlerin bastığı zemin) görünür.
+                    if (DisplayServer.GetName() != "headless")
+                    {
+                        await ToSignal(GetTree().CreateTimer(.1), SceneTreeTimer.SignalName.Timeout);
+                        await GoruntuKaydet($"{kartId}-ucus");
+                    }
                     await ToSignal(GetTree().CreateTimer(.25), SceneTreeTimer.SignalName.Timeout);
                     await Bekle();
                 }

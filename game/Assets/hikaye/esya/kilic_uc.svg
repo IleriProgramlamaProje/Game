@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="96" viewBox="0 0 36 48">
+  <!-- Kılıcın sivri ucu: üstü kırık, aşağı incelir. -->
+  <path d="M13.2 4 l1.6 2.6 l1.6 -2.7 l1.8 2.6 l1.7 -2.8 l1.8 2.5 l1.4 -2.2 l-.6 26 Q20 40 18 46 Q16 40 13.6 30 Z" fill="#d6d7cf"/>
+  <path d="M18 6 V36" stroke="#a8aaa4" stroke-width="1.6"/>
+  <path d="M14.3 7 V30" stroke="#f4f4ee" stroke-width=".8"/>
+  <path d="M13.2 4 l1.6 2.6 l1.6 -2.7 l1.8 2.6 l1.7 -2.8 l1.8 2.5 l1.4 -2.2 l-.6 26 Q20 40 18 46 Q16 40 13.6 30 Z" fill="none" stroke="#45484a" stroke-width=".8"/>
+</svg>

@@ -137,15 +137,9 @@ public partial class HikayeAcilisSinematigi
         return new(selcen, disKol, icKol);
     }
 
+    /// <summary>Mühürlü mektup: katlanmış kâğıt ve kırmızı balmumu mühür; merkezi çevresinde eğik tutulur.</summary>
     private void MektubuCiz(Vector2 merkez, float egim)
-    {
-        Vector2 Yer(float x, float y) => merkez + new Vector2(x, y).Rotated(egim);
-        Cokgen(new Color("9d7956"), Yer(-19, -12), Yer(18, -12), Yer(20, 12), Yer(-17, 13));
-        Cokgen(new Color("dac7a1"), Yer(-18, -11), Yer(17, -11), Yer(19, 11), Yer(-16, 12));
-        DrawPolyline([Yer(-18, -11), Yer(0, 2), Yer(17, -11)], new Color("a48660"), 1.2f, true);
-        DrawCircle(Yer(0, 2), 3.05f, new Color("964a48"), true, -1, true);
-        DrawCircle(Yer(0, 2), 1.25f, new Color("ad6558"), true, -1, true);
-    }
+        => EsyaAlanda("mektup", new Rect2(merkez - new Vector2(23, 15), new Vector2(46, 31)), EsyaTonu, egim, merkez);
 
     private static KolProvaKaresi YamacKaresi(float an)
     {

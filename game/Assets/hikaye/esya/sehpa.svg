@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="168" viewBox="0 0 140 84">
+  <!-- Ceviz sehpa, hafif üstten: görünen tabla, oymalı kuşak ve tornalanmış ayaklar. -->
+  <defs>
+    <linearGradient id="tabla" x2="0" y2="1">
+      <stop offset="0" stop-color="#8d6a52"/>
+      <stop offset="1" stop-color="#a27c5e"/>
+    </linearGradient>
+    <linearGradient id="kusak" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d4033"/>
+      <stop offset="1" stop-color="#46302a"/>
+    </linearGradient>
+  </defs>
+  <!-- arka ayaklar -->
+  <path d="M22 28 h7 v50 h-7 z M111 28 h7 v50 h-7 z" fill="#3a2823"/>
+  <!-- tabla -->
+  <path d="M10 2 H130 L138 20 H2 Z" fill="url(#tabla)"/>
+  <path d="M16 6 H124 M12 11 H128 M8 16 H132" stroke="#7d5c47" stroke-width=".9" opacity=".55"/>
+  <path d="M2 20 H138 V24 H2 Z" fill="#c09a72"/>
+  <!-- oymalı kuşak -->
+  <path d="M4 24 H136 V36 H4 Z" fill="url(#kusak)"/>
+  <path d="M14 36 Q22 28 30 36 M40 36 Q48 28 56 36 M66 36 Q70 28 74 36 M84 36 Q92 28 100 36 M110 36 Q118 28 126 36" stroke="#2f201b" stroke-width="1.8" fill="none"/>
+  <path d="M6 27 H134" stroke="#8a6449" stroke-width="1" opacity=".8"/>
+  <!-- ön ayaklar: tornalı -->
+  <g fill="#4b3530">
+    <path d="M8 36 h10 v6 q-3 3 0 6 q3 5 0 12 v18 h-10 v-18 q-3 -7 0 -12 q3 -3 0 -6 z"/>
+    <path d="M122 36 h10 v6 q-3 3 0 6 q3 5 0 12 v18 h-10 v-18 q-3 -7 0 -12 q3 -3 0 -6 z"/>
+  </g>
+  <path d="M10 44 h6 M124 44 h6 M10 60 h6 M124 60 h6" stroke="#7d5c47" stroke-width="1.2"/>
+  <path d="M10 2 H130 L138 20 V36 H4 V20 Z" fill="none" stroke="#24170f" stroke-width="1.2" opacity=".55"/>
+</svg>

@@ -48,7 +48,8 @@ public partial class SahneGorunumu : Control
 
     private Control _cizim;
     private ColorRect _ustDolgu, _altDolgu;
-    private TextureRect _zemin, _hukumdar, _ziyaretci;
+    private TextureRect _zemin, _zeminDevami, _hukumdar, _ziyaretci;
+    private static readonly Dictionary<Texture2D, AtlasTexture> ZeminDevamlari = new();
     private readonly List<TextureRect> _sakinler = new();
     private readonly List<Texture2D> _sakinDokulari = new();
     private readonly Dictionary<TextureRect, HikayeKartPortresi> _kartPortreleri = new();
@@ -70,9 +71,11 @@ public partial class SahneGorunumu : Control
         AddChild(_cizim);
         _zemin = Resim("Zemin");
         _zemin.StretchMode = TextureRect.StretchModeEnum.Scale;
-        _hukumdar = Resim("Hukumdar");
-        for (int i = 0; i < 3; i++) _sakinler.Add(Resim("Sakin" + i));
-        _ziyaretci = Resim("Ziyaretci");
+        _zeminDevami = Resim("ZeminDevami");
+        _zeminDevami.StretchMode = TextureRect.StretchModeEnum.Scale;
+        _hukumdar = KarakterResmi("Hukumdar");
+        for (int i = 0; i < 3; i++) _sakinler.Add(KarakterResmi("Sakin" + i));
+        _ziyaretci = KarakterResmi("Ziyaretci");
         _hukumdar.Visible = _ziyaretci.Visible = false;
         foreach (var s in _sakinler) s.Visible = false;
         OrtamSesi = new MekanOrtamSesi { Name = "OrtamSesi" };
@@ -91,6 +94,45 @@ public partial class SahneGorunumu : Control
         };
         _cizim.AddChild(resim);
         return resim;
+    }
+
+    /// <summary>Karakter çizimi; ayağının altına, çizimin arkasında kalan bir temas gölgesi düşer.</summary>
+    private TextureRect KarakterResmi(string ad)
+    {
+        var resim = Resim(ad);
+        resim.AddChild(new TemasGolgesi { Name = "Golge" });
+        return resim;
+    }
+
+    /// <summary>
+    /// Karakterin bastığı yerdeki yumuşak gölge. Çizimlerde ayakkabıların altı, 112 birimlik çizimin
+    /// 107. birimindedir; gölge oraya, ayakların biraz dışına taşacak genişlikte düşer.
+    /// </summary>
+    private sealed partial class TemasGolgesi : Control
+    {
+        private const float AyakOrani = 106f / 112f, GenislikOrani = 0.34f, Basiklik = 0.2f;
+
+        public override void _Ready()
+        {
+            ShowBehindParent = true;
+            MouseFilter = MouseFilterEnum.Ignore;
+            SetAnchorsPreset(LayoutPreset.FullRect);
+        }
+
+        public override void _Notification(int what)
+        {
+            if (what == NotificationResized) QueueRedraw();
+        }
+
+        public override void _Draw()
+        {
+            if (GetParent<TextureRect>().Texture == null) return;
+            float yaricap = Size.X * GenislikOrani;
+            DrawSetTransform(new Vector2(Size.X / 2, Size.Y * AyakOrani), 0, new Vector2(1, Basiklik));
+            for (int i = 0; i < 4; i++)
+                DrawCircle(Vector2.Zero, yaricap * (1 - i * 0.2f), new Color(0.07f, 0.04f, 0.03f, 0.11f));
+            DrawSetTransform(Vector2.Zero);
+        }
     }
 
     internal void KartMimikleriniGoster(HikayeKartMimigi mimik, string oyuncu, Texture2D oyuncuDokusu,
@@ -178,10 +220,31 @@ public partial class SahneGorunumu : Control
     {
         _zemin.Texture = zemin;
         _zemin.SelfModulate = ton;
+        // Dekorun bir kesiti gösteriliyorsa kesitin altındaki zemin de çizilir: kart kayarken
+        // karakterlerin ayaklarının altında düz renk yerine dekorun kendi zemini görünür.
+        var devam = ZeminDevami(zemin);
+        _zeminDevami.Texture = devam;
+        _zeminDevami.SelfModulate = ton;
+        _zeminDevami.Visible = devam != null;
         OrtamSesi.Ayarla(HikayeAcilisSinematigi.ZeminOrtami(zemin));
         var (ust, alt) = Kenarlar(zemin);
+        if (devam != null) alt = Kenarlar(devam).alt;
         _ustDolgu.Color = ust * ton;
         _altDolgu.Color = alt * ton;
+    }
+
+    private static AtlasTexture ZeminDevami(Texture2D zemin)
+    {
+        if (zemin is not AtlasTexture { Atlas: { } atlas } kesit || kesit.Region.End.Y >= atlas.GetHeight() - 1) return null;
+        if (ZeminDevamlari.TryGetValue(zemin, out var devam)) return devam;
+        var bolge = kesit.Region;
+        devam = new AtlasTexture
+        {
+            Atlas = atlas,
+            Region = new Rect2(bolge.Position.X, bolge.End.Y, bolge.Size.X, atlas.GetHeight() - bolge.End.Y)
+        };
+        ZeminDevamlari[zemin] = devam;
+        return devam;
     }
 
     /// <summary>Çizimin üst kenarının ortası (duvar/gök) ve alt kenarının solu (zemin) dolgu rengi olur.</summary>
@@ -298,10 +361,15 @@ public partial class SahneGorunumu : Control
         _cizim.Size = boyut;
         _zemin.Position = Vector2.Zero;
         _zemin.Size = boyut;
+        float devamBoyu = 0;
+        if (_zeminDevami.Texture is AtlasTexture devam && _zemin.Texture is AtlasTexture kesit)
+            devamBoyu = boyut.Y * devam.Region.Size.Y / kesit.Region.Size.Y;
+        _zeminDevami.Position = new Vector2(0, boyut.Y - 1);
+        _zeminDevami.Size = new Vector2(boyut.X, devamBoyu + 1);
         // Çizimin dışında kalan ekran: üstü duvar/gök rengi, çizimin alt kenarından aşağısı zemin rengi.
         _ustDolgu.Position = Vector2.Zero;
         _ustDolgu.Size = Size;
-        float alt = _cizim.Position.Y + boyut.Y - 1;
+        float alt = _cizim.Position.Y + boyut.Y + devamBoyu - 1;
         _altDolgu.Position = new Vector2(0, alt);
         _altDolgu.Size = new Vector2(Size.X, Mathf.Max(0, Size.Y - alt));
         Karakter(_hukumdar, TahtNoktasi, HukumdarBoyu);

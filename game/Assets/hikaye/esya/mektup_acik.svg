@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="388" viewBox="0 0 340 194">
+  <!-- Gönderilmemiş mektup: aceleyle katlanmış köşe, boş imza yeri, basılmamış mührün yeri. -->
+  <path d="M8 4 L338 0 L334 186 L2 194 Z" fill="#dcc596"/>
+  <path d="M8 4 L338 0 L334 186 L2 194 Z" fill="none" stroke="#8c6e4a" stroke-width="1.4"/>
+  <path d="M300 0 L338 0 L336 60 Q318 40 300 0 Z" fill="#c4a876"/>
+  <path d="M300 0 Q318 40 336 60" stroke="#9c7e56" stroke-width="1.2" fill="none"/>
+  <path d="M4 150 L336 146" stroke="#c4aa7c" stroke-width="1"/>
+  <g stroke="#8a6a50" stroke-width="1.4" opacity=".45"><path d="M22 18H250M22 28H270M22 38H200"/></g>
+  <path d="M220 166H320" stroke="#7a5a44" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="300" cy="140" r="14" fill="none" stroke="#b09068" stroke-width="1" stroke-dasharray="2 3"/>
+  <g fill="#c8ae80" opacity=".5"><circle cx="60" cy="170" r="6"/><circle cx="280" cy="90" r="4"/></g>
+</svg>

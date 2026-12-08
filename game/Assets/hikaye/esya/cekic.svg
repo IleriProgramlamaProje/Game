@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="80" viewBox="0 0 24 40">
+  <!-- Demirci çekici: kısa kalın baş, ahşap sap. Sap aşağıda. -->
+  <path d="M10.5 10 h3 l.6 29 h-4.2 z" fill="#8a5c3a"/>
+  <path d="M11.4 12 V38" stroke="#b07a50" stroke-width=".8"/>
+  <path d="M2 3 h20 v8 h-20 z" fill="#4f5257"/>
+  <path d="M2 3 h20 v2.4 h-20 z" fill="#8c9096"/>
+  <path d="M2 3 h20 v8 h-20 z M10.5 10 h3 l.6 29 h-4.2 z" fill="none" stroke="#1e2023" stroke-width=".8"/>
+</svg>

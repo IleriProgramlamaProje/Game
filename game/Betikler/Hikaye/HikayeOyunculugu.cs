@@ -190,6 +190,7 @@ public partial class HikayeAcilisSinematigi
 
     private void OyuncuyuCiz(SahneOyuncusu poz, bool solOnde = false, bool sagOnde = false, bool sargi = false)
     {
+        if (Mathf.Abs(poz.Govde.Egim) < .001f) TemasGolgesi(poz.Govde.Taban, poz.Govde.Boy);
         if (!solOnde) OyuncuKolunuCiz(poz.Govde, poz.Sol);
         if (!sagOnde) OyuncuKolunuCiz(poz.Govde, poz.Sag, sargi);
         OyuncuGovdesiniCiz(poz);
@@ -200,7 +201,7 @@ public partial class HikayeAcilisSinematigi
     private SahneOyuncusu Oyuncu(string id, float x, float zemin, float boy, KolIstegi? sol = null,
         KolIstegi? sag = null, Color? ton = null, bool sagSargi = false)
     {
-        var poz = OyuncuPozu(id, x, zemin, boy, ton ?? new Color("cbbba9"), sol, sag);
+        var poz = OyuncuPozu(id, x, zemin, boy, ton ?? SahneTonu, sol, sag);
         OyuncuyuCiz(poz, sol?.Oran > .02f, sag?.Oran > .02f || sagSargi, sagSargi);
         return poz;
     }

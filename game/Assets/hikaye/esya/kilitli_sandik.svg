@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="80" viewBox="0 0 68 40">
+  <!-- Kemal'in kilitli sandığı: demir kuşaklar ve pirinç asma kilit. -->
+  <path d="M2 12h64v28H2z" fill="#4a2e24"/>
+  <path d="M2 12Q34 -2 66 12z" fill="#5a3828"/>
+  <g fill="#3a3a40"><rect x="8" y="5" width="6" height="35"/><rect x="54" y="5" width="6" height="35"/><rect x="2" y="12" width="64" height="4"/></g>
+  <g fill="#8a8a90"><circle cx="11" cy="22" r="1.4"/><circle cx="11" cy="32" r="1.4"/><circle cx="57" cy="22" r="1.4"/><circle cx="57" cy="32" r="1.4"/></g>
+  <path d="M30 18h8v8h-8z" fill="#3a3a40"/>
+  <path d="M30 24q0 -8 4.5 -8t4.5 8" stroke="#b48862" stroke-width="2" fill="none"/>
+  <rect x="28.5" y="23" width="11" height="10" rx="1.4" fill="#b48862"/><circle cx="34" cy="27.4" r="1.4" fill="#3a2a1a"/><path d="M34 28v3" stroke="#3a2a1a" stroke-width="1"/>
+  <path d="M2 39.4h64" stroke="#24160f" stroke-width="1.2"/>
+</svg>

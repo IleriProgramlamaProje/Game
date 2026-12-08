@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="36" viewBox="0 0 24 18">
+  <!-- Pirinç kandil: ayaklı gövde, sapı solda, fitil ağzı sağ üstte (19, 3). -->
+  <ellipse cx="12" cy="16.4" rx="7" ry="1.6" fill="#7a5a2e"/>
+  <path d="M8 16 Q12 13 16 16 Z" fill="#b8893f"/>
+  <path d="M11 14 h2 l.6 -4 h-3.2 z" fill="#a67a36"/>
+  <path d="M4 6 Q4 11 12 11 Q18 11 19.5 7 L22 4 L18.6 5.4 Q15 5 4 6 Z" fill="#c99a4a"/>
+  <path d="M5 6.4 Q11 5 18 5.6" stroke="#f0cf86" stroke-width=".8" fill="none"/>
+  <path d="M4 7 Q0 7 1 10 Q2 11.6 5 10" stroke="#a67a36" stroke-width="1.4" fill="none"/>
+  <ellipse cx="11" cy="6" rx="5" ry="1.2" fill="#3a2a1c"/>
+</svg>

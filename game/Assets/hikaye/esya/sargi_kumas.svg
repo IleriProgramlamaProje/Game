@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48">
+  <!-- Kılıç parçasını saran kumaş: kıvrımlı yüz, saçaklı uçlar. Beyaz çizilir, kardeşin rengiyle boyanır. -->
+  <path d="M2 4 Q24 1 46 4 L45 44 Q24 47 3 44 Z" fill="#f2ede4"/>
+  <path d="M10 5 Q8 24 11 44 M22 3 Q24 24 21 45 M34 4 Q32 24 35 45" stroke="#b9b0a2" stroke-width="1.6" fill="none"/>
+  <path d="M2 4 Q24 1 46 4" stroke="#ffffff" stroke-width="1.4" fill="none"/>
+  <g stroke="#cfc6b8" stroke-width="1.2" stroke-linecap="round"><path d="M5 44v3 M9 44v3 M13 45v3 M17 45v3 M21 45v3 M25 45v3 M29 45v3 M33 45v3 M37 44v3 M41 44v3"/></g>
+  <path d="M2 4 Q24 1 46 4 L45 44 Q24 47 3 44 Z" fill="none" stroke="#6f675c" stroke-width="1"/>
+</svg>

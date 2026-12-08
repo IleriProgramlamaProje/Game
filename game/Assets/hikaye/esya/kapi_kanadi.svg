@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="680" viewBox="0 0 120 340">
+  <!-- Divan kapısının bir kanadı: oyma panolar, baklava göbek, pirinç çiviler ve halka. -->
+  <defs><linearGradient id="d" x2="1" y2="0"><stop stop-color="#4a2c2a"/><stop offset=".6" stop-color="#5c3832"/><stop offset="1" stop-color="#3e2524"/></linearGradient></defs>
+  <rect width="120" height="340" fill="url(#d)"/>
+  <g fill="none" stroke="#2a1716" stroke-width="2"><rect x="14" y="20" width="92" height="130"/><rect x="14" y="170" width="92" height="150"/></g>
+  <g fill="none" stroke="#8c6342" stroke-width="1.2"><rect x="18" y="24" width="84" height="122"/><rect x="18" y="174" width="84" height="142"/></g>
+  <path d="M60 50 l22 35 -22 35 -22 -35 z M60 205 l22 40 -22 40 -22 -40 z" fill="#6e4434" stroke="#a88052" stroke-width="1.2"/>
+  <g fill="#c8a06a"><circle cx="10" cy="10" r="1.8"/><circle cx="24" cy="10" r="1.8"/><circle cx="38" cy="10" r="1.8"/><circle cx="52" cy="10" r="1.8"/><circle cx="66" cy="10" r="1.8"/><circle cx="80" cy="10" r="1.8"/><circle cx="94" cy="10" r="1.8"/><circle cx="108" cy="10" r="1.8"/><circle cx="10" cy="160" r="1.8"/><circle cx="24" cy="160" r="1.8"/><circle cx="38" cy="160" r="1.8"/><circle cx="52" cy="160" r="1.8"/><circle cx="66" cy="160" r="1.8"/><circle cx="80" cy="160" r="1.8"/><circle cx="94" cy="160" r="1.8"/><circle cx="108" cy="160" r="1.8"/><circle cx="10" cy="330" r="1.8"/><circle cx="24" cy="330" r="1.8"/><circle cx="38" cy="330" r="1.8"/><circle cx="52" cy="330" r="1.8"/><circle cx="66" cy="330" r="1.8"/><circle cx="80" cy="330" r="1.8"/><circle cx="94" cy="330" r="1.8"/><circle cx="108" cy="330" r="1.8"/></g>
+  <circle cx="108" cy="170" r="7" fill="none" stroke="#c8a06a" stroke-width="2.4"/>
+</svg>

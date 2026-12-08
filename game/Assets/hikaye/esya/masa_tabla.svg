@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="58" viewBox="0 0 240 29">
+  <!-- Masanın üst tablası: tahta damarları ve parlayan ön kenar. Genişliğe göre yatay gerilir. -->
+  <defs><linearGradient id="t" x2="0" y2="1"><stop stop-color="#a07c60"/><stop offset="1" stop-color="#86664f"/></linearGradient></defs>
+  <rect width="240" height="25" fill="url(#t)"/>
+  <path d="M0 6q60-2 120 1t120-1M0 13q80 2 150-1t90 1M0 19q50-2 110 1t130 0" stroke="#7a5a44" stroke-width=".8" fill="none" opacity=".8"/>
+  <path d="M60 0v25M150 0v25M205 0v25" stroke="#6e503d" stroke-width=".8" opacity=".6"/>
+  <rect y="24" width="240" height="2.4" fill="#d1ac80"/><rect y="26.4" width="240" height="2.6" fill="#5e4234"/>
+</svg>

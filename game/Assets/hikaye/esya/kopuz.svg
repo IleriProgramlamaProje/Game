@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="160" viewBox="0 0 32 80">
+  <!-- Deniz'in kopuzu: deri kaplı armut gövde, uzun sap, burgular. Sap yukarıda. -->
+  <path d="M13 4 h6 l1 8 h-8 z" fill="#5a3b2a"/>
+  <g stroke="#e6d2a8" stroke-width="1.6" stroke-linecap="round"><path d="M12 6 h-3 M12 10 h-3 M20 6 h3 M20 10 h3"/></g>
+  <path d="M13 12 h6 l1 30 h-8 z" fill="#7a5236"/>
+  <path d="M16 40 Q30 44 30 60 Q30 78 16 79 Q2 78 2 60 Q2 44 16 40 Z" fill="#8c5d3b"/>
+  <path d="M16 50 Q26 53 26 63 Q26 75 16 75 Q6 75 6 63 Q6 53 16 50 Z" fill="#d9c29a"/>
+  <path d="M15 12 V72 M17 12 V72" stroke="#f1e4c4" stroke-width=".7"/>
+  <path d="M11 70 h10" stroke="#4a3022" stroke-width="2"/>
+  <path d="M16 40 Q30 44 30 60 Q30 78 16 79 Q2 78 2 60 Q2 44 16 40 Z M13 4 h6 l1 38 h-8 z" fill="none" stroke="#2c1c12" stroke-width=".9" opacity=".6"/>
+</svg>

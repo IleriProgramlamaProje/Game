@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="80" viewBox="0 0 48 40">
+  <!-- Selcen'in işleme kasnağı: gerili keten, yarım kalmış lale motifi, iğne ve iplik. -->
+  <ellipse cx="24" cy="20" rx="21" ry="16" fill="#e9e0cc"/>
+  <path d="M24 30V16" stroke="#4f7a4a" stroke-width="1.6"/>
+  <path d="M24 16q-7-2-7-9 4 2 7 6 3-4 7-6 0 7-7 9z" fill="#b8473c"/>
+  <path d="M24 24q-6-1-8-5M24 26q5-1 7-5" stroke="#4f7a4a" stroke-width="1.4" fill="none"/>
+  <path d="M31 7q4 3 3 8" stroke="#b8473c" stroke-width="1" stroke-dasharray="1.5 1.5" fill="none"/>
+  <ellipse cx="24" cy="20" rx="21" ry="16" fill="none" stroke="#9a6d3f" stroke-width="3"/>
+  <ellipse cx="24" cy="20" rx="19" ry="14" fill="none" stroke="#6e4a2a" stroke-width="1"/>
+  <path d="M42 11l4-3" stroke="#6e4a2a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M33 12L40 3" stroke="#d8d8d0" stroke-width="1"/><path d="M40 3q4 4 2 12" stroke="#b8473c" stroke-width=".8" fill="none"/>
+</svg>

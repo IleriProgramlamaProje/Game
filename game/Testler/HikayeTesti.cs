@@ -50,6 +50,12 @@ public partial class HikayeTesti : Node
                 GetTree().Quit();
                 return;
             }
+            if (OS.GetCmdlineUserArgs().Contains("--kareler"))
+            {
+                await SahneKareleri();
+                GetTree().Quit();
+                return;
+            }
             if (OS.GetCmdlineUserArgs().Contains("--ortam-dokumu"))
             {
                 OrtamDokumu();

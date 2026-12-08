@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="52" viewBox="0 0 40 26">
+  <!-- Sırlı çini kase: firuze sır, krem bordür, içinde sıcak çorba. -->
+  <path d="M3 8 Q5 22 20 23 Q35 22 37 8 Z" fill="#2f7a7a"/>
+  <path d="M5 13 Q20 17 35 13 L34.4 15.6 Q20 19.6 5.6 15.6 Z" fill="#e8dcc0"/>
+  <g fill="#2f7a7a"><circle cx="12" cy="15.4" r="1"/><circle cx="20" cy="16.8" r="1"/><circle cx="28" cy="15.4" r="1"/></g>
+  <path d="M8 10 Q10 18 18 20" stroke="#7fc0b6" stroke-width="1.4" fill="none" opacity=".7"/>
+  <path d="M14 22 h12 l2 4 h-16 z" fill="#235e5e"/>
+  <ellipse cx="20" cy="8" rx="17" ry="4.6" fill="#1f5555"/>
+  <ellipse cx="20" cy="8.4" rx="15" ry="3.6" fill="#b07a46"/>
+  <path d="M11 8 q4 -1.6 8 0 M23 9 q3 -1.4 6 0" stroke="#d8a46a" stroke-width="1" fill="none"/>
+  <ellipse cx="20" cy="8" rx="17" ry="4.6" fill="none" stroke="#9fd4ca" stroke-width=".8"/>
+</svg>

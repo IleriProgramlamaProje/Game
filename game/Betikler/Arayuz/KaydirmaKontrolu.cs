@@ -34,7 +34,7 @@ public partial class KaydirmaKontrolu : PanelContainer
     public override void _Ready()
     {
         _merkez = Position;
-        GetWindow().FocusExited += Iptal;
+        GetWindow().FocusExited += PencereOdagiGitti;
         FocusEntered += QueueRedraw;
         FocusExited += QueueRedraw;
     }
@@ -44,7 +44,15 @@ public partial class KaydirmaKontrolu : PanelContainer
         if (HasFocus() && _klavyeOdagi)
             DrawRect(new Rect2(new Vector2(6, 6), Size - new Vector2(12, 12)), new Color(1, 0.88f, 0.56f), false, 2);
     }
-    public override void _ExitTree() => GetWindow().FocusExited -= Iptal;
+    public override void _ExitTree() => GetWindow().FocusExited -= PencereOdagiGitti;
+    /// <summary>
+    /// Pencere odağı gidince (bildirim, uygulama değişimi) yarım kalan sürükleme ve önizleme geri alınır.
+    /// Onaylanıp uçmaya başlamış kart ise yoluna devam eder; yoksa oyuncunun verdiği karar düşerdi.
+    /// </summary>
+    private void PencereOdagiGitti()
+    {
+        if (!_onaylaniyor) Iptal();
+    }
 
     public override void _GuiInput(InputEvent olay)
     {

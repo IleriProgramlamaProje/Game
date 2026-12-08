@@ -1,11 +1,119 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="720" viewBox="0 0 480 720">
-<defs><linearGradient id="wall" x2="0%" y2="100%"><stop stop-color="#3d3936"/><stop offset=".8" stop-color="#795e50"/><stop offset="1" stop-color="#4c3c39"/></linearGradient></defs>
-<rect width="480" height="720" fill="url(#wall)"/>
-<path d="M45 327V158q52-110 110 0v169z" fill="#bcb8a1" stroke="#aa8b6e" stroke-width="8"/><path d="M100 104v223m-52-77h104m-100-51h96" stroke="#756a5d" stroke-width="5"/>
-<path d="M31 93q52 120 29 273H10V93zm138 0q-23 164 9 266h30V93z" fill="#51434b"/>
-<path d="M298 418V200q0-58 60-89 60 33 60 89v218Z" fill="#382e32" stroke="#94745c" stroke-width="6"/>
-<path d="M313 418V208q0-64 45-80 43 21 43 80v210Z" fill="#4c3333"/><path d="M359 136v278" stroke="#69453a" stroke-width="4"/>
-<path d="M0 489h480v231H0z" fill="#534241"/><path d="M0 489h480" stroke="#a57b65" stroke-width="4"/>
-<path d="M85 580l136-92h70l143 90-76 103H44Z" fill="#8e5551"/><path d="M101 582l122-83 63-1 130 84-67 86H64Z" stroke="#c18c66" stroke-width="5" fill="none"/>
-<path d="M60 487h129l-10 37H68z" fill="#584139" stroke="#93725b" stroke-width="4"/>
+<!-- I.03 Narin'in odası, yas günü: kafesli pencereden gün ışığı, perdeler kapalı yarı yarıya, pencere altında sedir,
+     ortada ibrikli niş, sağda ağır kapı, ahşap zeminde kilim. Duvar ile zemin 452'de birleşir; karakterler halının
+     üstünde 490–520'de durur. -->
+<defs>
+  <linearGradient id="duvar" x2="0" y2="1">
+    <stop offset="0" stop-color="#3b3430"/><stop offset=".55" stop-color="#5f4d43"/><stop offset="1" stop-color="#6f5849"/>
+  </linearGradient>
+  <linearGradient id="cam" x2="0" y2="1">
+    <stop offset="0" stop-color="#d9dccd"/><stop offset="1" stop-color="#b3b5a3"/>
+  </linearGradient>
+  <linearGradient id="zemin" x2="0" y2="1">
+    <stop offset="0" stop-color="#3e302b"/><stop offset="1" stop-color="#5a4338"/>
+  </linearGradient>
+  <linearGradient id="perde" x2="1" y2="0">
+    <stop offset="0" stop-color="#3a2f36"/><stop offset=".5" stop-color="#564652"/><stop offset="1" stop-color="#3a2f36"/>
+  </linearGradient>
+  <linearGradient id="isik" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff2d6" stop-opacity=".09"/><stop offset="1" stop-color="#fff2d6" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="kose" cx=".5" cy=".46" r=".75">
+    <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/>
+  </radialGradient>
+  <clipPath id="pencere"><path d="M52 327V160q48-98 96 0v167z"/></clipPath>
+  <clipPath id="kapi"><path d="M312 452V212q0-66 46-82 46 16 46 82v240z"/></clipPath>
+</defs>
+
+<!-- duvar ve tavan kirişleri -->
+<rect width="480" height="452" fill="url(#duvar)"/>
+<rect width="480" height="30" fill="#2a2220"/>
+<path d="M0 30H480" stroke="#4a3a32" stroke-width="4"/>
+<g fill="#332925"><rect x="20" y="0" width="26" height="40"/><rect x="148" y="0" width="26" height="40"/><rect x="290" y="0" width="26" height="40"/><rect x="430" y="0" width="26" height="40"/></g>
+<!-- sıva lekeleri -->
+<g fill="#6b574a" opacity=".35"><ellipse cx="240" cy="120" rx="60" ry="28"/><ellipse cx="440" cy="250" rx="40" ry="60"/></g>
+
+<!-- pencere: taş kemer, kafesli cam, gün ışığı -->
+<path d="M40 337V158q60-124 120 0v179z" fill="#8f7864"/>
+<path d="M52 327V160q48-98 96 0v167z" fill="url(#cam)"/>
+<g clip-path="url(#pencere)" stroke="#6e6252" stroke-width="3" fill="none">
+  <path d="M-40 140L120 340M-10 120L150 340M20 100L180 340M50 80L210 340M80 60L240 340"/>
+  <path d="M240 140L80 340M210 120L50 340M180 100L20 340M150 80L-10 340M120 60L-40 340"/>
+</g>
+<path d="M100 66V327M52 230H148" stroke="#5e5446" stroke-width="5"/>
+<path d="M34 327H166V340H34Z" fill="#a38a72"/><path d="M34 340H166" stroke="#5a4a3e" stroke-width="2"/>
+<!-- perdeler -->
+<path d="M8 36Q30 40 62 36Q56 150 66 250Q48 266 62 360L4 362Q14 200 8 36Z" fill="url(#perde)"/>
+<path d="M20 60Q18 200 22 350M40 60Q36 190 44 352" stroke="#2c232a" stroke-width="2" fill="none" opacity=".6"/>
+<path d="M150 36Q176 40 198 36Q194 200 204 362L146 360Q160 266 140 250Q150 150 150 36Z" fill="url(#perde)"/>
+<path d="M170 60Q168 200 176 352M188 60Q186 190 192 352" stroke="#2c232a" stroke-width="2" fill="none" opacity=".6"/>
+<path d="M50 246Q62 256 72 248M132 248Q142 256 154 246" stroke="#b08f5e" stroke-width="4" fill="none"/>
+
+<!-- ortada niş: ibrik ve leğen -->
+<path d="M212 330V196q38-58 76 0v134z" fill="#8a7260"/>
+<path d="M220 326V200q30-46 60 0v126z" fill="#3a2f2b"/>
+<path d="M216 286H284V292H216Z" fill="#8a7260"/>
+<path d="M236 286q-6-18 6-24v-8h8v8q12 6 6 24z" fill="#9b7b4c"/>
+<path d="M256 268q10-2 10 8" stroke="#9b7b4c" stroke-width="3" fill="none"/><path d="M236 270q-8 2-10-6" stroke="#9b7b4c" stroke-width="2.4" fill="none"/>
+<path d="M244 256h4" stroke="#d3b37a" stroke-width="2"/>
+<ellipse cx="250" cy="324" rx="20" ry="4" fill="#9b7b4c"/>
+
+<!-- kapı: taş kemer, çivili kanatlar, halka tokmaklar -->
+<path d="M298 452V206q0-74 60-100 60 26 60 100v246z" fill="#8c6e58"/>
+<path d="M312 452V212q0-66 46-82 46 16 46 82v240z" fill="#4a3130"/>
+<g clip-path="url(#kapi)">
+  <path d="M327 130V452M342 130V452M374 130V452M389 130V452" stroke="#3a2524" stroke-width="2"/>
+  <path d="M358 120V452" stroke="#2a1918" stroke-width="4"/>
+  <path d="M312 250H404M312 380H404" stroke="#2f2a2a" stroke-width="6"/>
+  <g fill="#9a8a72"><circle cx="322" cy="250" r="2.6"/><circle cx="340" cy="250" r="2.6"/><circle cx="376" cy="250" r="2.6"/><circle cx="394" cy="250" r="2.6"/>
+    <circle cx="322" cy="380" r="2.6"/><circle cx="340" cy="380" r="2.6"/><circle cx="376" cy="380" r="2.6"/><circle cx="394" cy="380" r="2.6"/></g>
+</g>
+<g fill="none" stroke="#c0a070" stroke-width="3"><circle cx="348" cy="320" r="8"/><circle cx="368" cy="320" r="8"/></g>
+<g fill="#c0a070"><circle cx="348" cy="311" r="3"/><circle cx="368" cy="311" r="3"/></g>
+
+<!-- lambri -->
+<path d="M0 392H298V452H0ZM418 392H480V452H418Z" fill="#4f3a30"/>
+<path d="M0 392H298M418 392H480" stroke="#8c6a52" stroke-width="5"/>
+<path d="M60 398V452M120 398V452M180 398V452M240 398V452M450 398V452" stroke="#3b2b24" stroke-width="2"/>
+
+<!-- sedir: duvara yaslı yastıklar, kilim örtülü oturak -->
+<g>
+  <rect x="2" y="362" width="66" height="50" rx="12" fill="#6e3d38"/>
+  <rect x="72" y="362" width="66" height="50" rx="12" fill="#7a4740"/>
+  <rect x="142" y="362" width="62" height="50" rx="12" fill="#6e3d38"/>
+  <path d="M14 380h42M84 380h42M154 380h38" stroke="#c99a5c" stroke-width="2"/>
+  <path d="M0 408H210V420H0Z" fill="#a4683f"/>
+  <path d="M0 420H212V452H0Z" fill="#6f3530"/>
+  <path d="M0 424H212M0 448H212" stroke="#d1a15c" stroke-width="2"/>
+  <g fill="#d1a15c"><path d="M14 436l8-8 8 8-8 8zM54 436l8-8 8 8-8 8zM94 436l8-8 8 8-8 8zM134 436l8-8 8 8-8 8zM174 436l8-8 8 8-8 8z"/></g>
+  <g fill="#3a1c19"><path d="M19 436l3-3 3 3-3 3zM59 436l3-3 3 3-3 3zM99 436l3-3 3 3-3 3zM139 436l3-3 3 3-3 3zM179 436l3-3 3 3-3 3z"/></g>
+</g>
+
+<!-- zemin: perspektifte ahşap tahtalar -->
+<rect y="452" width="480" height="268" fill="url(#zemin)"/>
+<path d="M0 452H480" stroke="#26201d" stroke-width="3"/>
+<g stroke="#2f2420" stroke-width="2" opacity=".7">
+  <path d="M200 452L-80 720M160 452L-240 720M226 452L120 720M252 452L280 720M278 452L440 720M318 452L620 720M120 452L-400 720M360 452L800 720"/>
+</g>
+<g stroke="#2f2420" stroke-width="1.4" opacity=".45"><path d="M0 500H480M0 568H480M0 650H480"/></g>
+
+<!-- gün ışığı: pencereden zemine düşen hüzme -->
+<path d="M52 300L148 300L360 720L120 720Z" fill="url(#isik)"/>
+<path d="M150 560L262 560L318 690L160 700Z" fill="#fff2d6" opacity=".07"/>
+
+<!-- kilim: perspektifte -->
+<path d="M104 466H376L466 712H14Z" fill="#63332f"/>
+<path d="M104 466H376L466 712H14Z" fill="none" stroke="#3d1c1a" stroke-width="2"/>
+<path d="M116 474H364L444 700H36Z" fill="none" stroke="#9c6c45" stroke-width="4"/>
+<path d="M130 486H350L420 686H60Z" fill="none" stroke="#a87b4d" stroke-width="1.6"/>
+<g fill="#8f6040">
+  <path d="M240 500L262 520L240 540L218 520Z"/>
+  <path d="M240 572L272 600L240 628L208 600Z"/>
+  <path d="M170 520l12 12-12 12-12-12zM310 520l12 12-12 12-12-12zM150 610l15 15-15 15-15-15zM330 610l15 15-15 15-15-15z"/>
+</g>
+<g fill="#3b1d1a"><path d="M240 510L251 520L240 530L229 520Z"/><path d="M240 586L256 600L240 614L224 600Z"/></g>
+<g stroke="#a87b4d" stroke-width="2" stroke-linecap="round"><path d="M30 712v8M70 712v8M110 712v8M150 712v8M190 712v8M230 712v8M270 712v8M310 712v8M350 712v8M390 712v8M430 712v8"/></g>
+
+<!-- köşe karartma -->
+<rect width="480" height="720" fill="url(#kose)"/>
 </svg>
