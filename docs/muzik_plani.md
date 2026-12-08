@@ -5,7 +5,7 @@ Bu belge oyunun bütün müziğini listeler. Parçalar ikiye ayrılıyor:
 - **Suno ile üretilecekler (M00–M28).** Melodili ve uzun parçalar. Hepsi sözsüz. Ücretsiz Suno hesabıyla üretilecek.
 - **Kodla üretilenler (K01–K09).** Kısa imzalar, synth atmosferleri, sinematik vuruşlar ve Suno parçalarından türetilen kesimler. Bunlar [ortam sesleri](ses_tasarimi.md) gibi kod ile üretilir. K01–K08 hazır.
 
-Müzik sistemi oyunda kurulu. Kodla üretilen parçalar ve Suno'dan gelen M01–M13 çalıyor. Kalan Suno parçaları `game/Assets/muzik/suno/` altına kondukça kendi yerlerinde çalmaya başlar; ayrıntı [Oyundaki müzik sistemi](#oyundaki-müzik-sistemi) bölümünde.
+Müzik sistemi oyunda kurulu. Kodla üretilen parçalar ve Suno'dan gelen M01–M18 çalıyor. Kalan Suno parçaları `game/Assets/muzik/suno/` altına kondukça kendi yerlerinde çalmaya başlar; ayrıntı [Oyundaki müzik sistemi](#oyundaki-müzik-sistemi) bölümünde.
 
 Ana tema (M00), arkadaşımızın Suno ile ürettiği parçadır. Diğer parçalar ondan türemez. Bütün parçalar bir film müziği gibi orkestrayı, ortaçağ ve halk çalgılarını, elektronik dokuyu ve vurmalıları harmanlar.
 
@@ -62,7 +62,7 @@ Aşağıdakiler bildiğim kadarıyladır. Suno'nun şartları sık değişiyor, 
 
 ## Genel liste
 
-M01–M13 üretildi ve oyunda (7 Aralık). Öncelik 1, en çok duyulan parçaları ve hikâyenin taşıyıcı anlarını kapsar. Öncelik 3 parçaları üretilmezse yerlerinde geçici olarak başka bir parça çalar.
+M01–M13 (7 Aralık) ve M14–M18 (8 Aralık) üretildi ve oyunda. Öncelik 1, en çok duyulan parçaları ve hikâyenin taşıyıcı anlarını kapsar. Öncelik 3 parçaları üretilmezse yerlerinde geçici olarak başka bir parça çalar.
 
 | No | Ad | Öncelik | Nerede | Biçim |
 | --- | --- | --- | --- | --- |
@@ -447,7 +447,7 @@ K09'u [muzik_hazirla.py](../araclar/ses/muzik_hazirla.py) yapar. Ham MP3'leri `m
 ```
 
 - **Sessizlik.** Baştaki ve sondaki sessizlik kırpılır. Sonlu parçalar 2 saniyelik bir sönmeyle kapanır.
-- **Döngüler.** `muzik.json`da döngü işaretli parçalarda (M03, M04, M05, M06, M13; ileride M14–M17, M19, M20, M27) araç döngünün başını ve sonunu kendisi seçer. Önce çevrelerindeki ±3 saniyenin tınısı ve armonisi birbirine en çok benzeyen aday çiftler bulunur. Sonra her adayın sonu, vuruşları başınkilerle örtüşecek biçimde ±0,4 saniye kaydırılır. Tını ve ritim puanı en yüksek aday seçilir. Döngü yalnız bu bölümdür: giriş ve kapanış döngüye girmez. Dikişte son 1,5 saniye, başın hemen öncesiyle eş güçlü çapraz geçer. `--onizleme` her dikişin 6 saniye öncesini ve sonrasını `araclar/ses/onizleme/dikisler.mp3` dosyasına dizer.
+- **Döngüler.** `muzik.json`da döngü işaretli parçalarda (M03–M06, M13–M17; ileride M19, M20, M27) araç döngünün başını ve sonunu kendisi seçer. Önce çevrelerindeki ±3 saniyenin tınısı ve armonisi birbirine en çok benzeyen aday çiftler bulunur. Sonra her adayın sonu, vuruşları başınkilerle örtüşecek biçimde ±0,4 saniye kaydırılır. Tını ve ritim puanı en yüksek aday seçilir. Döngü yalnız bu bölümdür: giriş ve kapanış döngüye girmez. Dikişte son 1,5 saniye, başın hemen öncesiyle eş güçlü çapraz geçer. `--onizleme` her dikişin 6 saniye öncesini ve sonrasını `araclar/ses/onizleme/dikisler.mp3` dosyasına dizer.
 - **Kart dalgaları.** Ayrı kesim gerekmedi. Kart ekranı döngünün rastgele bir yerinden başlar, 6 saniyede açılır, 60–90 saniye sonra 8 saniyede söner.
 - **Finalin dönüşü.** M01'in ilk 40 saniyesi, 5 saniyelik sönmeyle `M01_donus` olarak kesildi.
 - **Demir Taht'ın sonu.** M22 gelince sonu, sahnedeki gibi kapı vuruşuyla kesilecek.
@@ -460,8 +460,12 @@ K09'u [muzik_hazirla.py](../araclar/ses/muzik_hazirla.py) yapar. Ham MP3'leri `m
 | M05 | 218 sn | 28,4–150,7 sn | 122 sn | 0,65 | 0,44 |
 | M06 | 187 sn | 25,8–154,5 sn | 129 sn | 0,62 | 0,28 |
 | M13 | 185 sn | 60,4–149,2 sn | 89 sn | 0,59 | 0,29 |
+| M14 | 199 sn | 43,6–154,7 sn | 111 sn | 0,41 | 0,40 |
+| M15 | 203 sn | 69,5–167,7 sn | 98 sn | 0,69 | 0,41 |
+| M16 | 222 sn | 12,2–150,9 sn | 139 sn | 0,71 | 0,57 |
+| M17 | 216 sn | 59,8–161,6 sn | 102 sn | 0,34 | 0,29 |
 
-Ritim örtüşmesi, dikişin iki yanındaki vuruş zarflarının ilintisidir. Parçanın kendi ölçü tekrarı aynı ölçüyle 0,24–0,48 verir. M03–M06'da dikiş bu düzeyde. M13'te biraz altında: 0,29'a karşı 0,48. Dinlemede takılırsa M13'ün döngüsü elle seçilir.
+Ritim örtüşmesi, dikişin iki yanındaki vuruş zarflarının ilintisidir. Parçanın kendi ölçü tekrarı aynı ölçüyle 0,24–0,48 verir. M03–M06 ve M14–M16'da dikiş bu düzeyde ya da üstünde. M13'te biraz altında: 0,29'a karşı 0,48. M17'nin tını benzerliği listenin en düşüğü (0,34). Dinlemede takılırsa M13 ve M17'nin döngüsü elle seçilir.
 
 ## Sahne sahne müzik haritası
 
@@ -603,7 +607,7 @@ Açılışta K02-VI çalar. Kart ekranlarında M20 çalar.
 
 1. **Deneme.** M04'ü üretin ve indirmeyi deneyin. WAV varsa WAV, yoksa MP3 indirin.
 2. **Öncelik 1.** M01 ve M03–M13. İki hesapla yaklaşık iki üç gün sürer.
-3. **Öncelik 2, sonra 3.**
+3. **Öncelik 2, sonra 3.** M14–M18 geldi (8 Aralık); M19–M25 ve Öncelik 3 kaldı.
 4. **Dosyalar.** `M04_saray_gunleri.mp3` gibi adlandırıp `Game/muzik_ham/` klasörüne koyun. Bu klasör Git'e girmez.
 5. **Kayıt.** Her parça için hangi hesapla, hangi tarihte üretildiğini ve Suno bağlantısını `muzik_ham/kayit.txt` dosyasına yazın. Lisans kaydı buradan çıkacak.
 6. **Hazırlık.** Ben parçaları keser, döngüler, düzeyler ve oyuna bağlarım.
@@ -633,5 +637,5 @@ Müzik ayrı bir ses kanalında (`Muzik`) çalar. Ayarlar ekranında ve oyun iç
 
 ### Kalanlar
 
-- **Boyut.** M01–M13 ve `M01_donus` 96 kbps OGG ile 22 MB tutuyor. Bütün Suno parçaları gelince APK'ya yaklaşık 40 MB eklenir.
-- **Jenerik ve lisans.** Emeği Geçenler'de müzik satırı var: Suno ile, ücretsiz hesapla, ticari olmayan kullanım için üretildi. Parça başına kayıt `muzik_ham/kayit.txt` dosyasında; hesap ve Suno bağlantısı sütunları üreten kişi tarafından doldurulacak. Hikâye varlık envanteri yalnız hikâye paketinin varlıklarını tuttuğu için müzik oraya girmedi. `muzik_ham/` klasörü Git'e girmez.
+- **Boyut.** M01–M18 ve `M01_donus` 96 kbps OGG ile 28 MB tutuyor. Bütün Suno parçaları gelince APK'ya yaklaşık 40 MB eklenir.
+- **Jenerik ve lisans.** Emeği Geçenler'de müzik satırı var: Suno ile, ücretsiz hesapla, ticari olmayan kullanım için üretildi. Parça başına kayıt `muzik_ham/kayit.txt` dosyasında; Suno bağlantıları MP3'lerin içindeki Suno kimliğinden dolduruldu; hesap sütunu üreten kişi tarafından doldurulacak. Hikâye varlık envanteri yalnız hikâye paketinin varlıklarını tuttuğu için müzik oraya girmedi. `muzik_ham/` klasörü Git'e girmez.

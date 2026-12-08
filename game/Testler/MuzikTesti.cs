@@ -72,11 +72,17 @@ public partial class HikayeTesti
         Isle(2);
         Kosul(Kazanc("nabiz_56") == 0 && !Oynatici("nabiz_56").Playing, "Sönen katman sonunda durmalı.");
 
-        muzik.SahneBasladi("ch04_s01k");
-        Kosul(muzik.Yatak.SequenceEqual(["M14_sinir_hazirligi"]), "Henüz üretilmemiş parça yatakta yerini korumalı.");
-        Isle(3);
-        Kosul(muzik.Kazanclar.Values.All(k => k == 0) && muzik.Oynaticilar.All(o => !o.Playing),
-            "Dosyası olmayan parça sessizce atlanmalı, önceki müzik susmalı.");
+        // Henüz üretilmemiş (dosyası da yedeği de olmayan) bir parçanın sahnesi; hepsi üretildiyse denetim düşer.
+        var (eksikSahne, eksikTarif) = veri.Sahneler.FirstOrDefault(s => s.Value.Parca is { Length: > 0 } p &&
+            s.Value.Vurgu == null && s.Value.Ardindan == null && p.All(x => MuzikYonetmeni.Calinabilir(x) == null));
+        if (eksikSahne != null)
+        {
+            muzik.SahneBasladi(eksikSahne);
+            Kosul(muzik.Yatak.SequenceEqual(eksikTarif.Parca), $"{eksikSahne}: henüz üretilmemiş parça yatakta yerini korumalı.");
+            Isle(3);
+            Kosul(muzik.Kazanclar.Values.All(k => k == 0) && muzik.Oynaticilar.All(o => !o.Playing),
+                $"{eksikSahne}: dosyası olmayan parça sessizce atlanmalı, önceki müzik susmalı.");
+        }
         muzik.SahneBasladi("ch06_s05");
         Isle(3);
         Kosul(Kazanc("M13_parcalanan_hanedan") == 1 && Oynatici("M13_parcalanan_hanedan") is { Playing: true } hanedan &&
