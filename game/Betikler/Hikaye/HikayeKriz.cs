@@ -18,15 +18,39 @@ public sealed partial class HikayeOturumu
 
     private bool KrizKuyruguVar => _paket.Manifest.KrizPolitikasi == "kuyrukla";
 
-    private void KrizleriKuyrukla(IReadOnlyDictionary<string, int> farklar)
+    /// <summary>
+    /// Bir gösterge 0'a her düştüğünde (zaten 0'dayken yeniden düşürülmesi dahil) bir kurtulma hakkı harcanır ve
+    /// kriz kartı gelir. Her göstergenin bütün hikâye boyunca bu kadar hakkı vardır; bölüm başında yenilenmez.
+    /// Hakkı bitmiş gösterge yeniden 0'a düşerse hükümdarlık çöker. 100 oyunu bitirmez.
+    /// </summary>
+    public const int KurtulmaHakki = 3;
+    /// <summary>Hikâyenin bütün dallarını uçtan uca dolaşan içerik testleri yenilgiyi kapatır; oyunda hep açıktır.</summary>
+    internal static bool YenilgiAcik = true;
+    private readonly Dictionary<string, int> _kurtulmalar = new();
+    public string YenilgiGostergesi { get; private set; }
+    /// <summary>Bu bölüme girildiği andaki olay sayısı; "bölüm başından dene" kaydı buraya kadar yeniden oynar.</summary>
+    public int BolumBasiGirdisi { get; private set; }
+    public int KalanKurtulma(string gosterge) => KurtulmaHakki - _kurtulmalar.GetValueOrDefault(gosterge);
+
+    private void KrizleriKuyrukla(IReadOnlyDictionary<string, int> farklar, IReadOnlyDictionary<string, int> etkiler)
     {
         if (!KrizKuyruguVar || SiyasiSon != null) return;
         for (int i = 0; i < Gostergeler.Siralama.Count; i++)
         {
             string gosterge = Gostergeler.Siralama[i];
             int simdi = _devlet[gosterge];
-            if (farklar.GetValueOrDefault(gosterge) == 0) continue;
-            _bekleyenKrizler.RemoveAll(o => o.Gosterge == gosterge && o.Sinir != simdi);
+            bool sifiraDustu = simdi == 0 && etkiler.GetValueOrDefault(gosterge) < 0;
+            if (farklar.GetValueOrDefault(gosterge) == 0 && !sifiraDustu) continue;
+            _bekleyenKrizler.RemoveAll(o => o.Gosterge == gosterge && (o.Sinir != simdi || sifiraDustu));
+            if (sifiraDustu)
+            {
+                if (KalanKurtulma(gosterge) <= 0)
+                {
+                    if (YenilgiAcik) YenilgiGostergesi ??= gosterge;
+                    continue;
+                }
+                _kurtulmalar[gosterge] = _kurtulmalar.GetValueOrDefault(gosterge) + 1;
+            }
             if (simdi is not (0 or 100)) continue;
             int donem = _sinirDonemleri[gosterge] = _sinirDonemleri.GetValueOrDefault(gosterge) + 1;
             string id = $"C{127 + 2 * i + (simdi == 100 ? 1 : 0)}";

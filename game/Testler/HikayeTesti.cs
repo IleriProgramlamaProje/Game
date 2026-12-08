@@ -13,6 +13,8 @@ public partial class HikayeTesti : Node
 
     public override async void _Ready()
     {
+        // İçerik testleri bütün dalları sonuna kadar oynar; kurtulma hakkı kuralını yalnız Kurtulma() sınar.
+        HikayeOturumu.YenilgiAcik = false;
         try
         {
             if (OS.GetCmdlineUserArgs().Contains("--bes-alti-cekim"))
@@ -63,6 +65,7 @@ public partial class HikayeTesti : Node
             MuhurVeKayit(demo);
             OzelKartVeAktorBilgisi();
             IlkBuyruk();
+            Kurtulma();
             TamSenaryo();
             Demo(demo);
             AnlatiSurekliligi(demo);
