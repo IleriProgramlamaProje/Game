@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="80" viewBox="0 0 8 40">
+  <!-- Kutalmış'ın kırmaya çalıştığı kuru dalın yarısı (dik): üst uç dalın ucu, alt uç ortası. Boğum, kopuk
+       sürgün ve soyulmuş kabuk. -->
+  <path d="M3 0h2.2l.8 40H2.2z" fill="#8a6a4a"/>
+  <path d="M4.6 0l1.4 40" stroke="#5a4230" stroke-width="1" opacity=".7"/>
+  <path d="M3.2 2l-.6 36" stroke="#c8a47a" stroke-width=".7" opacity=".7"/>
+  <ellipse cx="4.2" cy="16" rx="2.6" ry="1.4" fill="#6e523a"/>
+  <path d="M5.6 15.4l2.2-3.6" stroke="#7a5c40" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M2.6 28l-2-2.6" stroke="#7a5c40" stroke-width="1" stroke-linecap="round"/>
+  <ellipse cx="4.1" cy=".6" rx="1.2" ry=".6" fill="#d8b888"/>
+</svg>

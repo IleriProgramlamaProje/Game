@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="72" viewBox="0 0 32 36">
+  <!-- Sınır taşındaki eski üç sancak işareti, temizlenmiş: üç direk, uçlarında üç kardeşin flamaları. -->
+  <g stroke="#e0c69c" stroke-width="1.6" stroke-linecap="round"><path d="M9.6 9v16M16 9v16M22.4 9v16"/></g>
+  <g stroke="#4a3e36" stroke-width=".7" opacity=".7"><path d="M10.4 9.4v15.4M16.8 9.4v15.4M23.2 9.4v15.4"/></g>
+  <path d="M10.4 9l5 1.6-5 1.8z" fill="#c87a5a"/><path d="M16.8 9l5 1.6-5 1.8z" fill="#7ab4ae"/><path d="M23.2 9l5 1.6-5 1.8z" fill="#d6ae62"/>
+  <path d="M8 27.4h16.4" stroke="#e0c69c" stroke-width="1" opacity=".8"/>
+</svg>

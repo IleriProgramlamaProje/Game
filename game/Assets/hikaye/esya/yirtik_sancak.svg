@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="80" viewBox="0 0 30 40">
+  <!-- Alper'in omzunda getirdiği kopmuş Akçay sancağı parçası: kızıl kumaş, altın kenar şeridi, yarım kalmış
+       çınar işlemesi; yırtık kenarlar ve kurumuş çamur lekesi. Tutulan köşe sol üsttedir. -->
+  <path d="M2 2l26 4-2 8 3 6-4 6 2 5-5 4-3-3-4 6-2-4-5 4-2-6-4 2z" fill="#8e3a3e"/>
+  <path d="M18 8l8 2-1 5 2 4-3 4 1 4-4 3-3-3z" fill="#6e2a2e" opacity=".6"/>
+  <path d="M2 2l26 4" stroke="#d9b061" stroke-width="2"/><path d="M2 2L6 33" stroke="#d9b061" stroke-width="1.6"/>
+  <g fill="#d9b061" opacity=".85"><circle cx="15" cy="14" r="3.4"/><circle cx="10.6" cy="17.4" r="2.6"/><path d="M14 17.6h1.6l.4 7h-2.4z"/></g>
+  <path d="M8 26q5 2 9-1" stroke="#5a3a2a" stroke-width="2.4" opacity=".5" fill="none" stroke-linecap="round"/>
+  <g stroke="#c8a088" stroke-width=".6" opacity=".7"><path d="M27 14l2 1M26 26l1.6 1.4M21 33l1 2M11 34l-.6 2"/></g>
+</svg>

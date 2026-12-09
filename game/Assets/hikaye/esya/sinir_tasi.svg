@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="72" viewBox="0 0 32 36">
+  <!-- Eski sınır taşı: üstü yuvarlak dikili taş, yosun ve toz; yüzündeki üç sancak işareti toz altında
+       zor seçilir (temizlenmiş hâli sinir_tasi_isaret katmanıdır). Taş toprağa 34'te gömülür. -->
+  <ellipse cx="16" cy="34.4" rx="15" ry="1.8" fill="#4a4030" opacity=".5"/>
+  <path d="M3 35V10Q3 1 16 1T29 10V35Z" fill="#8a7e76"/>
+  <path d="M21 2.6Q29 4 29 10V35h-6z" fill="#6e645e"/>
+  <path d="M5 33V11Q5 4 13 2.6" stroke="#b4aaa0" stroke-width="1.4" fill="none" opacity=".7"/>
+  <g stroke="#5a524c" stroke-width=".8" fill="none" opacity=".6"><path d="M9 14l3 4M22 20l-2 5M7 26l4-1"/></g>
+  <g fill="#7a8a52" opacity=".7"><path d="M3 35v-6q3-2 5 1t5 0 3 5z"/><circle cx="26" cy="31" r="2.4"/><circle cx="24" cy="33.4" r="1.8"/></g>
+  <g stroke="#7e746c" stroke-width="1.4" opacity=".55" stroke-linecap="round"><path d="M9.6 9v16M16 9v16M22.4 9v16"/></g>
+  <g fill="#b0a48e" opacity=".55"><path d="M7 12q4-2 7 0t6 1q2 3-1 5-4 1-7-1t-5-1q-2-2 0-4z"/><path d="M18 21q3-1 5 1-1 3-4 2z"/><path d="M8 22q2-1 4 1-2 2-4 0z"/></g>
+</svg>

@@ -21,8 +21,8 @@ public partial class HikayeAcilisSinematigi
     {
         ["yas_odasi"] = new(new Color("c9b6a5"), .5f),
         ["cenaze"] = new(new Color("cdc8c6"), .34f),
-        ["cinar"] = new(new Color("e0cdb6"), .42f),
-        ["vadi"] = new(new Color("e0cdb6"), .42f),
+        ["cinar"] = new(new Color("e8cba6"), .42f),
+        ["vadi"] = new(new Color("e8cba6"), .42f),
         ["koy"] = new(new Color("c9b3a2"), .5f),
         ["gecit"] = new(new Color("d9b8a0"), .38f),
         ["oda"] = new(new Color("d6bea3"), .45f),
@@ -43,10 +43,13 @@ public partial class HikayeAcilisSinematigi
         ["yamac_alti"] = new(new Color("c9c2b4"), .42f),
         ["orhan_odasi"] = new(new Color("d6b496"), .5f),
         ["gece_bahcesi"] = new(new Color("9fb0bc"), .46f),
+        ["kale_meclisi"] = new(new Color("dccab2"), .46f),
+        ["kervan_hani"] = new(new Color("e4c7a0"), .46f),
+        ["sinir_karakolu"] = new(new Color("d8d0c0"), .4f),
     };
 
     /// <summary>Sahneleri yeni dekor ışığı ve gölgeyle denetlenmiş bölümlerin sahne kimliği önekleri.</summary>
-    private static readonly string[] YenilenenBolumler = ["ch01_", "ch02_", "ch03_"];
+    private static readonly string[] YenilenenBolumler = ["ch01_", "ch02_", "ch03_", "rota_", "ch04_"];
 
     private static readonly Color EskiTon = new("cbbba9");
     private static readonly Dictionary<string, Texture2D> EsyaDokulari = new();
@@ -123,6 +126,20 @@ public partial class HikayeAcilisSinematigi
     /// <summary>Eşya çizimini doğrudan verilen alana çizer (oranı çağıran belirler).</summary>
     private void EsyaAlanda(string ad, Rect2 alan, Color? ton = null, float aci = 0, Vector2? eksen = null, bool ayna = false)
         => EsyaAlaninaCiz(EsyaDokusu(ad), alan, ton ?? SahneTonu, aci, eksen ?? alan.GetCenter(), ayna);
+
+    /// <summary>
+    /// Dik çizilmiş uzun bir eşyayı (mızrak, dal) <paramref name="bas"/>'tan <paramref name="son"/>'a uzanacak biçimde
+    /// döndürerek çizer: çizimin üst kenarı baştadır.
+    /// </summary>
+    private void CizgiBoyunca(string ad, Vector2 bas, Vector2 son, float kalinlik, Color? ton = null)
+    {
+        var fark = son - bas;
+        float boy = fark.Length();
+        if (boy < .01f) return;
+        var orta = (bas + son) * .5f;
+        EsyaAlanda(ad, new Rect2(orta - new Vector2(kalinlik, boy) * .5f, new Vector2(kalinlik, boy)), ton,
+            Mathf.Atan2(fark.Y, fark.X) - Mathf.Pi / 2, orta);
+    }
 
     private void EsyaAlaninaCiz(Texture2D doku, Rect2 alan, Color ton, float aci, Vector2 eksen, bool ayna)
     {

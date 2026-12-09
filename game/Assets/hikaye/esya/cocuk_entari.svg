@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="96" viewBox="0 0 24 48">
+  <!-- Çocuğun entarisi: açık renk çizilir, kodda kumaş rengine boyanır. Yaka, kuşak ve etek kenarı. -->
+  <path d="M7 15.6h10l3.4 19.6q-8.4 2.2-16.8 0z" fill="#e8e2d8"/>
+  <path d="M14.4 15.6H17l3.4 19.6q-2.2.6-4.6.9z" fill="#ccc4b8"/>
+  <path d="M9.6 15.8q2.4 3 4.8 0" stroke="#a89a8a" stroke-width="1" fill="none"/>
+  <path d="M5.6 25.6h12.8l.4 2.4H5.2z" fill="#8a7462"/>
+  <path d="M3.8 34.6q8.2 2.2 16.4 0" stroke="#b0a494" stroke-width="1.2" fill="none"/>
+</svg>

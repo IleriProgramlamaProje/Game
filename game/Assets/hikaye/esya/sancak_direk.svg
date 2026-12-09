@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="12" height="140" viewBox="0 0 6 70">
+  <!-- Sancak direği: pirinç alem (hilâl ve top), ince ahşap direk. Bezi kod dalgalandırarak çizer. -->
+  <path d="M3 0q-2.6 1.4-2 4 1-1.6 2-1.6t2 1.6q.6-2.6-2-4z" fill="#d8b46a"/>
+  <circle cx="3" cy="6" r="1.6" fill="#c9a35a"/>
+  <rect x="2.3" y="7.4" width="1.4" height="62.6" fill="#8a6a48"/><rect x="2.3" y="7.4" width=".5" height="62.6" fill="#c8a47a"/>
+</svg>

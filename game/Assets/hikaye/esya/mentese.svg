@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="18" viewBox="0 0 16 9">
+  <!-- Demir'in yeni kapı menteşesi: dövme demir kanat, çivi delikleri ve lülesi. -->
+  <path d="M1 2.4h9l5 1.6v1l-5 1.6H1z" fill="#6e7276"/>
+  <path d="M1 2.4h9l5 1.6" stroke="#a8acb0" stroke-width=".7" fill="none"/>
+  <rect x="0" y="1" width="3" height="7" rx="1.2" fill="#4a4e52"/><rect x=".6" y="1.4" width="1" height="6" fill="#8a8e92"/>
+  <g fill="#2e3032"><circle cx="5" cy="4.5" r=".8"/><circle cx="8.4" cy="4.5" r=".8"/><circle cx="12" cy="4.5" r=".7"/></g>
+</svg>

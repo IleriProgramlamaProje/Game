@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="136" viewBox="0 0 36 68">
+  <!-- Sınır nöbetçisi: çizme, şalvar, yüz, bıyık ve zincir yakalı sivri miğfer. Kaftanı ayrı katmandır
+       (nobetci_cubbe) ve devletin rengine boyanır; mızrağı tutan kolu kod çizer. Ayaklar 68'de, baş (18, 14)'tedir. -->
+  <path d="M10.6 44h6.4l-.6 17h-5z" fill="#3e3438"/><path d="M19 44h6.4l-.8 17h-5z" fill="#463a3e"/>
+  <path d="M10 60h7.4l.6 7.4H8.4q-.6-3 1.6-7.4z" fill="#2a2224"/><path d="M18.6 60H26q2.2 4.4 1.6 7.4H18z" fill="#2e2628"/>
+  <path d="M14.6 20h6.8v4h-6.8z" fill="#b8866c"/>
+  <circle cx="18" cy="14" r="7.2" fill="#c8967a"/>
+  <path d="M11.6 16.6q6.4 5.4 12.8 0l.2 4.6q-6.6 4.6-13.2 0z" fill="#6e7072"/>
+  <g fill="#8a8c8e"><circle cx="13" cy="18.6" r=".55"/><circle cx="15" cy="18.6" r=".55"/><circle cx="17" cy="18.6" r=".55"/><circle cx="19" cy="18.6" r=".55"/><circle cx="21" cy="18.6" r=".55"/><circle cx="23" cy="18.6" r=".55"/><circle cx="13" cy="20.4" r=".55"/><circle cx="15" cy="20.4" r=".55"/><circle cx="17" cy="20.4" r=".55"/><circle cx="19" cy="20.4" r=".55"/><circle cx="21" cy="20.4" r=".55"/><circle cx="23" cy="20.4" r=".55"/></g>
+  <path d="M14.6 15.6q3.4-1.6 6.8 0" stroke="#3a2a26" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  <circle cx="15.4" cy="12.8" r=".85" fill="#2a2020"/><circle cx="20.6" cy="12.8" r=".85" fill="#2a2020"/>
+  <path d="M10.4 11.4q.4-7 7.6-10.4 7.2 3.4 7.6 10.4z" fill="#7a7e82"/>
+  <path d="M18 1v10.4" stroke="#a6aaae" stroke-width=".9"/><path d="M10.2 11h15.6v1.8H10.2z" fill="#5a5e62"/>
+  <path d="M17.2 12.6h1.6v4.4h-1.6z" fill="#5a5e62"/><circle cx="18" cy="1.2" r="1" fill="#b89a5a"/>
+</svg>

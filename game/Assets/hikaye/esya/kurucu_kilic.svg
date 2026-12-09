@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="256" viewBox="0 0 36 128">
+  <!-- Üç kardeşin kurduğu düzenin kılıcı, bütün hâliyle (sonra üçe bölünür; parçaları kilic_kabza, kilic_orta,
+       kilic_uc): topuz, sargılı kabza, pirinç balçak, oluklu ağız. Uç 127'dedir. -->
+  <circle cx="18" cy="3.5" r="3.2" fill="#c9a35a" stroke="#6e5326" stroke-width=".8"/>
+  <path d="M15.5 6h5l.6 12h-6.2z" fill="#5a3b28"/>
+  <path d="M15.4 8l5.4 2M15.4 11l5.6 2M15.3 14l5.8 2" stroke="#8a6040" stroke-width="1"/>
+  <path d="M3 18Q18 15 33 18L33 21Q18 19 3 21Z" fill="#c9a35a" stroke="#6e5326" stroke-width=".8"/>
+  <path d="M13.5 21h9l-.6 76Q22 112 18 127 14 112 14.1 97z" fill="#dcdcd4"/>
+  <path d="M18 22V112" stroke="#a8aaa4" stroke-width="1.6"/>
+  <path d="M14.4 22V100" stroke="#f4f4ee" stroke-width=".8"/>
+  <path d="M13.5 21h9l-.6 76Q22 112 18 127 14 112 14.1 97z" fill="none" stroke="#45484a" stroke-width=".8"/>
+</svg>

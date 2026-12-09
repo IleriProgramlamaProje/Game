@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="136" viewBox="0 0 36 68">
+  <!-- Nöbetçinin kaftanı: açık renk çizilir, kodda devletin rengine boyanır. Kuşak, yaka şeridi ve sarkan sol kol. -->
+  <path d="M10 20.6h16l3.6 26.6q-11.6 3-23.2 0z" fill="#e6e0d6"/>
+  <path d="M22 20.6h4l3.6 26.6q-3 .8-6.2 1.2z" fill="#c8c0b4"/>
+  <path d="M18 20.8l-3.4 6.4 3.4 20.6z" fill="#d4ccc0"/>
+  <path d="M14.6 21l3.4 6.4 3.4-6.4" stroke="#9a8e80" stroke-width="1.2" fill="none"/>
+  <path d="M8.6 33.6h18.8l.4 3.4H8.2z" fill="#6e5a48"/><rect x="16.6" y="33.4" width="3" height="3.8" rx=".6" fill="#c8a45a"/>
+  <path d="M10.2 21.4q-3.6 1.4-4.4 6l-1 12.2 3.6.4 1.6-11z" fill="#d6cec2"/>
+  <circle cx="6.6" cy="40.6" r="2.1" fill="#c8967a"/>
+</svg>

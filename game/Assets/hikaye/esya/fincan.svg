@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="20" viewBox="0 0 14 10">
+  <!-- Tabaklı çini fincan: krem sırlı gövde, firuze şerit, içinde koyu çay. -->
+  <ellipse cx="7" cy="8.8" rx="6.6" ry="1.2" fill="#c8bca6"/><ellipse cx="7" cy="8.4" rx="6.2" ry=".9" fill="#ece4d2"/>
+  <path d="M3 3.2h8l-.8 4.4q-.4.9-1.6.9H5.4q-1.2 0-1.6-.9z" fill="#f0e8d8"/>
+  <path d="M3.3 4.8h7.4" stroke="#2f7a7a" stroke-width=".9"/>
+  <path d="M8.8 3.4l-.6 4.8" stroke="#cfc4b0" stroke-width="1" opacity=".8"/>
+  <ellipse cx="7" cy="3.2" rx="4" ry=".9" fill="#7a3a24"/><ellipse cx="7" cy="3.2" rx="4" ry=".9" fill="none" stroke="#c8b898" stroke-width=".5"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="84" viewBox="0 0 80 42">
+  <!-- Sancak bezi (sol kenar direğe bağlanır): açık renk çizilir, kodda devletin rengine boyanır. Kenar şeridi,
+       ortada açık madalyon, iki uçlu kuyruk ve saçak. -->
+  <path d="M0 0H80L66 21 80 42H0Z" fill="#ece6dc"/>
+  <path d="M0 0H80L66 21 80 42H0Z" fill="none" stroke="#b8ae9e" stroke-width="3"/>
+  <path d="M4 4H72L60 21 72 38H4Z" fill="none" stroke="#fbf6ee" stroke-width="1"/>
+  <circle cx="30" cy="21" r="10" fill="#fbf7f0"/><circle cx="30" cy="21" r="10" fill="none" stroke="#c8bead" stroke-width="1.4"/>
+  <circle cx="30" cy="21" r="5" fill="#d8d0c2"/>
+  <rect x="0" y="0" width="5" height="42" fill="#c4baa8"/>
+</svg>

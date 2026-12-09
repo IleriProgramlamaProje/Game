@@ -631,7 +631,7 @@ public partial class HikayeAcilisSinematigi : Control
             Oyuncu("aras_genc", arasX, arasY, 172, sag: SelamJesti(arasX, arasY, 172, Jest(2.1f, 2.6f, 3.6f, 4.7f), 1),
                 ton: new Color("c2a688"));
             EsyaAlanda("oda_masasi", new Rect2(90, 480, 346, 176), new Color("e8dccb"));
-            DrawRect(new Rect2(172, 480, 4, 19), Krem);
+            Esya("mum", new Vector2(174, 503), 12, new Color("e8dccb"));
             DrawCircle(new Vector2(174, 476), 5 + Mathf.Sin(OrtamZamani * 13) * .9f, new Color("ffc176"));
             DrawCircle(new Vector2(174, 476), 2, new Color("fff0b1"));
             if (Zaman is > 2 and < 3.35f)
@@ -687,8 +687,7 @@ public partial class HikayeAcilisSinematigi : Control
         if (Zaman >= 27.2f)
         {
             Vector2 yuzuk = AvuctanAvuca(togan.Sol, aras.Sag, 40.55f) + new Vector2(0, -3);
-            DrawArc(yuzuk, 5, 0, Mathf.Tau, 16, new Color("ffe5a1"), 2, true);
-            DrawCircle(yuzuk - new Vector2(0, 4), 2.5f, new Color("c27f51"));
+            EsyaAlanda("yuzuk", new Rect2(yuzuk - new Vector2(6, 6), new Vector2(12, 10)), EsyaTonu);
             if (Zaman > 44) DrawArc(yuzuk, 7 + Mathf.PosMod(OrtamZamani * 8, 4), 0, Mathf.Tau, 16,
                 new Color("a4c2d1", .45f), 1, true);
         }
@@ -697,23 +696,35 @@ public partial class HikayeAcilisSinematigi : Control
 
     private void Cokgen(Color renk, params Vector2[] noktalar) => DrawColoredPolygon(noktalar, renk);
 
-    private void Kilic(Vector2 uc)
-    {
-        Vector2 N(float x, float y) => uc + new Vector2(x, y);
-        DrawLine(N(-23, -98), N(9, -98), new Color("bb9060"), 5, true);
-        DrawLine(N(-9, -118), N(-7, -97), new Color("644936"), 8, true);
-        DrawCircle(N(-9, -120), 5, new Color("c19863"));
-        Cokgen(new Color("dcd4bc"), uc, N(-14, -95), N(-1, -97), N(5, -16));
-        Cokgen(new Color("938e7e"), uc, N(-7, -96), N(-1, -97), N(5, -16));
-    }
+    /// <summary>Kurucu kılıç, bütün hâliyle: ucu <paramref name="uc"/>'ta, kabzası hafif sola yatık.</summary>
+    private void Kilic(Vector2 uc) => Esya("kurucu_kilic", uc + new Vector2(0, 1), 36, EsyaTonu, -.067f, uc);
 
+    /// <summary>
+    /// Direği (x, y)'de yere dikili sancak. Bez, devletin rengine boyanan çizimdir; dilimler hâlinde çizilir ve
+    /// rüzgârda serbest ucu daha çok dalgalanır, kıvrımların gölgeli yüzü koyulaşır.
+    /// </summary>
     private void Sancak(float x, float y, Color renk)
     {
-        DrawLine(new Vector2(x, y), new Vector2(x, y - 63), new Color("dfbd91"), 1.7f, true);
-        float dalga = Mathf.Sin(OrtamZamani * 4 + x * .04f) * 4;
-        Cokgen(renk, new(x, y - 59), new(x + 19, y - 60 + dalga), new(x + 38, y - 55 - dalga),
-            new(x + 31, y - 44 - dalga), new(x + 17, y - 43 + dalga), new(x, y - 40));
-        DrawLine(new Vector2(x + 5, y - 55), new Vector2(x + 14, y - 47 + dalga), Krem, 1, true);
+        Esya("sancak_direk", new Vector2(x, y), 6, EsyaTonu);
+        var bez = EsyaDokusu("sancak_bez");
+        const int dilim = 10;
+        const float en = 40, boy = 21;
+        var ust = new Vector2(x + 1, y - 62);
+        var taban = EsyaTonu * renk.Lightened(.1f);
+        float Faz(float u) => OrtamZamani * 4 + x * .04f - u * 3.2f;
+        Vector2 Nokta(float u, float v) => ust + new Vector2(u * en * (1 - .05f * u), v * boy + Mathf.Sin(Faz(u)) * 3.4f * u);
+        Color Ton(float u)
+        {
+            float isik = Mathf.Cos(Faz(u)) * .13f * u;
+            return isik >= 0 ? taban.Lightened(isik) : taban.Darkened(-isik);
+        }
+        for (int i = 0; i < dilim; i++)
+        {
+            float u0 = i / (float)dilim, u1 = (i + 1) / (float)dilim;
+            Color c0 = Ton(u0), c1 = Ton(u1);
+            DrawPolygon([Nokta(u0, 0), Nokta(u1, 0), Nokta(u1, 1), Nokta(u0, 1)], [c0, c1, c1, c0],
+                [new Vector2(u0, 0), new Vector2(u1, 0), new Vector2(u1, 1), new Vector2(u0, 1)], bez);
+        }
     }
 
     private void AvluAti(float x, float y, float boy)

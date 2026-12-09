@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 28 28">
+  <!-- Ahşap araba tekerleği: demir şeritli jant, sekiz parmak ve göbek. Ortası döner eksendir. -->
+  <circle cx="14" cy="14" r="12.4" fill="none" stroke="#3a2a22" stroke-width="3"/>
+  <circle cx="14" cy="14" r="12.4" fill="none" stroke="#6e6a66" stroke-width=".9"/>
+  <circle cx="14" cy="14" r="10.4" fill="none" stroke="#7a5640" stroke-width="1.6"/>
+  <g stroke="#6a4a36" stroke-width="1.6" stroke-linecap="round"><path d="M14 14L25.00 14.00" /><path d="M14 14L21.78 21.78" /><path d="M14 14L14.00 25.00" /><path d="M14 14L6.22 21.78" /><path d="M14 14L3.00 14.00" /><path d="M14 14L6.22 6.22" /><path d="M14 14L14.00 3.00" /><path d="M14 14L21.78 6.22" /></g>
+  <circle cx="14" cy="14" r="3.2" fill="#5a3e2e"/><circle cx="14" cy="14" r="1.4" fill="#2e2622"/>
+</svg>

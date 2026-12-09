@@ -293,10 +293,7 @@ public partial class HikayeAcilisSinematigi
             var cicek = Oyuncu("cicek", 413, 527, 140, sol: new(new Vector2(399, 483), .9f, Vector2.Up));
             // Gökçe başak demetini, Kaya çoban değneğini tutar; Demir örse vurur, Çiçek'in sepeti yerde durur.
             Esya("basak_demeti", gokce.Sol.Avuc + new Vector2(0, 10), 24, EsyaTonu, -.15f, gokce.Sol.Avuc);
-            var asa = kaya.Sol.Avuc;
-            DrawLine(asa + new Vector2(0, 61), asa - new Vector2(0, 22), new Color("7a5638"), 3.4f, true);
-            DrawArc(asa + new Vector2(6, -22), 6, Mathf.Pi, Mathf.Tau, 12, new Color("7a5638"), 3.4f, true);
-            DrawLine(asa + new Vector2(12, -22), asa + new Vector2(12, -17), new Color("7a5638"), 3, true);
+            Esya("coban_degnegi", kaya.Sol.Avuc + new Vector2(3, 44), 16, EsyaTonu);
             ZeminGolgesi(new Vector2(328, 522), 44, 8);
             Esya("ors", new Vector2(325, 523), 46, EsyaTonu);
             var sapYonu = (new Vector2(11, -8)).Normalized();

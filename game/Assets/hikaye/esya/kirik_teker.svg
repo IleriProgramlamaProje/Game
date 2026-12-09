@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 28 28">
+  <!-- Kırık tekerlek: jantın bir parçası kopmuş, iki parmak kırık. -->
+  <path d="M16.11 26.22A12.4 12.4 0 1 1 25.65 18.25" fill="none" stroke="#3a2a22" stroke-width="3"/>
+  <path d="M15.77 24.25A10.4 10.4 0 1 1 23.77 17.57" fill="none" stroke="#7a5640" stroke-width="1.6"/>
+  <g stroke="#6a4a36" stroke-width="1.6" stroke-linecap="round"><path d="M14 14L25.00 14.00" /><path d="M14 14L17.54 17.54" /><path d="M14 14L14.00 21.00" /><path d="M14 14L6.22 21.78" /><path d="M14 14L3.00 14.00" /><path d="M14 14L6.22 6.22" /><path d="M14 14L14.00 3.00" /><path d="M14 14L21.78 6.22" /></g>
+  <path d="M24.6 19.4l3 1.6-1 2.6" stroke="#3a2a22" stroke-width="2.4" fill="none"/>
+  <circle cx="14" cy="14" r="3.2" fill="#5a3e2e"/><circle cx="14" cy="14" r="1.4" fill="#2e2622"/>
+</svg>
