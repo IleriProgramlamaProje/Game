@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="172" viewBox="0 0 60 86">
+  <!-- Masada duran küçük portre çerçevesi: oymalı yaldız çerçeve (iç açıklık x 6–54, y 6–72), köşesinde siyah yas
+       şeridi, altında ahşap kaide. Açıklık saydamdır; tuvali ve Orhan'ı kod çizer. -->
+  <path d="M0 0H60V78H0ZM6 6V72H54V6Z" fill="#b8904c" fill-rule="evenodd"/>
+  <path d="M2 2H58V76H2ZM6 6V72H54V6Z" fill="#d8b066" fill-rule="evenodd"/>
+  <path d="M4 4H56V74H4ZM6 6V72H54V6Z" fill="#8a6428" fill-rule="evenodd"/>
+  <g fill="#f2d58e"><circle cx="3" cy="8" r=".9"/><circle cx="3" cy="14" r=".9"/><circle cx="3" cy="20" r=".9"/><circle cx="3" cy="26" r=".9"/><circle cx="3" cy="32" r=".9"/><circle cx="3" cy="38" r=".9"/><circle cx="3" cy="44" r=".9"/><circle cx="3" cy="50" r=".9"/><circle cx="3" cy="56" r=".9"/><circle cx="3" cy="62" r=".9"/><circle cx="3" cy="68" r=".9"/><circle cx="57" cy="8" r=".9"/><circle cx="57" cy="14" r=".9"/><circle cx="57" cy="20" r=".9"/><circle cx="57" cy="26" r=".9"/><circle cx="57" cy="32" r=".9"/><circle cx="57" cy="38" r=".9"/><circle cx="57" cy="44" r=".9"/><circle cx="57" cy="50" r=".9"/><circle cx="57" cy="56" r=".9"/><circle cx="57" cy="62" r=".9"/><circle cx="57" cy="68" r=".9"/><circle cx="9" cy="3" r=".9"/><circle cx="15" cy="3" r=".9"/><circle cx="21" cy="3" r=".9"/><circle cx="27" cy="3" r=".9"/><circle cx="33" cy="3" r=".9"/><circle cx="39" cy="3" r=".9"/><circle cx="45" cy="3" r=".9"/><circle cx="51" cy="3" r=".9"/><circle cx="9" cy="75" r=".9"/><circle cx="15" cy="75" r=".9"/><circle cx="21" cy="75" r=".9"/><circle cx="27" cy="75" r=".9"/><circle cx="33" cy="75" r=".9"/><circle cx="39" cy="75" r=".9"/><circle cx="45" cy="75" r=".9"/><circle cx="51" cy="75" r=".9"/></g>
+  <path d="M0 0H60V2H0Z" fill="#f6dc9c" opacity=".8"/>
+  <path d="M30 0q-3 3 0 5q3-2 0-5z" fill="#f2d58e"/>
+  <path d="M38 0H50L60 10V22Z" fill="#1e1a1c"/>
+  <path d="M41 0H46L60 14V19Z" fill="#3a3436"/>
+  <path d="M8 78H52L56 86H4Z" fill="#5a3a28"/><path d="M8 78H52V80H8Z" fill="#8a6044"/>
+</svg>

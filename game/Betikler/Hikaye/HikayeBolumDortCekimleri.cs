@@ -604,23 +604,23 @@ public partial class HikayeAcilisSinematigi
     /// Mızraklı nöbetçi: gövde çizimi, devletin rengine boyanan kaftan ve mızrağı tutan sağ kol. Tutuş 0'da
     /// mızrak dik durur; arttıkça nöbetçi mızrağı öne eğip yolu keser.
     /// </summary>
-    private void Nobetci(Vector2 yer, Color kumas, float tutus = 0)
+    private void Nobetci(Vector2 yer, Color kumas, float tutus = 0, float olcek = 1)
     {
-        float sallan = Mathf.Sin(OrtamZamani * 1.7f) * 1.1f;
-        var ust = yer + new Vector2(0, -54 + sallan);
+        float sallan = Mathf.Sin(OrtamZamani * 1.7f) * 1.1f * olcek;
+        var ust = yer + new Vector2(0, -54 * olcek + sallan);
         var ton = SahneTonu;
-        TemasGolgesi(yer, 66);
-        var alan = new Rect2(yer.X - 18, yer.Y - 68 + sallan * .5f, 36, 68);
+        TemasGolgesi(yer, 66 * olcek);
+        var alan = new Rect2(yer.X - 18 * olcek, yer.Y - 68 * olcek + sallan * .5f, 36 * olcek, 68 * olcek);
         EsyaAlanda("nobetci", alan, ton);
         EsyaAlanda("nobetci_cubbe", alan, ton * kumas.Lightened(.12f));
-        Vector2 avuc = tutus > 0 ? ust + new Vector2(15 + 4 * tutus, 19 - 7 * tutus) : ust + new Vector2(14, 16);
-        Vector2 tepe = tutus > 0 ? avuc - new Vector2(tutus * 4, 32) : ust + new Vector2(14, -22);
-        Vector2 dip = tutus > 0 ? avuc + new Vector2(tutus * 4, 34) : ust + new Vector2(14, 54);
-        CizgiBoyunca("mizrak", tepe, dip, 5, ton);
+        Vector2 avuc = ust + (tutus > 0 ? new Vector2(15 + 4 * tutus, 19 - 7 * tutus) : new Vector2(14, 16)) * olcek;
+        Vector2 tepe = tutus > 0 ? avuc - new Vector2(tutus * 4, 32) * olcek : ust + new Vector2(14, -22) * olcek;
+        Vector2 dip = tutus > 0 ? avuc + new Vector2(tutus * 4, 34) * olcek : ust + new Vector2(14, 54) * olcek;
+        CizgiBoyunca("mizrak", tepe, dip, 5 * olcek, ton);
         var kol = ton * kumas.Darkened(.06f);
-        DrawLine(ust + new Vector2(8, 8), avuc + new Vector2(-5, 5), kol, 5, true);
-        DrawLine(avuc + new Vector2(-5, 5), avuc, kol, 4, true);
-        DrawCircle(avuc, 2.6f, ton * new Color("c8967a"), true, -1, true);
+        DrawLine(ust + new Vector2(8, 8) * olcek, avuc + new Vector2(-5, 5) * olcek, kol, 5 * olcek, true);
+        DrawLine(avuc + new Vector2(-5, 5) * olcek, avuc, kol, 4 * olcek, true);
+        DrawCircle(avuc, 2.6f * olcek, ton * new Color("c8967a"), true, -1, true);
     }
 
     /// <summary>

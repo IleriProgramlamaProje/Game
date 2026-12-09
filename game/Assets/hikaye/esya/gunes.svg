@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 60 60">
+  <!-- Şafak güneşi: sıcak hâle ve parlak tekerlek (tekerleğin yarıçapı genişliğin altıda biridir). -->
+  <defs>
+    <radialGradient id="h" cx=".5" cy=".5" r=".5"><stop stop-color="#fff2c8" stop-opacity=".95"/><stop offset=".3" stop-color="#ffd690" stop-opacity=".55"/><stop offset=".62" stop-color="#ffc07a" stop-opacity=".16"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/></radialGradient>
+    <radialGradient id="d" cx=".45" cy=".42" r=".6"><stop stop-color="#fffbe8"/><stop offset=".7" stop-color="#ffe6a8"/><stop offset="1" stop-color="#ffd08a"/></radialGradient>
+  </defs>
+  <circle cx="30" cy="30" r="30" fill="url(#h)"/>
+  <circle cx="30" cy="30" r="10" fill="url(#d)"/>
+</svg>

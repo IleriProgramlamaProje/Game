@@ -274,8 +274,9 @@ public partial class HikayeAcilisSinematigi
         if (Zaman is >= 28 and < 42) Kamera(kok, oran, new Vector2(244, 379), 1.27f);
         if (Zaman >= 75) Kamera(kok, oran, new Vector2(242, 370), 1.13f);
         Dekor("misafir_odasi");
-        DrawRect(new Rect2(172, 464, 51, 11), new Color("81535d"));
-        DrawRect(new Rect2(252, 464, 51, 11), new Color("81535d"));
+        // Kutalmış'ın yan yana koydurduğu iki minder.
+        EsyaAlanda("minder", new Rect2(170, 456, 56, 22), EsyaTonu);
+        EsyaAlanda("minder", new Rect2(250, 456, 56, 22), EsyaTonu);
         float cekilme = Jest(29.4f, 31.4f, 36, 40);
         var selcen = OyuncuPozu("selcen", 182 - 18 * cekilme, 467, 194, new Color("cbbba9"),
             sag: new(new Vector2(229 - 18 * cekilme, 416), cekilme, new Vector2(.55f, -.83f), .34f), egim: -.08f * cekilme);
@@ -374,14 +375,15 @@ public partial class HikayeAcilisSinematigi
         {
             if (Zaman is >= 17 and < 32)
             {
+                // Koridorun zemini 474'te başlar: kafile kapının önünden (506) geçer, Aras önde (522) durur.
                 Dekor("koridor");
-                float gecis = 160 + 166 * Akis(17.5f, 28);
-                Nobetci(new Vector2(gecis - 38, 445), new Color("756052"));
-                Kisi("aras", 121, 486, 185, SogukGece);
-                Cocuk(new Vector2(gecis, 442), new Color("514b54"), 1.48f);
-                Cocuk(new Vector2(gecis + 21, 443), new Color("685557"), 1.48f);
-                Nobetci(new Vector2(gecis + 59, 443), new Color("756052"));
+                float gecis = 214 + 150 * Akis(17.5f, 28);
                 Kandil(new Vector2(392, 421));
+                Nobetci(new Vector2(gecis - 74, 506), new Color("756052"), olcek: 2.35f);
+                Cocuk(new Vector2(gecis, 508), new Color("514b54"), 2.1f);
+                Cocuk(new Vector2(gecis + 40, 506), new Color("685557"), 2.05f);
+                Nobetci(new Vector2(gecis + 104, 506), new Color("756052"), olcek: 2.35f);
+                Kisi("aras", 108, 524, 190, SogukGece);
                 return;
             }
             Dekor("arsiv");
@@ -403,18 +405,20 @@ public partial class HikayeAcilisSinematigi
         if (Zaman is >= 10 and < 19)
         {
             Dekor("koridor");
+            if (_besOlayi("elif_cekildi") && Zaman < 15) Kandil(new Vector2(384, 421));
+            if (kayip)
+            {
+                // Lambrinin üstündeki kandil devrilip zemine düşer, kâğıtlar koridora saçılır.
+                float dusus = Akis(13.5f, 15.2f);
+                var kandil = new Vector2(384 + 22 * dusus, 421 + 85 * dusus * dusus);
+                if (dusus >= 1) ZeminGolgesi(kandil + new Vector2(0, 1), 30, 6);
+                Esya("kandil", kandil, 24, EsyaTonu, 1.7f * dusus, kandil - new Vector2(0, 8));
+                DagilanKagitlar(dusus, 500);
+            }
             for (int i = 0; i < 4; i++)
             {
                 float ilerleme = Akis(10 + i * .85f, 15 + i * .85f);
-                Nobetci(new Vector2(344 - 177 * ilerleme + i * 27, 421 + i * 11), new Color("665861"));
-            }
-            if (_besOlayi("elif_cekildi") && Zaman < 15) Kandil(new Vector2(334, 438));
-            if (kayip)
-            {
-                float dusus = Akis(13.5f, 15.2f);
-                Vector2 kandil = new(334 + 25 * dusus, 411 + 63 * dusus);
-                DrawLine(kandil, kandil + new Vector2(1 + 16 * dusus, -16 + 17 * dusus), new Color("a0754f"), 8, true);
-                DagilanKagitlar(dusus);
+                Nobetci(new Vector2(360 - 200 * ilerleme + i * 34, 488 + i * 9), new Color("665861"), olcek: 1.9f + .14f * i);
             }
             return;
         }
@@ -483,21 +487,22 @@ public partial class HikayeAcilisSinematigi
             Kandil(new Vector2(110, 476));
             return;
         }
+        // Koridorun zemini 474'te başlar; konuşanlar 514–522 arasında, geride duran 508'de durur.
         Dekor("koridor");
         bool selcenGoster = _besEtkinSatirlar.Contains(5) || _besEtkinSatirlar.Contains(7) && Zaman < 17.5f;
         if (selcenGoster)
         {
             float x = 112 + 35 * Akis(13, 20);
-            Oyuncu("selcen", x, 472, 180,
-                sag: SonJest(x, 472, 180, 1, Jest(13, 15, 17, 20), .46f));
-            Kisi("narin", 248, 491, 167);
+            Kisi("narin", 262, 512, 170);
+            Oyuncu("selcen", x, 518, 186,
+                sag: SonJest(x, 518, 186, 1, Jest(13, 15, 17, 20), .46f));
         }
         else
         {
             float x = 319 + 32 * Akis(13, 19);
-            var ahu = Oyuncu("ahu", x, 474, 187,
-                sol: new(new Vector2(x - 38, 420), 1, Vector2.Left), ton: SogukGece);
-            Oyuncu("suna", 253, 436, 156, sag: SonJest(253, 436, 156, 1, Jest(17.5f, 19, 21, 23)), ton: SogukGece);
+            Oyuncu("suna", 236, 508, 164, sag: SonJest(236, 508, 164, 1, Jest(17.5f, 19, 21, 23)), ton: SogukGece);
+            var ahu = Oyuncu("ahu", x, 520, 192,
+                sol: new(new Vector2(x - 38, 462), 1, Vector2.Left), ton: SogukGece);
             TutulanBelge(ahu, ahu.Sol, new Vector2(55, 28));
         }
     }
@@ -533,29 +538,56 @@ public partial class HikayeAcilisSinematigi
     {
         Dekor("kriz_avlusu_bes");
         bool ayri = durum == "darbe_aktif";
-        float ruzgar = Mathf.Sin(OrtamZamani * 2.8f) * (ayri ? 11 : 5);
         for (int i = 0; i < 2; i++)
         {
             float x = i == 0 ? 125 : 350;
             float hareket = Mathf.Sin(OrtamZamani * 1.7f + i) * (ayri ? 12 : 2);
             if (durum == "darbe_onlendi") hareket += 19 * Mathf.Sin(OrtamZamani * .82f + i * 2);
             if (durum == "darbe_uzlasildi") hareket += (i == 0 ? -1 : 1) * 14 * Akis(8, 13);
-            Color kumas = new(i == 0 || !ayri ? "7e7065" : "775461");
-            DrawLine(new Vector2(x, 271), new Vector2(x, 435), new Color("66534e"), 3, true);
-            Cokgen(kumas, new Vector2(x, 276), new Vector2(x + 42 + ruzgar, 280), new Vector2(x + 37 + ruzgar, 310),
-                new Vector2(x, 306));
+            // Darbe gecesinde sağdaki sancak ve muhafızları Togan'ın moru taşır; öteki durumlarda ikisi de Akçay'ındır.
+            Color kumas = i == 1 && ayri ? KrizMoru : AkcayOrtusu;
+            Sancak(x, 435, kumas, 1.35f, 1.74f, ayri ? 2.4f : 1.3f);
             Nobetci(new Vector2(x - 28 + hareket, 438), kumas);
             Nobetci(new Vector2(x + 41 - hareket, 449), kumas.Darkened(.12f));
         }
         if (durum == "v08_savunma")
         {
+            // İki hizmetli kapıyı kapatacak sürgüyü taşır.
             float x = 170 + 93 * Akis(10, 16);
-            DrawLine(new Vector2(x, 428), new Vector2(x + 62, 428), new Color("9b806c"), 6, true);
             Cocuk(new Vector2(x + 2, 449), new Color("807176"), 1.35f);
             Cocuk(new Vector2(x + 66, 448), new Color("807176"), 1.35f);
+            CizgiBoyunca("kapi_surgusu", new Vector2(x - 6, 428), new Vector2(x + 70, 428), 8, EsyaTonu);
         }
-        Kandil(new Vector2(74, 415));
-        Kandil(new Vector2(412, 415));
+        Mangal(new Vector2(66, 470));
+        Mangal(new Vector2(418, 470));
+    }
+
+    private static readonly Color KrizMoru = new("7d678b");
+
+    /// <summary>Avludaki demir mangal: çizim, üstünde titreyen alevler ve yükselen kıvılcımlar.</summary>
+    private void Mangal(Vector2 taban)
+    {
+        const float en = 40;
+        ZeminGolgesi(taban + new Vector2(0, 1), 46, 8, .8f);
+        var alan = Esya("mangal", taban, en, Colors.White.Lerp(EsyaTonu, .5f));
+        float agiz = alan.Position.Y + alan.Size.Y * 12 / 52f;
+        DrawCircle(new Vector2(taban.X, agiz - 12), 34 + Mathf.Sin(OrtamZamani * 6 + taban.X) * 4, new Color("ffa860", .12f));
+        for (int k = 0; k < 4; k++)
+        {
+            float faz = OrtamZamani * (6 + k) + taban.X * .1f + k * 1.7f;
+            float x = taban.X + (k - 1.5f) * 7;
+            float boy = 15 + 5 * Mathf.Sin(faz) + (k is 1 or 2 ? 7 : 0);
+            float salin = Mathf.Sin(faz * 1.3f) * 3;
+            Cokgen(new Color("f08a3a"), new Vector2(x - 5, agiz + 1), new Vector2(x + 5, agiz + 1), new Vector2(x + salin, agiz - boy));
+            Cokgen(new Color("ffd890"), new Vector2(x - 2.4f, agiz), new Vector2(x + 2.4f, agiz),
+                new Vector2(x + salin * .6f, agiz - boy * .55f));
+        }
+        for (int k = 0; k < 5; k++)
+        {
+            float t = Mathf.PosMod(OrtamZamani * .7f + k * .21f + taban.X * .01f, 1);
+            var kivilcim = new Vector2(taban.X + Mathf.Sin(k * 2.3f + t * 4) * 10, agiz - 10 - t * 46);
+            DrawCircle(kivilcim, 1.3f * (1 - t), new Color("ffc070", 1 - t));
+        }
     }
 
     private void GeceninSonu(Vector2 kok, float oran)
@@ -567,7 +599,9 @@ public partial class HikayeAcilisSinematigi
             Kamera(kok, oran, new Vector2(242, 381).Lerp(new Vector2(240, 360), Akis(6, 15)), yakin);
             Dekor("safak_odasi_bes");
             float gunes = Akis(5, 17);
-            DrawCircle(new Vector2(299, 252 - 29 * gunes), 15 + 4 * gunes, new Color("ffd697", .45f + .48f * gunes));
+            float yaricap = 15 + 4 * gunes;
+            EsyaAlanda("gunes", new Rect2(new Vector2(299, 252 - 29 * gunes) - Vector2.One * yaricap * 3, Vector2.One * yaricap * 6),
+                new Color(1, 1, 1, .45f + .5f * gunes));
             float x = 219 + 69 * Akis(6, 12);
             float takis = Jest(1.6f, 3.2f, 6.1f, 8.6f);
             var aras = OyuncuPozu("aras", x, 486, 202, new Color("e8cbb3"),
@@ -581,31 +615,34 @@ public partial class HikayeAcilisSinematigi
 
         if (Zaman is >= 11 and < 25)
         {
+            // Aras odasının kapısını (koridordaki divan kapısının sol kanadı) içeri doğru açar; aralıktan odasının kandil
+            // ışığı görünür. Koridorun zemini 474'te başlar, ikisi 518'de durur.
             Dekor("koridor");
             float acilis = _besEtkinSatirlar.Contains(5) ? Akis(15, 19) : 0;
-            DrawRect(new Rect2(175, 199, 97 - 48 * acilis, 267), new Color("4c363d"));
-            DrawLine(new Vector2(178, 205), new Vector2(178, 465), new Color("916b56"), 3, true);
-            float x = 332 - 22 * acilis;
-            Oyuncu("cemal", x, 486, 187, sol: SonJest(x, 486, 187, -1, Jest(12, 14, 16, 18) * .65f), ton: SogukGece);
+            float kanat = 88 * (1 - .82f * acilis);
+            if (acilis > 0)
+            {
+                EsyaAlanda("kapi_araligi", new Rect2(156, 112, 88, 362), Colors.White.Lerp(EsyaTonu, .3f));
+                EsyaAlanda("kapi_kanadi", new Rect2(156, 218, kanat, 256), EsyaTonu);
+            }
+            float x = 340 - 22 * acilis;
+            Oyuncu("cemal", x, 518, 190, sol: SonJest(x, 518, 190, -1, Jest(12, 14, 16, 18) * .65f), ton: SogukGece);
             if (acilis > .1f)
-                Oyuncu("aras", 153, 487, 181, sag: new(new Vector2(179, 433), Jest(15, 17.2f, 19, 21), Vector2.Right));
+                Oyuncu("aras", 206, 520, 190, sol: new(new Vector2(160 + kanat, 452), Jest(15, 17.2f, 19, 21), Vector2.Left));
             return;
         }
 
         if (Zaman >= 25)
         {
+            // Sabah: Aras balkona çıkıp avluya bakar; korkuluk 440–512, balkonun döşemesi 512'den aşağıdadır.
             KrizAvlusu(BesKrizGorunumu());
-            DrawRect(new Rect2(0, 0, 38, 720), new Color("4b413f"));
-            DrawRect(new Rect2(441, 0, 39, 720), new Color("4b413f"));
-            DrawRect(new Rect2(0, 535, 480, 185), new Color("4b413f"));
-            Kisi("aras", 151 + 50 * Akis(25, 32), 502, 197, SogukGece);
-            if (_besEtkinSatirlar.Contains(8)) Kisi("cemal", 399, 507, 155, SogukGece);
+            EsyaAlanda("balkon_kemeri", new Rect2(0, 0, 480, 720), EsyaTonu);
+            if (_besEtkinSatirlar.Contains(8)) Kisi("cemal", 392, 556, 166, SogukGece);
+            Kisi("aras", 151 + 50 * Akis(25, 32), 562, 200, SogukGece);
             return;
         }
 
         Dekor("oda");
-        DrawRect(new Rect2(65, 235, 76, 109), new Color("91725b"));
-        Doku("orhan", 66, 239, 72, 102, new Color("a68d7e"));
         float bas = 1 - Akis(4, 8);
         var arasOda = OyuncuPozu("aras", 229, 473, 180, SogukGece,
             sol: new(new Vector2(209, 384), bas, Vector2.Up, .34f),
@@ -614,27 +651,39 @@ public partial class HikayeAcilisSinematigi
         OyuncuyuCiz(arasOda, solOnde: true, sagOnde: true);
         Masa(new Rect2(87, 471, 320, 57));
         Kandil(new Vector2(359, 479));
-        DrawArc(new Vector2(248, 471), 7, 0, Mathf.Tau, 20, new Color("e5bb6a"), 2, true);
+        MasadakiPortre(new Rect2(102, 404, 50, 72));
+        AltiYuzuk(new Vector2(248, 472));
         if (_besOlayi("elif_olum")) BesKalem(new Vector2(176, 474));
         else Defter(new Vector2(161, 441), 79, 45);
     }
 
-    private void DagilanKagitlar(float acilma)
+    private void DagilanKagitlar(float acilma, float taban = 452)
     {
         for (int i = 0; i < 5; i++)
         {
             float x = 238 + (i - 2) * 41 * acilma + Mathf.Sin(OrtamZamani * 2 + i) * 6;
-            float y = 452 + i * 9 - (1 - acilma) * 45;
+            float y = taban + i * 9 - (1 - acilma) * 45;
             Defter(new Vector2(x, y), 33, 18);
         }
     }
 
+    /// <summary>Masada yatan kamış kalem; mürekkepli ucu sola bakar.</summary>
     private void BesKalem(Vector2 yer) =>
-        DrawLine(yer - new Vector2(6, 0), yer + new Vector2(19, -11), new Color("7c543f"), 3, true);
+        CizgiBoyunca("kalem", yer + new Vector2(19, -11), yer - new Vector2(6, 0), 3.6f, EsyaTonu);
 
-    private void BesKolye(Vector2 yer, float boy)
+    /// <summary>Selcen'in annesinden kalan kolye; <paramref name="yer"/> zincirin boyna oturduğu orta noktadır.</summary>
+    private void BesKolye(Vector2 yer, float boy) =>
+        EsyaAlanda("kolye", new Rect2(yer + new Vector2(-14, -4.4f) * boy, new Vector2(28, 21) * boy), EsyaTonu);
+
+    /// <summary>Masada duran küçük portre: boyalı tuval, Orhan ve köşesi yas şeritli yaldız çerçeve.</summary>
+    private void MasadakiPortre(Rect2 alan)
     {
-        DrawArc(yer - new Vector2(0, 3), 12 * boy, .05f, Mathf.Pi - .05f, 18, new Color("cdaa71"), 1.5f, true);
-        DrawCircle(yer + new Vector2(0, 9) * boy, 3.8f * boy, new Color("a06c62"));
+        var acik = new Rect2(alan.Position + new Vector2(6, 6) * alan.Size / new Vector2(60, 86),
+            new Vector2(48, 66) * alan.Size / new Vector2(60, 86));
+        ZeminGolgesi(new Vector2(alan.GetCenter().X, alan.End.Y), alan.Size.X * 1.1f, 7);
+        EsyaAlanda("portre_tuval", acik, EsyaTonu);
+        Doku("orhan", acik.Position.X + 2, acik.Position.Y + 3, acik.Size.X - 4, acik.Size.Y - 3,
+            EsyaTonu * new Color("e6d2c2"));
+        EsyaAlanda("portre_cercevesi", alan, EsyaTonu);
     }
 }

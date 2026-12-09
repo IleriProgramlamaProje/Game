@@ -1520,6 +1520,11 @@ public partial class HikayeTesti
                             if (kart is "C094" or "C096" or "C111") bes = await TekrarYukle(bes);
                         }
                         else havuzlar.Add(dugum);
+                        if (DisplayServer.GetName() != "headless")
+                        {
+                            ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu").Tamamla();
+                            await GoruntuKaydet($"V-kart-{kartlar.Count + havuzlar.Count:00}");
+                        }
                         var taraf = i % 2 == 0 ? KartTarafi.Sol : KartTarafi.Sag;
                         var yon = taraf == KartTarafi.Sol ? HikayeYon.Sol : HikayeYon.Sag;
                         var beklenen = bes.KayitAdayi(o => o.KararVer(o.Kimlik, yon));

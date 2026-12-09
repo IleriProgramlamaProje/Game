@@ -239,7 +239,7 @@ public partial class HikayeAcilisSinematigi
     }
 
     private void AltiYuzuk(Vector2 yer, float boy = 1) =>
-        DrawArc(yer, 7 * boy, 0, Mathf.Tau, 22, new Color("e8ba71"), 2.3f * boy, true);
+        EsyaAlanda("yuzuk", new Rect2(yer - new Vector2(7, 6.4f) * boy, new Vector2(14, 12) * boy), EsyaTonu);
 
     private void AltiTas(Vector2 yer) =>
         Cokgen(new Color("918f85"), yer + new Vector2(-9, 1), yer + new Vector2(-2, -8),

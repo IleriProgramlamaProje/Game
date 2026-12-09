@@ -150,7 +150,7 @@ public partial class HikayeAcilisSinematigi
     private void Yazarken(SahneOyuncusu poz, KolPozu kol, Color renk)
     {
         var avuc = kol.Avuc;
-        DrawLine(avuc + new Vector2(5, -13), avuc + new Vector2(-4, 8), renk, 2.1f, true);
+        CizgiBoyunca("kalem", avuc + new Vector2(5, -13), avuc + new Vector2(-4, 8), 3.4f, EsyaTonu * renk.Lightened(.62f));
         EliCiz(poz.Govde, kol);
     }
 }

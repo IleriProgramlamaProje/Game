@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="140" viewBox="0 0 8 70">
+  <!-- Kapı sürgüsü (dik çizilir; kod iki taşıyanın arasına yatırır): kalın meşe kalas, iki demir kuşak ve
+       çivili demir uç başlıkları. -->
+  <rect x="1" y="1" width="6" height="68" rx="1" fill="#7a5638"/>
+  <path d="M2.4 2V68" stroke="#a8805a" stroke-width=".9"/>
+  <path d="M5.6 2V68" stroke="#4e3624" stroke-width=".8"/>
+  <path d="M3.8 10q.8 4 0 8M4.2 40q-.8 5 0 9" stroke="#5a3e28" stroke-width=".5" fill="none"/>
+  <g fill="#3a3634"><rect x=".4" y="0" width="7.2" height="5" rx=".8"/><rect x=".4" y="65" width="7.2" height="5" rx=".8"/>
+  <rect x=".6" y="22" width="6.8" height="3"/><rect x=".6" y="45" width="6.8" height="3"/></g>
+  <g fill="#8a8480"><circle cx="2.4" cy="2.5" r=".6"/><circle cx="5.6" cy="2.5" r=".6"/><circle cx="2.4" cy="67.5" r=".6"/><circle cx="5.6" cy="67.5" r=".6"/>
+  <rect x=".6" y="22" width="6.8" height=".7"/><rect x=".6" y="45" width="6.8" height=".7"/></g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="132" viewBox="0 0 48 66">
+  <!-- Orhan'ın küçük portresinin boyalı zemini: koyu gök, ufukta ince altın ışık ve toprak. Orhan'ı kod çizer. -->
+  <defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#2e3440"/><stop offset=".62" stop-color="#5a5260"/><stop offset=".78" stop-color="#b08a5c"/><stop offset="1" stop-color="#4a3a2a"/></linearGradient></defs>
+  <rect width="48" height="66" fill="url(#g)"/>
+  <path d="M0 52l10-4 12 3 14-5 12 3V66H0Z" fill="#3e3228"/>
+</svg>

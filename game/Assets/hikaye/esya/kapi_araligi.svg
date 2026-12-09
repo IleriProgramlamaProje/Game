@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="724" viewBox="0 0 88 362">
+  <!-- V.09: koridordaki divan kapısının sol kanadı içeri açılınca görünen oda (88 × 362, kanadın kemerli yarısı):
+       kandil ışığıyla ısınmış duvar, rafta kitaplar, eşiğe vuran sıcak ışık. Kanadı kod çizer. -->
+  <defs>
+    <clipPath id="k"><path d="M0 362V106Q12 34 88 0V362Z"/></clipPath>
+    <radialGradient id="l" cx=".7" cy=".55" r=".7"><stop stop-color="#e8a868"/><stop offset=".5" stop-color="#8a5a40"/><stop offset="1" stop-color="#3a2622"/></radialGradient>
+    <linearGradient id="z" x2="0" y2="1"><stop stop-color="#7a5038"/><stop offset="1" stop-color="#c88a58"/></linearGradient>
+  </defs>
+  <g clip-path="url(#k)">
+    <rect width="88" height="362" fill="url(#l)"/>
+    <rect x="8" y="150" width="44" height="3" fill="#4a3022"/><rect x="8" y="196" width="44" height="3" fill="#4a3022"/>
+    <g fill="#6a3a30"><rect x="12" y="132" width="5" height="18"/><rect x="18" y="136" width="4" height="14"/><rect x="40" y="134" width="6" height="16"/></g>
+    <g fill="#3e4a56"><rect x="23" y="130" width="5" height="20"/><rect x="14" y="180" width="8" height="16"/></g>
+    <rect x="30" y="184" width="14" height="12" fill="#a87a48"/>
+    <path d="M64 212h12l-2 7h-8z" fill="#8a6a3c"/><path d="M70 212q-4-8 0-14 4 6 0 14z" fill="#ffd890"/>
+    <circle cx="70" cy="206" r="26" fill="#ffc880" opacity=".22"/>
+    <rect y="318" width="88" height="44" fill="url(#z)"/>
+    <rect y="318" width="88" height="2" fill="#3a2418" opacity=".6"/>
+    <path d="M0 362V106Q12 34 88 0" fill="none" stroke="#1e1412" stroke-width="5" opacity=".6"/>
+  </g>
+</svg>

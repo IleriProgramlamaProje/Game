@@ -703,16 +703,17 @@ public partial class HikayeAcilisSinematigi : Control
     /// Direği (x, y)'de yere dikili sancak. Bez, devletin rengine boyanan çizimdir; dilimler hâlinde çizilir ve
     /// rüzgârda serbest ucu daha çok dalgalanır, kıvrımların gölgeli yüzü koyulaşır.
     /// </summary>
-    private void Sancak(float x, float y, Color renk)
+    private void Sancak(float x, float y, Color renk, float olcek = 1, float direk = 1, float ruzgar = 1)
     {
-        Esya("sancak_direk", new Vector2(x, y), 6, EsyaTonu);
+        Esya("sancak_direk", new Vector2(x, y), 6 * olcek, EsyaTonu, yukseklikOrani: direk);
         var bez = EsyaDokusu("sancak_bez");
         const int dilim = 10;
-        const float en = 40, boy = 21;
-        var ust = new Vector2(x + 1, y - 62);
+        float en = 40 * olcek, boy = 21 * olcek;
+        var ust = new Vector2(x + olcek, y - (70 * direk - 8) * olcek);
         var taban = EsyaTonu * renk.Lightened(.1f);
-        float Faz(float u) => OrtamZamani * 4 + x * .04f - u * 3.2f;
-        Vector2 Nokta(float u, float v) => ust + new Vector2(u * en * (1 - .05f * u), v * boy + Mathf.Sin(Faz(u)) * 3.4f * u);
+        float Faz(float u) => OrtamZamani * (3 + ruzgar) + x * .04f - u * 3.2f;
+        Vector2 Nokta(float u, float v) => ust + new Vector2(u * en * (1 - .05f * u),
+            v * boy + Mathf.Sin(Faz(u)) * 3.4f * olcek * ruzgar * u);
         Color Ton(float u)
         {
             float isik = Mathf.Cos(Faz(u)) * .13f * u;
