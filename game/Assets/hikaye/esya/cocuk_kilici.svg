@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="32" viewBox="0 0 80 16">
+  <!-- Togan'ın çocukluk kılıcı: kısa, kör ağızlı talim kılıcı; deri sarılı kabza, pirinç balçak ve topuz,
+       kabzada Togan'ın çocukken oyduğu güneş işareti. Kabza solda, uç sağdadır. -->
+  <circle cx="3.6" cy="8" r="3.2" fill="#b8893e"/><circle cx="3.6" cy="8" r="1.4" fill="#e8c27a"/>
+  <rect x="6" y="5.6" width="15" height="4.8" rx="1.6" fill="#6a4430"/>
+  <g stroke="#3e281c" stroke-width=".7"><path d="M8 5.6l-1 4.8M10.6 5.6l-1 4.8M18.6 5.6l-1 4.8"/></g>
+  <circle cx="14.2" cy="8" r="1.9" fill="#e2c48e"/>
+  <g stroke="#e2c48e" stroke-width=".6"><path d="M14.2 4.8v-.8M14.2 11.2v.8M11.4 8h-.6M17 8h.6"/></g>
+  <path d="M21 1.6h3.4v12.8H21z" fill="#b8893e"/><path d="M21 1.6h3.4v1.4H21z" fill="#e8c27a"/>
+  <path d="M24.4 5.4H70l8 2.6-8 2.6H24.4z" fill="#c8ccd0"/>
+  <path d="M24.4 5.4H70l8 2.6H24.4z" fill="#e6eaec"/>
+  <path d="M26 8h40" stroke="#8a9096" stroke-width=".7"/>
+</svg>

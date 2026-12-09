@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="52" viewBox="0 0 40 26">
+  <!-- Divandaki rota dosyasının kapağı: açık renkli kumaş kaplama (kodda heyetin rengiyle boyanır), köşe deriler,
+       ortada etiket ve kapağı bağlayan kordon. -->
+  <rect x="1" y="1" width="38" height="24" rx="1.4" fill="#e8e2d6"/>
+  <rect x="1" y="1" width="38" height="24" rx="1.4" fill="none" stroke="#8a8478" stroke-width=".9"/>
+  <g fill="#a49c8e"><path d="M1 1h6L1 7zM39 1h-6l6 6zM1 25h6l-6-6zM39 25h-6l6-6z"/></g>
+  <rect x="12" y="7" width="16" height="9" rx=".8" fill="#f8f4ec"/>
+  <g stroke="#6e6658" stroke-width=".6"><path d="M14.4 10h11.2M14.4 12.8h8.4"/></g>
+  <path d="M20 1v24" stroke="#c8b480" stroke-width="1.1"/>
+  <path d="M20 18.4q-4 2.6-6.6 1.4M20 18.4q3.6 3 6.2 2" stroke="#c8b480" stroke-width=".9" fill="none"/>
+</svg>

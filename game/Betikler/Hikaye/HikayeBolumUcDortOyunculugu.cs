@@ -141,7 +141,9 @@ public partial class HikayeAcilisSinematigi
     {
         var yer = kol.Avuc - new Vector2(boyut.X * .38f, boyut.Y * .54f);
         Defter(yer, boyut.X, boyut.Y);
-        if (muhur is { } renk) DrawCircle(kol.Avuc + new Vector2(boyut.X * .31f, 1), 3.4f, renk, true, -1, true);
+        if (muhur is { } renk)
+            EsyaAlanda("muhur", new Rect2(kol.Avuc + new Vector2(boyut.X * .31f - 4.5f, -3.5f), new Vector2(9, 9)),
+                EsyaTonu * renk.Lightened(.12f));
         EliCiz(poz.Govde, kol);
     }
 

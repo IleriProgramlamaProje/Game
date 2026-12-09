@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="44" viewBox="0 0 90 22">
+  <!-- Masadaki eski kılıç askısı: oymalı ceviz taban ve iki çatal ayak. -->
+  <path d="M2 17.6h86v3.4H2z" fill="#4e2e1e"/><path d="M2 17.6h86v1.2H2z" fill="#8a5a3a"/>
+  <g fill="#6a4028"><path d="M14 18V8.6l-3.4-5 2-1 3.2 4.6 3.2-4.6 2 1-3.4 5V18z"/><path d="M68 18V8.6l-3.4-5 2-1 3.2 4.6 3.2-4.6 2 1-3.4 5V18z"/></g>
+  <g fill="#b8893e"><circle cx="16" cy="12.4" r="1"/><circle cx="70" cy="12.4" r="1"/></g>
+</svg>

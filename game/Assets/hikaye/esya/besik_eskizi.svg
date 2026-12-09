@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="40" viewBox="0 0 30 20">
+  <!-- Selcen'in sipariş için çizdiği çocuk yatağı: kâğıt üstünde mürekkeple beşik, sallanan ayaklar ve ölçü çizgileri. -->
+  <path d="M.6 1L29.4.6l.2 18.6L1 19.6z" fill="#9a7e5a"/>
+  <path d="M1.4 1.6L28.6 1.4l.2 17.2L1.8 18.8z" fill="#efe3c4"/>
+  <g stroke="#4e3a2e" stroke-width=".6" fill="none" stroke-linecap="round">
+    <path d="M7 8.6h15l-1.6 5.4H8.6z"/><path d="M7 8.6V6.6M22 8.6V6.6"/>
+    <path d="M9.4 8.6v5.2M12 8.6v5.4M14.6 8.6v5.4M17.2 8.6v5.4M19.8 8.6v5.2"/>
+    <path d="M5.6 15.4q9 4 18.4 0"/>
+  </g>
+  <g stroke="#9e5a3c" stroke-width=".4" opacity=".8"><path d="M7 4.6h15M7 4v1.2M22 4v1.2M24.4 8.6v5.4"/></g>
+  <g stroke="#4e3a2e" stroke-width=".4" opacity=".55"><path d="M3.6 3.4h2.6M25 16.6h2.4"/></g>
+  <path d="M14.6 9.6q-1-1.4-2.2-.2.4 1.4 2.2 2.4 1.8-1 2.2-2.4-1.2-1.2-2.2.2z" fill="#c26a74" opacity=".7"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="60" viewBox="0 0 22 30">
+  <!-- Çeşmede doldurulan toprak testi: yuvarlak gövde, dar boyun, kulp ve emzik, sır şeritleri. -->
+  <path d="M7.5 6h7l-.6 4q6 2.6 6 9.6 0 6-4 8.4H6.1q-4-2.4-4-8.4 0-7 6-9.6z" fill="#b8673e"/>
+  <path d="M15.6 11q3.6 2.8 3.6 8.6 0 5-3 7.4" stroke="#8a4628" stroke-width="2" fill="none" opacity=".7"/>
+  <path d="M4.4 15q1-3 3.6-4.4" stroke="#e4a274" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  <path d="M3 18.6q8 2.4 16 0M3.6 22.4q7.4 2 14.8 0" stroke="#e8d2a8" stroke-width=".9" fill="none"/>
+  <path d="M7 5.4h8v1.8H7z" fill="#9a5432"/><path d="M7.4 3.6h7.2l.6 1.8H6.8z" fill="#c87a4e"/>
+  <path d="M15 8.6q4.6-.6 4.6 3.4 0 2.6-2.6 3.6" stroke="#9a5432" stroke-width="1.6" fill="none"/>
+  <path d="M7.6 9.6L3 6.4l-.8.8 4.2 4.4z" fill="#a85c36"/>
+</svg>

@@ -39,10 +39,14 @@ public partial class HikayeAcilisSinematigi
         ["misafir_odasi"] = new(new Color("dabb98"), .5f),
         ["elcilik_odasi"] = new(new Color("ddd3c2"), .42f),
         ["dugun"] = new(new Color("ecd2ae"), .38f),
+        ["sinir_kapisi"] = new(new Color("e6cdb0"), .4f),
+        ["yamac_alti"] = new(new Color("c9c2b4"), .42f),
+        ["orhan_odasi"] = new(new Color("d6b496"), .5f),
+        ["gece_bahcesi"] = new(new Color("9fb0bc"), .46f),
     };
 
     /// <summary>Sahneleri yeni dekor ışığı ve gölgeyle denetlenmiş bölümlerin sahne kimliği önekleri.</summary>
-    private static readonly string[] YenilenenBolumler = ["ch01_", "ch02_"];
+    private static readonly string[] YenilenenBolumler = ["ch01_", "ch02_", "ch03_"];
 
     private static readonly Color EskiTon = new("cbbba9");
     private static readonly Dictionary<string, Texture2D> EsyaDokulari = new();

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 60 40">
+  <!-- Eski toprak defteri: deri ciltli, iki açık sayfa; sütunlarda aile adları ve tarlalar, bazı adlar kazınmış. -->
+  <path d="M1 4q14-3 29 0 15-3 29 0v33q-14-3-29 0-15-3-29 0z" fill="#5e3a26"/>
+  <path d="M3 4.6q13-2.4 26.4.4V36.4Q16 33.6 3 36z" fill="#e6d3a6"/>
+  <path d="M30.6 5q13.4-2.8 26.4-.4V36q-13-2.4-26.4.4z" fill="#ead9b0"/>
+  <path d="M29.4 5v31.4M30.6 5v31.4" stroke="#b49a6e" stroke-width=".7"/>
+  <path d="M6 8.4h20M33.4 8.2h20" stroke="#9e3a2c" stroke-width=".8"/>
+  <path d="M15 8.4v25.6M42.4 8.2v25.8" stroke="#9e3a2c" stroke-width=".5" opacity=".7"/>
+  <g stroke="#5a4232" stroke-width=".7" opacity=".85">
+    <path d="M6 11.4h7.6M16.4 11.4h8M6 14.4h8.4M16.4 14.4h6.6M6 20.4h7M16.4 20.4h7.4M6 23.4h8M16.4 23.4h5.6M6 29.4h7.6M16.4 29.4h8"/>
+    <path d="M33.4 11.2h7.6M43.8 11.2h8.4M33.4 14.2h8.2M43.8 14.2h6M33.4 17.2h6.6M43.8 17.2h8M33.4 23.2h8M43.8 23.2h7.4M33.4 26.2h7M43.8 26.2h6.6M33.4 29.2h8M43.8 29.2h7.6"/>
+  </g>
+  <!-- kazınmış adlar -->
+  <g fill="#cdb488"><rect x="5.4" y="16.2" width="9.4" height="2.6" rx=".6"/><rect x="5.4" y="25.2" width="9" height="2.6" rx=".6"/><rect x="32.8" y="19" width="8.8" height="2.6" rx=".6"/></g>
+  <g stroke="#8a6a48" stroke-width=".5" opacity=".9"><path d="M6 18.4l1.6-2M8 18.6l1.8-2.2M10 18.6l1.8-2.2M12 18.6l1.8-2.2M6 27.4l1.6-2M8 27.6l1.8-2.2M10 27.6l1.8-2.2M12 27.6l1.6-2M33.4 21.2l1.6-2M35.4 21.4l1.8-2.2M37.4 21.4l1.8-2.2M39.4 21.4l1.6-2"/></g>
+  <path d="M3 36q13-2.4 26.4.4 13.4-2.8 26.6-.4" stroke="#c6ad80" stroke-width=".8" fill="none"/>
+</svg>

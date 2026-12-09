@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="60" viewBox="0 0 40 30">
+  <!-- Köyden gelen su yolu dilekçesi: yazı satırları, altında köy ileri gelenlerinin kırmızı parmak basmaları. -->
+  <path d="M1 1.4L38.6 1l.4 27.4L1.4 29z" fill="#9a7e5a"/>
+  <path d="M2 2.2L37.6 2l.4 25.6L2.4 28z" fill="#ecdfbe"/>
+  <g stroke="#5e4636" stroke-width=".7" opacity=".8"><path d="M6 6h22M6 8.8h26M6 11.6h24M6 14.4h18"/></g>
+  <g fill="#a8403a" opacity=".75"><ellipse cx="7.4" cy="23.6" rx="1.6" ry="2"/><ellipse cx="11.6" cy="24" rx="1.6" ry="2"/><ellipse cx="15.8" cy="23.4" rx="1.6" ry="2"/></g>
+  <g stroke="#5e4636" stroke-width=".5" opacity=".7"><path d="M5.6 20.4h3.6M9.8 20.6h3.6M14 20.2h3.6"/></g>
+  <path d="M22 22.6q3-2.2 6 0t6 0" stroke="#5e4636" stroke-width=".6" fill="none" opacity=".7"/>
+</svg>

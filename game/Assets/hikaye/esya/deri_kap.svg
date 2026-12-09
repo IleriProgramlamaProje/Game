@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="44" viewBox="0 0 40 22">
+  <!-- Küçük deri kap: kapağı açık, içinde Selcen'in II. bölümde verdiği kurutulmuş çiçek. -->
+  <path d="M2 9.6h36v10.4q0 1.4-1.4 1.4H3.4Q2 21.4 2 20z" fill="#6e3e2c"/>
+  <path d="M3.4 10.8h33.2v8.4H3.4z" fill="#4a2a1e"/>
+  <path d="M4.4 9.6L8 1.4h24l3.6 8.2z" fill="#8a5038"/>
+  <path d="M6 9l3-6h22l3 6" stroke="#c49a6a" stroke-width=".6" fill="none" stroke-dasharray="1.2 1"/>
+  <path d="M10 16.4q6-2 13-1.4 5 .4 9 2.4" stroke="#7a8a4a" stroke-width=".9" fill="none"/>
+  <path d="M15 15.4l-2-2.4M20 15l1-2.6" stroke="#7a8a4a" stroke-width=".7" fill="none"/>
+  <g fill="#c98a92"><circle cx="30" cy="15.6" r="2.2"/><circle cx="32.6" cy="14.2" r="1.8"/><circle cx="31.8" cy="17.6" r="1.8"/><circle cx="28.4" cy="13.8" r="1.6"/></g>
+  <circle cx="30.6" cy="15.6" r="1.2" fill="#e8c27a"/>
+  <path d="M2 20q0 1.4 1.4 1.4h33.2Q38 21.4 38 20" stroke="#3a2016" stroke-width=".8" fill="none"/>
+  <rect x="18" y="19.4" width="4" height="2.4" rx=".6" fill="#b8893e"/>
+</svg>

@@ -1196,10 +1196,16 @@ public partial class HikayeTesti
                         diyalog = ekran.GetNode<DiyalogKutusu>("%DiyalogKutusu");
                     }
                     diyalog.Tamamla();
-                    await GoruntuKaydet($"III-kart-{bolumUc.Kararlar.Count + 1:00}");
+                    string kareAdi = $"III-kart-{bolumUc.Kararlar.Count + 1:00}";
+                    await GoruntuKaydet(kareAdi);
                     var beklenen = bolumUc.KayitAdayi(oturum => oturum.KararVer(oturum.Kimlik, HikayeYon.Sol));
                     diyalog.KlavyeyleYonel(KartTarafi.Sol);
                     Kosul(diyalog.KlavyeyleOnayla() == KartTarafi.Sol, $"{dugum} kartı girişi kabul etmeli.");
+                    if (DisplayServer.GetName() != "headless")
+                    {
+                        await ToSignal(GetTree().CreateTimer(.1), SceneTreeTimer.SignalName.Timeout);
+                        await GoruntuKaydet($"{kareAdi}-ucus");
+                    }
                     await ToSignal(GetTree().CreateTimer(.25), SceneTreeTimer.SignalName.Timeout);
                     await Bekle();
                     Kosul(beklenen.KaydiAl() == HikayeKayitDeposu.Oku(ekran.SenaryoKayitYolu, paket).KaydiAl(),
