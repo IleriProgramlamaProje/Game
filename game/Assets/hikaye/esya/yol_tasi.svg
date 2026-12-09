@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="68" height="44" viewBox="0 0 34 22">
+  <!-- Yağmurdan gevşeyip yola düşmüş kaya: köşeli gri taş, çamurlu dip ve küçük çakıllar. -->
+  <path d="M3 20L1 12L7 4L17 1L27 4L33 13L31 20Z" fill="#83827a"/>
+  <path d="M7 4L17 1L19 8L11 12L1 12Z" fill="#a19f95"/>
+  <path d="M27 4L33 13L31 20L24 20L25 10Z" fill="#65645d"/>
+  <path d="M11 12L19 8L25 10" stroke="#5a5952" stroke-width=".8" fill="none"/>
+  <path d="M0 21Q8 17 17 19Q26 17 34 21Z" fill="#6a5440"/>
+  <g fill="#8a8478"><ellipse cx="3" cy="21" rx="1.6" ry="1"/><ellipse cx="31" cy="21.2" rx="1.4" ry=".9"/></g>
+</svg>

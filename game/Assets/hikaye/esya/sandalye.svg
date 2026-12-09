@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="164" viewBox="0 0 52 82">
+  <!-- Boş kalan yüksek arkalıklı sandalye (önden): topuzlu iki dikme, oymalı tepe, kilim kaplı arkalık, oturak ve
+       tornalanmış ayaklar. Masanın ardında durduğunda arkalık ve oturağın kenarı görünür. -->
+  <g fill="#4e3226">
+    <rect x="3" y="8" width="6" height="73" rx="1"/><rect x="43" y="8" width="6" height="73" rx="1"/>
+  </g>
+  <g fill="#6e4a36"><rect x="4.2" y="9" width="1.6" height="71"/><rect x="44.2" y="9" width="1.6" height="71"/></g>
+  <g fill="#7a5238"><circle cx="6" cy="5.4" r="3.6"/><circle cx="46" cy="5.4" r="3.6"/></g>
+  <g fill="#a87850"><circle cx="5" cy="4.4" r="1.2"/><circle cx="45" cy="4.4" r="1.2"/></g>
+  <path d="M9 10Q26 2 43 10V17H9Z" fill="#5e3c2c"/>
+  <path d="M12 12.6Q26 6.4 40 12.6" stroke="#a87850" stroke-width="1" fill="none"/>
+  <path d="M26 7.4l2 2.6-2 2.6-2-2.6z" fill="#c99a5c"/>
+  <rect x="10" y="18" width="32" height="34" rx="1.4" fill="#7a2c2c"/>
+  <rect x="12.4" y="20.4" width="27.2" height="29.2" fill="none" stroke="#c99a5c" stroke-width=".9"/>
+  <g fill="#d8b47a" opacity=".9">
+    <path d="M26 25l5 9-5 9-5-9z"/>
+  </g>
+  <path d="M26 29l2.6 5-2.6 5-2.6-5z" fill="#2c3a52"/>
+  <g fill="#c99a5c" opacity=".85"><path d="M16 23l1.6 2-1.6 2-1.6-2zM36 23l1.6 2-1.6 2-1.6-2zM16 45l1.6 2-1.6 2-1.6-2zM36 45l1.6 2-1.6 2-1.6-2z"/></g>
+  <rect x="9" y="52" width="34" height="4" fill="#4e3226"/>
+  <path d="M2 56h48l-2 7H4Z" fill="#6e4a36"/>
+  <path d="M3 57.4h46" stroke="#a87850" stroke-width=".8"/>
+  <path d="M4 63h44" stroke="#3a241a" stroke-width="1"/>
+  <g fill="#3a241a"><rect x="9" y="64" width="2" height="16"/><rect x="41" y="64" width="2" height="16"/></g>
+  <g fill="#7a5238"><ellipse cx="6" cy="70" rx="3.6" ry="1.6"/><ellipse cx="46" cy="70" rx="3.6" ry="1.6"/></g>
+</svg>

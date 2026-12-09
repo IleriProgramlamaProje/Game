@@ -22,7 +22,7 @@ Her sahne için:
    Kareler `game/.godot/testler/kareler/` altına 450×800 boyutunda yazılır. Replikler oyuncu hemen dokunmuş gibi kapanır. Bir olaya bağlı çekim için sahne kimliğinin ardına olay eklenir: `ch03_s03+c010_a:33`, III.03'ü köye su yolu yardımı verilmiş gibi oynatır.
 2. **Dekor.** Dekor SVG'sini aynı kompozisyonla yeniden çizin. Kapı, pencere ve masa gibi kodun koordinat verdiği yerler yerinde kalır. Duvar–zemin çizgisi karakterlerin ayaklarının en az 40 birim gerisinde olmalı. Dekor `araclar/sinematik/ortamlar.html` içindeki katmanında güncellenir, sonra `python araclar/sinematik/ortamlari_aktar.py` çalıştırılır. Yeni dekorun `.import` dosyasında `svg/scale=2.0` olur.
 3. **Eşyalar.** Kodda çokgenle çizilen her eşya `Assets/hikaye/esya/` altında bir SVG olur ve `Esya(...)` ya da `EsyaAlanda(...)` ile çizilir. Eşya SVG'leri iki kat çözünürlükle yazılır: `width`/`height`, `viewBox`'ın iki katıdır. Yeni eşya eklendikten sonra Godot bir kez içe aktarma yapmalıdır (`--headless --import`). Eşyanın rengi sahnede yanındaki karakterden ve zeminden ayrışmalıdır. Örneğin kaftan, kırmızı giyen Aras'ın ve kırmızı kilimin önünde lacivert oldu. Eşyaya ton olarak `EsyaTonu` verilir: dekor ışığının yarıdan biraz fazlası, karakterlerden daha hafif. Böylece eşya ortamın ışığını alır ama rengi kaybolmaz.
-4. **Işık ve gölge.** Dekor `HikayeSahneIsigi.cs` içindeki `DekorIsiklari` listesine ışık rengi ve gölge koyuluğuyla eklenir. Listeye giren dekorda karakterlerin altına temas gölgesi düşer ve karakterler o ışığı alır. Taşınan ya da yere konan eşyalara `ZeminGolgesi(...)` eklenir. Işık, ton ve gölgeler yalnız `YenilenenBolumler` listesindeki bölümlerde yanar (şimdilik `ch01_`, `ch02_`, `ch03_`, `rota_`, `ch04_` ve `ch05_`). Böylece paylaşılan bir dekor yenilense de denetlenmemiş bölümlerin tonu değişmez.
+4. **Işık ve gölge.** Dekor `HikayeSahneIsigi.cs` içindeki `DekorIsiklari` listesine ışık rengi ve gölge koyuluğuyla eklenir. Listeye giren dekorda karakterlerin altına temas gölgesi düşer ve karakterler o ışığı alır. Taşınan ya da yere konan eşyalara `ZeminGolgesi(...)` eklenir. Bölümler yenilenirken ışık yalnız denetlenmiş bölümlerde yanıyordu. Bölüm VI ile bütün bölümler yenilendi ve bu kapı kaldırıldı: listedeki dekor her sahnede ışık ve gölge verir. Bir dekorun ışığı değişirse onu kullanan bütün bölümlerin sahnelerinden kare alınıp denetlenir.
 5. **Doğrulama.** Kareleri yeniden alıp önceki halleriyle yan yana koyun. Her önemli eşya tek bakışta tanınmalı, karakterler zemine basmalı. Dekor başka bölümlerde de kullanılıyorsa o sahnelerden de birkaç kare alın. Sonra hikâye testini ve ilgili bölümün çekim testini koşun.
 
 ### Godot'nun SVG çizicisiyle ilgili tuzaklar
@@ -41,7 +41,7 @@ Yatay ekranda çizim ekrandan dar kalırsa `SahneGorunumu` çizimin sol ve sağ 
 
 Orhan'ın odasında kesit 129–489'dur; yoksa duvardaki portrenin atlısı üst çubuğun altında kalır.
 
-Kart uçarken görünen sahneyi denetlemek için çekim testleri görünür pencerede her kart için ek bir `-ucus.png` karesi kaydeder: Bölüm I'de `<kart>-ucus.png`, Bölüm II'de `II-kart-<sıra>-ucus.png`, Bölüm III'te `III-kart-<sıra>-ucus.png` (III–IV çekim testi). Bölüm IV'ün kart kareleri `IV-<rota>-C<kart>.png` adıyla aynı testte yazılır. Bölüm V'in kart kareleri V–VI çekim testinde `V-kart-<sıra>.png` adıyla yazılır. Havuz kartları koşudan koşuya değişebilir; önce ve sonra karşılaştırmasında kartlar sıra numarasıyla değil, konuşanı ve metniyle eşleştirilir.
+Kart uçarken görünen sahneyi denetlemek için çekim testleri görünür pencerede her kart için ek bir `-ucus.png` karesi kaydeder: Bölüm I'de `<kart>-ucus.png`, Bölüm II'de `II-kart-<sıra>-ucus.png`, Bölüm III'te `III-kart-<sıra>-ucus.png` (III–IV çekim testi). Bölüm IV'ün kart kareleri `IV-<rota>-C<kart>.png` adıyla aynı testte yazılır. Bölüm V'in kart kareleri V–VI çekim testinde `V-kart-<sıra>.png` adıyla yazılır. Bölüm VI'nın kart kareleri aynı testte `VI-C<kart>.png`, devir görüşmeleri `VI-devir-C<kart>-<sıra>.png` adıyla yazılır. Havuz kartları koşudan koşuya değişebilir; önce ve sonra karşılaştırmasında kartlar sıra numarasıyla değil, konuşanı ve metniyle eşleştirilir.
 
 ### Ortak eşya çizicileri
 
@@ -73,7 +73,7 @@ Dekorlar sahneler arasında paylaşılır. Bir dekor yenilenince onu kullanan b�
 | III | 12 | Tamamı |
 | IV | 16 | Tamamı |
 | V | 13 | Tamamı |
-| VI | 29 | — |
+| VI | 29 | Tamamı |
 
 ### Bölüm I
 
@@ -149,6 +149,28 @@ Eşya çizimleri (8): kamış kalem, mangal, kapı sürgüsü, masada duran port
 
 Her sahneden bir önce ve sonra çifti: [gorsel_bolum5.jpg](raporlar/gorsel_bolum5.jpg).
 
+### Bölüm VI
+
+Yenilenen dekor: `mahkeme_alti`. Bölüm VI'nın öteki sahneleri I–V'te yenilenen dekorları kullanır: çarşı, arşiv, divan, köy, yas odası, yamaç, Akçay ovası, elçilik odası, kriz avlusu, vadi ve çınar, saray önü, oda, sınır kapısı, koridor, avlu, misafir odası, şafak odası, gece bahçesi, saray bahçesi ve sofra. Bu bölümde hepsine ışık, gölge ve eşya geldi.
+
+- **Mahkeme salonu:** taş tonozlu bir salon. Ortada demir parmaklıklı, sivri kemerli bir pencere var; üstünde Akçay çınarının taş kitabesi, iki yanında duvar kandilleri durur. Solda kayıt defterleriyle dolu bir niş, sağda demir çivili bir kapı var. Duvar ile zemin 432'de birleşir; pencereden düşen ışık taş döşemeye uzanır. Aras 477'de, Selim 478'de, İdris masanın ardında 453'te durur.
+
+Eşya çizimleri (11): sandalye, boy aynası ve camı, sandığın gövdesi ve kapağı, katlanmış kaftan, arazi taşı, kese, yol taşı, kolye kutusunun gövdesi ve kapağı.
+
+- **VI.01:** Demir'in örsü ve çekici Bölüm I'in `ors` ve `cekic` çizimleridir; çekiç bilekten döner. Elif yoksa arşivde onun sandalyesi boş durur.
+- **VI.02:** Eren'in babasının sınır taşı `arazi_tasi` çizimidir: adı kazınmış, yüzü çiziklerle dolu eski bir taş.
+- **VI.04:** Narin'in sandığı gövde ve kapaktan oluşur. Sandıkta iki çocukluk kılıcı (`cocuk_kilici`) ve katlanmış bir kaftan durur. Kapak kapanınca bunlar içeride kalır.
+- **VI.05:** yoldaki taş `yol_tasi` çizimidir. Anıdaki dizgin dikişli bir deri kayıştır.
+- **VI.07b:** Orhan'ın portresi divanın duvarında asılıdır. Bu, V.09'daki portrenin gölgesiz, duvara asılı hâlidir. Aras'ın yanındaki boş sandalye `sandalye` çizimidir.
+- **VI.07c:** sınır kapısının kanatları Bölüm IV'ün `kale_kapisi_kanadi` çizimidir. Kanatlar artık Aras ile Batur'un arkasında açılır.
+- **VI.07d ve VI.07f:** Aras'ın yanına aldığı kişisel eşyaları `bohca` çizimidir.
+- **VI.08:** ayna, ayaklı eski bir boy aynasıdır (`boy_aynasi`). Odada sancağın, şafak odasında duvar örtüsünün önünde, yerde durur; pencerenin önü açık kalır. Yansıma camın içinde, çerçevenin arkasında çizilir. Sessiz vedada Aras'ın katladığı kaftan `katli_kaftan` çizimidir.
+- **VI.09:** Ahu'nun taşı Bölüm II'nin `hatira_tasi` çizimidir: elde deri ipinden sarkar, masada ipiyle birlikte yatar. Ahu sonunda taşı deri kesesine koyar. Selcen'in kolye kutusu gövde ve kapaktan oluşur; kolye içine konunca kapak kapanır.
+- **VI.07a ve VI.10:** çınar, IV.04'teki gibi vadinin üstünde rüzgârda salınır ve yaprak döker. Yılların geçişi, çınarın gövdesinde I.01'den kalan üç çentikle açılır. Bu çentikleri IV.04 ile ortak `CinarCentikleri` çizer. Narin'in aile sandığı da gövde ve kapaktan oluşur.
+- **Işık:** bölüm kapısı (`YenilenenBolumler`) kaldırıldı. Karakter albümü de arşivin ışığını alır.
+
+Her sahneden bir önce ve sonra çifti: [gorsel_bolum6.jpg](raporlar/gorsel_bolum6.jpg).
+
 ### Bölüm I–III'ün kapanışı
 
 - **I.01 açılışı:** kardeşlerin kurduğu kılıç `kurucu_kilic` çizimidir. Vadi ve çınar Bölüm IV'te yeniden çizildiği için açılış da yeni dekoru kullanır.
@@ -170,13 +192,15 @@ Mekân SVG'leri hikâye paketinin varlık envanterinde özetlidir. Çizim deği�
 
 ### Bölüm I–II'nin kapanışı
 
-- **V.01 bankı:** saray bahçesinin duvarı 448'e indiği için V.01'deki bank artık `tas_bank` çizimidir: kalın taş tabla, iki oymalı ayak ve kendi yer gölgesi. Bölüm V'te ışık kapalı olduğu için gölge çizimin içindedir.
+- **V.01 bankı:** saray bahçesinin duvarı 448'e indiği için V.01'deki bank artık `tas_bank` çizimidir: kalın taş tabla, iki oymalı ayak ve kendi yer gölgesi. Gölgesi çizimin içindedir; ayrıca yer gölgesi eklenmez.
 - **Köy:** Bölüm III, IV ve VI'nın köy çekimlerinde oyuncular 480–510 hizasında durur. Köy dekoru bu çekimlerde 64 birim yukarı alınır (`KoyMeydani`). Böylece oyuncular Bölüm I'deki gibi meydanda, yalağın önünde ve örsün hizasında durur. VI.02 kartının kesiti de aynı nedenle aşağı kayar.
 
 Önce ve sonra çiftleri: [gorsel_mekanlar.jpg](raporlar/gorsel_mekanlar.jpg).
 
 ### Açık konular
 
-- `cenaze`, `kaleler` ve `dugun` dışındaki yenilenen dekorların hepsi sonraki bölümlerde de kullanılıyor. Bu sahnelerde yeni dekor görünür ama ışık ve gölge o bölüm yenilenene kadar kapalı kalır. Bölüm III'ün dekorlarından sınır kapısı VI.07 ve VI.09'da, gece bahçesi VI.09'da, Orhan'ın odası V.03'te, yamaç VI.05'te kullanılır. Bölüm IV'ün vadi ve çınarı VI.07 ve VI.10'da, Bölüm V'in kriz avlusu VI.06'da, şafak odası VI.08 ve VI.09'da kullanılır.
-- VI.07c'de (`ch06_s07c`) sınır kapısının kanatları kodda karakterlerden sonra çizildiği için açılırken Aras ile Batur'un önüne düşüyor. Bu eski bir hata; Bölüm VI yenilenirken kanatlar karakterlerin arkasına alınacak.
-- VI.08'de aynayı kod düz dikdörtgenlerle çizer; ayna şafak odasında pencerenin önüne düşer. Bölüm VI yenilenirken ayna çizim olacak ve pencerenin yanına alınacak.
+Açık konu kalmadı. Bölüm VI yenilenmeden önce burada duran üç konu bu bölümde kapandı:
+
+- Paylaşılan dekorlar (sınır kapısı, gece bahçesi, Orhan'ın odası, yamaç, vadi ve çınar, kriz avlusu, şafak odası) sonraki bölümlerde yeni çizimleriyle görünüyor ama ışık ve gölge almıyordu. Bütün bölümler yenilendiği için ışık kapısı kaldırıldı; bu dekorlar her sahnede ışık ve gölge verir.
+- VI.07c'de sınır kapısının kanatları Aras ile Batur'un önüne düşüyordu. Kanatlar artık karakterlerden önce, onların arkasında çizilir.
+- VI.08'de ayna, şafak odasında pencerenin önüne düşen düz dikdörtgenlerdi. Ayna artık ayaklı bir boy aynası çizimidir ve pencerenin yanında durur.

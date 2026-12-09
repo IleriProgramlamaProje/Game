@@ -788,8 +788,12 @@ public partial class HikayeAcilisSinematigi
                 EliCiz(kutalmis.Govde, kutalmis.Sag);
             }
         }
-        // Çınarın gövdesindeki üç eski çentik ağaçla birlikte salınır.
-        var cinar = new Vector2(-9 + ruzgar * 2, -2);
+        CinarCentikleri(new Vector2(-9 + ruzgar * 2, -2));
+    }
+
+    /// <summary>Çınarın gövdesindeki üç eski çentik (I.01'deki oyma); ağaçla birlikte salınır.</summary>
+    private void CinarCentikleri(Vector2 cinar)
+    {
         for (int i = 0; i < 3; i++)
         {
             var ust = new Vector2(227 + i * 9, 408) + cinar;

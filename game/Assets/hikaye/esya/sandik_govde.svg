@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="52" viewBox="0 0 48 26">
+  <!-- Ahşap sandığın önü: ceviz tahtalar, demir köşebent ve kuşaklar, pirinç kilit aynası. Üst kenar (y 0–3)
+       açık sandığın ağzıdır; kapağı kod ayrı çizer. -->
+  <rect x="0" y="0" width="48" height="26" rx="1" fill="#5c3a2a"/>
+  <rect x="0" y="0" width="48" height="3" fill="#2a1a14"/>
+  <path d="M0 3h48" stroke="#8a5c40" stroke-width=".8"/>
+  <path d="M0 11.4h48M0 19h48" stroke="#4a2c20" stroke-width=".7"/>
+  <g fill="#3a3436"><rect x="6" y="3" width="4" height="23"/><rect x="38" y="3" width="4" height="23"/></g>
+  <g fill="#7a7476"><circle cx="8" cy="8" r=".9"/><circle cx="8" cy="15" r=".9"/><circle cx="8" cy="22" r=".9"/><circle cx="40" cy="8" r=".9"/><circle cx="40" cy="15" r=".9"/><circle cx="40" cy="22" r=".9"/></g>
+  <path d="M20 4h8v8.6l-4 3-4-3z" fill="#c4975a"/>
+  <path d="M24 7.4a1.4 1.4 0 1 1 0 .1M24 8.4v3" stroke="#3a2418" stroke-width="1" fill="#3a2418"/>
+  <g fill="#3a3436"><path d="M0 22h4v4H1Q0 26 0 25zM44 22h4v3q0 1-1 1h-3z"/></g>
+  <path d="M0 25.6h48" stroke="#24160f" stroke-width=".8"/>
+</svg>

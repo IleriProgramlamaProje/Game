@@ -13,9 +13,8 @@ public partial class HikayeAcilisSinematigi
     private readonly record struct DekorIsigi(Color Ton, float Golge);
 
     /// <summary>
-    /// Yenilenen dekorların ışığı. Listede olmayan dekorlarda karakterler eski ortak tonla (cbbba9) çizilir ve gölge
-    /// düşmez; sahneler yenilendikçe buraya eklenir. Dekorlar bölümler arasında paylaşıldığı için ışık yalnız
-    /// sahneleri tek tek denetlenmiş bölümlerde (<see cref="YenilenenBolumler"/>) yanar.
+    /// Dekorların ışığı. Karakterlerin bulunduğu her dekor buradadır; listede olmayan dekorda (karakter taşımayan
+    /// kale manzarası gibi) karakterler eski ortak tonla (cbbba9) çizilir ve gölge düşmez.
     /// </summary>
     private static readonly Dictionary<string, DekorIsigi> DekorIsiklari = new()
     {
@@ -49,19 +48,15 @@ public partial class HikayeAcilisSinematigi
         ["ust_avlu_bes"] = new(new Color("ecc9a6"), .4f),
         ["kriz_avlusu_bes"] = new(new Color("b9b9cd"), .48f),
         ["safak_odasi_bes"] = new(new Color("e8c6a6"), .44f),
+        ["mahkeme_alti"] = new(new Color("c9cacc"), .46f),
     };
-
-    /// <summary>Sahneleri yeni dekor ışığı ve gölgeyle denetlenmiş bölümlerin sahne kimliği önekleri.</summary>
-    private static readonly string[] YenilenenBolumler = ["ch01_", "ch02_", "ch03_", "rota_", "ch04_", "ch05_"];
 
     private static readonly Color EskiTon = new("cbbba9");
     private static readonly Dictionary<string, Texture2D> EsyaDokulari = new();
     private static GradientTexture2D _golgeDokusu;
     private string _isikDekoru;
 
-    private DekorIsigi? Isik => _isikDekoru != null && _sahneId != null &&
-        System.Array.Exists(YenilenenBolumler, onek => _sahneId.StartsWith(onek, System.StringComparison.Ordinal)) &&
-        DekorIsiklari.TryGetValue(_isikDekoru, out var isik) ? isik : null;
+    private DekorIsigi? Isik => _isikDekoru != null && DekorIsiklari.TryGetValue(_isikDekoru, out var isik) ? isik : null;
 
     /// <summary>Çağıran ton vermediyse karakterin ve eşyanın alacağı renk: dekorun ışığı ya da eski ortak ton.</summary>
     private Color SahneTonu => Isik?.Ton ?? EskiTon;

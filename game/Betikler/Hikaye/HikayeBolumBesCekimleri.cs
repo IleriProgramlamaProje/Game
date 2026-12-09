@@ -675,12 +675,15 @@ public partial class HikayeAcilisSinematigi
     private void BesKolye(Vector2 yer, float boy) =>
         EsyaAlanda("kolye", new Rect2(yer + new Vector2(-14, -4.4f) * boy, new Vector2(28, 21) * boy), EsyaTonu);
 
-    /// <summary>Masada duran küçük portre: boyalı tuval, Orhan ve köşesi yas şeritli yaldız çerçeve.</summary>
-    private void MasadakiPortre(Rect2 alan)
+    /// <summary>
+    /// Orhan'ın portresi: boyalı tuval, Orhan ve köşesi yas şeritli yaldız çerçeve. Masada durursa altına gölge
+    /// düşer; duvarda asılıysa düşmez.
+    /// </summary>
+    private void MasadakiPortre(Rect2 alan, bool duvarda = false)
     {
         var acik = new Rect2(alan.Position + new Vector2(6, 6) * alan.Size / new Vector2(60, 86),
             new Vector2(48, 66) * alan.Size / new Vector2(60, 86));
-        ZeminGolgesi(new Vector2(alan.GetCenter().X, alan.End.Y), alan.Size.X * 1.1f, 7);
+        if (!duvarda) ZeminGolgesi(new Vector2(alan.GetCenter().X, alan.End.Y), alan.Size.X * 1.1f, 7);
         EsyaAlanda("portre_tuval", acik, EsyaTonu);
         Doku("orhan", acik.Position.X + 2, acik.Position.Y + 3, acik.Size.X - 4, acik.Size.Y - 3,
             EsyaTonu * new Color("e6d2c2"));

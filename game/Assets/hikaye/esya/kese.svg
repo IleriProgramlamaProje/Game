@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="60" viewBox="0 0 22 30">
+  <!-- Ahu'nun deri kesesi: büzgülü ağız, düğümlü kayış ve kuşağa bağlı ilmek. -->
+  <path d="M11 0v6" stroke="#5a3e2c" stroke-width="1.6"/>
+  <path d="M6 7Q11 4 16 7L15 10H7Z" fill="#8a6244"/>
+  <path d="M7 10Q1 16 2.4 23Q4 29 11 29Q18 29 19.6 23Q21 16 15 10Z" fill="#7a5238"/>
+  <path d="M7 10Q3 16 4 22Q5 27 9 28" stroke="#a07a54" stroke-width="1.2" fill="none"/>
+  <path d="M6.6 10.4Q11 12.6 15.4 10.4" stroke="#4a3022" stroke-width="1.1" fill="none"/>
+  <path d="M8 11l-1.6 6M11 12v6M14 11l1.6 6" stroke="#5e3e2a" stroke-width=".6"/>
+  <path d="M11 12q-3 3-5 7M11 12q3 3 5 6" stroke="#c7a478" stroke-width="1.1" fill="none"/>
+  <circle cx="11" cy="12" r="1.4" fill="#c7a478"/>
+</svg>

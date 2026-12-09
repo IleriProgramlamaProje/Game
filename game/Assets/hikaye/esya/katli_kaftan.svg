@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="44" viewBox="0 0 44 22">
+  <!-- Masaya katlanmış eski hükümdar kaftanı (üstten-önden): al kumaşın üst yüzünde altın kordon ilikleri ve ön
+       açıklık, solda kıvrılmış kürk yaka, sağda katlanmış yen ve ağzındaki altın şerit, önde kumaşın yumuşak katları. -->
+  <path d="M2 20Q1 15 3 13H41Q43 15 42 20Z" fill="#6e2226"/>
+  <path d="M3 13.4Q1 9 4 4Q6 2 9 2H36Q40 2 41 5Q43 9 41 13.4Z" fill="#9a3234"/>
+  <path d="M3 13.4H41" stroke="#4e1418" stroke-width=".8"/>
+  <path d="M4 16.6Q22 15.6 40 16.6" stroke="#561a1e" stroke-width=".6" fill="none"/>
+  <path d="M4.6 12.6Q2.4 8 5 4Q7 2.2 10 2.4Q13 3 13.4 6Q12 9.4 13 12.8Z" fill="#ddcca8"/>
+  <path d="M6.4 11Q5 7.6 7 4.6Q8.6 3.4 10.4 4" stroke="#f3e8d0" stroke-width=".8" fill="none"/>
+  <path d="M8 13.4Q6.6 16 7 20" stroke="#ddcca8" stroke-width="2.2" fill="none"/>
+  <path d="M23 2.4V13.2" stroke="#5e1a1e" stroke-width=".8"/>
+  <g fill="#d8a648"><circle cx="21" cy="5" r="1"/><circle cx="21" cy="8" r="1"/><circle cx="21" cy="11" r="1"/></g>
+  <g stroke="#d8a648" stroke-width=".8"><path d="M22 5h3M22 8h3M22 11h3"/></g>
+  <path d="M30 3.4Q38 3 40 6Q41 9 39.6 12.4Q34 12.8 30 12" fill="#86282c"/>
+  <path d="M38.6 3.8Q40.6 8 39 12.4" stroke="#d8a648" stroke-width="1.4" fill="none"/>
+  <path d="M31 4.6Q35 7.6 31 11" stroke="#6a1e22" stroke-width=".6" fill="none"/>
+  <path d="M15 4.4Q17 8 15.6 12" stroke="#b6484a" stroke-width=".6" fill="none" opacity=".8"/>
+  <path d="M2 20.4H42" stroke="#3a0e10" stroke-width=".8"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="280" viewBox="0 0 60 140">
+  <!-- Eski boy aynası: ceviz çerçeve, yaldızlı iç pervaz, yanlarda pirinç mil, iki dikme ve yayvan ayaklar.
+       Camın açıklığı (x 12–48, y 24–110) boştur; camdaki ışık yansımanın üstüne düşer. -->
+  <g fill="#3e2a20">
+    <rect x="1.4" y="30" width="5" height="104" rx="1"/><rect x="53.6" y="30" width="5" height="104" rx="1"/>
+  </g>
+  <g fill="#6a4a36"><rect x="2.4" y="31" width="1.4" height="102"/><rect x="54.6" y="31" width="1.4" height="102"/></g>
+  <g fill="#7a5238"><circle cx="3.9" cy="27.6" r="3"/><circle cx="56.1" cy="27.6" r="3"/></g>
+  <path d="M0 136q4-5 9-1.6H51q5-3.4 9 1.6v3H0Z" fill="#3e2a20"/>
+  <path d="M1 137h58" stroke="#6a4a36" stroke-width=".8"/>
+  <rect x="5" y="118" width="50" height="4" fill="#4e3226"/>
+  <path fill-rule="evenodd" fill="#5a3a2a" d="M7 116V33Q7 12 30 12Q53 12 53 33V116Z M11 110V34Q11 18 30 18Q49 18 49 34V110Z"/>
+  <path fill-rule="evenodd" fill="#c99a5c" d="M10 112V34Q10 16.6 30 16.6Q50 16.6 50 34V112Z M11.4 110V34Q11.4 18.4 30 18.4Q48.6 18.4 48.6 34V110Z"/>
+  <path d="M8.6 34Q8.6 14 30 14Q51.4 14 51.4 34" stroke="#8a6040" stroke-width=".8" fill="none"/>
+  <path d="M30 8.4l3.6 4-3.6 4-3.6-4z" fill="#c99a5c"/>
+  <circle cx="30" cy="12.6" r="1.2" fill="#5a3a2a"/>
+  <g fill="#d6aa64"><circle cx="5.4" cy="64" r="2.6"/><circle cx="54.6" cy="64" r="2.6"/></g>
+  <g fill="#8a6440"><circle cx="5.4" cy="64" r="1"/><circle cx="54.6" cy="64" r="1"/></g>
+  <g fill="#c99a5c" opacity=".9"><path d="M9 112l2 2.4-2 2.4-2-2.4zM51 112l2 2.4-2 2.4-2-2.4z"/></g>
+  <g fill="#f4f6f4">
+    <path d="M15 40L23 26H27L17 46Z" opacity=".22"/>
+    <path d="M15 52L29 26H31.4L15 57Z" opacity=".12"/>
+    <path d="M38 104L46 88V93L41 104Z" opacity=".14"/>
+  </g>
+</svg>
